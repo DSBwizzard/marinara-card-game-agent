@@ -1,4 +1,7 @@
 * text=auto eol=lf
+# esbuild embeds these stylesheets verbatim. Keep the deployed bytes.
+src/felt.css -text !eol
+src/pinstripe.css -text !eol
 *.webp binary
 *.png binary
 *.jpg binary
