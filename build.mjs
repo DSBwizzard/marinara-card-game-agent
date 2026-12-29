@@ -44,10 +44,14 @@ files['manifest.json']=json(manifest)
 const zip=new AdmZip()
 for(const [file,bytes] of Object.entries(files)){
   zip.addFile(file,bytes)
-  zip.getEntry(file).header.time=new Date(2026,0,1)
+  const header=zip.getEntry(file).header
+  header.time=new Date(2026,0,1)
+  // Use the original playtest's ZIP 2.0 / NTFS metadata on every builder.
+  header.made=0x0a14
 }
 const archive=zip.toBuffer()
 const check=new AdmZip(archive)
+for(const entry of check.getEntries())assert.equal(entry.header.made,0x0a14,entry.entryName)
 for(const item of manifest.files)assert.equal(digest(check.readFile(item.path)),item.sha256)
 await mkdir(out,{recursive:true})
 await writeFile(out+'/cards-'+version+'.zip',archive)

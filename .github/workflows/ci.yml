@@ -1,5 +1,8 @@
 name: CI
 on:
+  # Check development heads and the staging commit before promotion to main.
+  push:
+    branches: ['codex/**', staging]
   pull_request:
     branches: [staging, main]
   workflow_dispatch:
