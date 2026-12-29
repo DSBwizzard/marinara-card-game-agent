@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards · Deck lab</title>
+<style>
+:root{color-scheme:light;--ink:#172d3b;--muted:#496170;--paper:#fbf8ef;--line:#d9dfd8;--teal:#006355;--gold:#ffdb95}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+header{color:white;background:repeating-linear-gradient(113deg,#ffffff06 0 1px,transparent 1px 8px),#122e40;border-bottom:4px solid #dfad5e}
+.wrap,main{max-width:1110px;margin:auto;padding:24px 28px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.1;margin:0 0 10px}
+h1{font-size:clamp(36px,6vw,58px);font-weight:500}
+h2{font-size:31px}h3{font-size:23px}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:750;letter-spacing:.17em;margin-bottom:10px}
+header p{color:#d6e7ef;margin:0 0 19px}
+header .wrap{padding-bottom:0}
+nav,.bar,.rail{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+nav{gap:4px}
+button,select,input{font:inherit;font-size:15px;min-height:44px;max-width:100%;padding:9px 13px;border-radius:8px;background:white;color:var(--ink);border:1px solid #aebbb9}
+button,select,summary{cursor:pointer}button{font-weight:650}button:hover{background:#edf7f0}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d79b37;outline-offset:2px}
+nav button{border:0;border-radius:8px 8px 0 0;background:transparent;color:white}
+nav [aria-pressed=true],nav button:hover{background:var(--paper);color:var(--ink)}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+p{margin:6px 0 12px}small,.muted,.sub{font-size:14px;color:var(--muted)}
+main{padding-top:27px;padding-bottom:70px}
+section[hidden]{display:none!important}
+.bar{margin:18px 0;align-items:flex-end}.bar label{display:grid;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.grow{flex:1;min-width:170px!important}
+.rail{justify-content:space-between}
+details,.panel{border:1px solid var(--line);border-radius:10px;background:white;margin:10px 0}
+summary{padding:15px 18px;font-weight:600}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details.item>summary{list-style:none;display:grid;align-items:center;grid-template-columns:1.08fr 1.3fr 138px 22px;gap:18px}
+details.item>summary::-webkit-details-marker{display:none}
+details.item>summary::after{content:'+';font-weight:400;color:var(--teal);font-size:25px}
+details.item[open]>summary::after{content:'−'}
+summary:hover{background:#f1f7f5;border-radius:10px}
+.sub{display:block;font-weight:400;margin-top:3px}
+.tag{display:inline-block;border-radius:5px;background:#eef1f1;color:#495e69;font-size:12px;font-weight:700;letter-spacing:.02em;padding:4px 8px}
+.tip{color:var(--teal);background:#deefe7}.propose{border-left:4px solid var(--teal)}
+.in,.panel{padding:18px}.in>p{max-width:80ch}
+.twos,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.twos>div,.record{padding:15px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.record{min-width:0;overflow-wrap:anywhere}.record summary{padding:9px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;text-align:right}
+.scroll{overflow-x:auto;padding:5px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 6px}
+th{font-size:12px;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+tr.chosen{color:var(--teal);background:#e4f5ef;font-weight:700}
+.deckline{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.deckline .muted{margin-left:auto}
+.suit{font-weight:700;letter-spacing:.04em}
+pre{white-space:pre-wrap;font-size:12px;overflow-wrap:anywhere;margin:10px}
+.record p{font-size:14px}
+.record h3{margin-top:10px}
+.record select{padding:5px;min-height:36px}
+@media(max-width:700px){
+.wrap,main{padding:18px 13px}nav{flex-wrap:nowrap}nav button{font-size:13px;padding:5px 8px}
+.twos,.gallery{grid-template-columns:minmax(0,1fr)}
+details.item>summary{grid-template-columns:1fr 19px;gap:9px}
+details.item>summary::after{grid-column:2;grid-row:1}
+details.item>summary>*{grid-column:1}
+summary,.in,.panel{padding:12px}
+.bar>*{flex-grow:1}.bar select{width:100%}.deckline .muted{margin-left:0}
+}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">CARDS &nbsp; / &nbsp; LOCAL DESIGN REVIEW &nbsp; ♠ ♥ ♦ ♣</div><h1>Deck lab</h1>
+<p>Explore the trials, inspect any card or deal a new deck. Your collection and matches stay untouched.</p>
+<nav aria-label="Lab views"><button data-tab="review" aria-pressed="true">Opponents</button><button data-tab="build">Random deck</button><button data-tab="cards">250 cards</button></nav></div></header>
+<main>
+<section id="review">
+<div class="rail"><h2>Opponent review</h2><b id="totals"></b></div>
+<p id="scope"></p>
+<details><summary>How to read the results</summary><div class="in" id="method"></div></details>
+<div class="bar"><label class="grow">Find a deck or a swap<input type="search" id="lookup" placeholder="Try Classic, Mirror Artist or M4B"></label>
+<label>Show<select id="show"><option value="all">All opponents</option><option value="yes">Shortlist</option><option value="no">Keep for now</option><option value="base">First Message</option><option value="mari">Professor Mari</option></select></label><button id="expand">Expand all</button></div>
+<div id="opponents"></div></section>
+<section id="build" hidden><h2>Deal a 60-card deck</h2>
+<p>Use a preset or edit the available copies in <b>250 cards</b>. A repeated seed, leader and pool reproduce the same deck. Basic Aces are always available.</p>
+<div class="bar"><label>Card pool<select id="pool"><option value="full">Both sets</option><option value="base">First Message</option><option value="starter">Starter only</option><option value="custom">My test pool</option><option value="guest">One-card guest example</option></select></label>
+<label class="grow">Leader<select id="lead"></select></label>
+<label>Seed<input type="number" min="0" max="4294967295" id="seed" value="147" style="width:128px"></label>
+<button id="deal">Build</button><button class="primary" id="shuffle">New seed</button></div>
+<div id="result" aria-live="polite"></div><p class="muted">This prototype creates a list in memory. It does not add a deck to the game or run a balance test on every deal. An unusually small pool can leave too many Ace slots.</p></section>
+<section id="cards" hidden><h2>Mechanical descriptions</h2>
+<p>See what each card can do and what it needs. Open a record to see its timing, conditions, targets and effects. Edit test copies here, then pick <b>My test pool</b> in Random deck. Reloading clears edits.</p>
+<div class="bar"><label class="grow">Find a card or effect<input type="search" id="search" placeholder="Try Protected, singleDraw or swap"></label>
+<label>Set<select id="set"><option value="">Both sets</option><option>First Message</option><option>Professor Mari</option></select></label>
+<label>Type<select id="type"><option value="">All types</option><option>Character</option><option>Utility</option><option>Equipment</option><option>Ace</option></select></label></div>
+<div class="rail"><b id="count"></b><div class="bar"><button id="reset">Use starter copies</button><button id="all">Use full collection</button></div></div>
+<div id="catalogue" class="gallery"></div></section>
+</main><script>/* bundle */</script></body></html>

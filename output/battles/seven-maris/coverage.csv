@@ -1,0 +1,126 @@
+ID,Card,Decks
+M1,"Classic Mari",M1A
+S3,"Duelist",M1B
+M2,"Office Mari",M2A
+M3,"Dottore Mari, Superfan",M3A
+M4,"Mari, the Golden One",M4A
+M5,"Safari Mari",M5A
+M6,"Feral Raccoon Mari",M6A
+S6,"Echo Announcer",M1A M3A
+S9,"Music DJ",M1A M7A
+D1,"Continuity Checker",M2A
+D8,"Character Tracker",M3A M6A
+C3,"Capsule Smith",M6A M6B
+C8,"Scenery Giant",M5A
+C10,"Storyboard",M4A
+B2,"Rush Hour Regular",M2A M2B
+B4,"Pool Shark",M4B
+B5,"Choose Your Path",M5A
+B6,"Plug-in Poltergeist",M6A M6B
+ED4,"Spoiler",M6A M6B
+ED5,"Volunteer Application",M3B
+EC2,"Asset Library",M6A M6B
+GD2,"Mute Button",M2B
+M1C,"Classic Mari, Class Captain",M1B
+M2B,"Office Mari, Archivist",M2B
+RQ,"Dr. Quill",M3A
+M3C,"Dottore Mari, Hype Squad",M3B
+LA,"Left Arm of the Golden One",M4A
+RA,"Right Arm of the Golden One",M4A
+LL,"Left Leg of the Golden One",M4A
+RL,"Right Leg of the Golden One",M4A
+PX,"Prize Exchange",M4A
+M4B,"Golden Mari, Powerlifter",M4B
+M5C,"Safari Mari, Guide",M5B
+M6C,"Feral Mari, Magpie",M6B
+GS4,"Haptic Feedback",M1A
+GC4,"Immersive HTML",M5B
+P1A1,"Guest Lecturer",M1A
+P1A2,"Study Buddy",M1A
+P1B1,"Lab Acrobat",M3B
+P1B2,"Safety Marshal",M1B
+P1C1,"Flag Bearer",M1B
+P1C2,"Honor Student",M1B M7A
+P2A1,"Front Desk Clerk",M2A
+P2A2,"Process Server",M2A
+P2B1,"Mailroom Guard",M2B
+P2B2,"Carbon Copy",M2B
+P2C1,"Temp Worker",M7B
+P2C2,"Floor Manager",M2A
+P3A1,"Fan Artist",M3A
+P3A2,"Lab Photographer",M3A
+P3B1,"Opening Act",M7A
+P3B2,"Ticket Collector",M3A
+P3C1,"Enthusiastic Extra",M3B M7A
+P3C2,"Club Correspondent",M3B
+P4A1,"Museum Docent",M4A
+P4A2,"Relic Diver",M4A
+P4B1,"Break Artist",M4B
+P4B2,"Cue Maker",M4B
+P4C1,"Iron Coach",M4B
+P4C2,"Rack Attendant",M4B
+P5A1,"Route Scout",M5A
+P5A2,"Birdwatcher",M5A
+P5B1,"Trail Veterinarian",M5A
+P5B2,"Spring Keeper",M5B
+P5C1,"Canoe Pilot",M5B M7B
+P5C2,"Trailhead Host",M5B
+P6A1,"Tin Can Tinkerer",M6A
+P6A2,"Skip Inspector",M6A
+P6B1,"Paper Moth",M2B
+P6B2,"Salvage Diver",M6A
+P6C1,"Button Collector",M6B
+P6C2,"Window Shopper",M6B
+P1AU,"Class Activity",M1A
+P1AX,"Office Hours",M1A
+P1BU,"Calculated Gamble",M1A
+P1CU,"Safety Drill",M1B M2A
+P2AU,"Paid Holiday",M2A
+P2AX,"Formal Warning",M2A
+P2BU,"Red Tape",M2B
+P2CU,"Exit Interview",M2A
+P3AU,"Signed Photograph",M3A
+P3AX,"Thank You Note",M3A
+P3BU,"Meet and Greet",M3A
+P3CU,"Butterflies",M3B
+P4AU,"Museum Pass",M4A
+P4AX,"Exhibit Guide",M4A
+P4BU,"Chalk Dust",M4B
+P4CU,"One More Rep",M4B
+P5AU,"Campsite Stories",M5A
+P5AX,"Trail Snacks",M5A
+P5BU,"Hot Springs",M5B M7B
+P5CU,"Return Ticket",M5B M7B
+P6AU,"Bin Day",M6A
+P6AX,"Broken Seal",M6A
+P6BU,"Paper Chase",M2B
+P6CU,"Antique Fair",M6B
+P1AG,"Lecture Notes",M1A
+P1BX,"Class Ring",M1B
+P1BG,"Spring Shoes",M3B
+P1CG,"Captain’s Badge",M1B
+P2AG,"Desk Calendar",M2A
+P2BX,"Rubber Stamp",M2B
+P2BG,"Hole Punch",M2B
+P2CG,"Swivel Chair",M2B
+P3AG,"Souvenir Pen",M3A
+P3BX,"Light Stick",M7A
+P3BG,"Concert Mic",M3A
+P3CG,"Heart Sticker",M3B
+P4AG,"Reading Glasses",M4A
+P4BG,"Trick Cue",M4B
+P4CG,"Lifting Straps",M4B
+P5AG,"Field Binoculars",M5A
+P5BG,"First Aid Pouch",M5A M7B
+P5CG,"Walking Stick",M5B
+P5CX,"Travel Journal",M5B
+P6AG,"Bottle Opener",M6A
+P6BG,"Garden Rake",M6A
+P6CG,"Silver Spoon",M6B
+P6CX,"Price Tag",M6B
+SC,"Shift Coordinator",M2A
+PT,"Personal Trainer",M4B
+TN,"Trail Nurse",M5A M7B
+SD,"Scrap Dealer",M6B
+M7,"Party Mari",M7A
+M7B,"After-Party Mari",M7B

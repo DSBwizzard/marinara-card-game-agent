@@ -1,0 +1,113 @@
+import {cards,retired,limit,validDeck,golden,foundation,expansion} from './cards.js'
+import {starter,strategies,knownOpponents,regulars} from './decks.js'
+import {hasFullArt,price} from './rarity.js'
+import {booster,pools} from './booster.js'
+
+export const rewardSet=id=>Object.hasOwn(regulars,id)?foundation:expansion
+export const winDust=150,lossDust=25
+const collectible=k=>Object.hasOwn(cards,k)&&cards[k].type!=='Ace'
+const record=x=>x&&typeof x==='object'&&!Array.isArray(x)
+const nonnegative=n=>Number.isSafeInteger(n)&&n>=0
+export const firstReward=id=>id==='M4A'?golden:strategies[id]?.variant==='A'?[strategies[id].form]:[]
+
+// The starter belongs to the player. Keep the victory record by list so
+// replaying a saved result never awards another copy.
+export function collection(data={free:true,wins:{}}){
+  // copies counts every earned copy, including those in fullArt. Older
+  // collections have only standard copies. Keep their balance and receipts.
+  const {free,wins,copies={},fullArt={},last=null,dust=0}=data
+  if(typeof free!=='boolean'||!record(wins)||!record(copies)||!record(fullArt)||!nonnegative(dust))throw Error('Invalid collection')
+  for(const [id,n] of Object.entries(wins)){
+    if(!Object.hasOwn(knownOpponents,id)||!Number.isSafeInteger(n)||n<1||knownOpponents[id].mari&&!wins[knownOpponents[id].mari+'A']){
+      throw Error('Invalid win record')
+    }
+  }
+  for(const [k,n] of Object.entries(copies))if(!collectible(k)||!nonnegative(n))throw Error('Invalid card count')
+  for(const [k,n] of Object.entries(fullArt)){
+    if(!hasFullArt(k)||!Object.hasOwn(copies,k)||!nonnegative(n)||n>copies[k])throw Error('Invalid Full Art count')
+  }
+  if(last!==null&&(!record(last)||!Object.hasOwn(wins,last.id)||!Array.isArray(last.packs)||last.packs.length!==2||
+    !last.packs.every(pack=>Array.isArray(pack)&&pack.length===5&&new Set(pack).size===5&&
+      pack.every(k=>typeof k==='string'&&(pools[rewardSet(last.id)].includes(k)||rewardSet(last.id)===expansion&&retired.has(k))))))throw Error('Invalid packs')
+  if(last?.fullArt!==undefined&&(!Array.isArray(last.fullArt)||last.fullArt.length!==2||
+    !last.fullArt.every((k,i)=>k===null||hasFullArt(k)&&last.packs[i].includes(k))))throw Error('Invalid pack editions')
+  if(last?.originalGift!==undefined&&(last.originalGift!==knownOpponents[last.id].form||!knownOpponents[last.id].mari||knownOpponents[last.id].variant==='A'||wins[last.id]!==1))throw Error('Invalid previous gift')
+  if(last?.dust!==undefined&&!nonnegative(last.dust))throw Error('Invalid pack reward')
+  return {free,wins,copies,fullArt,last,dust}
+}
+export function openRival(state,id){
+  if(Object.hasOwn(regulars,id))return true
+  return Object.hasOwn(strategies,id)&&(state.free||strategies[id].variant==='A'||!!state.wins[strategies[id].mari+'A'])
+}
+export function owned(state,key){
+  if(cards[key].type==='Ace')return Infinity
+  return (starter[key]||0)+(state.copies[key]||0)
+}
+export function available(state,key){
+  return state.free?limit(key):Math.min(owned(state,key),limit(key))
+}
+export function missing(state,list){
+  return Object.entries(list).reduce((total,[k,n])=>total+Math.max(0,n-available(state,k)),0)
+}
+export function canUse(state,list){
+  return validDeck(list)&&!missing(state,list)
+}
+export function earned(state,key,full=false){
+  const art=state.fullArt[key]||0
+  return full?art:(state.copies[key]||0)-art
+}
+export function canCraft(state,key,full=false){
+  if(state.free||retired.has(key)||!collectible(key)||!price(key,full))return false
+  const count=earned(state,key,full)+(full?0:starter[key]||0)
+  return state.dust>=price(key,full).craft&&count<limit(key)
+}
+function grant(state,key,full=false){
+  state.copies[key]=(state.copies[key]||0)+1
+  if(full)state.fullArt[key]=(state.fullArt[key]||0)+1
+}
+export function craft(state,key,full=false){
+  if(!canCraft(state,key,full))throw Error('Cannot craft')
+  state.dust-=price(key,full).craft
+  grant(state,key,full)
+}
+// Only earned copies enter this ledger. Starter cards stay outside it.
+export function dustOne(state,key,full=false){
+  if(state.free||!collectible(key)||!earned(state,key,full))throw Error('Cannot dust')
+  state.copies[key]--
+  if(full)state.fullArt[key]--
+  state.dust+=price(key,full).dust
+}
+// Only bulk-convert surplus standard copies. A player always chooses
+// individually whether to give up an earned Full Art.
+const extra=(state,k)=>Math.min(earned(state,k),Math.max(0,owned(state,k)-limit(k)))
+export function surplus(state){
+  return Object.keys(state.copies).reduce((n,k)=>n+extra(state,k)*price(k).dust,0)
+}
+export function dustExtras(state){
+  if(state.free)throw Error('Cannot dust')
+  for(const k of Object.keys(state.copies)){
+    const n=extra(state,k)
+    state.copies[k]-=n
+    state.dust+=n*price(k).dust
+  }
+}
+// Only a final live move settles rewards. Leaving a duel discards it
+// without a result. Replaying saved moves never calls this function.
+export function recordResult(state,g,random=Math.random){
+  const winner=g.result?.winner
+  if(state.free||g.generated||g.practice||(winner!==0&&winner!==1))return 0
+  const oldMatch=g.previousRoster&&g.list==='retired-'+g.previousRoster&&Object.hasOwn(knownOpponents,g.list)&&state.wins[knownOpponents[g.list].mari+'A']
+  if(!(oldMatch||openRival(state,g.list))||!canUse(state,g.playerDeck))throw Error('Invalid collection duel')
+  if(winner===1){
+    state.dust+=lossDust
+    return lossDust
+  }
+  const id=g.list,set=rewardSet(id)
+  state.dust+=winDust
+  state.wins[id]=(state.wins[id]||0)+1
+  if(state.wins[id]===1)firstReward(id).forEach(k=>grant(state,k))
+  const draws=[booster(set,random),booster(set,random)]
+  for(const {pack,full} of draws)for(const k of pack)grant(state,k,k===full)
+  state.last={id,dust:winDust,packs:draws.map(d=>d.pack),fullArt:draws.map(d=>d.full)}
+  return winDust
+}

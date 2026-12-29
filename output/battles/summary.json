@@ -1,0 +1,2280 @@
+{
+  "version": "0.4.2",
+  "node": "v24.11.0",
+  "total": 200448,
+  "hashes": {
+    "src/cards.js": "4121129b2935fc454405f3c17f4d67b57d58b85d3649d183d2f1d98c0050b5fe",
+    "src/core.js": "ffd5de32d1e22dff114880d388e49764f414e407bf56c3a18efc3a071d9da868",
+    "src/decks.js": "ec93c6e7bab461f1b624db37f5d1f274b3bf8d129b0de0277f625429a85325c7",
+    "src/duel.js": "288c453f1888fb136366786f8061391eac03e6dc1087ec07e73429f5979b5f56",
+    "src/mari.js": "09f373d968ac29182cdf50d753fa7294b1d31bb3db65c04fb194480e5bbba528",
+    "sim/duel.mjs": "8f0cd80327e2e3032068b39e1d1fdf4cce7bfccc661d611668885fd270c5d915",
+    "sim/field.mjs": "b29c835be5d33ea921d1eb492adb9d5c044f65c75f14dbc28e9068597af687f3",
+    "sim/controls.mjs": "5108721d932fb686f7bffeb1df81187566e4d05a8e5259cdc1e5a5075863179c",
+    "sim/foil.mjs": "9071459bbe249c93cd1c3af7552e01b605c117502cf17c7146e06d346079f448",
+    "sim/run.mjs": "c6bf3c695186b89bd9f70922de53a8532fe4a835d3a6d6fc059c90200abdd170",
+    "sim/opening.mjs": "11c6e457c5b51c9c0f2628d18842a133c9098ef4bec6c6a4826fdd25377dc1b5"
+  },
+  "summaries": [
+    {
+      "run": "field",
+      "all": {
+        "games": 47616,
+        "points": 25953,
+        "wins": 25889,
+        "draws": 128,
+        "first": 25953,
+        "second": 0,
+        "turns": 911543,
+        "quick": 236,
+        "shut": 2653,
+        "dry": 8871,
+        "held": 2591,
+        "early": 141976,
+        "anyDry": 6973,
+        "zeroAttack": 121,
+        "mull": 2806,
+        "attacks": 682902,
+        "other": 54019,
+        "swaps": 23118,
+        "double": 326826,
+        "attached": 354208,
+        "personal": 468297,
+        "front": 30707,
+        "signature": 16316,
+        "spark": 46128,
+        "surge": 17680,
+        "deckout": 434,
+        "openingLow": 10847
+      },
+      "stock": {
+        "games": 16416,
+        "points": 9088.5,
+        "wins": 9071,
+        "draws": 35,
+        "first": 9088.5,
+        "second": 0,
+        "turns": 310521,
+        "quick": 57,
+        "shut": 875,
+        "dry": 2043,
+        "held": 1053,
+        "early": 48983,
+        "anyDry": 1677,
+        "zeroAttack": 47,
+        "mull": 950,
+        "attacks": 234922,
+        "other": 18923,
+        "swaps": 7809,
+        "double": 113531,
+        "attached": 126852,
+        "personal": 159720,
+        "front": 12731,
+        "signature": 6151,
+        "spark": 7659,
+        "surge": 3835,
+        "deckout": 78,
+        "openingLow": 2802
+      },
+      "mirrors": {
+        "games": 1024,
+        "points": 554,
+        "wins": 552,
+        "draws": 4,
+        "first": 554,
+        "second": 0,
+        "turns": 21727,
+        "quick": 7,
+        "shut": 56,
+        "dry": 195,
+        "held": 56,
+        "early": 3058,
+        "anyDry": 160,
+        "zeroAttack": 0,
+        "mull": 62,
+        "attacks": 16113,
+        "other": 1822,
+        "swaps": 493,
+        "double": 8034,
+        "attached": 7875,
+        "personal": 11116,
+        "front": 672,
+        "signature": 367,
+        "spark": 934,
+        "surge": 463,
+        "deckout": 22,
+        "openingLow": 221
+      },
+      "first": {
+        "avg": 0.5450478830645161,
+        "moe": 0.00330380216323114
+      },
+      "span": [
+        11,
+        18,
+        27
+      ],
+      "ko": 6,
+      "end": {
+        "prizes": 41586,
+        "field": 5175,
+        "deck": 855
+      },
+      "flip": 0.2788429054054054,
+      "legends": {
+        "L1": {
+          "total": 2976,
+          "played": 2689,
+          "front": 2384,
+          "fired": 1289
+        },
+        "M1": {
+          "total": 8928,
+          "played": 7583,
+          "front": 6793,
+          "fired": 2837
+        },
+        "M3": {
+          "total": 8928,
+          "played": 7412,
+          "front": 6694,
+          "fired": 2845
+        },
+        "M4": {
+          "total": 8928,
+          "played": 7532,
+          "front": 7042,
+          "fired": 2373
+        },
+        "M2": {
+          "total": 8928,
+          "played": 7538,
+          "front": 6739,
+          "fired": 899
+        },
+        "M5": {
+          "total": 8928,
+          "played": 7711,
+          "front": 7046,
+          "fired": 6140
+        },
+        "M6": {
+          "total": 8928,
+          "played": 7686,
+          "front": 7157,
+          "fired": 4407
+        }
+      }
+    },
+    {
+      "run": "foil",
+      "all": {
+        "games": 47616,
+        "points": 25913.5,
+        "wins": 25824,
+        "draws": 179,
+        "first": 25913.5,
+        "second": 0,
+        "turns": 927030,
+        "quick": 224,
+        "shut": 2434,
+        "dry": 8920,
+        "held": 208,
+        "early": 142040,
+        "anyDry": 6992,
+        "zeroAttack": 83,
+        "mull": 2806,
+        "attacks": 704805,
+        "other": 44695,
+        "swaps": 33206,
+        "double": 330716,
+        "attached": 372897,
+        "personal": 476123,
+        "front": 27789,
+        "signature": 14099,
+        "spark": 47999,
+        "surge": 17608,
+        "deckout": 312,
+        "openingLow": 10847
+      },
+      "stock": {
+        "games": 16416,
+        "points": 9058.5,
+        "wins": 9033,
+        "draws": 51,
+        "first": 9058.5,
+        "second": 0,
+        "turns": 314437,
+        "quick": 47,
+        "shut": 767,
+        "dry": 2039,
+        "held": 80,
+        "early": 49010,
+        "anyDry": 1666,
+        "zeroAttack": 30,
+        "mull": 950,
+        "attacks": 241200,
+        "other": 15362,
+        "swaps": 10636,
+        "double": 113893,
+        "attached": 133809,
+        "personal": 161676,
+        "front": 11592,
+        "signature": 5357,
+        "spark": 7767,
+        "surge": 3666,
+        "deckout": 56,
+        "openingLow": 2802
+      },
+      "mirrors": {
+        "games": 1024,
+        "points": 567,
+        "wins": 563,
+        "draws": 8,
+        "first": 567,
+        "second": 0,
+        "turns": 21050,
+        "quick": 8,
+        "shut": 53,
+        "dry": 197,
+        "held": 1,
+        "early": 3058,
+        "anyDry": 159,
+        "zeroAttack": 0,
+        "mull": 62,
+        "attacks": 15957,
+        "other": 1211,
+        "swaps": 785,
+        "double": 7608,
+        "attached": 8216,
+        "personal": 10791,
+        "front": 594,
+        "signature": 319,
+        "spark": 925,
+        "surge": 435,
+        "deckout": 15,
+        "openingLow": 221
+      },
+      "first": {
+        "avg": 0.5442183299731183,
+        "moe": 0.003351362764495041
+      },
+      "span": [
+        12,
+        18,
+        28
+      ],
+      "ko": 6,
+      "end": {
+        "prizes": 42089,
+        "field": 4893,
+        "deck": 634
+      },
+      "flip": 0.2865304049765139,
+      "legends": {
+        "L1": {
+          "total": 2976,
+          "played": 2536,
+          "front": 2130,
+          "fired": 1603
+        },
+        "M1": {
+          "total": 8928,
+          "played": 7319,
+          "front": 6415,
+          "fired": 2665
+        },
+        "M3": {
+          "total": 8928,
+          "played": 6590,
+          "front": 5494,
+          "fired": 2179
+        },
+        "M4": {
+          "total": 8928,
+          "played": 7307,
+          "front": 6650,
+          "fired": 1037
+        },
+        "M2": {
+          "total": 8928,
+          "played": 7453,
+          "front": 6372,
+          "fired": 882
+        },
+        "M5": {
+          "total": 8928,
+          "played": 7338,
+          "front": 6506,
+          "fired": 5628
+        },
+        "M6": {
+          "total": 8928,
+          "played": 7414,
+          "front": 6534,
+          "fired": 4044
+        }
+      }
+    }
+  ],
+  "openings": [
+    {
+      "subject": "M2A",
+      "pilot": "Mari",
+      "gamesPerCondition": 1984,
+      "standard": {
+        "score": 0.3321572580645161,
+        "led": 0.3528225806451613,
+        "front": 0.7414314516129032,
+        "fired": 0.16129032258064516
+      },
+      "attack": {
+        "score": 0.3442540322580645,
+        "led": 0.18346774193548387,
+        "front": 0.7293346774193549,
+        "fired": 0.13911290322580644
+      },
+      "diff": {
+        "avg": 0.012096774193548387,
+        "moe": 0.009953912852641618
+      }
+    },
+    {
+      "subject": "M2A",
+      "pilot": "Tempo",
+      "gamesPerCondition": 1984,
+      "standard": {
+        "score": 0.3346774193548387,
+        "led": 0.3528225806451613,
+        "front": 0.7237903225806451,
+        "fired": 0.1975806451612903
+      },
+      "attack": {
+        "score": 0.34173387096774194,
+        "led": 0.18346774193548387,
+        "front": 0.704133064516129,
+        "fired": 0.1819556451612903
+      },
+      "diff": {
+        "avg": 0.007056451612903226,
+        "moe": 0.011707549222397771
+      }
+    },
+    {
+      "subject": "Tracker over Office",
+      "pilot": "Mari",
+      "gamesPerCondition": 1984,
+      "standard": {
+        "score": 0.4803427419354839,
+        "led": 0,
+        "front": 0,
+        "fired": 0
+      },
+      "attack": {
+        "score": 0.48286290322580644,
+        "led": 0,
+        "front": 0,
+        "fired": 0
+      },
+      "diff": {
+        "avg": 0.0025201612903225806,
+        "moe": 0.0047376095649171845
+      }
+    },
+    {
+      "subject": "Tracker over Office",
+      "pilot": "Tempo",
+      "gamesPerCondition": 1984,
+      "standard": {
+        "score": 0.45388104838709675,
+        "led": 0,
+        "front": 0,
+        "fired": 0
+      },
+      "attack": {
+        "score": 0.4543850806451613,
+        "led": 0,
+        "front": 0,
+        "fired": 0
+      },
+      "diff": {
+        "avg": 0.0005040322580645161,
+        "moe": 0.0038279340614989733
+      }
+    },
+    {
+      "subject": "M2B",
+      "pilot": "Mari",
+      "gamesPerCondition": 1984,
+      "standard": {
+        "score": 0.32006048387096775,
+        "led": 0.3497983870967742,
+        "front": 0.7636088709677419,
+        "fired": 0.07661290322580645
+      },
+      "attack": {
+        "score": 0.32837701612903225,
+        "led": 0.15120967741935484,
+        "front": 0.7459677419354839,
+        "fired": 0.07862903225806452
+      },
+      "diff": {
+        "avg": 0.008316532258064516,
+        "moe": 0.010781080306337341
+      }
+    },
+    {
+      "subject": "M2B",
+      "pilot": "Tempo",
+      "gamesPerCondition": 1984,
+      "standard": {
+        "score": 0.3316532258064516,
+        "led": 0.3497983870967742,
+        "front": 0.7162298387096774,
+        "fired": 0.06401209677419355
+      },
+      "attack": {
+        "score": 0.32913306451612906,
+        "led": 0.15120967741935484,
+        "front": 0.686491935483871,
+        "fired": 0.06854838709677419
+      },
+      "diff": {
+        "avg": -0.0025201612903225806,
+        "moe": 0.010871284614017297
+      }
+    },
+    {
+      "subject": "M2C",
+      "pilot": "Mari",
+      "gamesPerCondition": 1984,
+      "standard": {
+        "score": 0.35181451612903225,
+        "led": 0.35080645161290325,
+        "front": 0.8074596774193549,
+        "fired": 0.06653225806451613
+      },
+      "attack": {
+        "score": 0.3520665322580645,
+        "led": 0.14919354838709678,
+        "front": 0.7993951612903226,
+        "fired": 0.07056451612903226
+      },
+      "diff": {
+        "avg": 0.00025201612903225806,
+        "moe": 0.010973026608800885
+      }
+    },
+    {
+      "subject": "M2C",
+      "pilot": "Tempo",
+      "gamesPerCondition": 1984,
+      "standard": {
+        "score": 0.3467741935483871,
+        "led": 0.35080645161290325,
+        "front": 0.7862903225806451,
+        "fired": 0.053931451612903226
+      },
+      "attack": {
+        "score": 0.3543346774193548,
+        "led": 0.14919354838709678,
+        "front": 0.7762096774193549,
+        "fired": 0.05695564516129032
+      },
+      "diff": {
+        "avg": 0.007560483870967742,
+        "moe": 0.010213262923160327
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "run": "controls",
+      "base": "Starter",
+      "output": [
+        {
+          "k": "Starter",
+          "t": {
+            "games": 1488,
+            "points": 1010,
+            "wins": 1010,
+            "draws": 0,
+            "first": 542,
+            "second": 468,
+            "turns": 27910,
+            "quick": 8,
+            "shut": 69,
+            "dry": 190,
+            "held": 59,
+            "early": 4430,
+            "anyDry": 154,
+            "zeroAttack": 2,
+            "mull": 100,
+            "attacks": 21428,
+            "other": 823,
+            "swaps": 1688,
+            "double": 9248,
+            "attached": 11245,
+            "personal": 14080,
+            "front": 1167,
+            "signature": 670,
+            "spark": 3131,
+            "surge": 4,
+            "deckout": 0,
+            "openingLow": 310
+          },
+          "diff": {
+            "avg": 0,
+            "moe": 0
+          }
+        },
+        {
+          "k": "18 Aces",
+          "t": {
+            "games": 1488,
+            "points": 935.5,
+            "wins": 935,
+            "draws": 1,
+            "first": 491.5,
+            "second": 444,
+            "turns": 29457,
+            "quick": 2,
+            "shut": 81,
+            "dry": 436,
+            "held": 68,
+            "early": 4439,
+            "anyDry": 334,
+            "zeroAttack": 8,
+            "mull": 100,
+            "attacks": 21328,
+            "other": 837,
+            "swaps": 1795,
+            "double": 8718,
+            "attached": 9995,
+            "personal": 14811,
+            "front": 1197,
+            "signature": 621,
+            "spark": 2825,
+            "surge": 3,
+            "deckout": 0,
+            "openingLow": 496
+          },
+          "diff": {
+            "avg": -0.050067204301075266,
+            "moe": 0.027610454464040732
+          }
+        },
+        {
+          "k": "20 Aces",
+          "t": {
+            "games": 1488,
+            "points": 982,
+            "wins": 982,
+            "draws": 0,
+            "first": 519,
+            "second": 463,
+            "turns": 28337,
+            "quick": 7,
+            "shut": 86,
+            "dry": 314,
+            "held": 70,
+            "early": 4438,
+            "anyDry": 242,
+            "zeroAttack": 2,
+            "mull": 100,
+            "attacks": 21035,
+            "other": 817,
+            "swaps": 1804,
+            "double": 8829,
+            "attached": 10522,
+            "personal": 14275,
+            "front": 1187,
+            "signature": 677,
+            "spark": 3307,
+            "surge": 3,
+            "deckout": 0,
+            "openingLow": 402
+          },
+          "diff": {
+            "avg": -0.01881720430107527,
+            "moe": 0.023833255695211258
+          }
+        },
+        {
+          "k": "24 Aces",
+          "t": {
+            "games": 1488,
+            "points": 1005,
+            "wins": 1004,
+            "draws": 2,
+            "first": 525,
+            "second": 480,
+            "turns": 27188,
+            "quick": 7,
+            "shut": 62,
+            "dry": 127,
+            "held": 58,
+            "early": 4427,
+            "anyDry": 101,
+            "zeroAttack": 0,
+            "mull": 100,
+            "attacks": 21317,
+            "other": 812,
+            "swaps": 1632,
+            "double": 9393,
+            "attached": 11606,
+            "personal": 13717,
+            "front": 1164,
+            "signature": 678,
+            "spark": 2983,
+            "surge": 5,
+            "deckout": 0,
+            "openingLow": 250
+          },
+          "diff": {
+            "avg": -0.003360215053763441,
+            "moe": 0.023669410089635565
+          }
+        },
+        {
+          "k": "26 Aces",
+          "t": {
+            "games": 1488,
+            "points": 998.5,
+            "wins": 998,
+            "draws": 1,
+            "first": 537,
+            "second": 461.5,
+            "turns": 26687,
+            "quick": 6,
+            "shut": 66,
+            "dry": 82,
+            "held": 49,
+            "early": 4431,
+            "anyDry": 67,
+            "zeroAttack": 0,
+            "mull": 100,
+            "attacks": 21188,
+            "other": 841,
+            "swaps": 1615,
+            "double": 9520,
+            "attached": 11957,
+            "personal": 13460,
+            "front": 1178,
+            "signature": 698,
+            "spark": 3245,
+            "surge": 3,
+            "deckout": 0,
+            "openingLow": 186
+          },
+          "diff": {
+            "avg": -0.007728494623655914,
+            "moe": 0.026982963764882312
+          }
+        },
+        {
+          "k": "Starter without Spark",
+          "t": {
+            "games": 1488,
+            "points": 998,
+            "wins": 998,
+            "draws": 0,
+            "first": 539,
+            "second": 459,
+            "turns": 28039,
+            "quick": 7,
+            "shut": 70,
+            "dry": 191,
+            "held": 59,
+            "early": 4433,
+            "anyDry": 155,
+            "zeroAttack": 2,
+            "mull": 100,
+            "attacks": 21508,
+            "other": 822,
+            "swaps": 1691,
+            "double": 9273,
+            "attached": 11276,
+            "personal": 14139,
+            "front": 1172,
+            "signature": 666,
+            "spark": 29,
+            "surge": 2817,
+            "deckout": 0,
+            "openingLow": 310
+          },
+          "diff": {
+            "avg": -0.008064516129032258,
+            "moe": 0.004897633001259091
+          }
+        },
+        {
+          "k": "Starter with four Sparks",
+          "t": {
+            "games": 1488,
+            "points": 1015.5,
+            "wins": 1015,
+            "draws": 1,
+            "first": 535,
+            "second": 480.5,
+            "turns": 26921,
+            "quick": 9,
+            "shut": 67,
+            "dry": 189,
+            "held": 57,
+            "early": 4424,
+            "anyDry": 153,
+            "zeroAttack": 1,
+            "mull": 100,
+            "attacks": 20515,
+            "other": 835,
+            "swaps": 1622,
+            "double": 8876,
+            "attached": 10933,
+            "personal": 13588,
+            "front": 1152,
+            "signature": 666,
+            "spark": 6320,
+            "surge": 5,
+            "deckout": 0,
+            "openingLow": 310
+          },
+          "diff": {
+            "avg": 0.003696236559139785,
+            "moe": 0.018510107560310615
+          }
+        }
+      ]
+    },
+    {
+      "run": "controls",
+      "base": "Spark",
+      "output": [
+        {
+          "k": "Spark",
+          "t": {
+            "games": 1488,
+            "points": 1324,
+            "wins": 1323,
+            "draws": 2,
+            "first": 679.5,
+            "second": 644.5,
+            "turns": 18587,
+            "quick": 43,
+            "shut": 6,
+            "dry": 337,
+            "held": 4,
+            "early": 4293,
+            "anyDry": 263,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 15087,
+            "other": 0,
+            "swaps": 150,
+            "double": 6685,
+            "attached": 8597,
+            "personal": 9577,
+            "front": 0,
+            "signature": 0,
+            "spark": 13981,
+            "surge": 10403,
+            "deckout": 0,
+            "openingLow": 620
+          },
+          "diff": {
+            "avg": 0,
+            "moe": 0
+          }
+        },
+        {
+          "k": "Spark + Padding",
+          "t": {
+            "games": 1488,
+            "points": 1182,
+            "wins": 1179,
+            "draws": 6,
+            "first": 614.5,
+            "second": 567.5,
+            "turns": 21301,
+            "quick": 32,
+            "shut": 6,
+            "dry": 352,
+            "held": 4,
+            "early": 4337,
+            "anyDry": 273,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 17949,
+            "other": 0,
+            "swaps": 166,
+            "double": 8149,
+            "attached": 9777,
+            "personal": 10861,
+            "front": 0,
+            "signature": 0,
+            "spark": 15215,
+            "surge": 0,
+            "deckout": 0,
+            "openingLow": 620
+          },
+          "diff": {
+            "avg": -0.09543010752688172,
+            "moe": 0.0193224074476096
+          }
+        },
+        {
+          "k": "Second Chance + Surge",
+          "t": {
+            "games": 1488,
+            "points": 1131.5,
+            "wins": 1128,
+            "draws": 7,
+            "first": 583.5,
+            "second": 548,
+            "turns": 22890,
+            "quick": 9,
+            "shut": 12,
+            "dry": 365,
+            "held": 4,
+            "early": 4391,
+            "anyDry": 282,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 19361,
+            "other": 0,
+            "swaps": 298,
+            "double": 8739,
+            "attached": 10431,
+            "personal": 11623,
+            "front": 0,
+            "signature": 0,
+            "spark": 8,
+            "surge": 12791,
+            "deckout": 0,
+            "openingLow": 620
+          },
+          "diff": {
+            "avg": -0.12936827956989247,
+            "moe": 0.020921678894709556
+          }
+        },
+        {
+          "k": "Second Chance + Padding",
+          "t": {
+            "games": 1488,
+            "points": 924,
+            "wins": 917,
+            "draws": 14,
+            "first": 487,
+            "second": 437,
+            "turns": 26164,
+            "quick": 2,
+            "shut": 15,
+            "dry": 379,
+            "held": 4,
+            "early": 4422,
+            "anyDry": 293,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 22615,
+            "other": 0,
+            "swaps": 390,
+            "double": 10358,
+            "attached": 11721,
+            "personal": 13137,
+            "front": 0,
+            "signature": 0,
+            "spark": 4,
+            "surge": 0,
+            "deckout": 0,
+            "openingLow": 620
+          },
+          "diff": {
+            "avg": -0.26881720430107525,
+            "moe": 0.027520838860218808
+          }
+        },
+        {
+          "k": "Combat over Haptic",
+          "t": {
+            "games": 1488,
+            "points": 1356,
+            "wins": 1355,
+            "draws": 2,
+            "first": 683.5,
+            "second": 672.5,
+            "turns": 19746,
+            "quick": 28,
+            "shut": 5,
+            "dry": 382,
+            "held": 0,
+            "early": 4328,
+            "anyDry": 301,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 16381,
+            "other": 0,
+            "swaps": 53,
+            "double": 7406,
+            "attached": 8917,
+            "personal": 10171,
+            "front": 0,
+            "signature": 0,
+            "spark": 13797,
+            "surge": 10025,
+            "deckout": 0,
+            "openingLow": 620
+          },
+          "diff": {
+            "avg": 0.021505376344086023,
+            "moe": 0.014536311734903728
+          }
+        },
+        {
+          "k": "Spark at 20 Aces",
+          "t": {
+            "games": 1488,
+            "points": 1323,
+            "wins": 1321,
+            "draws": 4,
+            "first": 678.5,
+            "second": 644.5,
+            "turns": 17946,
+            "quick": 43,
+            "shut": 2,
+            "dry": 147,
+            "held": 4,
+            "early": 4285,
+            "anyDry": 122,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 14919,
+            "other": 0,
+            "swaps": 110,
+            "double": 6708,
+            "attached": 8774,
+            "personal": 9259,
+            "front": 0,
+            "signature": 0,
+            "spark": 13398,
+            "surge": 10282,
+            "deckout": 0,
+            "openingLow": 418
+          },
+          "diff": {
+            "avg": -0.0006720430107526882,
+            "moe": 0.016698632268398687
+          }
+        }
+      ]
+    },
+    {
+      "run": "controls",
+      "base": "Rush",
+      "output": [
+        {
+          "k": "Rush",
+          "t": {
+            "games": 1488,
+            "points": 1266.5,
+            "wins": 1264,
+            "draws": 5,
+            "first": 655,
+            "second": 611.5,
+            "turns": 22868,
+            "quick": 10,
+            "shut": 11,
+            "dry": 273,
+            "held": 18,
+            "early": 4390,
+            "anyDry": 212,
+            "zeroAttack": 0,
+            "mull": 80,
+            "attacks": 19502,
+            "other": 0,
+            "swaps": 265,
+            "double": 8774,
+            "attached": 9936,
+            "personal": 11693,
+            "front": 0,
+            "signature": 0,
+            "spark": 18,
+            "surge": 9,
+            "deckout": 0,
+            "openingLow": 444
+          },
+          "diff": {
+            "avg": 0,
+            "moe": 0
+          }
+        },
+        {
+          "k": "Duelist over Haptic",
+          "t": {
+            "games": 1488,
+            "points": 1231.5,
+            "wins": 1230,
+            "draws": 3,
+            "first": 642,
+            "second": 589.5,
+            "turns": 24304,
+            "quick": 3,
+            "shut": 13,
+            "dry": 292,
+            "held": 10,
+            "early": 4404,
+            "anyDry": 230,
+            "zeroAttack": 0,
+            "mull": 80,
+            "attacks": 21158,
+            "other": 0,
+            "swaps": 77,
+            "double": 9707,
+            "attached": 10280,
+            "personal": 12395,
+            "front": 0,
+            "signature": 0,
+            "spark": 21,
+            "surge": 11,
+            "deckout": 0,
+            "openingLow": 444
+          },
+          "diff": {
+            "avg": -0.023521505376344086,
+            "moe": 0.015447743788892515
+          }
+        },
+        {
+          "k": "Echo over Haptic",
+          "t": {
+            "games": 1488,
+            "points": 1209.5,
+            "wins": 1208,
+            "draws": 3,
+            "first": 626.5,
+            "second": 583,
+            "turns": 24153,
+            "quick": 3,
+            "shut": 13,
+            "dry": 293,
+            "held": 9,
+            "early": 4404,
+            "anyDry": 231,
+            "zeroAttack": 0,
+            "mull": 80,
+            "attacks": 20959,
+            "other": 0,
+            "swaps": 72,
+            "double": 9604,
+            "attached": 10217,
+            "personal": 12308,
+            "front": 0,
+            "signature": 0,
+            "spark": 21,
+            "surge": 11,
+            "deckout": 0,
+            "openingLow": 444
+          },
+          "diff": {
+            "avg": -0.038306451612903226,
+            "moe": 0.01612348753808894
+          }
+        },
+        {
+          "k": "Haptic without Daredevil",
+          "t": {
+            "games": 1488,
+            "points": 1233,
+            "wins": 1231,
+            "draws": 4,
+            "first": 654.5,
+            "second": 578.5,
+            "turns": 22856,
+            "quick": 14,
+            "shut": 12,
+            "dry": 286,
+            "held": 20,
+            "early": 4384,
+            "anyDry": 224,
+            "zeroAttack": 0,
+            "mull": 80,
+            "attacks": 19411,
+            "other": 0,
+            "swaps": 228,
+            "double": 8699,
+            "attached": 9661,
+            "personal": 11670,
+            "front": 0,
+            "signature": 0,
+            "spark": 28,
+            "surge": 8,
+            "deckout": 0,
+            "openingLow": 444
+          },
+          "diff": {
+            "avg": -0.022513440860215055,
+            "moe": 0.012930836399295344
+          }
+        }
+      ]
+    },
+    {
+      "run": "controls",
+      "base": "M2A",
+      "output": [
+        {
+          "k": "M2A",
+          "t": {
+            "games": 1488,
+            "points": 505,
+            "wins": 504,
+            "draws": 2,
+            "first": 295,
+            "second": 210,
+            "turns": 38355,
+            "quick": 2,
+            "shut": 220,
+            "dry": 208,
+            "held": 144,
+            "early": 4455,
+            "anyDry": 170,
+            "zeroAttack": 24,
+            "mull": 92,
+            "attacks": 21143,
+            "other": 9787,
+            "swaps": 776,
+            "double": 13059,
+            "attached": 11537,
+            "personal": 19019,
+            "front": 1090,
+            "signature": 266,
+            "spark": 49,
+            "surge": 8,
+            "deckout": 29,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0,
+            "moe": 0
+          }
+        },
+        {
+          "k": "Tracker over Office",
+          "t": {
+            "games": 1488,
+            "points": 751.5,
+            "wins": 750,
+            "draws": 3,
+            "first": 428,
+            "second": 323.5,
+            "turns": 33099,
+            "quick": 2,
+            "shut": 115,
+            "dry": 209,
+            "held": 127,
+            "early": 4450,
+            "anyDry": 172,
+            "zeroAttack": 5,
+            "mull": 92,
+            "attacks": 24686,
+            "other": 2617,
+            "swaps": 607,
+            "double": 11793,
+            "attached": 11147,
+            "personal": 16537,
+            "front": 0,
+            "signature": 0,
+            "spark": 39,
+            "surge": 9,
+            "deckout": 9,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0.16565860215053763,
+            "moe": 0.024073841921552777
+          }
+        },
+        {
+          "k": "Guard over Medic",
+          "t": {
+            "games": 1488,
+            "points": 580.5,
+            "wins": 580,
+            "draws": 1,
+            "first": 324.5,
+            "second": 256,
+            "turns": 37515,
+            "quick": 2,
+            "shut": 176,
+            "dry": 212,
+            "held": 91,
+            "early": 4455,
+            "anyDry": 174,
+            "zeroAttack": 11,
+            "mull": 92,
+            "attacks": 22686,
+            "other": 7834,
+            "swaps": 605,
+            "double": 12974,
+            "attached": 11806,
+            "personal": 18644,
+            "front": 1088,
+            "signature": 338,
+            "spark": 59,
+            "surge": 8,
+            "deckout": 19,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0.050739247311827954,
+            "moe": 0.018899245935879355
+          }
+        },
+        {
+          "k": "Paid leave with Spark",
+          "t": {
+            "games": 1488,
+            "points": 600.5,
+            "wins": 600,
+            "draws": 1,
+            "first": 353.5,
+            "second": 247,
+            "turns": 36505,
+            "quick": 2,
+            "shut": 195,
+            "dry": 207,
+            "held": 145,
+            "early": 4449,
+            "anyDry": 169,
+            "zeroAttack": 22,
+            "mull": 92,
+            "attacks": 19642,
+            "other": 9502,
+            "swaps": 779,
+            "double": 12187,
+            "attached": 11249,
+            "personal": 18153,
+            "front": 1075,
+            "signature": 260,
+            "spark": 6551,
+            "surge": 6,
+            "deckout": 21,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0.06418010752688172,
+            "moe": 0.01939392561585105
+          }
+        }
+      ]
+    },
+    {
+      "run": "controls",
+      "base": "M5C",
+      "output": [
+        {
+          "k": "M5C",
+          "t": {
+            "games": 1488,
+            "points": 483,
+            "wins": 482,
+            "draws": 2,
+            "first": 273.5,
+            "second": 209.5,
+            "turns": 30027,
+            "quick": 9,
+            "shut": 170,
+            "dry": 158,
+            "held": 143,
+            "early": 4435,
+            "anyDry": 131,
+            "zeroAttack": 2,
+            "mull": 88,
+            "attacks": 21823,
+            "other": 2913,
+            "swaps": 1357,
+            "double": 11014,
+            "attached": 12081,
+            "personal": 14875,
+            "front": 1181,
+            "signature": 1018,
+            "spark": 24,
+            "surge": 7,
+            "deckout": 1,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0,
+            "moe": 0
+          }
+        },
+        {
+          "k": "Long way with Spark",
+          "t": {
+            "games": 1488,
+            "points": 625.5,
+            "wins": 625,
+            "draws": 1,
+            "first": 344,
+            "second": 281.5,
+            "turns": 28657,
+            "quick": 9,
+            "shut": 145,
+            "dry": 161,
+            "held": 143,
+            "early": 4428,
+            "anyDry": 134,
+            "zeroAttack": 2,
+            "mull": 88,
+            "attacks": 20406,
+            "other": 2713,
+            "swaps": 1318,
+            "double": 10140,
+            "attached": 11380,
+            "personal": 14266,
+            "front": 1139,
+            "signature": 953,
+            "spark": 6561,
+            "surge": 4,
+            "deckout": 1,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0.09576612903225806,
+            "moe": 0.018545145815463515
+          }
+        },
+        {
+          "k": "Long way with both",
+          "t": {
+            "games": 1488,
+            "points": 703.5,
+            "wins": 701,
+            "draws": 5,
+            "first": 385,
+            "second": 318.5,
+            "turns": 27887,
+            "quick": 9,
+            "shut": 134,
+            "dry": 155,
+            "held": 140,
+            "early": 4425,
+            "anyDry": 128,
+            "zeroAttack": 2,
+            "mull": 88,
+            "attacks": 19681,
+            "other": 2590,
+            "swaps": 1288,
+            "double": 9701,
+            "attached": 10987,
+            "personal": 13920,
+            "front": 1123,
+            "signature": 936,
+            "spark": 6304,
+            "surge": 4208,
+            "deckout": 0,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0.14818548387096775,
+            "moe": 0.02309105564818588
+          }
+        }
+      ]
+    },
+    {
+      "run": "verify",
+      "base": "Starter",
+      "output": [
+        {
+          "k": "Starter",
+          "t": {
+            "games": 1488,
+            "points": 989.5,
+            "wins": 989,
+            "draws": 1,
+            "first": 530.5,
+            "second": 459,
+            "turns": 28774,
+            "quick": 9,
+            "shut": 78,
+            "dry": 194,
+            "held": 3,
+            "early": 4431,
+            "anyDry": 163,
+            "zeroAttack": 1,
+            "mull": 100,
+            "attacks": 22221,
+            "other": 751,
+            "swaps": 2444,
+            "double": 9545,
+            "attached": 11618,
+            "personal": 14493,
+            "front": 1070,
+            "signature": 817,
+            "spark": 2995,
+            "surge": 6,
+            "deckout": 0,
+            "openingLow": 310
+          },
+          "diff": {
+            "avg": 0,
+            "moe": 0
+          }
+        },
+        {
+          "k": "18 Aces",
+          "t": {
+            "games": 1488,
+            "points": 907,
+            "wins": 906,
+            "draws": 2,
+            "first": 494,
+            "second": 413,
+            "turns": 30148,
+            "quick": 3,
+            "shut": 85,
+            "dry": 457,
+            "held": 4,
+            "early": 4440,
+            "anyDry": 352,
+            "zeroAttack": 4,
+            "mull": 100,
+            "attacks": 21914,
+            "other": 796,
+            "swaps": 2722,
+            "double": 8975,
+            "attached": 10292,
+            "personal": 15139,
+            "front": 1088,
+            "signature": 810,
+            "spark": 2799,
+            "surge": 2,
+            "deckout": 0,
+            "openingLow": 496
+          },
+          "diff": {
+            "avg": -0.055443548387096774,
+            "moe": 0.026414538918716368
+          }
+        },
+        {
+          "k": "20 Aces",
+          "t": {
+            "games": 1488,
+            "points": 938.5,
+            "wins": 938,
+            "draws": 1,
+            "first": 498,
+            "second": 440.5,
+            "turns": 29209,
+            "quick": 7,
+            "shut": 87,
+            "dry": 316,
+            "held": 3,
+            "early": 4439,
+            "anyDry": 248,
+            "zeroAttack": 1,
+            "mull": 100,
+            "attacks": 21731,
+            "other": 759,
+            "swaps": 2667,
+            "double": 9047,
+            "attached": 10916,
+            "personal": 14687,
+            "front": 1077,
+            "signature": 824,
+            "spark": 3192,
+            "surge": 4,
+            "deckout": 0,
+            "openingLow": 402
+          },
+          "diff": {
+            "avg": -0.034274193548387094,
+            "moe": 0.024125160886206715
+          }
+        },
+        {
+          "k": "24 Aces",
+          "t": {
+            "games": 1488,
+            "points": 987.5,
+            "wins": 986,
+            "draws": 3,
+            "first": 525.5,
+            "second": 462,
+            "turns": 28179,
+            "quick": 9,
+            "shut": 70,
+            "dry": 128,
+            "held": 7,
+            "early": 4427,
+            "anyDry": 110,
+            "zeroAttack": 0,
+            "mull": 100,
+            "attacks": 22281,
+            "other": 700,
+            "swaps": 2332,
+            "double": 9776,
+            "attached": 12125,
+            "personal": 14199,
+            "front": 1087,
+            "signature": 785,
+            "spark": 2906,
+            "surge": 3,
+            "deckout": 0,
+            "openingLow": 250
+          },
+          "diff": {
+            "avg": -0.0013440860215053765,
+            "moe": 0.0239803584688293
+          }
+        },
+        {
+          "k": "26 Aces",
+          "t": {
+            "games": 1488,
+            "points": 983,
+            "wins": 982,
+            "draws": 2,
+            "first": 522.5,
+            "second": 460.5,
+            "turns": 27617,
+            "quick": 9,
+            "shut": 62,
+            "dry": 81,
+            "held": 4,
+            "early": 4430,
+            "anyDry": 70,
+            "zeroAttack": 0,
+            "mull": 100,
+            "attacks": 22021,
+            "other": 716,
+            "swaps": 2182,
+            "double": 9767,
+            "attached": 12524,
+            "personal": 13916,
+            "front": 1101,
+            "signature": 783,
+            "spark": 3064,
+            "surge": 5,
+            "deckout": 0,
+            "openingLow": 186
+          },
+          "diff": {
+            "avg": -0.004368279569892473,
+            "moe": 0.025446083190714217
+          }
+        },
+        {
+          "k": "Starter without Spark",
+          "t": {
+            "games": 1488,
+            "points": 970,
+            "wins": 969,
+            "draws": 2,
+            "first": 524.5,
+            "second": 445.5,
+            "turns": 28861,
+            "quick": 6,
+            "shut": 78,
+            "dry": 196,
+            "held": 3,
+            "early": 4435,
+            "anyDry": 165,
+            "zeroAttack": 1,
+            "mull": 100,
+            "attacks": 22253,
+            "other": 761,
+            "swaps": 2449,
+            "double": 9556,
+            "attached": 11645,
+            "personal": 14527,
+            "front": 1077,
+            "signature": 822,
+            "spark": 10,
+            "surge": 2771,
+            "deckout": 0,
+            "openingLow": 310
+          },
+          "diff": {
+            "avg": -0.01310483870967742,
+            "moe": 0.007989292879352258
+          }
+        },
+        {
+          "k": "Starter with four Sparks",
+          "t": {
+            "games": 1488,
+            "points": 1014,
+            "wins": 1013,
+            "draws": 2,
+            "first": 538.5,
+            "second": 475.5,
+            "turns": 27922,
+            "quick": 10,
+            "shut": 68,
+            "dry": 191,
+            "held": 3,
+            "early": 4428,
+            "anyDry": 160,
+            "zeroAttack": 0,
+            "mull": 100,
+            "attacks": 21358,
+            "other": 734,
+            "swaps": 2383,
+            "double": 9160,
+            "attached": 11410,
+            "personal": 14083,
+            "front": 1056,
+            "signature": 789,
+            "spark": 5956,
+            "surge": 4,
+            "deckout": 0,
+            "openingLow": 310
+          },
+          "diff": {
+            "avg": 0.01646505376344086,
+            "moe": 0.019279441875627953
+          }
+        }
+      ]
+    },
+    {
+      "run": "verify",
+      "base": "Spark",
+      "output": [
+        {
+          "k": "Spark",
+          "t": {
+            "games": 1488,
+            "points": 1330,
+            "wins": 1326,
+            "draws": 8,
+            "first": 668.5,
+            "second": 661.5,
+            "turns": 18985,
+            "quick": 44,
+            "shut": 4,
+            "dry": 327,
+            "held": 0,
+            "early": 4296,
+            "anyDry": 249,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 14957,
+            "other": 0,
+            "swaps": 350,
+            "double": 6414,
+            "attached": 8525,
+            "personal": 9780,
+            "front": 0,
+            "signature": 0,
+            "spark": 15615,
+            "surge": 10394,
+            "deckout": 0,
+            "openingLow": 620
+          },
+          "diff": {
+            "avg": 0,
+            "moe": 0
+          }
+        },
+        {
+          "k": "Spark + Padding",
+          "t": {
+            "games": 1488,
+            "points": 1214.5,
+            "wins": 1210,
+            "draws": 9,
+            "first": 612.5,
+            "second": 602,
+            "turns": 21955,
+            "quick": 32,
+            "shut": 7,
+            "dry": 356,
+            "held": 0,
+            "early": 4338,
+            "anyDry": 266,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 17989,
+            "other": 0,
+            "swaps": 459,
+            "double": 7895,
+            "attached": 9850,
+            "personal": 11200,
+            "front": 0,
+            "signature": 0,
+            "spark": 17125,
+            "surge": 0,
+            "deckout": 0,
+            "openingLow": 620
+          },
+          "diff": {
+            "avg": -0.07762096774193548,
+            "moe": 0.01794344496898646
+          }
+        },
+        {
+          "k": "Second Chance + Surge",
+          "t": {
+            "games": 1488,
+            "points": 1148,
+            "wins": 1143,
+            "draws": 10,
+            "first": 600,
+            "second": 548,
+            "turns": 23473,
+            "quick": 13,
+            "shut": 11,
+            "dry": 365,
+            "held": 0,
+            "early": 4388,
+            "anyDry": 277,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 19336,
+            "other": 0,
+            "swaps": 697,
+            "double": 8446,
+            "attached": 10594,
+            "personal": 11935,
+            "front": 0,
+            "signature": 0,
+            "spark": 6,
+            "surge": 13405,
+            "deckout": 0,
+            "openingLow": 620
+          },
+          "diff": {
+            "avg": -0.12231182795698925,
+            "moe": 0.021006015103060237
+          }
+        },
+        {
+          "k": "Second Chance + Padding",
+          "t": {
+            "games": 1488,
+            "points": 916,
+            "wins": 906,
+            "draws": 20,
+            "first": 476.5,
+            "second": 439.5,
+            "turns": 27493,
+            "quick": 3,
+            "shut": 17,
+            "dry": 401,
+            "held": 0,
+            "early": 4429,
+            "anyDry": 298,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 23099,
+            "other": 0,
+            "swaps": 990,
+            "double": 10200,
+            "attached": 12223,
+            "personal": 13809,
+            "front": 0,
+            "signature": 0,
+            "spark": 6,
+            "surge": 0,
+            "deckout": 0,
+            "openingLow": 620
+          },
+          "diff": {
+            "avg": -0.2782258064516129,
+            "moe": 0.027081194235847247
+          }
+        },
+        {
+          "k": "Combat over Haptic",
+          "t": {
+            "games": 1488,
+            "points": 1353,
+            "wins": 1351,
+            "draws": 4,
+            "first": 679,
+            "second": 674,
+            "turns": 20153,
+            "quick": 31,
+            "shut": 3,
+            "dry": 357,
+            "held": 0,
+            "early": 4329,
+            "anyDry": 278,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 16377,
+            "other": 0,
+            "swaps": 145,
+            "double": 7265,
+            "attached": 8847,
+            "personal": 10369,
+            "front": 0,
+            "signature": 0,
+            "spark": 15409,
+            "surge": 10288,
+            "deckout": 0,
+            "openingLow": 620
+          },
+          "diff": {
+            "avg": 0.015456989247311828,
+            "moe": 0.014456332196524348
+          }
+        },
+        {
+          "k": "Spark at 20 Aces",
+          "t": {
+            "games": 1488,
+            "points": 1324.5,
+            "wins": 1320,
+            "draws": 9,
+            "first": 677,
+            "second": 647.5,
+            "turns": 18373,
+            "quick": 40,
+            "shut": 2,
+            "dry": 135,
+            "held": 0,
+            "early": 4302,
+            "anyDry": 107,
+            "zeroAttack": 0,
+            "mull": 106,
+            "attacks": 14842,
+            "other": 0,
+            "swaps": 352,
+            "double": 6456,
+            "attached": 8833,
+            "personal": 9473,
+            "front": 0,
+            "signature": 0,
+            "spark": 14774,
+            "surge": 10206,
+            "deckout": 0,
+            "openingLow": 418
+          },
+          "diff": {
+            "avg": -0.003696236559139785,
+            "moe": 0.015801113788624328
+          }
+        }
+      ]
+    },
+    {
+      "run": "verify",
+      "base": "Rush",
+      "output": [
+        {
+          "k": "Rush",
+          "t": {
+            "games": 1488,
+            "points": 1276,
+            "wins": 1272,
+            "draws": 8,
+            "first": 655.5,
+            "second": 620.5,
+            "turns": 23703,
+            "quick": 9,
+            "shut": 14,
+            "dry": 300,
+            "held": 3,
+            "early": 4401,
+            "anyDry": 241,
+            "zeroAttack": 0,
+            "mull": 80,
+            "attacks": 19877,
+            "other": 0,
+            "swaps": 510,
+            "double": 8705,
+            "attached": 10237,
+            "personal": 12115,
+            "front": 0,
+            "signature": 0,
+            "spark": 15,
+            "surge": 4,
+            "deckout": 0,
+            "openingLow": 444
+          },
+          "diff": {
+            "avg": 0,
+            "moe": 0
+          }
+        },
+        {
+          "k": "Duelist over Haptic",
+          "t": {
+            "games": 1488,
+            "points": 1241.5,
+            "wins": 1239,
+            "draws": 5,
+            "first": 644,
+            "second": 597.5,
+            "turns": 25024,
+            "quick": 4,
+            "shut": 13,
+            "dry": 313,
+            "held": 3,
+            "early": 4412,
+            "anyDry": 252,
+            "zeroAttack": 0,
+            "mull": 80,
+            "attacks": 21488,
+            "other": 0,
+            "swaps": 186,
+            "double": 9647,
+            "attached": 10553,
+            "personal": 12759,
+            "front": 0,
+            "signature": 0,
+            "spark": 12,
+            "surge": 5,
+            "deckout": 0,
+            "openingLow": 444
+          },
+          "diff": {
+            "avg": -0.023185483870967742,
+            "moe": 0.01609745143088734
+          }
+        },
+        {
+          "k": "Echo over Haptic",
+          "t": {
+            "games": 1488,
+            "points": 1241,
+            "wins": 1238,
+            "draws": 6,
+            "first": 643.5,
+            "second": 597.5,
+            "turns": 24886,
+            "quick": 4,
+            "shut": 14,
+            "dry": 314,
+            "held": 3,
+            "early": 4410,
+            "anyDry": 253,
+            "zeroAttack": 0,
+            "mull": 80,
+            "attacks": 21328,
+            "other": 0,
+            "swaps": 189,
+            "double": 9570,
+            "attached": 10492,
+            "personal": 12689,
+            "front": 0,
+            "signature": 0,
+            "spark": 12,
+            "surge": 5,
+            "deckout": 0,
+            "openingLow": 444
+          },
+          "diff": {
+            "avg": -0.023521505376344086,
+            "moe": 0.015671063700593756
+          }
+        },
+        {
+          "k": "Haptic without Daredevil",
+          "t": {
+            "games": 1488,
+            "points": 1254.5,
+            "wins": 1251,
+            "draws": 7,
+            "first": 647.5,
+            "second": 607,
+            "turns": 24291,
+            "quick": 12,
+            "shut": 10,
+            "dry": 309,
+            "held": 6,
+            "early": 4398,
+            "anyDry": 249,
+            "zeroAttack": 0,
+            "mull": 80,
+            "attacks": 20361,
+            "other": 0,
+            "swaps": 534,
+            "double": 8906,
+            "attached": 10100,
+            "personal": 12395,
+            "front": 0,
+            "signature": 0,
+            "spark": 15,
+            "surge": 5,
+            "deckout": 0,
+            "openingLow": 444
+          },
+          "diff": {
+            "avg": -0.014448924731182795,
+            "moe": 0.012197051760720702
+          }
+        }
+      ]
+    },
+    {
+      "run": "verify",
+      "base": "M2A",
+      "output": [
+        {
+          "k": "M2A",
+          "t": {
+            "games": 1488,
+            "points": 511,
+            "wins": 509,
+            "draws": 4,
+            "first": 295.5,
+            "second": 215.5,
+            "turns": 38259,
+            "quick": 1,
+            "shut": 213,
+            "dry": 221,
+            "held": 4,
+            "early": 4458,
+            "anyDry": 184,
+            "zeroAttack": 20,
+            "mull": 92,
+            "attacks": 22225,
+            "other": 8635,
+            "swaps": 1271,
+            "double": 13064,
+            "attached": 12716,
+            "personal": 18983,
+            "front": 1024,
+            "signature": 278,
+            "spark": 35,
+            "surge": 2,
+            "deckout": 8,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0,
+            "moe": 0
+          }
+        },
+        {
+          "k": "Tracker over Office",
+          "t": {
+            "games": 1488,
+            "points": 693.5,
+            "wins": 693,
+            "draws": 1,
+            "first": 395,
+            "second": 298.5,
+            "turns": 33521,
+            "quick": 1,
+            "shut": 112,
+            "dry": 223,
+            "held": 4,
+            "early": 4455,
+            "anyDry": 186,
+            "zeroAttack": 6,
+            "mull": 92,
+            "attacks": 25384,
+            "other": 2197,
+            "swaps": 910,
+            "double": 11929,
+            "attached": 11988,
+            "personal": 16721,
+            "front": 0,
+            "signature": 0,
+            "spark": 21,
+            "surge": 3,
+            "deckout": 1,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0.1226478494623656,
+            "moe": 0.02381638504640488
+          }
+        },
+        {
+          "k": "Guard over Medic",
+          "t": {
+            "games": 1488,
+            "points": 601.5,
+            "wins": 598,
+            "draws": 7,
+            "first": 333.5,
+            "second": 268,
+            "turns": 37623,
+            "quick": 1,
+            "shut": 150,
+            "dry": 220,
+            "held": 4,
+            "early": 4457,
+            "anyDry": 182,
+            "zeroAttack": 11,
+            "mull": 92,
+            "attacks": 23543,
+            "other": 6935,
+            "swaps": 1088,
+            "double": 12804,
+            "attached": 12794,
+            "personal": 18717,
+            "front": 1013,
+            "signature": 358,
+            "spark": 33,
+            "surge": 4,
+            "deckout": 8,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0.06081989247311828,
+            "moe": 0.020620495550848685
+          }
+        },
+        {
+          "k": "Paid leave with Spark",
+          "t": {
+            "games": 1488,
+            "points": 596.5,
+            "wins": 596,
+            "draws": 1,
+            "first": 336,
+            "second": 260.5,
+            "turns": 36625,
+            "quick": 1,
+            "shut": 180,
+            "dry": 221,
+            "held": 5,
+            "early": 4454,
+            "anyDry": 183,
+            "zeroAttack": 22,
+            "mull": 92,
+            "attacks": 21079,
+            "other": 8096,
+            "swaps": 1359,
+            "double": 12188,
+            "attached": 12416,
+            "personal": 18218,
+            "front": 1019,
+            "signature": 260,
+            "spark": 5646,
+            "surge": 2,
+            "deckout": 8,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0.057459677419354836,
+            "moe": 0.01868364194626169
+          }
+        }
+      ]
+    },
+    {
+      "run": "verify",
+      "base": "M5C",
+      "output": [
+        {
+          "k": "M5C",
+          "t": {
+            "games": 1488,
+            "points": 534.5,
+            "wins": 533,
+            "draws": 3,
+            "first": 300,
+            "second": 234.5,
+            "turns": 29654,
+            "quick": 10,
+            "shut": 150,
+            "dry": 167,
+            "held": 5,
+            "early": 4431,
+            "anyDry": 140,
+            "zeroAttack": 1,
+            "mull": 88,
+            "attacks": 22224,
+            "other": 1720,
+            "swaps": 1740,
+            "double": 10371,
+            "attached": 12951,
+            "personal": 14719,
+            "front": 1098,
+            "signature": 918,
+            "spark": 13,
+            "surge": 0,
+            "deckout": 0,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0,
+            "moe": 0
+          }
+        },
+        {
+          "k": "Long way with Spark",
+          "t": {
+            "games": 1488,
+            "points": 661.5,
+            "wins": 660,
+            "draws": 3,
+            "first": 371,
+            "second": 290.5,
+            "turns": 28542,
+            "quick": 10,
+            "shut": 132,
+            "dry": 167,
+            "held": 6,
+            "early": 4425,
+            "anyDry": 139,
+            "zeroAttack": 1,
+            "mull": 88,
+            "attacks": 20990,
+            "other": 1643,
+            "swaps": 1694,
+            "double": 9655,
+            "attached": 12173,
+            "personal": 14225,
+            "front": 1052,
+            "signature": 868,
+            "spark": 6000,
+            "surge": 1,
+            "deckout": 1,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0.08534946236559139,
+            "moe": 0.019564708483455352
+          }
+        },
+        {
+          "k": "Long way with both",
+          "t": {
+            "games": 1488,
+            "points": 775.5,
+            "wins": 773,
+            "draws": 5,
+            "first": 421,
+            "second": 354.5,
+            "turns": 27543,
+            "quick": 10,
+            "shut": 121,
+            "dry": 163,
+            "held": 6,
+            "early": 4422,
+            "anyDry": 135,
+            "zeroAttack": 1,
+            "mull": 88,
+            "attacks": 19984,
+            "other": 1537,
+            "swaps": 1677,
+            "double": 9098,
+            "attached": 11674,
+            "personal": 13783,
+            "front": 1031,
+            "signature": 852,
+            "spark": 5791,
+            "surge": 4319,
+            "deckout": 0,
+            "openingLow": 246
+          },
+          "diff": {
+            "avg": 0.16196236559139784,
+            "moe": 0.022578782569577068
+          }
+        }
+      ]
+    }
+  ]
+}

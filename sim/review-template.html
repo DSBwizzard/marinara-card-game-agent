@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cards · The two official sets</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3eee1;color:#17352d;font:16px/1.5 system-ui,sans-serif}
+header{background:#073c34;color:#fffae9;border-bottom:4px double #dea844}
+main,header>div{max-width:1100px;margin:auto;padding:30px 22px}
+header p{max-width:750px;margin-bottom:0}header small{color:#ffd888;font-weight:700;letter-spacing:2px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.1;margin:8px 0}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:30px}h3{font-size:23px}p{margin:10px 0}
+summary{cursor:pointer;color:#154f69;font-weight:650}details{padding:10px 0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:white;font-size:14px}
+td,th{border-bottom:1px solid #d1d8cb;text-align:left;padding:8px}thead{background:#17443a;color:#fff}
+form,.pair{display:flex;gap:10px;flex-wrap:wrap}
+form{margin-top:20px}input,select,button{max-width:100%;border:1px solid #96aca1;border-radius:7px;background:white;font:inherit;color:inherit;padding:9px 12px}
+input{flex:1 1 240px;min-width:0}button{cursor:pointer;background:#17443a;color:white}
+output{display:block;padding:12px 0;font-weight:bold}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+article{background:#fffdf6;border:1px solid #d2c9af;border-top:4px solid #136750;border-radius:8px;padding:18px}
+article[data-set=mari]{border-top-color:#814463}article[data-set=mari] .meta{color:#813c5d}
+.meta{color:#18604c;font-size:13px;font-weight:700}
+section{background:#f8e9c6;color:#56390a;padding:12px 14px;margin-top:12px;border-radius:5px}strong{display:block;font-size:14px}
+.face{flex:1 1 180px;margin-top:10px;border-top:1px solid #cdbd9a;padding-top:8px}article details{font-size:14px;padding-bottom:0}
+footer{padding:18px 0;text-align:center}a{color:#154f69}
+@media(max-width:540px){main,header>div{padding:20px 12px}select{flex:1 1 125px}article{padding:13px}}
+</style></head>
+<body><header><div>
+<small>CARDS &nbsp; / &nbsp; DESIGN REVIEW</small>
+<h1>First Message &amp;<br>Professor Mari</h1>
+<p>Two sets of 125. First Message teaches the basic move. Professor Mari rewards doing it at the right time or with the right partner. A player’s character should have a deck to join on day one.</p>
+</div></header>
+<main>
+<h2>Start with the decks</h2>
+<p><!--pool--></p>
+<p>Try Rumor Broker with Hype Squad, Switch Engineer with Guide, and Prop Builder with Magpie. All three fit the existing suits. For a new player character, start with three partners from First Message, a second way to build with Professor Mari, and one clear counter.</p>
+<p><b>Now playing</b> · Ten revised cards and new lists for Living Archive, Kindred Spirits, Final Cut, Quartermaster, Classic A, Office A–C, Dottore B, Golden A and Feral C. Both comparison tables below predate the rebuilds and card changes. Each card’s deck count uses the current lists.</p>
+<details><summary>Compare the 18 Mari deck trials · 6,912 games</summary>
+<p>Each original list and its alternative played 192 games against the six base opponents. Each deal ran with both starters. The last column counts games where the added card entered play or was used. Wins include neither draws nor losses.</p>
+<div class="scroll"><table><thead><tr><th>Deck</th><th>Trial substitution</th><th>Wins before</th><th>Wins after</th><th>After, first / second</th><th>Seen</th></tr></thead>
+<tbody><!--trials--></tbody></table></div>
+<p>Originals won 1,772 games and trials won 1,768. Each group had six draws. A few extra wins do not establish that one list is stronger.</p></details>
+<details><summary>Compare the five Legendary deck trials · 4,320 games</summary>
+<p>Two copies changed in each trial. Each version played 432 games against the 18 unchanged Mari lists with fresh deals in both starting orders. The last column counts games with at least one use, not the total number of activations.</p>
+<div class="scroll"><table><thead><tr><th>Leader</th><th>Two copies</th><th>Wins</th><th>Games using ability</th></tr></thead>
+<tbody><!--roles--></tbody></table></div></details>
+<h2 id="cards-heading">The 250-card review</h2>
+<p>Ten updates are playable. Five alternatives were tested separately and remain unchanged. Thank You Note and Museum Pass are new proposals. Open any entry to see the current cards and the official lists that use the first card.</p>
+<form>
+<input type="search" placeholder="Find a name, effect or deck" aria-label="Search cards, effects and decks">
+<select name="view" aria-label="Review"><option value="">All 250 cards</option><option value="change">All reviewed changes ({changes})</option><option value="adopted">Playable updates (10)</option><option value="trial">Test only (5)</option><option value="idea">New ideas (2)</option><option value="keep">Keep text</option><option value="unused">No list ({unused})</option></select>
+<select name="set" aria-label="Set"><option value="">Both sets</option><option value="base">First Message</option><option value="mari">Professor Mari</option></select>
+<select name="type" aria-label="Type"><option value="">All types</option><option>Character</option><option>Utility</option><option>Equipment</option><option>Ace</option></select>
+<select name="rank" aria-label="Rarity"><option value="">All rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Legendary</option><option>Basic</option></select>
+<button type="reset">Clear</button>
+</form>
+<output aria-live="polite">250 cards</output>
+<div id="cards"><!--entries--></div>
+<footer><a href="#cards-heading">Back to filters ↑</a></footer>
+</main>
+<script>
+const form=document.querySelector('form')
+const rows=Array.from(document.querySelectorAll('article'),el=>[el,el.textContent.toLowerCase()])
+function filter(){
+  const terms=form.querySelector('input').value.toLowerCase().trim().split(/\s+/)
+  const {view,set,type,rank}=Object.fromEntries(new FormData(form))
+  let count=0
+  for(const [el,copy] of rows){
+    const d=el.dataset
+    el.hidden=!!((set&&d.set!==set)||(type&&d.type!==type)||(rank&&d.rank!==rank)||
+      (view==='unused'?d.decks!=='0':view==='change'?d.flag==='keep':view&&view!==d.flag)||!terms.every(t=>copy.includes(t)))
+    if(!el.hidden)count++
+  }
+  document.querySelector('output').textContent=count+' of 250 cards'
+}
+form.oninput=filter
+form.onsubmit=e=>e.preventDefault()
+form.onreset=()=>setTimeout(filter)
+filter()
+</script></body></html>

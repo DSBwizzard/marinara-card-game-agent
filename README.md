@@ -1,0 +1,128 @@
+# Marinara Cards
+
+This project builds a Marinara Engine Agent App for Home → Cards. Open it on a phone or desktop, or use the expand button inside Cards to enter Marinara’s fullscreen view. The Agent has a client entry point and UI permission only. It never joins a chat or calls a model.
+
+The two sets contain 250 distinct cards. Play a rival with the starter deck, open boosters and build a deck from your collection, or use Free play to try any list. Read the [rulebook](RULEBOOK.md) or see [development and the game data](DEVELOPMENT.md).
+
+## License
+
+The [GNU Affero General Public License version 3](LICENSE) covers this project, including the game code, card data, artwork and documentation.
+
+## Playtest
+
+[Next playtest checklist](PLAYTEST_CHECKLIST.md) · [Background balance results](output/battles/seven-maris/generated/REPORT.md) · [Art by deck](output/battles/seven-maris/generated/ART.md)
+
+**Local Professor Mari playtest** · [First Message](FIRST_MESSAGE.md) · [Professor Mari and all 14 lists](PROFESSOR_MARI_CARDS.md) · [Collecting and crafting](COLLECTION.md) · [Design and results](PROFESSOR_MARI.md) · [Illustrations](assets/ART.md)
+
+[Official sets](OFFICIAL_SETS.md) covers the five new Legendary roles, their counters and the simulation results. Open the [searchable 250-card review](SET_REVIEW.html) to filter the ten playable changes, five isolated tests and two proposals. Existing matches from before the ten card changes keep their earlier costs and effects.
+
+[Compare all 250 card wordings](WORDING_REVIEW.html) and filter by set, card type or adopted ruling. See the [before-and-after balance comparison](output/battles/rulings/COMPARISON.md). Duels started before these rulings retain their previous mechanics through reloads. The [writing guide](CARD_WORDING.md) explains how targets, costs and conditional rewards work.
+
+**Separate local profile.** This build uses only `marinara.cards.professor-mari` for the collection, drafts, record, preferences and match. It leaves the original First Message playtest alone. Keep using the same browser profile and Engine origin to resume games.
+
+The five replaced Legendary slots keep their IDs and copy counts. Their decks have changed. An earlier Professor Mari match involving one of those five opponents or a player list with a replaced card cannot resume with the new rules. The app retains that match as `archivedGame` on the next save, without awarding a result. Other matches resume normally. The archive has no playback UI.
+
+The [seven Mari rivals](PROFESSOR_MARI.md) each have an A and a B deck. The holiday pair share one portrait slot. Choose Party Mari for Countdown to Midnight or After-Party Mari for Five More Minutes. [Current results and coverage](output/battles/seven-maris/REPORT.md) include both starting orders. Saved victories follow the opponent when a former C moves to B. Retired wins stay separate and old matches keep their original cards. See the [city proposal](CITY_PLAYTEST.md) for the next playtest.
+
+In Free play, choose an opponent and strategy. Open the opponent deck selector and choose **Generate a rival**. You may close the panel while the browser checks lists in the background. Open the same panel again to start a generated duel or choose the official deck. Generated lists never pay rewards. Rules 9 saves the exact opponent list so a rematch, a new batch or an expired cache cannot change an unfinished duel.
+
+## Choose how to play
+
+Tap **Free play** in the upper left of the lobby to change modes, review wins or see your last boosters. The button beside it shows the current set. Tap it to switch between **First Message** and **Professor Mari** opponents.
+
+- **Free play** starts with every card and matchup available. Try the whole expansion here, including the five-piece deck and Dynamic Duo. Practice and free play leave collection wins and ownership unchanged.
+- **Collection** starts with Call Your Shot and unlimited basic Aces. Each win gives 150 Dust and two five-card boosters from the opponent’s set. A completed loss gives 25 Dust. Leaving a duel gives nothing. The first win against each Mari’s A list grants its Standard form and opens B. Golden A includes all four limbs. B wins pay normal rewards.
+- **Build decks** shows your shared Dust balance. Inspect a card in a draft for its Standard and Full Art prices. Bulk conversion keeps a playable set and protects every Full Art. The starter and basic Aces are permanent. [Booster odds, Dust prices and pacing](COLLECTION.md)
+- Drafts are shared between modes. A copied list stays editable even when you lack copies. In Collection, the two numbers under a card show copies in this deck and copies owned. The same owned copy can appear in multiple saved decks. Switching to Collection selects the starter if the selected deck needs more copies.
+
+## Build a deck
+
+Follow the suit shapes and colors on cards, chips and filters. Clubs are blue, Diamonds orange, Hearts red and Spades black. On dark backgrounds, Spades reverse to white and the other three suits use lighter shades.
+
+[First Message](FIRST_MESSAGE.md) and [Professor Mari](PROFESSOR_MARI_CARDS.md) each have 125 cards. Together they include 129 Characters, 65 Utilities, 52 Equipment and four shared basic Aces. Each Ace powers one matching suit symbol or one ☆. The High Roller leads the starter. The starter and six First Message opponents work entirely from the base set. All 14 Mari decks mix the two sets.
+
+1. In **Home → Cards**, pick a set and tap a rival portrait. Tap the deck name to read the plan, inspect the list or copy it. Each Mari offers two strategies.
+2. Choose **Build decks**. Start an empty deck, copy the starter, copy the selected opponent or edit a saved list. Tap the deck title to rename it. Search by name, ability text or theme. Filter by set, type or suit. ☆ in the filter means neutral. **Owned** shows your collection. Inspect a card to see its set and the rival lists that use it.
+3. Tap a card for its rules. Use + and − to adjust copies. On a phone, **Deck** switches to the list and **All cards** returns to the collection. Both panels stay visible on wide screens. **Suggest Aces** fills the slots left after Characters, Utilities and Equipment. Leave 24 slots open to try a 24-Ace deck. Inspect it before applying.
+4. **Use deck** becomes available with 60 cards, at least one Character and at most four copies of each Character, Utility or Equipment name. Restricted cards have a one-copy limit each. **Done** stores an unfinished draft. **Duel** starts the selected matchup. Close a duel from the menu before editing again.
+
+### How rival decks are built
+
+Collection uses the 20 official lists. In Free play, choose a leader and select **Generate a rival** to try a [tested alternative](DECK_GENERATION.md). The [offline Deck lab](DECK_LAB.html) preserves the earlier 24-opponent study.
+
+[The deck builder](src/decks.js) uses a fixed draft pool from the original playtest. It trades selected duplicate slots for [new support](src/sets.js) before calculating Aces. Each strategy has three ranked themes. Most start with three copies of the featured Mari, two Recruit and two Context Window. It scores eligible cards by theme, suit match and early attacks, then fills in the roles the strategy needs. The plans reserve picks for specific synergies, including forced swaps and Equipment recovery. The usual mix has 23 Aces. Move costs and copy counts drive automatic suit splits, with explicit mixes for strategies that need them.
+
+[The card definitions](src/printings.js) give each strategy a distinct Mari. Dottore and Golden use complete recipes for both strategies. Dynamic Duo pairs Superfan with Dr. Quill. Golden A keeps all five Restricted pieces in hand and uses search, recovery and Prize Exchange to complete the set. A deck containing all five must include another Character for setup. Golden B pairs Powerlifter with Pool Shark for Spotter and Personal Best.
+
+Official decks keep a stable list across loads. Generated rivals are optional in Free play and can be redrafted. The game shuffles them per duel. [The bot](src/mari.js) plays the selected list using its hand, the public board and legal actions. The opponent’s hidden hand, order and Prize faces are absent from its action simulations.
+
+Spark and Surge are neutral Equipment. On an Active Character, Spark deals 10 when an effect draws exactly one card. Surge gives its wearer Empowered when an effect draws at least two cards at once. Each draw instruction is separate. The normal turn draw triggers neither. For example, Hot Streak can Empower a Surge wearer before its attack. If that attack causes recoil, Daredevil’s Lucky break can draw one and fire Spark.
+
+**Recovery choices.** When several cards are eligible, pick the one you need. For example, use Pool Shark’s Break shot to discard an attached Ace, then use Chalk up to recover any Ace from your discard pile. You can reattach it during Prep 2 if your normal attachment is still available. Identical copies share one button. A single possible result resolves automatically.
+
+**Choosing cards.** Volunteer Application gives a friendly Character Poisoned before you choose a basic Ace from your deck. Retcon and Change of Shift let the defender pick which Benched Character comes in if the target survives, including when Second Chance saves it. Office Mari’s Red Tape move lets her choose both Characters. Memory Nag can return another Character knocked out at the same time. Declining an optional once-per-turn trigger leaves it available for a later opportunity that turn.
+
+### Classic Mari practice
+
+**Practice → Call Your Shot** uses a fixed loaner deck based on the starter. Attach ♠ to Heavy Hitter every turn. Hit Runner for 40 on turn 3. On turn 5 use The High Roller to mark Runner, discard a card and finish with the 70 attack. Taking a Prize and drawing two cards are separate rewards.
+
+**Practice a combo → Try Professor’s Privilege** starts a complete practice duel with a loaner deck and a repeatable opening. Attach ♠ and equip Surge to Heavy Hitter, then end the turn. On turn three attach ♥ to Heavy Hitter and play Refill. Its two-card draw gives Heavy Hitter Empowered. Tap Heavy Hitter to borrow Runner’s Sweep and hit both opponents for 40 each. Practice has no effect on wins or unlocks.
+
+**Duel** plays a shuffled game. The prototype supports the effects on its playable cards. The full vocabulary also describes future cards.
+
+## Playing a duel
+
+1. Tap **Duel**. The coin toss decides who picks the starting player. The computer chooses second to get the first attack.
+2. Place one or two Characters in Active slots. Add up to three Benched Characters. **Suggest team** proposes a legal opening you can change before **Ready**.
+3. Tap a hand card to fan out the hand. Slide along the fan or use ← and → to browse. Tap **Play** and pick a highlighted recipient, or drag a Character, Ace or Equipment directly from your hand. Release on empty felt to cancel. Scroll long hands sideways. You may attach one Ace each turn. The first player draws one and skips Utilities and actions on turn one. The second player draws two on turn two, or three if they have at most one Ace in hand before drawing. Every later turn draws one.
+4. Play cards in Prep 1. Tap an Active Character and choose a highlighted move on its print. Tap a target or drag directly from the move to a target. A single-target attack must choose an opposing Active with Taunt if one is available. An attack that hits each opposing Active needs no individual target. Ordinary hand plays pause while you act. A normal swap spends the slot. After both slots act, Prep 2 opens automatically. You can also tap **Prep 2** to forgo remaining actions. Both phases share one Utility and one normal Ace attachment. Rotate can switch in a fresh Character after combat. Actions stay closed.
+5. Knock out four opponents to claim your four Prizes, clear the opposing field, or survive until your opponent fails their opening draw. If both Active slots are empty, promote one Benched Character before drawing. During either Prep, tap an empty Active slot or a Benched Character for free promotion.
+
+Ordinary duplicates can fight side by side and share trigger events. Each player can field one of each Legendary name, marked with a gold crown. Each Mari deck features its own Legendary form. The starter includes The High Roller.
+
+Choose a face-down Prize after a KO. A single remaining Prize is automatic. When several different abilities trigger together, choose their order and targets before any hits resolve. The history shows how they resolved.
+
+Tap a visible card during an animation to pause and inspect its print. Close the print to resume. **»** skips the current animation sequence. The menu includes help, the written duel history and Normal or Fast animation speed. Cards respects your device’s reduced motion setting.
+
+Tap the history arrow on the felt to replay the opponent’s latest turn at normal speed. **×** returns to the current board. Replay shows the original draws face down, honors revealed cards and repeats the original coin flips. It never spends a move or pays out rewards. You can also start replay from the written history after a duel. The [rulebook](RULEBOOK.md) and [mechanical vocabulary](MECHANICAL_VOCABULARY.md) cover the game rules.
+
+## Pinstripe cards
+
+For the 250-card art pass, see the [production workflow](ART_PRODUCTION.md) and [local print room](ART_REVIEW.html). Run `npm run art:proof` to refresh the proofs. The review tools stay outside the Agent package.
+
+All 246 non-Ace cards have illustrations. The [production batch](production/ART_REQUESTS.md) adds 69 First Message and 90 Professor Mari illustrations. The four basic Aces keep their suit symbols. Search the editor for a rarity or **Full Art** to see matching cards.
+
+In **Build decks**, search for **Full Art** to browse all 60 alternate prints. Set filters show 30 from First Message and 30 from Professor Mari. Tap a card to compare editions. Every Legendary, including Superfan and Dr. Quill, can be pulled or crafted in Full Art. **Pinstripe** shows all 185 registered prints. Run `npm run art:gallery` to rebuild the [local comparison gallery](FULL_ART.html).
+
+Both rows use Pinstripe cards with live HP. Hold a card, right-click it or press ↑ with the card in focus to read the print alone. Tap the felt to close it. Gold arrows mark available moves. Swap, Borrow and other actions sit below the print. For Professor’s Privilege, tap Borrow and choose a teacher if several qualify, then tap a move on the teacher’s card.
+
+When you aim, each target shows direct damage and the HP it would have left, or **KO**. The **50%** mark on a Confused attack shows the result on heads. The preview accounts for conditions and Equipment. The game resolves later ability choices and follow-up effects after you commit.
+
+Tap an Equipment stripe to read the item or a condition badge to check its effect. The table groups matching Aces into counted chips. The green and red chips track the Prizes you and your rival still have to claim. Tap a face-up discard pile beside its deck to browse it, newest first. Tap a card to read it and tap it again to return to the pile.
+
+The two editions share [one master illustration](assets/ART.md) and a deck limit. Preview either edition freely. Collection saves copies by edition and shows owned Full Arts on the table by default. Free play makes both available. The display preference lasts while the table stays open.
+
+## Engine integration
+
+- The downloadable Agent owns the rules, opponents and table. The Engine host owns package validation, Home navigation, fullscreen and serving the declared artwork. A Home update can change the available controls without resetting a pending choice or a search. The main controls follow the host locale in English or Spanish. The authored cards, move descriptions and detailed rules are in English.
+- [Progress](src/progress.js) stores a deck and action log. A reload replays legal moves from the deal seed. Stale tabs and unreadable data disable writes and show a warning. A storage failure still allows in-memory play.
+- The package includes all 252 artwork assets. The game has no server entrypoint, provider integration, chat data, account data or shared package save directory. The test harness alone imports staging's schema and phone core.
+- This build targets Engine 2.5.4 staging at `e32cae975be3434abd780ccdb7746ea4b658db1c`. The package keeps its Engine 2.5.3 minimum and Capability API 1.837. The host implements API 1.878. Staging's official-catalog policy applies to standalone iPhone packages.
+
+## Build and test
+
+Use Node 24. Run these commands from the Cards checkout.
+
+```sh
+npm ci
+npm test
+npm run build
+npm run test:browser
+npm run test:engine
+```
+
+- The build writes `artifacts/cards-0.6.4.zip`. Run the build before the browser or Engine checks.
+- Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
+- Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
+- To run the Home integration test, install the ZIP in a disposable staging test runtime. Set `CARDS_LOOPBACK` to its loopback HTTP origin and run `node tests/application.cjs`. It checks the runtime and package, verifies asset hashes and exercises the actual Home tab. Use a synthetic runtime only.
+- Run `node sim/catalogue.mjs` to rebuild both catalogues. See the [simulation instructions](sim/README.md) for paired battle tests. [Earlier verification](VERIFICATION.md) describes the original playtest build.

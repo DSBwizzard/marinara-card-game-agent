@@ -1,0 +1,326 @@
+{
+  "P2A1": {
+    "live": {
+      "home": "M2A",
+      "games": 768,
+      "control": {
+        "wins": [
+          171,
+          158
+        ],
+        "draws": 0,
+        "used": 262,
+        "qualifying": 255,
+        "actions": 848
+      },
+      "trial": {
+        "wins": [
+          155,
+          149
+        ],
+        "draws": 0,
+        "used": 2,
+        "qualifying": 2,
+        "actions": 11
+      },
+      "gains": 24,
+      "losses": 49
+    },
+    "second": {
+      "home": "M2A",
+      "games": 384,
+      "control": {
+        "wins": [
+          91,
+          91
+        ],
+        "draws": 2,
+        "used": 145,
+        "qualifying": 143,
+        "actions": 507
+      },
+      "trial": {
+        "wins": [
+          77,
+          85
+        ],
+        "draws": 0,
+        "used": 28,
+        "qualifying": 28,
+        "actions": 48
+      },
+      "gains": 18,
+      "losses": 38
+    },
+    "at30": {
+      "live": {
+        "home": "M2A",
+        "games": 768,
+        "control": {
+          "wins": [
+            171,
+            158
+          ],
+          "draws": 0,
+          "used": 262,
+          "qualifying": 255,
+          "actions": 848
+        },
+        "trial": {
+          "wins": [
+            161,
+            159
+          ],
+          "draws": 0,
+          "used": 185,
+          "qualifying": 179,
+          "actions": 635
+        },
+        "gains": 22,
+        "losses": 31
+      },
+      "second": {
+        "home": "M2A",
+        "games": 384,
+        "control": {
+          "wins": [
+            91,
+            91
+          ],
+          "draws": 2,
+          "used": 145,
+          "qualifying": 143,
+          "actions": 507
+        },
+        "trial": {
+          "wins": [
+            81,
+            90
+          ],
+          "draws": 0,
+          "used": 113,
+          "qualifying": 113,
+          "actions": 380
+        },
+        "gains": 17,
+        "losses": 28
+      }
+    }
+  },
+  "P5C2": {
+    "live": {
+      "home": "M5C",
+      "games": 768,
+      "control": {
+        "wins": [
+          206,
+          183
+        ],
+        "draws": 1,
+        "used": 68,
+        "qualifying": 43,
+        "actions": 148
+      },
+      "trial": {
+        "wins": [
+          208,
+          183
+        ],
+        "draws": 1,
+        "used": 69,
+        "qualifying": 45,
+        "actions": 152
+      },
+      "gains": 2,
+      "losses": 0
+    },
+    "second": {
+      "home": "M5C",
+      "games": 384,
+      "control": {
+        "wins": [
+          108,
+          96
+        ],
+        "draws": 1,
+        "used": 13,
+        "qualifying": 2,
+        "actions": 16
+      },
+      "trial": {
+        "wins": [
+          108,
+          97
+        ],
+        "draws": 1,
+        "used": 4,
+        "qualifying": 0,
+        "actions": 4
+      },
+      "gains": 1,
+      "losses": 0
+    }
+  },
+  "P6C2": {
+    "live": {
+      "home": "M6C",
+      "games": 768,
+      "control": {
+        "wins": [
+          192,
+          154
+        ],
+        "draws": 1,
+        "used": 145,
+        "qualifying": 94,
+        "actions": 426
+      },
+      "trial": {
+        "wins": [
+          187,
+          157
+        ],
+        "draws": 1,
+        "used": 115,
+        "qualifying": 84,
+        "actions": 323
+      },
+      "gains": 13,
+      "losses": 15
+    },
+    "second": {
+      "home": "M6C",
+      "games": 384,
+      "control": {
+        "wins": [
+          91,
+          87
+        ],
+        "draws": 0,
+        "used": 75,
+        "qualifying": 50,
+        "actions": 212
+      },
+      "trial": {
+        "wins": [
+          88,
+          89
+        ],
+        "draws": 0,
+        "used": 57,
+        "qualifying": 42,
+        "actions": 145
+      },
+      "gains": 6,
+      "losses": 7
+    }
+  },
+  "P1AU": {
+    "live": {
+      "home": "M1A",
+      "games": 768,
+      "control": {
+        "wins": [
+          174,
+          185
+        ],
+        "draws": 1,
+        "used": 289,
+        "qualifying": 255,
+        "actions": 289
+      },
+      "trial": {
+        "wins": [
+          173,
+          187
+        ],
+        "draws": 1,
+        "used": 289,
+        "qualifying": 259,
+        "actions": 289
+      },
+      "gains": 2,
+      "losses": 1
+    },
+    "second": {
+      "home": "M1A",
+      "games": 384,
+      "control": {
+        "wins": [
+          85,
+          92
+        ],
+        "draws": 3,
+        "used": 156,
+        "qualifying": 128,
+        "actions": 156
+      },
+      "trial": {
+        "wins": [
+          82,
+          90
+        ],
+        "draws": 3,
+        "used": 156,
+        "qualifying": 130,
+        "actions": 156
+      },
+      "gains": 0,
+      "losses": 5
+    }
+  },
+  "P3AU": {
+    "live": {
+      "home": "M3A",
+      "games": 768,
+      "control": {
+        "wins": [
+          206,
+          180
+        ],
+        "draws": 1,
+        "used": 366,
+        "qualifying": 42,
+        "actions": 366
+      },
+      "trial": {
+        "wins": [
+          201,
+          177
+        ],
+        "draws": 1,
+        "used": 361,
+        "qualifying": 52,
+        "actions": 361
+      },
+      "gains": 25,
+      "losses": 33
+    },
+    "second": {
+      "home": "M3A",
+      "games": 384,
+      "control": {
+        "wins": [
+          100,
+          84
+        ],
+        "draws": 0,
+        "used": 167,
+        "qualifying": 14,
+        "actions": 167
+      },
+      "trial": {
+        "wins": [
+          95,
+          88
+        ],
+        "draws": 0,
+        "used": 166,
+        "qualifying": 18,
+        "actions": 166
+      },
+      "gains": 12,
+      "losses": 13
+    }
+  }
+}

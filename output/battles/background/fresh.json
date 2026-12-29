@@ -1,0 +1,194 @@
+{
+  "L1": {
+    "official": 54,
+    "first": 53.3,
+    "second": 54.7,
+    "game": 54.1,
+    "alternate": 53.8,
+    "generated": 56.3
+  },
+  "F19": {
+    "official": 47.6,
+    "first": 45.3,
+    "second": 50,
+    "game": 48.1,
+    "alternate": 46.7,
+    "generated": 54.3
+  },
+  "F20": {
+    "official": 39.5,
+    "first": 37.7,
+    "second": 41.3,
+    "game": 38.3,
+    "alternate": 41.8,
+    "generated": 42.9
+  },
+  "F22": {
+    "official": 47.8,
+    "first": 44.9,
+    "second": 50.7,
+    "game": 43.8,
+    "alternate": 56,
+    "generated": 48.9
+  },
+  "F24": {
+    "official": 46,
+    "first": 47.5,
+    "second": 44.6,
+    "game": 41.8,
+    "alternate": 54.3,
+    "generated": 51.4
+  },
+  "F26": {
+    "official": 57.4,
+    "first": 55.1,
+    "second": 59.8,
+    "game": 57.3,
+    "alternate": 57.6,
+    "generated": 59.2
+  },
+  "M1A": {
+    "official": 54.2,
+    "first": 52.5,
+    "second": 55.8,
+    "game": 56.5,
+    "alternate": 49.5,
+    "generated": 48.7
+  },
+  "M1B": {
+    "official": 49.3,
+    "first": 47.1,
+    "second": 51.4,
+    "game": 50,
+    "alternate": 47.8,
+    "generated": 48
+  },
+  "M1C": {
+    "official": 55.1,
+    "first": 56.2,
+    "second": 54,
+    "game": 54.1,
+    "alternate": 57.1,
+    "generated": 54.7
+  },
+  "M2A": {
+    "official": 46.4,
+    "first": 43.8,
+    "second": 48.9,
+    "game": 44.6,
+    "alternate": 50,
+    "generated": 49.5
+  },
+  "M2B": {
+    "official": 51.3,
+    "first": 50.4,
+    "second": 52.2,
+    "game": 54.1,
+    "alternate": 45.7,
+    "generated": 54
+  },
+  "M2C": {
+    "official": 48.2,
+    "first": 45.3,
+    "second": 51.1,
+    "game": 48.6,
+    "alternate": 47.3,
+    "generated": 50.9
+  },
+  "M3A": {
+    "official": 48.2,
+    "first": 44.2,
+    "second": 52.2,
+    "game": 50,
+    "alternate": 44.6,
+    "generated": 48.7
+  },
+  "M3B": {
+    "official": 42.4,
+    "first": 40.6,
+    "second": 44.2,
+    "game": 44.8,
+    "alternate": 37.5,
+    "generated": 42.9
+  },
+  "M3C": {
+    "official": 47.8,
+    "first": 44.9,
+    "second": 50.7,
+    "game": 47.6,
+    "alternate": 48.4,
+    "generated": 52
+  },
+  "M4A": {
+    "official": 50.5,
+    "first": 46,
+    "second": 55.1,
+    "game": 52.7,
+    "alternate": 46.2,
+    "generated": 54.2
+  },
+  "M4B": {
+    "official": 48.4,
+    "first": 41.7,
+    "second": 55.1,
+    "game": 48.1,
+    "alternate": 48.9,
+    "generated": 48
+  },
+  "M4C": {
+    "official": 45.8,
+    "first": 50.7,
+    "second": 40.9,
+    "game": 49.7,
+    "alternate": 38,
+    "generated": 48.9
+  },
+  "M5A": {
+    "official": 49.8,
+    "first": 47.8,
+    "second": 51.8,
+    "game": 49.2,
+    "alternate": 51.1,
+    "generated": 53.3
+  },
+  "M5B": {
+    "official": 40.9,
+    "first": 44.2,
+    "second": 37.7,
+    "game": 41.8,
+    "alternate": 39.1,
+    "generated": 45.3
+  },
+  "M5C": {
+    "official": 40.9,
+    "first": 42.4,
+    "second": 39.5,
+    "game": 38.6,
+    "alternate": 45.7,
+    "generated": 44.2
+  },
+  "M6A": {
+    "official": 45.3,
+    "first": 43.5,
+    "second": 47.1,
+    "game": 45.4,
+    "alternate": 45.1,
+    "generated": 47.1
+  },
+  "M6B": {
+    "official": 50.4,
+    "first": 48.9,
+    "second": 51.8,
+    "game": 53.5,
+    "alternate": 44,
+    "generated": 50
+  },
+  "M6C": {
+    "official": 48,
+    "first": 48.9,
+    "second": 47.1,
+    "game": 48.1,
+    "alternate": 47.8,
+    "generated": 45.3
+  }
+}

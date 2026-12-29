@@ -1,0 +1,84 @@
+[
+  [
+    {
+      "id": "M2A",
+      "seed": 8201931,
+      "target": 0.5,
+      "check": {
+        "wins": 63,
+        "games": 180,
+        "first": 32,
+        "second": 31
+      },
+      "played": 1044,
+      "reason": "balance"
+    },
+    {
+      "id": "M2A",
+      "seed": 9201931,
+      "target": 0.5,
+      "check": {
+        "wins": 65,
+        "games": 180,
+        "first": 36,
+        "second": 29
+      },
+      "played": 1044,
+      "reason": "balance"
+    },
+    {
+      "id": "M2A",
+      "seed": 10201931,
+      "target": 0.5,
+      "check": {
+        "wins": 56,
+        "games": 180,
+        "first": 27,
+        "second": 29
+      },
+      "played": 1044,
+      "reason": "balance"
+    }
+  ],
+  [
+    {
+      "id": "M2A",
+      "seed": 9061237,
+      "target": 0.5,
+      "check": {
+        "wins": 65,
+        "games": 180,
+        "first": 33,
+        "second": 32
+      },
+      "played": 1044,
+      "reason": "balance"
+    },
+    {
+      "id": "M2A",
+      "seed": 10061237,
+      "target": 0.5,
+      "check": {
+        "wins": 38,
+        "games": 180,
+        "first": 19,
+        "second": 19
+      },
+      "played": 1044,
+      "reason": "balance"
+    },
+    {
+      "id": "M2A",
+      "seed": 11061237,
+      "target": 0.5,
+      "check": {
+        "wins": 64,
+        "games": 180,
+        "first": 29,
+        "second": 35
+      },
+      "played": 1044,
+      "reason": "balance"
+    }
+  ]
+]

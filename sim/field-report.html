@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards · Rival study</title>
+<style>
+:root{--green:#103e32;--teal:#14634c;--soft:#d4e9de;--accent:#923e19;--gold:#ffdfa1;--paper:#fbf9f1;--ink:#162f29;--muted:#51665e;--rule:#d6dcd1}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1230px;margin:auto;padding:26px clamp(14px,3vw,42px)}
+header{background:radial-gradient(ellipse at top right,#16614d,transparent 70%),var(--green);color:var(--paper);border-bottom:4px double var(--gold)}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--teal)}
+header .eyebrow,header b{color:var(--gold)}header p{color:#deece2;margin:4px 0 14px}
+h1,h2,h3,strong{font-family:Georgia,serif}h1{font-size:clamp(32px,5vw,57px);font-style:italic;line-height:1.1;margin:16px 0 10px}
+h2{font-size:27px;margin:0 0 8px}h3{font-size:19px;margin:18px 0 5px}p{margin:8px 0 14px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:23px}
+.stat{border-top:1px solid #ffffff55;padding-top:9px;font-size:14px;color:#dfede3}
+strong{display:block;font-size:32px;line-height:1.2;color:#fff3cb}
+.bar,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.bar{justify-content:space-between;margin:0 0 10px}
+button,select,input{font:inherit;cursor:pointer;color:var(--green);background:transparent;border:1px solid #b8c8bc;border-radius:7px;padding:7px 12px}
+button:hover,tbody tr:hover{background:#e8eee5}
+button.on,button.on:hover{background:var(--green);color:#fff}
+:focus-visible{outline:3px solid #ce8738;outline-offset:-2px}
+input{cursor:text;max-width:100%}
+.scroll{overflow:auto;border:1px solid var(--rule);border-radius:9px;background:#fffefa}
+table{border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap;font-size:14px;width:100%}
+td,th{padding:10px 11px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;background:#e8ecdf}
+th button,td button{padding:0;border:0;font-weight:600;text-align:left;border-radius:0}
+th button:hover,td button:hover{text-decoration:underline}
+td button{display:block;width:100%}
+td:first-child,th:first-child{text-align:left}
+#main tbody tr{cursor:pointer}tr:last-child td{border-bottom:0}
+#main tr td:first-child,#main tr th:first-child{position:sticky;left:0;z-index:1;box-shadow:2px 0 0 #e0e5da;max-width:260px;white-space:normal;min-width:180px}
+#main tr td:first-child{background:#fffefa}#main tr:hover td{background:#e9f1e8}
+small,.note{font-size:13px;color:var(--muted)}small{display:block}
+.rate{color:var(--teal);font-weight:750}.warn{color:var(--accent);font-weight:700}
+.track{display:inline-block;width:72px;position:relative;height:7px;border-radius:3px;background:#e3e9e0;margin-right:9px;vertical-align:middle;overflow:hidden}
+.track i{display:block;height:100%;background:#417d66}
+.box{background:#ebeede;padding:15px 19px;border-radius:9px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px}
+.box h3{margin:0 0 7px}.line{display:flex;justify-content:space-between;padding:4px 0;gap:8px}
+dialog{padding:0;border:1px solid #b5baa8;background:var(--paper);border-radius:12px;color:inherit;width:min(920px,96vw);max-height:93dvh}
+dialog::backdrop{background:#092b24c7}
+#details{padding:10px 23px 25px}
+.close{position:sticky;z-index:3;top:0;background:var(--green);color:#fff;padding:8px 17px;display:flex;align-items:center;justify-content:space-between}
+.close button{color:#fff}.close button:hover{background:#247057}
+summary{cursor:pointer;font-weight:650}details{padding:15px 0}
+a{color:var(--teal);text-underline-offset:3px}
+footer{margin:24px 0 14px;padding-top:14px;border-top:1px solid var(--rule)}
+@media(max-width:720px){.summary{grid-template-columns:1fr 1fr}.stat{font-size:13px}strong{font-size:28px}
+.bar{align-items:start}.buttons{gap:5px}button,input,select{padding:7px 8px;font-size:14px}
+#main tr td:first-child,#main tr th:first-child{min-width:124px;max-width:140px}td,th{padding:9px 8px}
+#details{padding:8px 12px 18px}.track{display:none}}
+</style></head>
+<body>
+<header><div>
+<div class="eyebrow">♠ &nbsp; Cards &nbsp; / &nbsp; Local playtest</div>
+<h1>How different are the rivals?</h1>
+<p id="intro"></p><div id="summary" class="summary"></div>
+</div></header>
+<main>
+<div class="bar"><div class="buttons" id="filters"></div><input id="search" aria-label="Find a leader" placeholder="Find a leader" type="search"></div>
+<div class="bar"><div class="buttons" id="views"></div><span id="shown" class="note" aria-live="polite"></span></div>
+<p class="note" id="hint"></p>
+<div class="scroll"><table id="main"><thead></thead><tbody></tbody></table></div>
+<p class="note">Select a leader to see individual lists, failed checks, matchups and how often the bots used support cards. Select a column heading to sort.</p>
+<div id="ranges" class="box"></div><div class="grid" id="panels"></div><details><summary>Independent retests of outlying lists</summary><div id="outliers"></div></details>
+<details><summary>How to read these numbers</summary><div id="method"></div></details>
+<footer class="note"><a href="REPORT.md">Written report</a> &nbsp; · &nbsp; <a href="leaders.csv" download>Leader CSV</a> &nbsp; · &nbsp; <a href="summary.json" download>Study data</a></footer>
+</main>
+<dialog id="dialog"><div class="close"><b id="label"></b><button id="close">Close ×</button></div><div id="details"></div></dialog>
+<script>
+const data=/*RESULTS*/
+const $=s=>document.querySelector(s)
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const pct=n=>n==null?'—':n.toFixed(1)+'%'
+const num=n=>n.toLocaleString('en-US')
+const line=(a,b)=>'<div class="line"><span>'+escapeText(a)+'</span><b>'+escapeText(b)+'</b></div>'
+const stats=data.groups[0]
+const counts=data.counts
+$('#intro').textContent=data.rows.length+' leaders · '+data.rounds+' requests each · '+num(counts.total)+' simulated games · Both starting orders'
+const stat=(a,b)=>'<div class="stat"><strong>'+a+'</strong>'+b+'</div>'
+$('#summary').innerHTML=stat(stats.pass+' / '+stats.requests,'requests qualified')+stat(stats.middle+' / '+stats.leaders,'averaged 45–55% wins')+stat(pct(stats.turnover),'of flexible slots changed')+stat(stats.distinct+' / '+data.staples.length,'non-Ace designs appeared')
+let group='All',view='Balance',sort='index',direction=1
+const config={
+ Balance:[['name','Leader'],['pass','Qualified'],['win','Selected'],['raw','First draft'],['official','Official'],['first','First'],['second','Second'],['league','League'],['turnover','Turnover']],
+ Diversity:[['name','Leader'],['unique','Lists'],['turnover','Turnover'],['rawTurnover','Draft change'],['effects','Effects'],['changed','Slots'],['newNames','Names'],['charTurnover','Characters'],['utilityTurnover','Utility'],['gearTurnover','Gear'],['pool','Pool']],
+ Consistency:[['name','Leader'],['firstPass','First try'],['pass','Qualified'],['min','Low'],['max','High'],['regular','Planner'],['greedy','Greedy'],['active','Active'],['double','Two attacks'],['dry','Dry turns']]
+}
+const hints={
+ Balance:'Selected, first draft and official lists played the same fresh deals. First and second split the selected results by starting order. League uses generated opponents. Copper flags averages outside 45–55%.',
+ Diversity:'Turnover measures the share of flexible slots that changed across pairs of successful lists. Draft change measures the same for their first drafts. Effects counts changes in the set of possible effects, regardless of duplicate copies. The pool counts distinct flexible cards used.',
+ Consistency:'Low and high are individual list win rates. Active counts games where the lead reached an Active slot. Two attacks counts league turns with a legal attack in both slots. Dry turns had no Ace available in early Prep.'
+}
+function buttons(id,options,chosen,fn){
+  const box=$(id)
+  box.innerHTML=options.map(x=>'<button aria-pressed="'+(chosen===x)+'" class="'+(chosen===x?'on':'')+'">'+escapeText(x)+'</button>').join('')
+  box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>fn(options[i]))
+}
+function render(){
+  buttons('#filters',data.groups.map(t=>t.group),group,x=>{group=x;render()})
+  buttons('#views',Object.keys(config),view,x=>{view=x;sort='index';render()})
+  $('#hint').textContent=hints[view]
+  const q=$('#search').value.toLowerCase()
+  const rows=data.rows.map((t,index)=>({...t,index})).filter(t=>(group==='All'||t.group===group)&&(t.id+' '+t.name).toLowerCase().includes(q))
+  rows.sort((a,b)=>a[sort]==null?1:b[sort]==null?-1:direction*(sort==='name'?a.name.localeCompare(b.name):a[sort]-b[sort]))
+  $('#shown').textContent=rows.length+' leaders'
+  const cols=config[view]
+  $('#main thead').innerHTML='<tr>'+cols.map(([k,v])=>'<th><button>'+v+(sort===k?(direction>0?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr>'
+  $('#main thead').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    const k=cols[i][0];direction=sort===k?-direction:k==='name'?1:-1;sort=k;render()
+  })
+  function cell(t,k){
+    const v=t[k]
+    if(v==null)return '—'
+    if(k==='name')return '<button>'+escapeText(t.name)+'</button><small>'+escapeText(t.group)+' · '+escapeText(t.id)+'</small>'
+    if(k==='pass'||k==='firstPass')return v+' / '+t.requests
+    if(k==='pool'||k==='unique')return v
+    if(k==='changed'||k==='newNames')return v.toFixed(1)
+    if(k==='win')return '<span class="'+(v<45||v>55?'warn':'rate')+'">'+pct(v)+'</span>'
+    if(k==='turnover')return '<span class="track"><i style="width:'+v+'%"></i></span>'+pct(v)
+    return pct(v)
+  }
+  $('#main tbody').innerHTML=rows.map(t=>'<tr>'+cols.map(([k])=>'<td>'+cell(t,k)+'</td>').join('')+'</tr>').join('')
+  $('#main tbody').querySelectorAll('tr').forEach((r,i)=>r.onclick=()=>detail(rows[i]))
+}
+function detail(t){
+  const label=k=>data.cards[k].name
+  $('#label').textContent=t.name
+  const lists=t.settings.map((d,i)=>'<tr><td>'+d.round+'</td><td>'+d.seed+'</td><td>'+d.checks.map(pct).join(' → ')+'</td><td>'+d.style+'</td><td>'+pct(d.raw)+'</td><td>'+pct(d.win)+'</td><td>'+pct(d.first)+'</td><td>'+pct(d.second)+'</td><td>'+pct(d.recheck)+'</td></tr>').join('')
+  $('#details').innerHTML='<h3>'+num(t.games)+' games against official decks · '+num(t.leagueN)+' league games</h3>'+
+    '<div class="scroll"><table><thead><tr><th>Round</th><th>Seed</th><th>Checks</th><th>Winner</th><th>Draft</th><th>Selected</th><th>First</th><th>Second</th><th>Retest</th></tr></thead><tbody>'+lists+'</tbody></table></div>'+
+    '<p class="note">Checks show win rates at each attempt. The starting-order gap also counts toward qualification. A miss produces no selected deck. Swipe the table to see more columns.</p>'+
+    '<div class="grid"><div><h3>In the league</h3>'+line('Both can attack',pct(t.double))+
+    (t.bets?line('Marks used / legal turns',t.marks+' / '+t.bets)+line('Marked draws',t.paid):'')+
+    (t.files?line('Files spent / legal turns',t.played+' / '+t.files):'')+
+    '<small>Marks and Files count the planner only. A legal option can still be a poor move.</small></div>'+
+    '<div><h3>Against official lists</h3>'+line('Lead reached Active',pct(t.active))+line('Average game turns',t.turns??'—')+
+    (t.golden?line('Won by assembly',pct(t.golden)):'')+'</div></div>'+
+    '<h3>Inspect a deck</h3><div id="rounds" class="buttons"></div><div id="deck"></div>'+
+    '<details><summary>Support use in league games</summary><p class="note">Games played from hand / games observed in hand, counted once per name per game.</p>'+
+    t.support.map(x=>line(label(x.k),x.plays+' / '+x.n)).join('')+'</details>'+
+    '<details><summary>All official matchups</summary>'+t.matchups.map(([id,w])=>line(data.rows.find(r=>r.id===id).name,pct(w))).join('')+'</details>'
+  function deck(i){
+    const d=t.settings[i],ks=Object.keys(d.list||d.initial)
+    buttons('#rounds',t.settings.map(x=>'Round '+x.round), 'Round '+(i+1),s=>deck(Number(s.split(' ')[1])-1))
+    $('#deck').innerHTML='<p class="note">'+(d.list?'Selected list. Parentheses show the change in copies from the first draft.':'First draft only. No list qualified.')+'</p>'+
+      '<div class="grid">'+['Character','Utility','Equipment','Ace'].map(type=>{
+        const entries=ks.filter(k=>data.cards[k].type===type)
+        return '<div><h3>'+type+'</h3>'+entries.map(k=>{
+          const n=(d.list||d.initial)[k],diff=n-(d.initial[k]||0)
+          return line(label(k),n+(diff?' ('+(diff>0?'+':'')+diff+')':''))
+        }).join('')+'</div>'
+      }).join('')+'</div>'+
+      (d.list?'<p class="note">Removed from the initial draft · '+escapeText(Object.keys(d.initial).filter(k=>!d.list[k]).map(k=>d.initial[k]+' × '+label(k)).join(', ')||'None')+'</p>':'')
+  }
+  deck(0)
+  $('#dialog').showModal()
+  $('#dialog').scrollTop=0
+}
+$('#ranges').innerHTML='<h3>How much does a single roll vary?</h3>'+data.spread.inside+' of '+stats.pass+' lists stayed within 41–59% wins on new deals. Individual lists ranged from '+pct(data.spread.low)+' to '+pct(data.spread.high)+'. The average difference in the effects available to the same leader was '+pct(stats.effects)+'.'
+$('#outliers').innerHTML='<p class="note">Initial audit → retest on twice as many different deals. '+data.retests.filter(r=>r.rate>=41&&r.rate<=59).length+' of '+data.retests.length+' lists returned to the 41–59% band. These results do not change qualification or the averages above.</p>'+data.retests.map(x=>line(x.name+' · Round '+x.round,pct(x.first)+' → '+pct(x.rate))).join('')
+$('#panels').innerHTML='<div class="box"><h3>Most common cards</h3>'+
+  data.staples.slice(0,5).map(s=>line(s.name,s.decks+' / '+stats.pass)).join('')+
+  '<small>Accepted lists containing at least one copy.</small></div>'+
+  '<div class="box"><h3>Which build qualified?</h3>'+data.styles.map(s=>line(s.style,s.count+' lists')).join('')+
+  line('All three batches missed',stats.requests-stats.pass)+'<small>All groups combined. Only successful builds enter the league.</small></div>'
+$('#method').innerHTML='<p>Each request had three chances. The worker compared up to nine candidates per batch, playing all other official leaders in both orders. Its finalist needed 41–59% wins on new deals and a gap of at most 20 points between starting orders. The 45–55% band above is a narrower way of describing the results.</p>'+
+  '<p>For every successful request, we replayed the opening draft, the accepted list and the official control on the same eight fresh deals per opponent, each played twice. Half used the regular planner on both sides, half the greedy pilot. Guests faced 20 opponents and have no official control. The league used four different deals per pair and round. Ties count as non-wins.</p>'+
+  '<p>Turnover compares the number of shared copies with the mean number of slots across every pair of successful lists for a leader. It excludes basic Aces, the leader and fixed Golden pieces. A replacement of three copies counts as three changed slots and one changed name. Effect turnover uses the same calculation with one copy per effect. It excludes generic attack, damage, cheap access, playing to the Bench, partners and attaching Equipment. It can group moves with different costs and targets. Averages of these measures weight each leader equally.</p>'+
+  '<p>The league counts turns after the opening turn when both Active slots could legally attack at the same time. Dry turns measure completed turns among the first three own turns where no Ace was used or available in Prep. Golden assembly keeps its leader in hand by design.</p>'+
+  '<p>The guests are temporary card designs based on local Character profiles. No private profile text is included. Simulated games estimate bot performance. A handful of lists per leader leaves substantial uncertainty about the next draw.</p>'
+$('#search').oninput=render
+$('#close').onclick=()=>$('#dialog').close()
+render()
+</script></body></html>

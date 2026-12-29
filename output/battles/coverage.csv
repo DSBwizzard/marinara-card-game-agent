@@ -1,0 +1,209 @@
+﻿"pilot","id","card","type","lists","copies_played","player_games_played"
+"Mari","M1","Classic Mari","Character",4,12385,9852
+"Mari","L1","Ace","Character",2,6798,5392
+"Mari","S1","Runner","Character",6,17271,12433
+"Mari","S2","Finisher","Character",4,9479,7386
+"Mari","S3","Duelist","Character",2,4461,3475
+"Mari","S4","Heavy Hitter","Character",7,20332,14262
+"Mari","S5","Daredevil","Character",6,21576,13410
+"Mari","H1","Escort","Character",5,12674,9567
+"Mari","H2","Medic","Character",5,14017,10046
+"Mari","H3","Guard","Character",5,16934,11170
+"Mari","H4","Avenger","Character",5,13572,9866
+"Mari","H5","Warden","Character",7,20538,14497
+"Mari","E1","Refill","Utility",8,20978,14912
+"Mari","E2","Recruit","Utility",32,79133,59108
+"Mari","E3","Rotate","Utility",4,9258,6778
+"Mari","EH1","Patch up","Utility",3,7463,5504
+"Mari","ES1","Rally","Utility",6,16423,11540
+"Mari","EH2","Cover","Utility",5,18896,11383
+"Mari","G1","Reserve pack","Equipment",8,26546,15947
+"Mari","G2","Padding","Equipment",9,37829,18926
+"Mari","GS1","Bracer","Equipment",6,19510,12717
+"Mari","GS2","Spikes","Equipment",3,5034,4366
+"Mari","GH1","Bandage","Equipment",4,10952,7967
+"Mari","GH2","First aid kit","Equipment",3,7834,5809
+"Mari","G3","Spark","Equipment",6,23192,13859
+"Mari","G4","Surge","Equipment",3,10666,6100
+"Mari","G5","Second Chance","Equipment",15,36277,27445
+"Mari","G6","Gloves","Equipment",2,4433,3525
+"Mari","E4","Crosswind","Utility",5,17539,10926
+"Mari","E5","Wild shot","Utility",3,6243,5122
+"Mari","M2","Office Mari","Character",4,13123,10053
+"Mari","M3","Dottore Mari","Character",5,15632,11932
+"Mari","M4","Golden Chad Mari","Character",5,16770,12626
+"Mari","M5","Safari Mari","Character",4,14517,10508
+"Mari","M6","Feral Raccoon Mari","Character",5,16385,12236
+"Mari","S6","Echo Chamber","Character",3,8205,6035
+"Mari","S7","Combat","Character",5,15373,10509
+"Mari","S8","Haptic Feedback","Character",10,33399,21945
+"Mari","S9","Music DJ","Character",1,3709,2395
+"Mari","S10","Narrative Director","Character",3,6504,5193
+"Mari","H6","Memory Nag","Character",1,1911,1593
+"Mari","H7","Relationship Tracker","Character",2,4854,3719
+"Mari","H8","Calls","Character",3,8891,6274
+"Mari","H9","Long-Term Memory","Character",3,7017,5308
+"Mari","H10","Expression Engine","Character",5,12636,9394
+"Mari","D1","Continuity Checker","Character",4,11802,8285
+"Mari","D2","Prose Guardian","Character",5,14438,10305
+"Mari","D3","Knowledge Router","Character",5,15242,10554
+"Mari","D4","Beholder","Character",4,11124,8071
+"Mari","D5","Card Evolution Auditor","Character",3,7727,5735
+"Mari","D6","World State","Character",3,11116,6545
+"Mari","D7","Persona Stats","Character",4,13076,8774
+"Mari","D8","Character Tracker","Character",1,3818,2320
+"Mari","D9","Custom Tracker","Character",3,6648,5295
+"Mari","D10","Chess","Character",3,10707,6883
+"Mari","C1","Quartermaster","Character",7,22518,14755
+"Mari","C2","Lorebook Keeper","Character",2,5194,3862
+"Mari","C3","Gacha Forge","Character",5,16571,10718
+"Mari","C4","Inventory Tracker","Character",4,11972,8318
+"Mari","C5","World Maps","Character",4,12104,8533
+"Mari","C6","Quest Tracker","Character",1,2472,1859
+"Mari","C7","Knowledge Retrieval","Character",6,15394,11529
+"Mari","C8","Background","Character",3,9812,6434
+"Mari","C9","Illustrator","Character",5,10533,8513
+"Mari","C10","Storyboard","Character",1,2681,2032
+"Mari","B2","Modern Life Sim","Character",4,12328,8559
+"Mari","B3","Noodle","Character",3,8413,6151
+"Mari","B4","8-Ball Pool","Character",3,8772,6081
+"Mari","B5","CYOA Choices","Character",4,11969,8299
+"Mari","B6","Immersive HTML","Character",4,11595,8242
+"Mari","E6","Context Window","Utility",26,57052,45602
+"Mari","E7","Regenerate","Utility",5,10589,8041
+"Mari","E8","New Chat","Utility",4,6503,5387
+"Mari","ES2","Push Story","Utility",2,4008,3332
+"Mari","ES3","Overclock","Utility",3,5455,4613
+"Mari","ES4","Hot Streak","Utility",9,31168,18778
+"Mari","ES5","Cliffhanger","Utility",2,4963,3714
+"Mari","EH3","Comfort Chat","Utility",3,6396,5254
+"Mari","EH4","Welcome Back","Utility",2,3831,3187
+"Mari","EH5","Sleep Mode","Utility",5,12805,9488
+"Mari","ED1","Delete Message","Utility",5,13741,9948
+"Mari","ED2","Lost Context","Utility",3,8402,5863
+"Mari","ED3","Uninstall","Utility",2,3064,2700
+"Mari","ED4","Spoiler","Utility",3,6350,5033
+"Mari","ED5","Volunteer Application","Utility",2,5309,3829
+"Mari","EC1","Restore Backup","Utility",3,7124,5077
+"Mari","EC2","Asset Library","Utility",3,10288,6719
+"Mari","EC3","Adventure Log","Utility",4,12226,8000
+"Mari","EC4","Cache","Utility",2,2456,2136
+"Mari","EC5","Workshop","Utility",4,6066,5238
+"Mari","G7","Bookmark","Equipment",4,12790,7788
+"Mari","G8","Typing Indicator","Equipment",2,4497,3613
+"Mari","GS3","Crit Die","Equipment",6,11795,9740
+"Mari","GH3","Friendship Pin","Equipment",5,14431,10261
+"Mari","GD1","Red Pen","Equipment",3,8805,6011
+"Mari","GD2","Mute Button","Equipment",4,9601,7317
+"Mari","GD3","Shredder","Equipment",3,10300,6323
+"Mari","GC1","Power Supply","Equipment",4,12388,7954
+"Mari","GC2","Tool Belt","Equipment",4,15750,8400
+"Mari","GC3","Offline Cache","Equipment",4,17245,8410
+"Mari","♠","Ace of Spades","Ace",16,205019,47096
+"Mari","♥","Ace of Hearts","Ace",14,165396,40585
+"Mari","♦","Ace of Diamonds","Ace",15,156169,43052
+"Mari","♣","Ace of Clubs","Ace",14,165038,40842
+"Tempo","M1","Classic Mari","Character",4,11822,9465
+"Tempo","L1","Ace","Character",2,5973,4858
+"Tempo","S1","Runner","Character",6,18173,12800
+"Tempo","S2","Finisher","Character",4,9581,7412
+"Tempo","S3","Duelist","Character",2,4538,3483
+"Tempo","S4","Heavy Hitter","Character",7,20315,14097
+"Tempo","S5","Daredevil","Character",6,18699,12721
+"Tempo","H1","Escort","Character",5,14815,10638
+"Tempo","H2","Medic","Character",5,11014,8802
+"Tempo","H3","Guard","Character",5,17103,11029
+"Tempo","H4","Avenger","Character",5,14427,10275
+"Tempo","H5","Warden","Character",7,21165,14732
+"Tempo","E1","Refill","Utility",8,22040,15276
+"Tempo","E2","Recruit","Utility",32,55637,46363
+"Tempo","E3","Rotate","Utility",4,10762,7451
+"Tempo","EH1","Patch up","Utility",3,7534,5610
+"Tempo","ES1","Rally","Utility",6,16751,11599
+"Tempo","EH2","Cover","Utility",5,18769,11478
+"Tempo","G1","Reserve pack","Equipment",8,21790,14066
+"Tempo","G2","Padding","Equipment",9,41962,19284
+"Tempo","GS1","Bracer","Equipment",6,19425,12784
+"Tempo","GS2","Spikes","Equipment",3,5090,4399
+"Tempo","GH1","Bandage","Equipment",4,11141,8098
+"Tempo","GH2","First aid kit","Equipment",3,7878,5837
+"Tempo","G3","Spark","Equipment",6,23717,14051
+"Tempo","G4","Surge","Equipment",3,10580,6131
+"Tempo","G5","Second Chance","Equipment",15,39687,28537
+"Tempo","G6","Gloves","Equipment",2,4378,3474
+"Tempo","E4","Crosswind","Utility",5,17319,10970
+"Tempo","E5","Wild shot","Utility",3,6453,5250
+"Tempo","M2","Office Mari","Character",4,12409,9942
+"Tempo","M3","Dottore Mari","Character",5,12903,10505
+"Tempo","M4","Golden Chad Mari","Character",5,15808,12075
+"Tempo","M5","Safari Mari","Character",4,13380,9982
+"Tempo","M6","Feral Raccoon Mari","Character",5,15061,11689
+"Tempo","S6","Echo Chamber","Character",3,8410,6134
+"Tempo","S7","Combat","Character",5,16119,10826
+"Tempo","S8","Haptic Feedback","Character",10,39676,24062
+"Tempo","S9","Music DJ","Character",1,3678,2391
+"Tempo","S10","Narrative Director","Character",3,6456,5188
+"Tempo","H6","Memory Nag","Character",1,1952,1638
+"Tempo","H7","Relationship Tracker","Character",2,5147,3864
+"Tempo","H8","Calls","Character",3,8996,6266
+"Tempo","H9","Long-Term Memory","Character",3,7120,5399
+"Tempo","H10","Expression Engine","Character",5,13150,9665
+"Tempo","D1","Continuity Checker","Character",4,12962,8750
+"Tempo","D2","Prose Guardian","Character",5,14773,10381
+"Tempo","D3","Knowledge Router","Character",5,15446,10650
+"Tempo","D4","Beholder","Character",4,11003,7961
+"Tempo","D5","Card Evolution Auditor","Character",3,8162,5901
+"Tempo","D6","World State","Character",3,11471,6814
+"Tempo","D7","Persona Stats","Character",4,14154,9188
+"Tempo","D8","Character Tracker","Character",1,3892,2349
+"Tempo","D9","Custom Tracker","Character",3,6848,5381
+"Tempo","D10","Chess","Character",3,10016,6646
+"Tempo","C1","Quartermaster","Character",7,22125,14768
+"Tempo","C2","Lorebook Keeper","Character",2,4631,3613
+"Tempo","C3","Gacha Forge","Character",5,17268,11002
+"Tempo","C4","Inventory Tracker","Character",4,13407,8831
+"Tempo","C5","World Maps","Character",4,12486,8651
+"Tempo","C6","Quest Tracker","Character",1,2566,1890
+"Tempo","C7","Knowledge Retrieval","Character",6,16382,11954
+"Tempo","C8","Background","Character",3,9869,6516
+"Tempo","C9","Illustrator","Character",5,10630,8670
+"Tempo","C10","Storyboard","Character",1,2110,1756
+"Tempo","B2","Modern Life Sim","Character",4,12591,8660
+"Tempo","B3","Noodle","Character",3,8492,6172
+"Tempo","B4","8-Ball Pool","Character",3,8763,6073
+"Tempo","B5","CYOA Choices","Character",4,13218,8842
+"Tempo","B6","Immersive HTML","Character",4,11414,8158
+"Tempo","E6","Context Window","Utility",26,57361,45795
+"Tempo","E7","Regenerate","Utility",5,10740,8109
+"Tempo","E8","New Chat","Utility",4,6654,5502
+"Tempo","ES2","Push Story","Utility",2,4025,3352
+"Tempo","ES3","Overclock","Utility",3,5686,4780
+"Tempo","ES4","Hot Streak","Utility",9,31666,18856
+"Tempo","ES5","Cliffhanger","Utility",2,5344,3900
+"Tempo","EH3","Comfort Chat","Utility",3,6695,5435
+"Tempo","EH4","Welcome Back","Utility",2,4064,3301
+"Tempo","EH5","Sleep Mode","Utility",5,12854,9506
+"Tempo","ED1","Delete Message","Utility",5,13904,10023
+"Tempo","ED2","Lost Context","Utility",3,8407,5845
+"Tempo","ED3","Uninstall","Utility",2,3124,2725
+"Tempo","ED4","Spoiler","Utility",3,6503,5120
+"Tempo","ED5","Volunteer Application","Utility",2,5069,3679
+"Tempo","EC1","Restore Backup","Utility",3,7322,5146
+"Tempo","EC2","Asset Library","Utility",3,10401,6792
+"Tempo","EC3","Adventure Log","Utility",4,12578,8126
+"Tempo","EC4","Cache","Utility",2,2529,2210
+"Tempo","EC5","Workshop","Utility",4,6340,5404
+"Tempo","G7","Bookmark","Equipment",4,12628,7803
+"Tempo","G8","Typing Indicator","Equipment",2,4600,3667
+"Tempo","GS3","Crit Die","Equipment",6,12122,9897
+"Tempo","GH3","Friendship Pin","Equipment",5,14505,10287
+"Tempo","GD1","Red Pen","Equipment",3,8811,6035
+"Tempo","GD2","Mute Button","Equipment",4,9719,7378
+"Tempo","GD3","Shredder","Equipment",3,10103,6272
+"Tempo","GC1","Power Supply","Equipment",4,12585,8027
+"Tempo","GC2","Tool Belt","Equipment",4,14835,8300
+"Tempo","GC3","Offline Cache","Equipment",4,18040,8589
+"Tempo","♠","Ace of Spades","Ace",16,216261,47241
+"Tempo","♥","Ace of Hearts","Ace",14,174776,40756
+"Tempo","♦","Ace of Diamonds","Ace",15,162892,43353
+"Tempo","♣","Ace of Clubs","Ace",14,174140,40861

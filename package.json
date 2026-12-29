@@ -1,0 +1,20 @@
+{
+  "name":"marinara-cards-agent",
+  "version": "0.6.4",
+  "license": "AGPL-3.0-only",
+  "private":true,
+  "type":"module",
+  "scripts":{
+    "build":"node build.mjs",
+    "verify:package":"node tests/package.mjs",
+    "test":"node --test tests/*.test.mjs",
+    "test:browser":"node tests/host.cjs && node tests/browser.cjs",
+    "test:engine":"node tests/engine.mjs",
+    "art:proof":"node sim/art-proof.mjs",
+    "art:gallery":"node sim/full-art-gallery.mjs",
+    "art:check":"node sim/art-proof.mjs --check",
+    "art:complete":"node sim/art-proof.mjs --check --complete",
+    "test:art":"npm run art:proof && node tests/art.cjs"
+  },
+  "devDependencies":{"adm-zip":"0.6.1","esbuild":"0.28.2"}
+}

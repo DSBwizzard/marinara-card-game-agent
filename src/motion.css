@@ -1,0 +1,71 @@
+/* One transient surface above the felt. Independent translation keeps
+   each effect centered while transforms rotate and scale the paper. */
+.positions { display:contents }
+.motion .dealer,.motion .timepiece { z-index:12 }
+.motion .go.advance { font:700 clamp(23px,4cqh,36px)/1 var(--serif) }
+.motion .slot,.motion .fly[data-inspect],.motion .moveName[data-inspect] { cursor:zoom-in }
+.motion .slot:active,.motion .mine .leaf:active {transform:none}
+.motion .mine .leaf:hover .paperLeaf { transform:translateY(calc(var(--a)*var(--dy))) rotate(calc(var(--n)*var(--r))) }
+.motion .justPlayed,.justPlayed { outline:2px solid #ffd878 }
+.effects { pointer-events:none; position:absolute; inset:0; overflow:hidden; z-index:9; isolation:isolate }
+.effects>span { position:absolute; display:block; translate:-50% -50%; transform-origin:center }
+.effects [data-inspect] { pointer-events:auto; user-select:none; -webkit-touch-callout:none; touch-action:manipulation }
+.effects .castLine,.effects .veil { translate:none; width:100%; height:100% }
+.effects .veil { background:radial-gradient(ellipse,#08251eba,#030e0dd9) }
+.effects .castLine { z-index:2 }
+.effects .fly { filter:drop-shadow(0 9px 9px #0009); aspect-ratio:5/7; perspective:600px }
+.effects .gilded { filter:drop-shadow(0 0 2px #ffffbe) drop-shadow(0 0 10px #d58b1ba8) drop-shadow(0 10px 10px #000b) }
+.effects .sunburst {
+  aspect-ratio:1;
+  background:radial-gradient(closest-side,#fff8b0,#eca32f80 40%,transparent 80%),
+    repeating-conic-gradient(from 7deg,#ffd27366 0deg,transparent 6deg 10deg);
+  mask-image:radial-gradient(closest-side,#000 38%,transparent 100%);
+}
+.effects .sunburst::after {
+  content:''; position:absolute; inset:16%; border-radius:50%;
+  border:2px dashed #ffe18a; outline:1px solid #fff4ad; outline-offset:5px;
+  box-shadow:inset 0 0 26px #fdbd45,0 0 30px #f7b6437d;
+}
+.effects .fly.away,.effects .counter.away { --bk:#7b1823; --shade:#cd3940; --rim:#580b0e }
+.effects .fly.home,.effects .counter.home { --bk:#112f58; --shade:#315da7; --rim:#0a203e }
+.motion .lit {
+  z-index:4; box-shadow:0 0 0 2px var(--accent),0 0 18px color-mix(in srgb,var(--accent) 70%,transparent);
+}
+.motion:has(.striking) .slot:not(.lit),.motion:has(.striking) .piles,.motion:has(.striking) .fan { filter:brightness(.58) }
+.rowLight { position:absolute; inset-inline:2%; background:linear-gradient(90deg,#f3aa3678,#ffeb8261,#f3aa3678);
+  box-shadow:0 0 5px #f5b437,inset 0 0 0 1px #ffc446; border-radius:4px }
+.moveName,.stillCue {
+  z-index:7; padding:.29em .69em; color:#fff2cf; border-radius:40px; white-space:nowrap;
+  background:linear-gradient(155deg,#163e31,#041c18); border:1px solid var(--accent,#efc379);
+  box-shadow:0 2px 2px #0008,0 4px 10px #0005,inset 0 0 0 2px #080c0755;
+  font:italic 700 clamp(13px,min(2.4cqh,4.2cqw),22px)/1.06 var(--serif);
+}
+.stillCue { position:absolute; top:60%; left:50%; translate:-50% -50%; pointer-events:none; font-size:13px }
+.effects .hitValue { white-space:nowrap; font:900 clamp(24px,4.8cqh,46px)/1 Cambria,Georgia,serif; z-index:6;
+  filter:drop-shadow(0 3px 2px #160a07); -webkit-text-stroke:.14em #431912; paint-order:stroke fill }
+.effects .mote { width:4px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 6px currentColor }
+.effects .mote.star { width:13px; height:16px; clip-path:polygon(50% 0,61% 40%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 40%);background:#ffedb8 }
+.effects .ripple { border-radius:50%; aspect-ratio:1; border:2px solid currentColor; box-shadow:0 0 7px currentColor,inset 0 0 9px currentColor }
+.effects .aceDrop,.effects .wager,.effects .tossToken {
+  display:grid; place-items:center; border-radius:50%; width:clamp(20px,3.6cqh,36px); aspect-ratio:1; font:bold clamp(13px,2.4cqh,25px) Georgia;
+  background:#fff3d9; color:var(--pip-ink,#24140e); border:3px dashed currentColor;
+  box-shadow:0 0 0 1px #ffdc96,0 3px 1px #52260d,0 5px 8px #000a;
+}
+.effects .wager,.motion .stake,.feltTable .stake {
+  background:radial-gradient(ellipse at 32% 14%,#fff4a5,#ebb548 60%,#ba6919);
+  color:#4a210a; border:2px dashed #733e13; box-shadow:0 0 0 1px #ffdd7b,0 2px 0 #7c4a1b,0 4px 7px #000a;
+  width:clamp(20px,3.45cqh,32px); display:grid; place-items:center; border-radius:50%; aspect-ratio:1; padding:0;
+}
+.effects .tossToken { width:clamp(45px,8cqh,75px); font-size:clamp(25px,5cqh,50px); background:radial-gradient(#fff9ce,#edb656);border:3px double #875718 }
+.effects .tails { color:#a61329 }
+.effects .healing { aspect-ratio:5/7; background:linear-gradient(transparent,#8affc791,transparent); border-radius:9px }
+.effects .shine { aspect-ratio:5/7; border-radius:5%; background:linear-gradient(120deg,transparent 40%,#ffe49096 47%,#fff9cece 50%,transparent 60%) 100% 50% / 340% 100% }
+.effects .lockChain { display:flex; justify-content:center; align-items:center; filter:drop-shadow(0 2px 2px #191412) }
+.effects .lockChain i { width:14%; aspect-ratio:1.6; margin:0 -1.5%; border:2px solid #c8d9df; border-radius:7px; background:#152b32a1 }
+.effects .lockChain i:nth-child(2n) { scale:1 .44; background:#9cabb3 }
+.effects .markFx { filter:drop-shadow(0 0 10px currentColor) drop-shadow(0 2px 3px #000b) }
+.effects .sigil { width:100%; display:block; fill:#062720c7; stroke:currentColor; stroke-width:3px; stroke-linejoin:round; stroke-linecap:round }
+.effects :is(.Confused,.Vulnerable,.Weakened) .sigil { fill:none; stroke-width:5px }
+.effects .Poisoned .sigil { fill:#4c146b }
+.effects .Empowered .sigil { fill:#fff5af }
+.motion .narration { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }

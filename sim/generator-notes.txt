@@ -1,0 +1,48 @@
+GH1 FG1 | The Hook gives another wearer a finisher against the marked target. Taking out Bandage gives up sustained healing and equipping the Hook replaces the first move.
+FU3 FU1 | Both draw one. Second Take can finish a marked foe at 10 HP during Prep instead of healing one ally.
+F11 S8 | Aftershock can damage both opposing Actives for Close-Up. It takes two Spades and loses Mirror Artist’s cheap Confused attack.
+FG2 FG1 | The Hook can finish a damaged foe after a wide attack. It replaces a source of Confused and competes for the first move.
+C2 F17 | Buried Archivist can stock the discard pile for Cross-Reference. Ordinary Lorebook Keeper can instead attach an Ace from that pile.
+EC1 E5 | Wild shot puts a card into the discard pile while dealing damage. Restore Backup spends a discarded Ace that might complete the pair, but develops the Bench faster.
+H5 D4 | Beholder turns negative conditions into attack damage. Moving a Heart slot to Diamonds reduces access to Warden’s regeneration.
+GH1 G8 | Typing Indicator draws two when the wearer swaps out, so it can reward bringing Siren in. Bandage helps an Active stay in play.
+F25 F07 | Peacekeeper can heal both Actives in one attack for Shared Moment. Supply Runner heals one or recovers an Ace.
+G5 FG7 | Bell Charm pays for a successful heal with attack damage. Removing Second Chance can leave fewer wounded allies alive for the double heal.
+F12 C1 | Equipment Manager rewards several equipped allies and recovers discarded gear. Thread Puller helps against enemy gear and can use any Ace to apply Vulnerable.
+FG3 GC3 | Check Out returns Offline Cache from the Bench. Replay it for another draw. Supply Apron offers recurring recovery but replaces the first move.
+GS2 P1AG | Lecture Notes gives a Spade wearer a one-Ace wide attack that can be borrowed from the Bench. Spikes keeps the printed move and adds damage against healthy foes.
+ES1 FU3 | Tea Break can draw into a teacher and trigger Spark. Rally gives immediate attack power and needs no injured ally to get full value.
+H9 F02 | Stunt Double takes recoil with one Spade and can trigger Live and Learn. Keepsake Curator protects a partner and recovers a Character.
+G1 P1BG | Spring Shoes can give a new wearer a recoil attack, replacing its first move. Reserve pack draws two after an attack knockout.
+G2 P2AG | A Calendar on the Captain lets her hit while protecting her partner. Padding prevents damage but never grants the Protected condition.
+E3 FU4 | Hold the Line can put Protected directly on the Captain’s partner and heal them. Rotate instead changes which Character occupies the slot.
+GH1 FG4 | The Lamp lets a wearer use any Ace to attack and protect a partner. Bandage heals its wearer every turn and leaves the first move intact.
+E1 P1CU | Safety Drill gives Protected and draws one, offering a chance to earn a File when a hit lands. Refill draws two immediately.
+D10 P6B1 | Paper Moth mills and attacks harder after the enemy discard reaches six. Grandmaster applies Confused and can punish an isolated target.
+ED3 P2BU | The Red Tape Utility grants Protected and mills two. The next blocked hit can trigger Paper Shredder. Uninstall removes enemy Equipment instead.
+GD2 P2AG | On Shift Lead, the Calendar adds protection to an attack, but her printed Clock In already does that. Mute Button weakens both opponents after a knockout.
+ED3 P1CU | Safety Drill can protect Shift Lead’s partner even if the opponent has no gear. Paid Leave can then heal that partner after a blocked hit. Uninstall answers gear instead.
+ED3 FU6 | Small Print draws one for Superfan and applies Locked for Dr. Quill if it is new. Uninstall needs enemy gear. Locked can overlap with her own attack.
+S10 F08 | Rumor Broker can poison a foe for Research Notes or draw one to trigger a cheer. The ordinary Director can empower a partner and hit both foes.
+G5 G8 | Typing Indicator draws two on a swap out, potentially triggering Encore! It needs a swap and costs the deck its knockout insurance.
+ES5 B5 | Choose Your Path can draw two for Encore! or heal both allies. Cliffhanger can finish a weakened enemy without spending an attack.
+E5 P3CU | Butterflies can give Hype Squad a new negative condition and draw two. Poison costs HP while Wild shot offers immediate damage.
+S8 P3C1 | Enthusiastic Extra can hit both foes for one Spade and gains damage from a friendly negative condition. Aftershock offers stronger immediate single-target damage.
+H2 P4A1 | Museum Docent draws for one Heart or recovers a discarded Character for two. Medic buys time. Both leave the five pieces in hand.
+EH4 P5AU | Campsite Stories can recover a Character and draw two with three distinct reserves. Golden pieces stay in hand, so filling the Bench has a real cost.
+GC1 P4BG | Trick Cue gives a Club wearer a one-Ace discard attack for Spotter. The wearer must be the partner. Power Supply instead rewards keeping three Aces attached.
+C1 F15 | Arcade Keeper can recover an Ace or spend one for Spotter with a costly attack. Equipment Manager recovers gear and can pass it on a swap.
+S7 P4C2 | Rack Attendant can charge itself from discard and rewards wearing gear. It cannot charge Gym Leader directly. Combo Breaker spends an Ace for a heavy attack.
+ES1 EC1 | Restore Backup puts an extra Ace on Gym Leader while she is Benched. It needs a discarded Ace and a way to bring her forward. Rally spends no setup time.
+H4 P5A1 | Route Scout can return a reserve to make room for a different name. A replay from hand triggers Field Notes. Avenger’s Recall puts a Character directly on the Bench.
+GC2 P1BX | Class Ring rewards a full Bench, even with duplicate names. Tool Belt pays more damage if another teammate has Equipment.
+C5 P5B2 | Spring Keeper can heal both Actives for one Club and hit harder after healing. Cartographer rewards filling the Bench instead.
+EH5 P1AX | Office Hours heals both Actives immediately and draws one. Regenerating heals later, outside the action that can set up Clean Bill.
+G2 G8 | Typing Indicator draws two on the outgoing side of a swap that may also move an Ace. Padding protects a Character that stays Active.
+C4 F16 | Switch Engineer attacks for 60 after a swap with two Clubs. A transferred Club can help pay that cost. Inventory Tracker scales with equipped allies.
+GC2 G8 | Typing Indicator discards itself on a swap out and can enable Trash Panda on your turn. There must be different gear to recover. Tool Belt gives steady attack damage.
+D5 P6B2 | Salvage Diver mills your own deck to stock different Equipment for Trash Panda. The Auditor removes an opponent’s gear, which cannot feed your own recovery.
+ED1 P6BU | Paper Chase mills both decks and draws one. Your discarded gear powers Bin Raider and their discard powers Count down. Delete Message attacks the opponent’s hand.
+GC3 G8 | Typing Indicator can end up in discard after a swap and draw two. Offline Cache gives one immediate draw without needing a swap.
+C5 F13 | Prop Builder can recover gear by attacking. Replay it on the Bench in Prep 2 for Magpie. Cartographer rewards occupied slots without needing Equipment.
+ED4 P6CU | Antique Fair can recover Equipment and draw two with three equipped allies. Replay the item on a reserve for Magpie. Spoiler provides immediate Vulnerable.

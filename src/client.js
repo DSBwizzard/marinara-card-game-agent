@@ -1,0 +1,742 @@
+import {cards,pays,statusText,negatives,aceStacks} from './cards.js'
+import {createGame,damage,legal,perform,who,front,bench,moveFor,openingTeam,duelCard} from './duel.js'
+import {think} from './mari.js'
+import css from './table.css'
+import framingCSS from './illustration-frames.css'
+import feltCSS from './felt.css'
+import {ace,back,fan,printedRows} from './felt.js'
+import {bindTableInput,paintAim} from './table-input.js'
+import {recordAction,TurnReplay} from './duel-events.js'
+import {TableMotion,showStill} from './table-motion.js'
+import motionCSS from './motion.css'
+import {assets,portraits,artwork,sprites,prints,printMaster,paintingRevision} from './art.js'
+import {printFace,printPaints,activePrint} from './pinstripe.js'
+import printCSS from './pinstripe.css'
+
+import {collectionUI,escape} from './binder.js'
+import {openProgress} from './progress.js'
+import {canUse,openRival,recordResult,winDust,lossDust} from './collection.js'
+import {messages} from './locale.js'
+import {sketches} from './sketches.js'
+import {knownOpponents as opponents} from './decks.js'
+import {rivalCache} from './rival-cache.js'
+const glyph={G3:'M50 5 Q56 46 91 49 Q56 54 50 94 Q44 54 9 49 Q44 46 50 5 M77 9 V32 M65 21 H89',G4:'M60 8 L21 59 H45 L38 92 L80 40 H55Z',G5:'M50 84 Q-6 41 24 20 Q40 11 50 30 Q60 11 76 20 Q106 41 50 84Z M49 36 V61 M37 49 H62',G6:'M34 83 L29 65 Q4 40 29 33 L31 22 Q40 12 48 20 Q57 11 65 21 Q80 18 81 34 L78 51 L69 67 L68 83Z M30 65 H69 M30 32 L44 44 L34 51 M48 20 V32 M65 21 V32',E4:'M12 36 H68 C88 36 88 9 66 17 M19 50 H78 C95 50 93 78 75 70 M12 64 H50 C66 64 64 91 44 82',E5:'M50 17 A33 33 0 1 1 49.99 17 M50 35 A15 15 0 1 1 49.99 35 M50 8 V25 M50 75 V92 M8 50 H25 M75 50 H92'} 
+const captions={F19:'Final Cut',F20:'Living Archive',F22:'On Call',F24:'Kindred Spirits',F26:'Fully Equipped',M1B:'Risk Taker',M1C:'Class Captain',M2B:'Archivist',M2C:'Shift Lead',M3:'Superfan',M3B:'Fan Club President',M3C:'Hype Squad',M4:'The Golden One',M4B:'Powerlifter',M4C:'Gym Leader',M5B:'Field Medic',M5C:'Guide',M6B:'Bin Raider',M6C:'Magpie',LA:'Left Arm',RA:'Right Arm',LL:'Left Leg',RL:'Right Leg'}
+const tags={Empowered:'+20',Protected:'−20',Regenerating:'↟10',Poisoned:'☠10',Confused:'?',Locked:'Lock',Vulnerable:'!+20',Weakened:'↓20'}
+const unique=values=>Array.from(new Set(values))
+const icon = {
+  menu:'M4 6h16M4 12h16M4 18h16',
+  full:'M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5',
+  shrink:'M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5',
+  close:'M6 6l12 12M6 18L18 6',
+  history:'M3 4v6h6M4 10a8.5 8.5 0 1 1 2 8m6-11v5l3 2',
+  hand:'M3 17l-2-9 4-1m3 11V5h8v13Zm11-11 4 1-2 9',
+  promote:'M12 20V4m-7 7 7-7 7 7',
+  borrow:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  swap:'M4 8h16l-4-4m4 12H4l4 4',
+  play:'M12 3l6 9-6 9-6-9Z'
+}
+const svg=id=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icon[id]}"/></svg>`
+const button=(action,label,cl='',attr='')=>`<button type="button" data-do="${action}" class="${cl}" ${attr}>${label}</button>`
+const command=(action,label,icon='play')=>button(action,svg(icon)+escape(label),'cardCommand')
+const ib=(action,label,id=action)=>button(action,svg(id),'icon',`aria-label="${label}" title="${label}"`)
+const symbol=s=>`<span class="symbol" data-pip="${s}">${s}</span>`
+const suitText=text=>escape(text).replace(/[♠♥♦♣☆]/gu,s=>`<span class="onDark">${symbol(s)}</span>`)
+const suits=str=>[...str].map(symbol).join('')
+const aceIcons=energy=>aceStacks(energy).map(([key,n])=>
+  `<span class="aceGroup">${symbol(cards[key].suit)}${n>1?'×'+n:''}</span>`).join('')
+const conditions=u=>u?.status.length?`<span class="boost">${u.status.map(s=>'<span class="'+(negatives.includes(s)?'bad':'good')+'">'+tags[s]+'</span>').join('')}</span>`:''
+const face=k=>{
+  k=cards[k].role||k
+  if(artwork[k])return `<span class="art illustration" style="--painting:var(--${artwork[k]});background-position:center ${prints[k]?.crop??50}%"></span>`
+  const portrait=cards[k].portrait||k
+  if(portraits[portrait])return `<span class="art mari ${portrait} form${cards[k].form}" style="--painting:var(--${portraits[portrait]})"></span>`
+  const c=cards[k],i=sprites[k]
+  if(sketches[k])return sketches[k]
+  if(glyph[k])return `<span class="seal ${k}"><svg aria-hidden="true" viewBox="0 0 100 100"><path d="${glyph[k]}"/></svg></span>`
+  if(i===undefined)return `<span class="pip">${symbol(k)}</span>`
+  return `<span class="art ${c.hp?'people':'objects'}" style="--col:${i%4};--row:${Math.floor(i/4)}"></span>`
+}
+function card(k,u=null){
+  const c=cards[k],hp=u?.hp??c.hp
+  const caption=captions[k]||c.name
+  return `<span class="paper${c.legendary?' legendary':''}">${c.legendary?'<span class="crown" aria-label="Legendary"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M4 15 1 3l9 6L15 1l5 8 9-6-3 12zM5 18h20v3H5z"/></svg></span>':''}<span class="portrait">${face(k)}</span>
+  ${c.hp||c.type==='Equipment'||c.type==='Utility'?`<span class="suit">${suits(c.suit)}</span>`:''}
+  ${u?.gear?`<span class="gear">${face(u.gear)}</span>`:''}
+  ${u?.energy.length?`<span class="energy">${aceIcons(u.energy)}</span>`:''}
+  ${conditions(u)}
+  <span class="caption"><em class="${caption.length>=10?'long':''} ${caption.length>12?'wrap':''}">${caption}</em>${hp?`<b class="${hp<=30?'low':''}">${hp}</b>`:''}</span></span>`
+}
+const moveText=m=>`<span class="moveTitle"><span class="cost">${suits(m.cost)||'Free'}</span> ${m.kind} <b>${m.amount?(m.amount+(m.hits?' ×'+m.hits:m.each?' each':'')):''}</b></span>${m.text?`<small>${m.text}</small>`:''}`
+const details=c=>c.moves?.map(m=>`<div class="move">${moveText(m)}</div>`).join('')??`<p>${suitText(c.text)}</p>`
+const summary=k=>`<div class="spec"><div class="sample">${card(k)}</div><div><div class="eyebrow">${cards[k].legendary?'Legendary · ':''}${cards[k].type}</div><h2>${cards[k].name}</h2>
+${cards[k].hp?`<p>${cards[k].hp} HP</p>`:''}</div></div>`
+const guide=()=>`<h2>How to play</h2>
+<p><b>Take four Prizes.</b> Each knockout lets you choose one of your own face-down Prizes. Clear the opposing field to win, or leave your opponent unable to draw on their turn.</p>
+<p><b>Play modes.</b> Tap the mode in the upper left of the lobby. Free play opens every card and opponent. In Collection, switch between First Message and Professor Mari at the top. Each win gives ${winDust} Dust and two five-card boosters from the opponent’s set. A completed loss gives ${lossDust} Dust. Leaving, practice and Free play give no rewards. Win Deck A to earn the Standard leader once and open that Mari’s other decks. Golden A includes all four limbs. Prizes stay inside the duel.</p>
+<p><b>Build decks.</b> Tap a portrait to pick your opponent, then tap the deck to see the strategies. Build from scratch or copy a list. In the editor, tap a card for its rules, use + and − to change quantities, and open Deck and tap Suggest Aces.</p>
+<p><b>Build a team.</b> Place one or two Characters in Active slots and up to three on the Bench. Ordinary copies can fight side by side. A gold crown marks a Legendary. You may have only one of each Legendary name across your Active slots and Bench.</p>
+<p><b>Prep 1.</b> Play Characters, Aces, Equipment and Utilities. Match suited Utilities to an Active Character and Equipment to its wearer. One item per Character. The opening turn ends here and skips Utilities. The second player draws two cards on their first turn, or three if they have at most one Ace in hand before drawing. All later turns draw one.</p>
+<p><b>Act.</b> Tap an Active Character. Each Active slot gets one attack, ability or swap. Hand plays pause while you act. A swap action spends the slot. The incoming Character’s passive and triggered abilities still work. A swap from a Utility in Prep 1 leaves that slot free to act. Benching clears conditions.</p>
+<p><b>Prep 2.</b> After both slots act, or when you tap Prep 2 to skip the rest, play cards again. You can attach one Ace and play one Utility across the whole turn. Rotate can swap a Character here. Actions stay closed.</p>
+<p>Each copy’s passive works independently. Identical conditions refresh. Once-per-duel limits still apply across copies.</p>
+<p><b>Pay for moves.</b> Each ${suitText('♠, ♥, ♦ or ♣')} needs one Ace of that suit. ${suitText('☆')} accepts any Ace. Aces stay attached unless a move tells you to discard one.</p>
+<p><b>Target.</b> Choose the highlighted recipient before committing. An ordinary attack targets one opposing Active and must respect Taunt. Utilities and abilities ignore Taunt. “Each” affects the whole group. “Random” lets the game pick. The Bench is safe unless named.</p>
+<p><b>Midturn.</b> Poison and regeneration happen together between turns. If both Active slots are empty, promote one Benched Character before drawing. Tap a Benched Character or a vacant Active slot to promote for free in either Prep.</p>
+<p><b>Recovery.</b> Choose from the eligible cards when an effect returns a card from your discard pile. If there’s only one possible result, it happens automatically.</p>
+<h3>Try these combos</h3>
+<p><b>Call Your Shot.</b> In Prep 1, tap The High Roller. Target an opposing Active and discard one card to mark them. Knock out that Character this turn to draw two.</p>
+<p><b>The Golden One.</b> Keep Mari and four different limbs in hand at once for an automatic win. Recruit finds pieces in your deck. Prize Exchange can recover one from your Prizes.</p>
+<p><b>Backspin.</b> Use Pool Shark’s Break shot beside Golden Mari, Powerlifter. Catch the discarded Ace with Spotter and spend an attached Ace on Personal Best.</p>
+<p><b>Dynamic Duo.</b> With Superfan and Dr. Quill Active, use Controlled Trial to give a foe Weakened. Research Notes draws one card and Superfan can cheer herself on for a stronger Signed Copy.</p>
+<p><b>Professor’s Privilege.</b> With Classic Mari Active, tap her partner, tap Borrow, then pick a teacher and tap their move. The partner uses its own Aces, action and cooldown. The Benched teacher stays safe.</p>
+<p><b>Spark and Surge.</b> On an Active Character, Spark deals 10 when an effect draws exactly one card. Refill draws two at once, so Surge gives its wearer Empowered instead. Your normal turn draw triggers neither.</p>
+<p>Tap a Character to read the print. Tap a lit move to use it. Tap a condition badge or an Equipment stripe on the table to inspect it. Tap outside a card to close it.</p>`
+
+class CardsTable extends HTMLElement {
+  constructor(){
+    super()
+    this.attachShadow({mode:'open'})
+    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
+    this.root=this.shadowRoot.querySelector('.table')
+    this.main=this.root.querySelector('main')
+    this.dialog=this.root.querySelector('dialog')
+    this.replay=new TurnReplay()
+    this.dialog.addEventListener('cancel',e=>{e.preventDefault();this.close()})
+    this.root.addEventListener('click',e=>{
+      const b=e.target.closest('button')
+      if(this.motion&&!this.dialog.open){
+        if(b?.dataset.do==='full')return this.click('full')
+        return this.motion.inspect(e.target)
+      }
+      if(e.target===this.dialog||(!b&&e.target.closest('.handView')))return this.close()
+      if(!b&&this.pick&&e.target.closest('.feltTable'))return this.clear()
+      if(!this.pick&&b?.dataset.slot){
+        const [s,i]=b.dataset.slot.split('-')
+        const u=this.g.players[s].b[i]
+        if(u?.gear&&e.target.closest('.tucked'))return this.showPrint(u.gear)
+        if(u?.status.length&&e.target.closest('.boost'))return this.modal(u.status.map(status=>
+          '<h3>'+status+'</h3><p>'+statusText[status]+'</p>').join(''))
+      }
+      if(b&&!b.disabled)this.click(b.dataset.do)
+    })
+    this.root.addEventListener('keydown',e=>{
+      if(this.motion&&e.key==='Escape'){
+        e.stopPropagation();e.preventDefault()
+        return this.dialog.open?this.close():this.motion.stop()
+      }
+      if(e.key==='Escape'&&(this.pick||this.dialog.open)){
+        e.stopPropagation();e.preventDefault();this.clear()
+      }
+    })
+    this.addEventListener('marinara-capability-props',()=>this.hostProps())
+    bindTableInput(this)
+    this.progress=openProgress(undefined,this.replay)
+    this.collection=this.progress.collection
+    this.stats=this.progress.stats
+    this.g=this.progress.game
+    this.book=this.progress.book
+    this.copy=messages()
+    this.editions={}
+    this.rivalCache=rivalCache(id=>this.binder.onDraft(id))
+    this.binder=collectionUI(this,{button,card,face,suits,info:(k,full)=>this.cardInfo(k,full),print:(k,full)=>this.print(k,full)})
+  }
+  fullPrint(k){
+    if(this.collection.free)return this.editions[k]??prints[k]?.full
+    return !!this.collection.fullArt[k]&&(this.editions[k]??true)
+  }
+  print(k,full=this.fullPrint(k)){
+    return printFace(duelCard(this.g,k),full,prints[k]?'':face(k))
+  }
+  // A preview can show either edition. Collection play uses an owned Full
+  // Art only. Both editions still share one gameplay ID and deck limit.
+  reader(k,full=this.fullPrint(k)){
+    if(!prints[k]||prints[k].standardOnly)return `<div class="printReader"><div class="printEdition">${this.copy.standard}</div>${this.print(k)}</div>`
+    const tabs=[this.copy.standard,this.copy.fullArt].map((label,i)=>
+      button('edition '+k+' '+i,label,'',`aria-pressed="${full===!!i}"`)).join('')
+    return `<div class="printReader"><div class="printTabs">${tabs}</div>${this.print(k,full)}</div>`
+  }
+  cardInfo(k,full){
+    if(prints[k])return `<h2 class="printHeading">${escape(cards[k].name)}</h2>${this.reader(k,full)}`
+    return summary(k)+details(duelCard(this.g,k))+(cards[k].passive?`<p>${duelCard(this.g,k).passive}</p>`:'')
+  }
+  connectedCallback(){
+    this.hostProps()
+    this.draw()
+    this.schedule()
+  }
+  disconnectedCallback(){this.rivalCache.stop();clearTimeout(this.timer);this.motion?.stop();this.dialog.close()}
+  get volatile(){return !!this.progress.problem}
+  hostProps(){
+    const {packageId,packageVersion,browserFullscreen,localization}=this.capabilityProps||{}
+    const version=packageId==='cards'&&typeof packageVersion==='string'?packageVersion:null
+    // Home sends this event on ordinary renders too. Leave focus, the active
+    // choice, and the in-progress deck editor alone on fullscreen changes.
+    if(version!==this.artVersion){
+      this.artVersion=version
+      for(const asset of assets){
+        const name='--'+asset.split('.')[0]
+        if(version)this.root.style.setProperty(name,'url("/api/capability-packages/cards/assets/'+asset+'?v='+encodeURIComponent(version)+(paintingRevision[asset]?'&art='+paintingRevision[asset]:'')+'")')
+        else this.root.style.removeProperty(name)
+      }
+    }
+    const before=this.copy
+    this.copy=messages(localization?.locale??this.lang)
+    this.root.lang=this.copy===messages()?'en':'es'
+    const previousButton=this.fullMarkup
+    this.full=!!browserFullscreen?.active
+    this.fullMarkup=this.fullButton()
+    const slot=this.main.querySelector('nav,.builder header')
+    if(slot&&previousButton!==this.fullMarkup){
+      const old=slot.querySelector('[data-do=full]')
+      const markup=this.fullMarkup
+      if(!markup)old?.remove()
+      else if(!old)slot.insertAdjacentHTML('beforeend',markup)
+      else {
+        const focused=this.shadowRoot.activeElement===old
+        old.outerHTML=markup
+        if(focused)slot.querySelector('[data-do=full]').focus({preventScroll:true})
+      }
+    }
+    if(before!==this.copy&&this.main.firstChild&&!this.motion){
+      const input=this.main.querySelector('input[type=search]')
+      const selection=input&&this.shadowRoot.activeElement===input?[input.selectionStart,input.selectionEnd]:null
+      this.draw()
+      if(selection){
+        const field=this.main.querySelector('input[type=search]')
+        field.focus({preventScroll:true})
+        field.setSelectionRange(...selection)
+      }
+    }
+    this.storageNotice()
+  }
+  fullButton(){
+    const control=this.capabilityProps?.browserFullscreen
+    if(typeof control?.setActive!=='function')return ''
+    const label=(this.full?control.exitLabel:control.enterLabel)||(this.full?this.copy.exitFullscreen:this.copy.fullscreen)
+    return button('full',svg(this.full?'shrink':'full'),'icon',`aria-pressed="${this.full}" aria-label="${escape(label)}" title="${escape(label)}"`)
+  }
+  storageNotice(){
+    const status=this.root.querySelector('[role=status]')
+    if(this.volatile){
+      status.textContent=this.copy[this.progress.problem]
+      status.hidden=false
+    }else if(this.progress.archived){
+      status.textContent=this.copy.archived
+      status.hidden=!!this.g
+      if(this.g)this.progress.archived=false
+    }
+  }
+  save(){
+    this.progress.write(this)
+    this.storageNotice()
+  }
+  get reduced(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
+  schedule(){
+    clearTimeout(this.timer)
+    if(this.g?.side===1&&!this.g.result&&!this.dialog.open&&this.isConnected&&!this.motion){
+      const delay=this.reduced?(this.stats.fast?240:950):(this.stats.fast?65:155)
+      this.timer=setTimeout(()=>this.apply(think(this.g)),delay)
+    }
+  }
+  animate(actions,replaying,done){
+    clearTimeout(this.timer)
+    this.dialog.close()
+    this.moves=[]
+    this.pick=null
+    const motion=this.motion=new TableMotion(this,replaying)
+    return motion.play(actions).catch(error=>console.error('Cards playback',error)).finally(()=>{
+      if(this.motion!==motion)return
+      motion.stop()
+      this.motion=null
+      if(this.isConnected)done()
+    })
+  }
+  get canReplay(){return this.replay.game===this.g&&this.replay.actions.length>0}
+  apply(a){
+    if(this.motion)return
+    const g=this.g,last=g.log.length
+    const action=recordAction(g,a,perform)
+    this.replay.append(g,action)
+    this.pick=null
+    this.flash=''
+    this.resultDust=0
+    if(g.result&&!g.practice&&g.result.winner>=-1){
+      const stat=['draws','wins','losses'][g.result.winner+1]
+      this.stats[stat]++
+      this.resultDust=recordResult(this.collection,g)
+    }
+    if(g.turn){
+      const recent=g.log.slice(last)
+      this.flash=recent.find(l=>l.text.includes('took ')&&l.text.includes('Prize'))?.text||recent.find(l=>l.text.includes('borrowed'))?.text||
+        recent.find(l=>l.text.includes(' hit '))?.text||recent.at(-1)?.text||''
+    }
+    this.save()
+    this.dialog.close()
+    const finish=()=>{
+      this.draw()
+      if(g.result?.winner===0&&!g.practice&&!this.collection.free)this.binder.victory(g.list)
+      if(this.reduced&&action)showStill(this.main,action.events)
+      this.schedule()
+    }
+    if(action&&!this.reduced)return this.animate([action],false,finish)
+    else finish()
+  }
+  close(){
+    if(this.motion){this.dialog.close();this.motion.resume();return}
+    if(this.g?.choice&&!this.g.side)return this.decision()
+    this.dialog.close()
+    this.schedule()
+  }
+  cardName(key){return cards[key].name}
+  clear(){this.pick=null;this.close();this.draw()}
+  modal(content,required=false,label=''){
+    this.motion?.pause()
+    clearTimeout(this.timer)
+    this.dialog.innerHTML=`<article>${required?'':ib('close',this.copy.close)}${content}</article>`
+    this.dialog.setAttribute('aria-label',label||this.dialog.querySelector('h2')?.textContent||this.copy.dialog)
+    if(!this.dialog.open)this.dialog.showModal()
+    else this.dialog.querySelector('button:not(:disabled),input')?.focus({preventScroll:true})
+    this.dialog.scrollTop=0
+  }
+  menu(){
+    const t=this.copy
+    if(this.motion)return this.modal(button('history',t.history,'row')+
+      (this.motion.replay?'':button('speed',t.pace+' · '+(this.stats.fast?t.fast:t.normal),'row')))
+    this.modal(`<h2>${t.table}</h2><p>${this.stats.wins} ${t.wins} · ${this.stats.losses} ${t.losses} · ${this.stats.draws} ${t.draws}</p>
+      ${button('guide',t.guide,'row')+button('deck',t.yourDeck,'row')+button('history',t.history,'row',this.g?.log?.length?'':'disabled')}
+      ${button('speed',t.pace+' · '+(this.stats.fast?t.fast:t.normal),'row')}
+      ${this.g&&!this.g.result?button('abandon',t.leave,'row danger'):''}
+      <p class="hint">${this.volatile?t[this.progress.problem]:t.storage}</p>`)
+  }
+  coin(){
+    const g=this.g
+    return `<div class="lobby"><div class="toss"><div class="coin">${symbol(g.wonFlip?'♠':'♥')}</div>
+      <h2>${g.wonFlip?this.copy.tossWin:this.copy.tossLoss}</h2>
+      <p>The first player builds their field. The second can play a Utility and attack right away. Going second, draw two on your first turn, or three if you have one Ace or none in hand.</p>
+      <div class="secondary">${legal(g).map((a,i)=>button('go '+i,g.wonFlip?(a.first?this.copy.goSecond:this.copy.goFirst):this.copy.deal,'gold')).join('')}</div>
+      </div></div>`
+  }
+  zone(s,indices,g=this.g){
+    const p=g.players[s],reserves=indices===bench,hidden=s===1&&!g.turn
+    return `<div class="${reserves?'bench reserves':'active actives'}">
+      ${indices.map(i=>{
+        const u=p.b[i],candidate=this.pick?.targets.find(t=>t.side===s&&t.slot===i)
+        const source=(this.pick?.from===i&&s===0)||!!(u&&g.choice?.source!=null&&g.choice.source===u.id)
+        const spent=!reserves&&u&&(g.spent[i]||g.phase==='prep2')&&(g.turnSide??g.side)===s
+        const info=hidden?'':u?(cards[u.key].legendary?'Legendary ':'')+cards[u.key].name+' '+u.hp+' HP':reserves?'Empty Bench':'Empty Active slot'
+        const stacks=!hidden&&u?aceStacks(u.energy):[]
+        const attached=hidden||!u?'':[...stacks.map(([k,n])=>cards[k].name+' ×'+n),cards[u.gear]?.name,...u.status].filter(Boolean).join(', ')
+        const preview=candidate?.value
+        const promote=!s&&!g.side&&reserves&&this.moves.some(a=>a.type==='promote'&&a.from===i)
+        return button('slot '+s+' '+i,
+          (hidden?back:!u?'':activePrint(
+            this.print(u.key),
+            u.gear?this.print(u.gear):'',u,stacks)+conditions(u))+
+          (source&&!this.pick?'<span class="marker">✓</span>':'')+
+          (u&&g.bet&&g.bet.target===u.id?'<span class="stake" aria-label="Marked">2</span>':'')+
+          (!hidden&&u?.cheers?'<span class="files" aria-label="'+u.cheers+' Cheers">★ '+u.cheers+'</span>':'')+
+          (u?.files?'<span class="files">F '+u.files+'</span>':'')+
+          (promote&&!candidate?'<span class="promotable" aria-hidden="true">↑</span>':'')+
+          (spent?'<span class="spent">✓</span>':'')+
+          (preview?`<span class="forecast${preview.left?'':' lethal'}">${preview.chance?'<em>50%</em>':''}−${preview.hit} <b>${preview.left?'→ '+preview.left:'KO'}</b></span>`:''),
+          `slot ${candidate?'target':''} ${source?'source':''} ${hidden?'hidden':''} ${!hidden&&!u?'space':''}`,
+          `data-slot="${s}-${i}" aria-label="${who(s,g)} · ${info}${attached?' · '+escape(attached):''} ${promote?'Promote for free ':''}${candidate?'select':''}${preview?' · '+(preview.chance?'on heads, ':'')+preview.hit+' damage, '+(preview.left?preview.left+' HP left':'knockout'):''}" ${hidden?'disabled':''}`)
+      }).join('')}</div>`
+  }
+  tableCard(k){
+    return cards[k].type==='Ace'?ace(k):this.print(k)
+  }
+  showPrint(k,actions='',back='close'){
+    const dismiss=button(back,'','dismissPrint',`aria-label="${escape(this.copy.close)}"`)
+    const controls=actions?'<div class="printCommands">'+actions+'</div>':''
+    this.modal(`<div class="duelPrint">${this.tableCard(k)}${dismiss}</div>${controls}`,true,this.cardName(k))
+  }
+  half(s,g=this.g){
+    const p=g.players[s],n=g.turn?p.prizes.length:4
+    const rival=opponents[g.list],id=rival?.mari==='M7'?rival.form:rival?.mari||rival?.form||'M1'
+    const owner=s?who(1,g)+'’s':'Your',top=p.discard.at(-1)
+    const chips='<i class="prizeChip"><i></i></i>'.repeat(n)
+    const label=s?cards[id]?.name||who(1,g):''
+    const discard=button('discard '+s,(top?this.tableCard(top):'')+'<b>'+p.discard.length+'</b>',
+      'grave'+(top?'':' space'),`aria-label="${owner} discard pile · ${p.discard.length}"`)
+    const deck=button('stock '+s,(p.deck.length?back:'')+'<b>'+(g.turn?p.deck.length:'–')+'</b>',
+      'drawPile'+(p.deck.length?'':' space'),`aria-label="${owner} deck · ${g.turn?p.deck.length:'–'}"`)
+    return `<div class="half ${s?'away':'home'}">
+      ${s?`<div class="northwest"><i style="--pic:var(--${printMaster(id)})"></i><b>${escape(label)}</b></div>`:''}
+      ${button('prizes',chips,'stakes',`aria-label="${owner} Prizes · ${n}"`)}
+      <div class="piles">${discard+deck}</div>
+      ${this.zone(s,bench,g)+this.zone(s,front,g)}
+    </div>`
+  }
+  prompt(){
+    const g=this.g
+    if(g.choice)return g.side?who(1,g)+' · '+g.choice.title:g.choice.title
+    if(this.pick)return this.pick.text
+    if(g.practice==='relay'&&!g.side&&g.phase==='prep'&&g.players[0].b[0]?.key==='S4'&&g.players[0].b[1]?.key==='L1'){
+      if(g.turn===1)return g.attached?'End turn and let Mari act':'Attach ♠ to Heavy Hitter'
+      if(g.turn===3)return g.attached?'Hit Runner for 40, then end turn':'Attach a second ♠ to Heavy Hitter'
+      if(g.turn===5)return g.bet?'Hit Runner for 70 to draw two':g.attached?'Tap The High Roller · Call Your Shot':'Attach a third ♠ to Heavy Hitter'
+    }
+    if(g.practice===true&&!g.side&&g.phase==='prep'&&g.players[0].b[1]?.key==='S4'&&g.players[0].b[0]?.key==='M1'&&g.players[0].b[2]?.key==='S1'){
+      if(g.turn===1&&!g.attached)return 'Attach ♠ to Heavy Hitter'
+      const p=g.players[0]
+      if(g.turn===1&&p.hand.includes('G4'))return 'Equip Surge to Heavy Hitter'
+      if(g.turn===1)return 'End turn and let Mari act'
+      if(g.turn===3&&!g.attached)return 'Attach an Ace to Heavy Hitter'
+      if(g.turn===3&&!g.event&&p.hand.includes('E1')){
+        if(p.b[1].gear==='G4')return 'Play Refill to Empower Heavy Hitter'
+      }
+      if(g.turn===3&&pays(g.players[0].b[1].energy,'♠☆'))return 'Tap Heavy Hitter to borrow Sweep'
+    }
+    if(!g.turn)return 'Choose your opening team'
+    if(g.side)return g.choice?.title||''
+    if(g.phase==='promote')return 'Promote a Character'
+    if(this.moves.some(a=>a.type==='promote'))return 'Tap a Benched Character to promote for free'
+    if(g.phase==='prep2')return this.moves.some(a=>a.type==='play')?'Play cards or end your turn':'Actions complete · End your turn'
+    if(this.flash&&this.flash.length<=42&&/fizzled|Tails|healed|hit |took |saved |knocked out/i.test(this.flash))return this.flash
+    if(g.phase==='action')return 'Act again or go to Prep 2'
+    if(g.turn===1)return 'Prepare only · No attack yet'
+    if(!g.attached&&this.moves.some(a=>cards[a.key]?.type==='Ace'))return 'Attach an Ace or choose a move'
+    return 'Tap a Character or play a card'
+  }
+  fan(s,g=this.g){
+    const keys=g.players[s].hand
+    if(s){
+      // Only use the hand size, never its contents or unplayed opening information.
+      const n=g.turn?keys.length:0
+      return `<div class="fan oppo" aria-label="${n} cards" style="--size:${Math.max(1,n-1)}">
+        ${fan(n,(i,style)=>'<div class="leaf" '+style+'>'+back+'</div>')}</div>`
+    }
+    const chosen=keys[this.handIndex]===this.pick?.key?this.handIndex:keys.indexOf(this.pick?.key)
+    return `<div class="fan hand mine ${keys.length>8?'long':''}" aria-label="${this.copy.hand}" style="--size:${Math.max(1,keys.length-1)}">
+      ${fan(keys.length,(i,style)=>button('hand '+i,'<span class="paperLeaf">'+this.tableCard(keys[i])+'</span>',
+        'leaf'+(chosen===i?' lifted':''),`${style} data-index="${i}" data-key="${keys[i]}" aria-label="${escape(this.cardName(keys[i]))}"`))}</div>`
+  }
+  openHand(i){
+    const keys=this.g.players[0].hand
+    if(!keys[i])return
+    if(this.pick)this.clear()
+    this.modal(`<div class="handView">
+      <div class="fanFocus"></div>
+      <div class="wideFan" style="--size:${Math.max(1,keys.length-1)}">
+        ${fan(keys.length,(j,style)=>button('focus '+j,this.tableCard(keys[j]),'browseLeaf',
+          `${style} data-index="${j}" data-key="${keys[j]}" aria-label="${escape(this.cardName(keys[j]))}"`))}
+      </div></div>`,true,this.copy.hand)
+    this.selectHand(i)
+    this.dialog.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+  }
+  selectHand(i){
+    const view=this.dialog.querySelector('.handView'),k=this.g.players[0].hand[i]
+    if(!view||!k)return
+    this.handIndex=i
+    for(const b of view.querySelectorAll('.browseLeaf'))b.setAttribute('aria-pressed',Number(b.dataset.index)===i)
+    const a=!this.g.side&&this.moves.find(a=>a.key===k)
+    const play=a&&a.to==null&&!a.pick?'go '+this.moves.indexOf(a):'play '+k
+    const commands=a?'<div class="printCommands">'+command(play,'Play')+'</div>':''
+    view.querySelector('.fanFocus').innerHTML=button(a?.to!=null?play:'close',this.tableCard(k),'inHand',
+      `data-index="${i}" data-key="${k}" aria-label="${escape(this.cardName(k))}"`)+commands
+  }
+  layout(g){
+    return this.half(1,g)+this.half(0,g)+this.fan(1,g)+this.fan(0,g)
+  }
+  draw(){
+    if(this.motion)return
+    if(this.g!==this.replay.game)this.replay.reset(this.g)
+    if(this.editing)return this.binder.render()
+    const g=this.g,scroll=this.main.querySelector('.hand')?.scrollLeft||0
+    this.moves=g?legal(g):[]
+    const tools=`<nav>${ib('menu',this.copy.menu)+this.fullMarkup}</nav>`
+    if(!g||g.result||g.phase==='coin'){
+      this.main.innerHTML=tools+(g?.phase==='coin'?this.coin():this.binder.welcome())
+      return
+    }
+    if(g.phase==='bonus'){
+      this.main.innerHTML=tools+`<div class="lobby"><div class="toss"><h2>Extra draw</h2><p>${who(1,g)} needed ${g.bonus} more redraws than you.</p>${this.moves.map((a,i)=>button('go '+i,'Draw '+a.count,'gold')).join('')}</div></div>`
+      return
+    }
+    const setup=g.phase==='setup',promote=g.phase==='promote',bot=g.side===1
+    const cmd=g.choice?'waiting':this.pick?'cancel':bot?'waiting':setup?'ready':promote?'draw':g.phase==='action'?'prep2':'end'
+    const label=cmd==='waiting'?(g.side?who(1,g):this.copy.choose):cmd==='prep2'?'Prep 2':this.copy[cmd]
+    const sub=g.choice?'Resolving':setup?(g.first?who(1,g)+' goes first':'You go first'):promote?'Promote':(bot?who(1,g)+' · ':'')+({prep:'Prep 1',action:'Act',prep2:'Prep 2'}[g.phase]||'')
+    const valid=this.moves.some(m=>m.type===cmd)||cmd==='cancel'
+    const cue=bot&&!g.practice?'':this.pick||g.practice||g.choice||promote?this.prompt():setup?sub:''
+    const extra=this.pick?.all?button('cancel',this.copy.cancel,'alternate'):this.pick?'':setup?button('auto',this.copy.auto,'alternate'):cmd==='prep2'?button('end',this.copy.end,'alternate'):''
+    const main=this.pick?.all?button('go '+this.pick.confirm,'Attack','go'):button(cmd,cmd==='waiting'?'···':label,'go',`title="${escape(sub)}" ${valid?'':'disabled'}`)
+    this.main.innerHTML=tools+`<div class="feltTable ${setup?'setting':''} ${this.pick?'aiming':''}">
+      <div class="wood"></div><div class="welt"></div><div class="felt"><div class="marking"></div></div><div class="inlay"></div>
+      ${this.layout(g)}
+      <div class="dealer">${main+extra}</div>
+      ${button(this.canReplay?'replay':'history',svg('history'),'timepiece',`aria-label="${this.canReplay?this.copy.replay:this.copy.history}"`)}
+      <div aria-live="polite" class="callout ${this.pick&&!g.practice&&!this.pick.selectFrom&&!this.pick.borrow?'quiet':''}">${cue?suitText(cue):''}<span>${escape(sub+' · '+this.flash)}</span></div>
+      </div>`
+    const row=this.main.querySelector('.hand')
+    if(row)row.scrollLeft=scroll
+    if(this.pick){
+      this.main.querySelector('.target')?.focus({preventScroll:true})
+      paintAim(this)
+    }
+    if(g.choice&&!g.side&&this.isConnected)this.decision()
+  }
+  decision(){
+    const g=this.g,c=g.choice,moves=this.moves
+    if(!c||g.side)return
+    const type=moves[0].type
+    const label={activate:'Activate',decline:'Decline'}
+    const prize=type==='claim',aim=type==='aim',recover=type==='recover'
+    const options=moves.map((a,i)=>{
+      const u=aim?g.players[1].b[a.to]:null
+      const title=prize?'Prize '+(i+1):aim?this.cardName(u.key)+' · '+u.hp+' HP':c.labels?.[i]||label[a.type]
+      if(a.type==='bringIn'||a.type==='findAce'||a.type==='keep'||a.type==='arrange'){
+        const incoming=a.type==='bringIn'?g.players[g.side].b[a.to]:null
+        const detail=incoming?'<small>'+incoming.energy.length+' attached '+(incoming.energy.length===1?'Ace':'Aces')+(incoming.gear?' · '+this.cardName(incoming.gear):'')+'</small>':''
+        return button('go '+i,'<span class="mini">'+card(incoming?.key||a.pick,incoming)+'</span><span>'+title+detail+'</span>','row aimPick recoverPick')
+      }
+      if(recover&&a.pick){
+        const cardInfo=duelCard(g,a.pick)
+        const count=c.slot==null?1:g.players[g.side].discard.filter(k=>k===a.pick).length
+        const info=cardInfo.type==='Ace'?'':cardInfo.text||[cardInfo.passive,...cardInfo.moves.map(m=>m.kind+' '+(m.cost||'Free'))].filter(Boolean).join(' · ')
+        return button('go '+i,'<span class="mini">'+card(a.pick)+'</span><span>'+title+(count>1?'<small>'+count+' available</small>':'')+(info?'<small>'+suitText(info)+'</small>':'')+'</span>','row aimPick recoverPick')
+      }
+      return button('go '+i,prize?'<i class="back blue"></i><small>'+title+'</small>':aim?'<span class="mini">'+card(u.key,u)+'</span><span>'+title+'</span><b>'+(u.hp<=10?'KO':'−10')+'</b>':title,prize?'prizePick':aim?'row aimPick':a.type==='activate'?'gold':'row')
+    }).join('')
+    const text=prize?'Take one face-down card into your hand.':c.text||'Choose the first ability to resolve. All targets lock in before damage.'
+    const recent=g.log.at(-1)?.text
+    this.modal(`<div class="eyebrow">${g.practice?'Practice':'Turn '+g.turn} / ${prize?'Knockout':'Ability'}</div><h2>${c.title}</h2><p>${text}</p><div class="${prize?'prizeRow':''}">${options}</div>${recent?'<p class="hint">'+suitText(recent)+'</p>':''}`,true)
+  }
+  aim(options,text,extra={}){
+    this.close()
+    const side=extra.attack?1:0
+    this.pick={...extra,text,targets:options.map(a=>{
+      const slot=extra.selectFrom?a.from:a.to
+      const t={side,slot,a:extra.all||a}
+      const move=extra.attack&&a.type==='move'&&moveFor(this.g,a).move
+      if(move?.amount){
+        const u=this.g.players[side].b[slot],hit=damage(this.g,a.from,a.n,slot,a.borrow)
+        const saved=move.effect!=='strip'&&cards[u.gear]?.survive
+        const left=u.hp>hit?u.hp-hit:saved||0
+        t.value={hit,left,chance:this.g.players[0].b[a.from].status.includes('Confused')}
+      }
+      return t
+    })}
+    this.draw()
+  }
+  target(k){
+    const options=this.moves.filter(m=>m.key===k)
+    if(this.g.side||!options.length)return this.showPrint(k)
+    if(this.pick?.key===k)return this.clear()
+    const c=duelCard(this.g,k)
+    if(c.play?.target==='benchShield'){
+      this.aim(options,'Target an injured Benched ally to heal',{selectFrom:true,key:k})
+    }else if(k==='E4'){
+      this.showPrint(k,unique(options.map(a=>a.tag)).map(tag=>command('mode '+tag,tag)).join(''))
+    }else if(options[0].pick){
+      this.modal(`<h2>${c.name}</h2><p>${c.text}</p><div class="grid">${options.map(a=>button('go '+this.moves.indexOf(a),card(a.pick),'held')).join('')}</div>`)
+    }else if(options[0].to==null){
+      this.showPrint(k,command('go '+this.moves.indexOf(options[0]),'Play'))
+    }else if(['ED3','ED4','ES5'].includes(k)||c.play?.target==='foe'){
+      this.aim(options,c.name+(k==='ED3'?' · Target opposing Equipment':' · Target one opposing Active'),{key:k,attack:true})
+    }else if(k==='E3'){
+      this.aim(options,'Target an unlocked friendly Active',{selectFrom:true,key:k,swap:true})
+    }else{
+      this.aim(options,c.hp?'Place '+c.name:c.type==='Ace'?'Attach '+this.cardName(k):c.name+(c.type==='Equipment'?' · Choose a wearer':k==='EC1'?' · Target a Benched ally':k==='EH1'?' · Target an injured ally':' · Target one friendly Active'),{key:k})
+    }
+  }
+  unitInfo(s,i,borrower=null){
+    const g=this.g,u=g.players[s].b[i]
+    const actor=borrower??i
+    const moves=s||g.side?[]:this.moves.filter(a=>a.from===actor&&(borrower==null||a.borrow===i))
+    if(!moves.length)return this.showPrint(u.key)
+    const trigger=moves.find(a=>['bet','archive','checkout'].includes(a.type))
+    const replacement=cards[u.gear]?.replace
+    const canMove=n=>moves.some(a=>a.type==='move'&&a.n===n&&(borrower!=null||a.borrow==null))
+    const move=n=>'move '+actor+' '+n+(borrower==null?'':' '+i)
+    let actions=''
+    if(replacement&&canMove(0))actions+=command(move(0),replacement.kind)
+    if(borrower==null&&moves.some(a=>a.borrow!=null))actions+=command('borrow '+i,'Borrow','borrow')
+    if(moves.some(a=>a.type==='swap'))actions+=command('swap '+i,'Swap','swap')
+    if(moves.some(a=>a.type==='undo'))actions+=command('undo '+i,'Return','hand')
+    const promotions=moves.filter(a=>a.type==='promote')
+    for(const a of promotions)actions+=command('go '+this.moves.indexOf(a),
+      promotions.length>1?'Promote '+(a.to+1):'Promote','promote')
+    this.showPrint(u.key,actions)
+    const print=this.dialog.querySelector('.duelPrint')
+    const rows=printedRows(print.querySelector('.printFace'))
+    const card=duelCard(g,u.key)
+    const controls=rows.map(({name,n,bottom,height,marker})=>{
+      let action
+      if(n==null){
+        if(!trigger)return ''
+        action=trigger.type==='bet'?'bet '+i:trigger.type==='checkout'?'checkout '+i:'go '+this.moves.indexOf(trigger)
+      }else{
+        if(n===0&&replacement||!canMove(n))return ''
+        action=move(n)
+      }
+      const label=n==null?name:[name,card.moves[n].cost||'Free',card.moves[n].amount].filter(Boolean).join(' · ')
+      return button(action,'','printedMove',`aria-label="${escape(label)}" style="bottom:${bottom}%;height:${height}%;--marker:${marker}cqw"`)
+    }).join('')
+    print.insertAdjacentHTML('beforeend',controls)
+  }
+  borrow(from){
+    const slots=unique(this.moves.filter(a=>a.from===from&&a.borrow!=null).map(a=>a.borrow))
+    if(slots.length===1)return this.unitInfo(0,slots[0],from)
+    this.close()
+    this.pick={from,borrow:true,text:'Choose a teacher',targets:slots.map(slot=>({side:0,slot}))}
+    this.draw()
+  }
+  slot(s,i){
+    const g=this.g,u=g.players[s].b[i]
+    if(this.pick){
+      const matches=this.pick.targets.filter(t=>t.side===s&&t.slot===i)
+      if(!matches.length){
+        if(!s&&i>1&&u&&this.moves.some(a=>a.type==='promote'&&a.from===i)){
+          // A placement selected from hand must not lock out promotion.
+          this.clear()
+          return this.unitInfo(s,i)
+        }
+        if(!s&&i===this.pick.from)this.clear()
+        return
+      }
+      if(this.pick.borrow){
+        const {from}=this.pick
+        this.clear()
+        return this.unitInfo(0,i,from)
+      }
+      if(this.pick.selectFrom){
+        const {key,swap}=this.pick
+        return this.aim(matches.map(m=>m.a),swap?'Target a Benched ally':'Target a friendly Active to protect',{key,from:i,swap})
+      }
+      if(matches.length===1)return this.apply(matches[0].a)
+      const first=matches[0].a
+      const title=first.pay?'Discard one Ace':first.tag?'Copy a condition':first.reserve!=null?'Target an opposing Benched Character':'Clear a condition'
+      return this.modal('<h2>'+title+'</h2>'+matches.map(({a})=>{
+        const u=g.players[1].b[a.reserve]
+        const label=a.pay?this.cardName(a.pay):u?'Bench '+(a.reserve-1)+' · '+this.cardName(u.key)+' · '+u.hp+' HP':a.tag||a.clear
+        return button('go '+this.moves.findIndex(x=>JSON.stringify(x)===JSON.stringify(a)),label,'row')
+      }).join(''))
+    }
+    if(!s&&!g.side&&g.phase==='promote'&&u&&i>1){
+      const options=this.moves.filter(a=>a.type==='promote'&&a.from===i)
+      if(options.length===1)return this.apply(options[0])
+      return this.aim(options,'Choose an Active slot',{from:i})
+    }
+    if(u)return this.unitInfo(s,i)
+    if(!s&&!g.side){
+      const chars=this.moves.filter(a=>a.key&&cards[a.key].hp&&a.to===i)
+      const promote=this.moves.filter(a=>a.type==='promote'&&a.to===i)
+      this.modal(`<h2>${i<2?'Active':'Bench'}</h2>${promote.map(a=>button('go '+this.moves.indexOf(a),'Promote '+this.cardName(g.players[0].b[a.from].key)+' · Bench '+(a.from-1),'row')).join('')}${chars.length?`<div class="grid">${chars.map(a=>button('go '+this.moves.indexOf(a),card(a.key),'held')).join('')}</div>`:promote.length?'':'<p>No character can enter here right now.</p>'}`)
+    }
+  }
+  click(value){
+    const [action,arg,arg2,arg3]=value.split(' '),g=this.g,s=this.stats,i=Number(arg)
+    const p=g?.players[0]
+    if(this.binder.click(action,arg,arg2)!==false)return
+    switch(action){
+      case 'menu':return this.menu()
+      case 'full':return this.capabilityProps?.browserFullscreen?.setActive?.(!this.full)
+      case 'guide':return this.modal(guide())
+      case 'edition':{
+        if(!prints[arg]||prints[arg].standardOnly)return
+        const reader=this.dialog.querySelector('.printReader')
+        this.editions[arg]=arg2==='1'
+        reader.querySelector('.printFace').outerHTML=this.print(arg,this.editions[arg])
+        reader.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.do===value)))
+        const sheet=this.main.querySelector('.sheetCard .printFace[data-card="'+arg+'"]')
+        if(sheet&&!sheet.closest('.fullArtAlbum'))sheet.outerHTML=this.print(arg)
+        for(const face of this.main.querySelectorAll(`.feltTable .printFace[data-card="${arg}"]`))face.outerHTML=this.print(arg)
+        return
+      }
+      case 'close':return this.close()
+      case 'cancel':return this.clear()
+      case 'practice':{
+        const lesson=(keys,heading,text,action)=>'<h3>'+heading+'</h3><div class="lessonTeam">'+keys.map(k=>'<div class="mini">'+card(k)+'</div>').join('')+'</div><p>'+suitText(text)+'</p>'+button(action,'Try '+heading,'gold')
+        this.modal('<h2>Practice a combo</h2><p>Fixed openings. Practice leaves wins and unlocks alone.</p>'+
+          lesson(['L1','S4'],'Call Your Shot','Attach ♠ to Heavy Hitter each turn. On turn 3, hit Runner for 40. On turn 5, mark Runner with The High Roller and discard a card. Finish Runner for 70 to draw two.','relay')+
+          lesson(['M1','S4','S1'],'Professor’s Privilege','Attach ♠ and equip Surge to Heavy Hitter. End turn. On turn 3, attach ♥ to Heavy Hitter and play Refill. Borrow Runner’s Sweep to deal 40 to both opponents.','lesson'))
+        return
+      }
+      case 'relay':
+      case 'lesson':{
+        const relay=action==='relay'
+        const game=createGame('instructor',null,relay?4733:207081,relay?'relay':true)
+        perform(game,{type:'deal',first:0})
+        const team=relay?['S4','L1']:['M1','S4','S1']
+        team.forEach((key,to)=>perform(game,{type:'play',key,to}))
+        perform(game,{type:'ready'})
+        this.g=game;this.flash='';this.save();return this.clear()
+      }
+      case 'mode':return this.aim(this.moves.filter(a=>a.key==='E4'&&a.tag===arg),'Target an opposing Active for '+arg,{key:'E4',attack:true})
+      case 'recall':return this.aim(this.moves.filter(a=>a.pick===arg&&a.type==='move'&&a.from===Number(arg2)&&a.borrow===(arg3?Number(arg3):undefined)),'Choose an empty Bench slot',{from:Number(arg2)})
+      case 'playGenerated':case 'new':{
+        if(g&&!g.result)return
+        const generated=action==='playGenerated'
+        const entry=generated&&this.collection.free&&this.rivalCache.read(this.book.rival)
+        if(generated&&!entry)return
+        if(!openRival(this.collection,this.book.rival)||!canUse(this.collection,this.binder.deck().list))return
+        this.g=createGame(this.book.rival,{...this.binder.deck().list})
+        if(entry)this.g.generated={...entry.list}
+        this.flash='';this.save();return this.clear()
+      }
+      case 'abandon':return this.modal(`<h2>${this.copy.leave}?</h2><p>${this.copy.leaveHelp}</p>${button('leave',this.copy.confirmLeave,'row danger')+button('close',this.copy.keep,'gold')}`)
+      case 'leave':this.g=null;this.save();return this.clear()
+      case 'speed':s.fast=!s.fast;this.save();return this.menu()
+      case 'prizes':return this.modal('<h2>Prizes</h2><p>Every knockout claims a Prize from your own stack and adds it to your hand. Claim all four chips to win.</p>')
+      case 'stock':{
+        if(!i)return this.click('deck')
+        const player=g.players[i]
+        return this.modal('<h2>'+escape(who(1,g))+'</h2><p>'+escape(opponents[g.list]?.title||this.copy.practice)+'</p>'+(g.turn?'<p>'+player.deck.length+' in deck · '+player.hand.length+' in hand</p>':''))
+      }
+      case 'discard':{
+        const pile=g.players[i].discard
+        this.readingPile=i
+        return pile.length?this.modal('<div class="spreading">'+[...pile].reverse().map(k=>button('read '+k,this.tableCard(k),
+          'discarded',`aria-label="${escape(this.cardName(k))}"`)).join('')+'</div>'):this.modal('<h2>Empty discard pile</h2>')
+      }
+      case 'read':return this.showPrint(arg,'','discard '+this.readingPile)
+      case 'focus':return this.selectHand(i)
+      case 'replay':
+        if(!this.canReplay||this.motion)return
+        return this.animate(this.replay.actions,true,()=>{this.draw();this.schedule()})
+      case 'history':return this.modal(`<h2>${this.copy.history}</h2>${this.canReplay&&!this.motion?button('replay',this.copy.replay,'row'):''}<p>${who(1,g)} plays ${g.generated?this.copy.generatedTitle:opponents[g.list]?.title||'Practice'}.</p>`+[...g.log].reverse().map(l=>`<div class="entry"><b>${l.turn||'–'} · ${who(l.side,g)}</b><span>${suitText(l.text)}</span></div>`).join(''))
+      case 'go':return this.apply(this.moves[i])
+      case 'auto':{
+        const energy=p.hand.filter(k=>cards[k].type==='Ace')
+        const score=k=>Math.max(0,...cards[k].moves.map(m=>pays(energy,m.cost)?m.amount||15:0))+cards[k].hp/20
+        for(const a of this.moves.filter(a=>a.type==='undo'))perform(g,a)
+        openingTeam(p,k=>score(k)+(cards[k].legendary?50:0)).forEach((key,to)=>perform(g,{type:'play',key,to}))
+        this.save();return this.clear()
+      }
+      case 'play':return this.target(arg)
+      case 'hand':return this.openHand(i)
+      case 'slot':return this.slot(i,Number(arg2))
+      case 'borrow':return this.borrow(i)
+      case 'checkout':return this.aim(this.moves.filter(a=>a.type==='checkout'&&a.from===i),'Target Equipment on your Bench',{from:i})
+      case 'move':{
+        const options=this.moves.filter(a=>a.type==='move'&&a.from===i&&a.n===Number(arg2)&&a.borrow===(arg3?Number(arg3):undefined))
+        if(!options.length)return
+        const a=options[0],m=moveFor(g,a).move
+        if(m.each){
+          const hits=front.filter(to=>g.players[1].b[to]).map(to=>({...a,to}))
+          return this.aim(hits,m.kind,{attack:true,from:i,all:a,confirm:this.moves.indexOf(a)})
+        }
+        if(a.pick)return this.modal('<h2>Recall</h2><div class="grid">'+unique(options.map(o=>o.pick)).map(k=>button('recall '+k+' '+i+(arg3?' '+arg3:''),card(k),'held')).join('')+'</div>')
+        const attack=!!m.amount||!!m.enemy
+        return this.aim(options,attack?'Target one opposing Active':({Protect:'Choose your partner',Triage:'Choose your injured partner',Charge:'Choose this Character'})[m.kind]||'Target one friendly Active',{attack,from:i})
+      }
+      case 'bet':return this.aim(this.moves.filter(a=>a.type==='bet'&&a.from===i),'Target one opposing Active to mark',{attack:true,from:i})
+      case 'swap':return this.aim(this.moves.filter(a=>a.type==='swap'&&a.from===i),'Choose a replacement',{from:i,swap:true})
+      case 'undo':return this.apply({type:'undo',from:i})
+      case 'end':{
+        const playable=this.moves.some(a=>a.type==='move')
+        const energy=this.moves.some(a=>cards[a.key]?.type==='Ace')
+        if(playable||energy)return this.modal(`<h2>End turn?</h2><p>${playable?'You still have a move available.':'You can still attach an Ace.'}</p>${button('finish','End turn','gold')+button('close','Keep playing','row')}`)
+        return this.apply({type:'end'})
+      }
+      case 'finish':return this.apply({type:'end'})
+      case 'prep2':
+      case 'draw':
+      case 'ready':return this.apply({type:action})
+    }
+  }
+}
+if(!customElements.get('marinara-capability-cards'))customElements.define('marinara-capability-cards',CardsTable)

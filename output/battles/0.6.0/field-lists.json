@@ -1,0 +1,842 @@
+{
+  "Starter": {
+    "title": "Ace’s Relay",
+    "list": {
+      "L1": 3,
+      "S1": 3,
+      "S2": 3,
+      "S4": 2,
+      "H1": 2,
+      "H3": 3,
+      "H4": 2,
+      "E1": 3,
+      "E2": 3,
+      "EH1": 2,
+      "E3": 3,
+      "G2": 2,
+      "GS2": 1,
+      "GH1": 2,
+      "G3": 2,
+      "♠": 12,
+      "♥": 10,
+      "E6": 2
+    }
+  },
+  "M1A": {
+    "mari": "M1",
+    "variant": "A",
+    "title": "Borrowed thunder",
+    "tags": [
+      "sweep",
+      "draw",
+      "bench"
+    ],
+    "description": "Borrow a wide attack, then turn extra draws into damage.",
+    "list": {
+      "M1": 3,
+      "E2": 2,
+      "E6": 2,
+      "S6": 3,
+      "H8": 3,
+      "S1": 3,
+      "S8": 3,
+      "S10": 2,
+      "S5": 2,
+      "ES1": 3,
+      "ES2": 2,
+      "E8": 2,
+      "G3": 3,
+      "GS2": 2,
+      "G1": 2,
+      "♠": 18,
+      "♥": 5
+    }
+  },
+  "M1B": {
+    "mari": "M1",
+    "variant": "B",
+    "title": "Calculated risks",
+    "tags": [
+      "risk",
+      "heal",
+      "draw"
+    ],
+    "description": "Trade HP for speed and keep your attacker standing.",
+    "list": {
+      "M1": 3,
+      "E2": 2,
+      "E6": 2,
+      "S5": 3,
+      "H1": 3,
+      "S8": 3,
+      "H9": 3,
+      "H7": 2,
+      "H10": 2,
+      "ES4": 3,
+      "E5": 2,
+      "ES3": 2,
+      "GS1": 3,
+      "G5": 2,
+      "GS3": 2,
+      "♠": 11,
+      "♥": 12
+    }
+  },
+  "M1C": {
+    "mari": "M1",
+    "variant": "C",
+    "title": "Cover the class",
+    "tags": [
+      "shield",
+      "focus",
+      "heal"
+    ],
+    "description": "Cover a partner while they borrow a finisher.",
+    "list": {
+      "M1": 3,
+      "E2": 2,
+      "E6": 2,
+      "S3": 3,
+      "H5": 3,
+      "H10": 3,
+      "H2": 3,
+      "H9": 2,
+      "H1": 2,
+      "EH2": 3,
+      "EH5": 2,
+      "ES1": 2,
+      "GH3": 3,
+      "G2": 2,
+      "G5": 2,
+      "♠": 7,
+      "♥": 16
+    }
+  },
+  "M2A": {
+    "mari": "M2",
+    "variant": "A",
+    "title": "Paid leave",
+    "tags": [
+      "shield",
+      "heal",
+      "control"
+    ],
+    "description": "Soften a hit and turn protection into healing.",
+    "list": {
+      "M2": 3,
+      "E2": 2,
+      "E6": 2,
+      "H5": 3,
+      "D1": 3,
+      "H10": 3,
+      "B2": 3,
+      "H3": 2,
+      "H9": 2,
+      "EH2": 3,
+      "EH5": 2,
+      "EH1": 2,
+      "G2": 3,
+      "G5": 2,
+      "GH3": 2,
+      "♥": 16,
+      "♦": 7
+    }
+  },
+  "M2B": {
+    "mari": "M2",
+    "variant": "B",
+    "title": "Paper trail",
+    "tags": [
+      "mill",
+      "control",
+      "shield"
+    ],
+    "description": "Cut down the deck while your partner protects the other Active slot.",
+    "list": {
+      "M2": 3,
+      "E2": 2,
+      "E6": 2,
+      "H5": 3,
+      "D2": 3,
+      "B2": 3,
+      "D3": 3,
+      "D6": 2,
+      "H3": 2,
+      "EH2": 3,
+      "ED2": 2,
+      "E4": 2,
+      "GD3": 3,
+      "G4": 2,
+      "GD2": 2,
+      "♥": 11,
+      "♦": 12
+    }
+  },
+  "M2C": {
+    "mari": "M2",
+    "variant": "C",
+    "title": "Shift change",
+    "tags": [
+      "swap",
+      "control",
+      "heal"
+    ],
+    "description": "Rotate wounded allies and expose the replacement.",
+    "list": {
+      "M2": 3,
+      "E2": 2,
+      "E6": 2,
+      "H8": 3,
+      "D1": 3,
+      "D10": 3,
+      "B2": 3,
+      "D2": 2,
+      "H3": 2,
+      "E3": 2,
+      "E4": 3,
+      "EH2": 2,
+      "GD2": 3,
+      "GH3": 2,
+      "G8": 2,
+      "♥": 10,
+      "♦": 13
+    }
+  },
+  "M3A": {
+    "mari": "M3",
+    "variant": "A",
+    "title": "I volunteer!",
+    "tags": [
+      "risk",
+      "venom",
+      "draw"
+    ],
+    "description": "Afflict your own team, then pass the condition on.",
+    "list": {
+      "M3": 3,
+      "E2": 2,
+      "E6": 2,
+      "S5": 3,
+      "D7": 3,
+      "B3": 3,
+      "S8": 3,
+      "S2": 2,
+      "D4": 2,
+      "ED5": 3,
+      "ES4": 2,
+      "E5": 2,
+      "GS1": 3,
+      "G5": 2,
+      "GS3": 2,
+      "♠": 14,
+      "♦": 9
+    }
+  },
+  "M3B": {
+    "mari": "M3",
+    "variant": "B",
+    "title": "Going viral",
+    "tags": [
+      "sweep",
+      "draw",
+      "venom"
+    ],
+    "description": "Spread damage across the front and poison survivors.",
+    "list": {
+      "M3": 3,
+      "E2": 2,
+      "E6": 2,
+      "S9": 3,
+      "D3": 3,
+      "B3": 3,
+      "S1": 3,
+      "S8": 2,
+      "D7": 2,
+      "ES1": 3,
+      "ES2": 2,
+      "E1": 2,
+      "G3": 3,
+      "GS2": 2,
+      "G1": 2,
+      "♠": 13,
+      "♦": 10
+    }
+  },
+  "M3C": {
+    "mari": "M3",
+    "variant": "C",
+    "title": "One track mind",
+    "tags": [
+      "focus",
+      "venom",
+      "control"
+    ],
+    "description": "Open a weak spot and hit it twice.",
+    "list": {
+      "M3": 3,
+      "E2": 2,
+      "E6": 2,
+      "S2": 3,
+      "D4": 3,
+      "D1": 3,
+      "S1": 3,
+      "S3": 2,
+      "S4": 2,
+      "ES5": 3,
+      "ED4": 2,
+      "ES1": 2,
+      "G6": 3,
+      "GD1": 2,
+      "GS3": 2,
+      "♠": 15,
+      "♦": 8
+    }
+  },
+  "M4A": {
+    "mari": "M4",
+    "variant": "A",
+    "title": "Personal best",
+    "tags": [
+      "power",
+      "focus",
+      "bench"
+    ],
+    "description": "Build up one attacker to boost both slots.",
+    "list": {
+      "M4": 3,
+      "E2": 2,
+      "E6": 2,
+      "S3": 3,
+      "C6": 3,
+      "S7": 3,
+      "S10": 3,
+      "B4": 2,
+      "C8": 2,
+      "ES1": 3,
+      "ES3": 2,
+      "EC1": 2,
+      "GC1": 3,
+      "G6": 2,
+      "GS3": 2,
+      "♠": 14,
+      "♣": 9
+    }
+  },
+  "M4B": {
+    "mari": "M4",
+    "variant": "B",
+    "title": "Backspin",
+    "tags": [
+      "recycle",
+      "power",
+      "gear"
+    ],
+    "description": "Discard Aces for big hits, then bring them back.",
+    "list": {
+      "M4": 3,
+      "E2": 2,
+      "E6": 2,
+      "S4": 3,
+      "C1": 3,
+      "B4": 3,
+      "C2": 3,
+      "C7": 2,
+      "S7": 2,
+      "EC1": 3,
+      "EC4": 2,
+      "E7": 2,
+      "GC1": 3,
+      "G1": 2,
+      "G7": 2,
+      "♠": 11,
+      "♣": 12
+    }
+  },
+  "M4C": {
+    "mari": "M4",
+    "variant": "C",
+    "title": "No pain, no gain",
+    "tags": [
+      "risk",
+      "gear",
+      "draw"
+    ],
+    "description": "Turn recoil into cards and stronger attacks.",
+    "list": {
+      "M4": 3,
+      "E2": 2,
+      "E6": 2,
+      "S5": 3,
+      "C3": 3,
+      "S8": 3,
+      "C4": 3,
+      "C1": 2,
+      "C9": 2,
+      "ES4": 3,
+      "E5": 2,
+      "ES3": 2,
+      "GS1": 3,
+      "G5": 2,
+      "GS3": 2,
+      "♠": 10,
+      "♣": 13
+    }
+  },
+  "M5A": {
+    "mari": "M5",
+    "variant": "A",
+    "title": "Full party",
+    "tags": [
+      "bench",
+      "draw",
+      "power"
+    ],
+    "description": "Fill the Bench to power the expedition.",
+    "list": {
+      "M5": 3,
+      "E2": 2,
+      "E6": 2,
+      "H4": 3,
+      "C5": 3,
+      "B5": 3,
+      "C8": 3,
+      "C9": 2,
+      "H3": 2,
+      "E8": 3,
+      "EC3": 2,
+      "EH3": 2,
+      "G7": 3,
+      "GC2": 2,
+      "G1": 2,
+      "♥": 10,
+      "♣": 13
+    }
+  },
+  "M5B": {
+    "mari": "M5",
+    "variant": "B",
+    "title": "Field clinic",
+    "tags": [
+      "heal",
+      "shield",
+      "bench"
+    ],
+    "description": "Keep a team healthy long enough to set up.",
+    "list": {
+      "M5": 3,
+      "E2": 2,
+      "E6": 2,
+      "H6": 3,
+      "C5": 3,
+      "H10": 3,
+      "B5": 3,
+      "H2": 2,
+      "H1": 2,
+      "EH2": 3,
+      "EH5": 2,
+      "EH3": 2,
+      "GH1": 3,
+      "GH2": 2,
+      "G2": 2,
+      "♥": 15,
+      "♣": 8
+    }
+  },
+  "M5C": {
+    "mari": "M5",
+    "variant": "C",
+    "title": "The long way home",
+    "tags": [
+      "recycle",
+      "swap",
+      "gear"
+    ],
+    "description": "Rotate allies and return lost supplies.",
+    "list": {
+      "M5": 3,
+      "E2": 2,
+      "E6": 2,
+      "H4": 3,
+      "C1": 3,
+      "C4": 3,
+      "C7": 3,
+      "B5": 2,
+      "H6": 2,
+      "E3": 2,
+      "E7": 3,
+      "EC5": 2,
+      "G1": 3,
+      "GC3": 2,
+      "GC2": 2,
+      "♥": 9,
+      "♣": 14
+    }
+  },
+  "M6A": {
+    "mari": "M6",
+    "variant": "A",
+    "title": "Trash to treasure",
+    "tags": [
+      "gear",
+      "recycle",
+      "power"
+    ],
+    "description": "Use up Equipment, then choose what to recover.",
+    "list": {
+      "M6": 3,
+      "E2": 2,
+      "E6": 2,
+      "D5": 3,
+      "C1": 3,
+      "B6": 3,
+      "C3": 3,
+      "C4": 2,
+      "C9": 2,
+      "E7": 3,
+      "EC5": 2,
+      "ED3": 2,
+      "G2": 3,
+      "GC2": 2,
+      "GC3": 2,
+      "♦": 9,
+      "♣": 14
+    }
+  },
+  "M6B": {
+    "mari": "M6",
+    "variant": "B",
+    "title": "Bin raid",
+    "tags": [
+      "mill",
+      "control",
+      "gear"
+    ],
+    "description": "Shred the opposing deck while your own gear runs out.",
+    "list": {
+      "M6": 3,
+      "E2": 2,
+      "E6": 2,
+      "D2": 3,
+      "C1": 3,
+      "B6": 3,
+      "D3": 3,
+      "D6": 2,
+      "D9": 2,
+      "ED1": 3,
+      "ED2": 2,
+      "ED3": 2,
+      "G2": 3,
+      "GD3": 2,
+      "G4": 2,
+      "♦": 15,
+      "♣": 8
+    }
+  },
+  "M6C": {
+    "mari": "M6",
+    "variant": "C",
+    "title": "Shiny things",
+    "tags": [
+      "draw",
+      "gear",
+      "bench"
+    ],
+    "description": "Load the Bench with items to boost your Active Characters.",
+    "list": {
+      "M6": 3,
+      "E2": 2,
+      "E6": 2,
+      "D3": 3,
+      "C4": 3,
+      "C5": 3,
+      "C7": 3,
+      "C10": 2,
+      "D5": 2,
+      "EC2": 3,
+      "E8": 2,
+      "EC3": 2,
+      "G2": 3,
+      "GC3": 2,
+      "GC2": 2,
+      "♦": 8,
+      "♣": 15
+    }
+  },
+  "Rush": {
+    "title": "Spade rush",
+    "list": {
+      "S8": 4,
+      "S7": 4,
+      "S1": 4,
+      "S5": 4,
+      "S4": 3,
+      "ES4": 4,
+      "ES1": 4,
+      "ES5": 3,
+      "E2": 2,
+      "E1": 2,
+      "GS1": 4,
+      "G5": 3,
+      "♠": 19
+    },
+    "custom": true
+  },
+  "Ward": {
+    "title": "Heart fortress",
+    "list": {
+      "H3": 4,
+      "H2": 3,
+      "H5": 4,
+      "H1": 3,
+      "H7": 3,
+      "H10": 3,
+      "EH2": 4,
+      "EH5": 3,
+      "EH1": 3,
+      "E1": 3,
+      "E2": 2,
+      "GH1": 3,
+      "GH3": 3,
+      "G5": 2,
+      "♥": 17
+    },
+    "custom": true
+  },
+  "Mill": {
+    "title": "Diamond mill",
+    "list": {
+      "D3": 4,
+      "D2": 4,
+      "D6": 4,
+      "D9": 3,
+      "D10": 3,
+      "ED2": 4,
+      "ED1": 3,
+      "E4": 4,
+      "E2": 3,
+      "E1": 2,
+      "GD3": 4,
+      "G5": 2,
+      "GD2": 2,
+      "♦": 18
+    },
+    "custom": true
+  },
+  "Tools": {
+    "title": "Club workshop",
+    "list": {
+      "C1": 4,
+      "C3": 4,
+      "C4": 4,
+      "C7": 3,
+      "C9": 3,
+      "EC2": 3,
+      "EC3": 3,
+      "E2": 3,
+      "EC5": 2,
+      "GC2": 4,
+      "GC3": 4,
+      "G2": 3,
+      "G5": 2,
+      "♣": 18
+    },
+    "custom": true
+  },
+  "Venom": {
+    "title": "Poison and punish",
+    "list": {
+      "D7": 4,
+      "D4": 4,
+      "D8": 4,
+      "D10": 3,
+      "D1": 3,
+      "E4": 4,
+      "ED4": 3,
+      "ED1": 3,
+      "E1": 3,
+      "E2": 2,
+      "GD1": 4,
+      "GD2": 2,
+      "G5": 2,
+      "♦": 19
+    },
+    "custom": true
+  },
+  "Spark": {
+    "title": "Draw into Spark",
+    "list": {
+      "S9": 4,
+      "S5": 4,
+      "S8": 4,
+      "S6": 3,
+      "S1": 3,
+      "E1": 4,
+      "ES4": 4,
+      "E8": 3,
+      "E2": 3,
+      "E7": 2,
+      "G3": 4,
+      "G4": 4,
+      "G1": 2,
+      "♠": 16
+    },
+    "custom": true
+  },
+  "Relay": {
+    "title": "Swap and relay",
+    "list": {
+      "L1": 3,
+      "S4": 4,
+      "H8": 4,
+      "H3": 3,
+      "S8": 3,
+      "H4": 3,
+      "E3": 4,
+      "E2": 3,
+      "EH4": 2,
+      "ES4": 3,
+      "E6": 2,
+      "GH2": 3,
+      "G8": 2,
+      "G5": 2,
+      "♠": 11,
+      "♥": 8
+    },
+    "custom": true
+  },
+  "Lock": {
+    "title": "Protection and denial",
+    "list": {
+      "M2": 3,
+      "H5": 4,
+      "B2": 4,
+      "D2": 3,
+      "H3": 3,
+      "H2": 2,
+      "EH2": 4,
+      "EH5": 3,
+      "E4": 3,
+      "E2": 2,
+      "E6": 2,
+      "GH3": 3,
+      "GH1": 2,
+      "G5": 2,
+      "♥": 12,
+      "♦": 8
+    },
+    "custom": true
+  },
+  "Lab": {
+    "title": "Self-poison",
+    "list": {
+      "M3": 3,
+      "D7": 4,
+      "B3": 3,
+      "D4": 3,
+      "S8": 4,
+      "S2": 2,
+      "ED5": 4,
+      "ES4": 4,
+      "E2": 3,
+      "E6": 2,
+      "ED4": 2,
+      "GD1": 3,
+      "GS1": 3,
+      "G5": 2,
+      "♠": 8,
+      "♦": 10
+    },
+    "custom": true
+  },
+  "Burst": {
+    "title": "Discard and reload",
+    "list": {
+      "M4": 3,
+      "B4": 4,
+      "S7": 4,
+      "C7": 3,
+      "S4": 3,
+      "C2": 2,
+      "EC1": 4,
+      "EC4": 2,
+      "ES4": 3,
+      "E2": 3,
+      "E6": 2,
+      "GC1": 3,
+      "G7": 2,
+      "GS3": 2,
+      "♠": 11,
+      "♣": 9
+    },
+    "custom": true
+  },
+  "Camp": {
+    "title": "Full Bench",
+    "list": {
+      "M5": 3,
+      "B5": 4,
+      "C5": 4,
+      "C8": 3,
+      "H4": 3,
+      "C7": 3,
+      "E2": 4,
+      "EC3": 4,
+      "EH4": 2,
+      "E6": 2,
+      "EH3": 2,
+      "G3": 3,
+      "G5": 2,
+      "GH3": 2,
+      "♥": 7,
+      "♣": 12
+    },
+    "custom": true
+  },
+  "Scrap": {
+    "title": "Recycled gear",
+    "list": {
+      "M6": 3,
+      "C1": 3,
+      "C3": 4,
+      "B6": 4,
+      "D5": 3,
+      "C9": 2,
+      "EC2": 3,
+      "E7": 3,
+      "EC5": 2,
+      "E2": 3,
+      "E6": 2,
+      "GC3": 4,
+      "G2": 3,
+      "GC2": 3,
+      "G1": 1,
+      "♦": 7,
+      "♣": 10
+    },
+    "custom": true
+  },
+  "Greed": {
+    "title": "Three-suit good stuff",
+    "list": {
+      "M1": 2,
+      "M3": 2,
+      "M4": 2,
+      "M6": 2,
+      "S8": 4,
+      "S7": 3,
+      "D7": 3,
+      "C3": 2,
+      "E6": 4,
+      "E2": 3,
+      "ES4": 4,
+      "E1": 2,
+      "G3": 4,
+      "G5": 2,
+      "GS1": 2,
+      "♠": 10,
+      "♦": 5,
+      "♣": 4
+    },
+    "custom": true
+  }
+}

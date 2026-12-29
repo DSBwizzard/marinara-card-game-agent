@@ -1,0 +1,47 @@
+{
+  "previous": {
+    "games": 768,
+    "wins": [
+      198,
+      205
+    ],
+    "holiday": 515,
+    "draws": 0
+  },
+  "server only": {
+    "games": 768,
+    "wins": [
+      193,
+      196
+    ],
+    "holiday": 520,
+    "draws": 0
+  },
+  "holiday only": {
+    "games": 768,
+    "wins": [
+      183,
+      163
+    ],
+    "holiday": 115,
+    "draws": 0
+  },
+  "current": {
+    "games": 768,
+    "wins": [
+      171,
+      158
+    ],
+    "holiday": 126,
+    "draws": 0
+  },
+  "two Rotate": {
+    "games": 768,
+    "wins": [
+      188,
+      168
+    ],
+    "holiday": 106,
+    "draws": 1
+  }
+}

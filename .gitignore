@@ -1,0 +1,17 @@
+node_modules/
+artifacts/
+.playtest/
+debug.log
+.codex-attachments/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.bak
+*.log
+*.zip
+coverage/
+playwright-report/
+test-results/
+output/**/*.gz

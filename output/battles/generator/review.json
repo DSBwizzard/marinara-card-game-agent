@@ -1,0 +1,4424 @@
+{
+  "summary": {
+    "rule": "Shortlist a swap when the featured play rises in both samples, gains at least 2 percentage points overall, clears its estimated paired margin, and wins stay between 47% and 53% with a loss of at most 3 points. Prefer the smallest swap that passes. This is a review filter chosen for this study. It is not a game rule or a guarantee of balance.",
+    "shortlist": 9,
+    "variants": 84,
+    "games": 119232,
+    "random": {
+      "drafts": 1000,
+      "distinct": 989,
+      "duels": 400,
+      "localMedianMs": 1.11,
+      "localP95Ms": 2.12
+    }
+  },
+  "rows": [
+    {
+      "id": "L1",
+      "form": "L1",
+      "leader": "The High Roller",
+      "title": "Double or nothing",
+      "description": "Open with a shield, then let your partner finish the job.",
+      "metric": "Collect the Call Your Shot draw",
+      "base": {
+        "win": 51.5,
+        "plan": 30.9,
+        "draw": 0.1,
+        "byOrder": [
+          52,
+          51.1
+        ],
+        "byPilot": [
+          54.3,
+          45.9
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 50.2,
+          "plan": 31.8,
+          "draw": 0.1,
+          "byOrder": [
+            51.1,
+            49.3
+          ],
+          "byPilot": [
+            53.1,
+            44.3
+          ],
+          "winChange": {
+            "delta": -1.4,
+            "margin": 2.1,
+            "runs": [
+              -1.1,
+              -1.6
+            ]
+          },
+          "planChange": {
+            "delta": 0.9,
+            "margin": 1.9,
+            "runs": [
+              0.4,
+              1.4
+            ]
+          },
+          "from": "GH1",
+          "to": "FG1",
+          "count": 1,
+          "add": [
+            "finish",
+            "quick"
+          ],
+          "lose": [],
+          "reason": "The Hook gives another wearer a finisher against the marked target. Taking out Bandage gives up sustained healing and equipping the Hook replaces the first move.",
+          "seen": 76.1,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "1 × Bandage → Stage Hook"
+        },
+        {
+          "win": 49.3,
+          "plan": 31.3,
+          "draw": 0.2,
+          "byOrder": [
+            50.4,
+            48.2
+          ],
+          "byPilot": [
+            50.5,
+            46.7
+          ],
+          "winChange": {
+            "delta": -2.3,
+            "margin": 2.6,
+            "runs": [
+              -2.5,
+              -2
+            ]
+          },
+          "planChange": {
+            "delta": 0.5,
+            "margin": 2.1,
+            "runs": [
+              0.4,
+              0.5
+            ]
+          },
+          "from": "GH1",
+          "to": "FG1",
+          "count": 2,
+          "add": [
+            "finish",
+            "quick"
+          ],
+          "lose": [],
+          "reason": "The Hook gives another wearer a finisher against the marked target. Taking out Bandage gives up sustained healing and equipping the Hook replaces the first move.",
+          "seen": 85.8,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "2 × Bandage → Stage Hook"
+        },
+        {
+          "win": 51.8,
+          "plan": 30.7,
+          "draw": 0.2,
+          "byOrder": [
+            52.9,
+            50.7
+          ],
+          "byPilot": [
+            55,
+            45.4
+          ],
+          "winChange": {
+            "delta": 0.3,
+            "margin": 1.5,
+            "runs": [
+              0.2,
+              0.4
+            ]
+          },
+          "planChange": {
+            "delta": -0.2,
+            "margin": 0.9,
+            "runs": [
+              -0.5,
+              0.2
+            ]
+          },
+          "from": "FU3",
+          "to": "FU1",
+          "count": 1,
+          "add": [
+            "damagePlay"
+          ],
+          "lose": [],
+          "reason": "Both draw one. Second Take can finish a marked foe at 10 HP during Prep instead of healing one ally.",
+          "seen": 33.4,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Tea Break → Second Take"
+        },
+        {
+          "win": 51.5,
+          "plan": 29.4,
+          "draw": 0.1,
+          "byOrder": [
+            52.9,
+            50.2
+          ],
+          "byPilot": [
+            54.6,
+            45.4
+          ],
+          "winChange": {
+            "delta": 0,
+            "margin": 2,
+            "runs": [
+              0.2,
+              -0.2
+            ]
+          },
+          "planChange": {
+            "delta": -1.4,
+            "margin": 1.4,
+            "runs": [
+              -2,
+              -0.9
+            ]
+          },
+          "from": "FU3",
+          "to": "FU1",
+          "count": 2,
+          "add": [
+            "damagePlay"
+          ],
+          "lose": [],
+          "reason": "Both draw one. Second Take can finish a marked foe at 10 HP during Prep instead of healing one ally.",
+          "seen": 55.3,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Tea Break → Second Take"
+        }
+      ],
+      "choice": -1,
+      "highlight": 0
+    },
+    {
+      "id": "F19",
+      "form": "F19",
+      "leader": "Narrative Director, Final Cut",
+      "title": "On the air",
+      "description": "Hit both foes with a partner, then mark a survivor and finish the scene.",
+      "metric": "Resolve Close-Up",
+      "base": {
+        "win": 51.1,
+        "plan": 9.1,
+        "draw": 0.1,
+        "byOrder": [
+          48,
+          54.2
+        ],
+        "byPilot": [
+          52,
+          49.2
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 48.6,
+          "plan": 8.3,
+          "draw": 0.5,
+          "byOrder": [
+            46.9,
+            50.2
+          ],
+          "byPilot": [
+            49.9,
+            45.9
+          ],
+          "winChange": {
+            "delta": -2.5,
+            "margin": 1.9,
+            "runs": [
+              -5.6,
+              0.5
+            ]
+          },
+          "planChange": {
+            "delta": -0.8,
+            "margin": 1.2,
+            "runs": [
+              -1.3,
+              -0.4
+            ]
+          },
+          "from": "F11",
+          "to": "S8",
+          "count": 1,
+          "add": [
+            "wideAttack"
+          ],
+          "lose": [],
+          "reason": "Aftershock can damage both opposing Actives for Close-Up. It takes two Spades and loses Mirror Artist’s cheap Confused attack.",
+          "seen": 45.5,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Mirror Artist → Aftershock"
+        },
+        {
+          "win": 46.2,
+          "plan": 9.1,
+          "draw": 0.6,
+          "byOrder": [
+            43.3,
+            49.1
+          ],
+          "byPilot": [
+            48,
+            42.7
+          ],
+          "winChange": {
+            "delta": -4.9,
+            "margin": 2.5,
+            "runs": [
+              -8.3,
+              -1.4
+            ]
+          },
+          "planChange": {
+            "delta": -0.1,
+            "margin": 1.6,
+            "runs": [
+              0.9,
+              -1.1
+            ]
+          },
+          "from": "F11",
+          "to": "S8",
+          "count": 2,
+          "add": [
+            "wideAttack"
+          ],
+          "lose": [],
+          "reason": "Aftershock can damage both opposing Actives for Close-Up. It takes two Spades and loses Mirror Artist’s cheap Confused attack.",
+          "seen": 66,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Mirror Artist → Aftershock"
+        },
+        {
+          "win": 51,
+          "plan": 9.4,
+          "draw": 0.2,
+          "byOrder": [
+            48.2,
+            53.8
+          ],
+          "byPilot": [
+            51.2,
+            50.5
+          ],
+          "winChange": {
+            "delta": -0.1,
+            "margin": 1.6,
+            "runs": [
+              -0.2,
+              0
+            ]
+          },
+          "planChange": {
+            "delta": 0.3,
+            "margin": 0.8,
+            "runs": [
+              -0.2,
+              0.7
+            ]
+          },
+          "from": "FG2",
+          "to": "FG1",
+          "count": 1,
+          "add": [
+            "finish"
+          ],
+          "lose": [],
+          "reason": "The Hook can finish a damaged foe after a wide attack. It replaces a source of Confused and competes for the first move.",
+          "seen": 36.5,
+          "verdict": "The signature gain did not repeat across the two samples.",
+          "label": "1 × Hand Mirror → Stage Hook"
+        },
+        {
+          "win": 48.9,
+          "plan": 9.1,
+          "draw": 0.2,
+          "byOrder": [
+            46.9,
+            50.9
+          ],
+          "byPilot": [
+            48.4,
+            50
+          ],
+          "winChange": {
+            "delta": -2.2,
+            "margin": 2.1,
+            "runs": [
+              -2.2,
+              -2.2
+            ]
+          },
+          "planChange": {
+            "delta": 0,
+            "margin": 1,
+            "runs": [
+              -0.2,
+              0.2
+            ]
+          },
+          "from": "FG2",
+          "to": "FG1",
+          "count": 2,
+          "add": [
+            "finish"
+          ],
+          "lose": [],
+          "reason": "The Hook can finish a damaged foe after a wide attack. It replaces a source of Confused and competes for the first move.",
+          "seen": 57.6,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Hand Mirror → Stage Hook"
+        }
+      ],
+      "choice": -1,
+      "highlight": 2
+    },
+    {
+      "id": "F20",
+      "form": "F20",
+      "leader": "Lorebook Keeper, Living Archive",
+      "title": "Living archive",
+      "description": "Open with Runner. Trade two discarded Ace suits for a lost Character.",
+      "metric": "Return the Ace pair",
+      "base": {
+        "win": 49.2,
+        "plan": 57.5,
+        "draw": 0,
+        "byOrder": [
+          47.5,
+          50.9
+        ],
+        "byPilot": [
+          46.6,
+          54.3
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 48,
+          "plan": 58.5,
+          "draw": 0.1,
+          "byOrder": [
+            46.7,
+            49.3
+          ],
+          "byPilot": [
+            44.8,
+            54.3
+          ],
+          "winChange": {
+            "delta": -1.2,
+            "margin": 2.1,
+            "runs": [
+              -2.2,
+              -0.2
+            ]
+          },
+          "planChange": {
+            "delta": 1,
+            "margin": 2.1,
+            "runs": [
+              -0.7,
+              2.7
+            ]
+          },
+          "from": "C2",
+          "to": "F17",
+          "count": 1,
+          "add": [
+            "selfMill",
+            "quick"
+          ],
+          "lose": [],
+          "reason": "Buried Archivist can stock the discard pile for Cross-Reference. Ordinary Lorebook Keeper can instead attach an Ace from that pile.",
+          "seen": 54.1,
+          "verdict": "The signature gain did not repeat across the two samples.",
+          "label": "1 × Lorebook Keeper → Buried Archivist"
+        },
+        {
+          "win": 50.1,
+          "plan": 58.8,
+          "draw": 0,
+          "byOrder": [
+            50.2,
+            50
+          ],
+          "byPilot": [
+            47.7,
+            54.9
+          ],
+          "winChange": {
+            "delta": 0.9,
+            "margin": 1.5,
+            "runs": [
+              0.5,
+              1.3
+            ]
+          },
+          "planChange": {
+            "delta": 1.3,
+            "margin": 1.7,
+            "runs": [
+              1.4,
+              1.1
+            ]
+          },
+          "from": "EC1",
+          "to": "E5",
+          "count": 1,
+          "add": [
+            "selfMill"
+          ],
+          "lose": [],
+          "reason": "Wild shot puts a card into the discard pile while dealing damage. Restore Backup spends a discarded Ace that might complete the pair, but develops the Bench faster.",
+          "seen": 37,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "1 × Restore Backup → Wild shot"
+        },
+        {
+          "win": 49.5,
+          "plan": 60.3,
+          "draw": 0.1,
+          "byOrder": [
+            50.7,
+            48.4
+          ],
+          "byPilot": [
+            46.9,
+            54.9
+          ],
+          "winChange": {
+            "delta": 0.4,
+            "margin": 2.1,
+            "runs": [
+              -0.4,
+              1.1
+            ]
+          },
+          "planChange": {
+            "delta": 2.8,
+            "margin": 2.2,
+            "runs": [
+              4.5,
+              1.1
+            ]
+          },
+          "from": "EC1",
+          "to": "E5",
+          "count": 2,
+          "add": [
+            "selfMill"
+          ],
+          "lose": [],
+          "reason": "Wild shot puts a card into the discard pile while dealing damage. Restore Backup spends a discarded Ace that might complete the pair, but develops the Bench faster.",
+          "seen": 60.5,
+          "verdict": "Both samples show more of the signature play with wins in range.",
+          "label": "2 × Restore Backup → Wild shot"
+        }
+      ],
+      "choice": 2,
+      "highlight": 2
+    },
+    {
+      "id": "F22",
+      "form": "F22",
+      "leader": "Switchboard Siren, On Call",
+      "title": "Night shift",
+      "description": "Rotate the Siren into play. Force a swap and punish negative conditions.",
+      "metric": "Resolve Call Forwarding",
+      "base": {
+        "win": 50.4,
+        "plan": 33.3,
+        "draw": 0.2,
+        "byOrder": [
+          50.5,
+          50.2
+        ],
+        "byPilot": [
+          50.8,
+          49.5
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 47.7,
+          "plan": 35.4,
+          "draw": 0,
+          "byOrder": [
+            47.3,
+            48.2
+          ],
+          "byPilot": [
+            48.6,
+            45.9
+          ],
+          "winChange": {
+            "delta": -2.6,
+            "margin": 1.7,
+            "runs": [
+              -3.4,
+              -1.8
+            ]
+          },
+          "planChange": {
+            "delta": 2.1,
+            "margin": 1.6,
+            "runs": [
+              2.2,
+              2
+            ]
+          },
+          "from": "H5",
+          "to": "D4",
+          "count": 1,
+          "add": [
+            "negative",
+            "punish"
+          ],
+          "lose": [],
+          "reason": "Beholder turns negative conditions into attack damage. Moving a Heart slot to Diamonds reduces access to Warden’s regeneration.",
+          "seen": 34.1,
+          "verdict": "Both samples show more of the signature play with wins in range.",
+          "label": "1 × Warden → Beholder"
+        },
+        {
+          "win": 46.3,
+          "plan": 38.3,
+          "draw": 0,
+          "byOrder": [
+            46.6,
+            46
+          ],
+          "byPilot": [
+            48.1,
+            42.7
+          ],
+          "winChange": {
+            "delta": -4.1,
+            "margin": 2.2,
+            "runs": [
+              -5.1,
+              -3.1
+            ]
+          },
+          "planChange": {
+            "delta": 5,
+            "margin": 2.1,
+            "runs": [
+              6,
+              4
+            ]
+          },
+          "from": "H5",
+          "to": "D4",
+          "count": 2,
+          "add": [
+            "negative",
+            "punish"
+          ],
+          "lose": [],
+          "reason": "Beholder turns negative conditions into attack damage. Moving a Heart slot to Diamonds reduces access to Warden’s regeneration.",
+          "seen": 56.4,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Warden → Beholder"
+        },
+        {
+          "win": 49.4,
+          "plan": 33.1,
+          "draw": 0.2,
+          "byOrder": [
+            49.1,
+            49.6
+          ],
+          "byPilot": [
+            49.9,
+            48.4
+          ],
+          "winChange": {
+            "delta": -1,
+            "margin": 1,
+            "runs": [
+              -0.7,
+              -1.3
+            ]
+          },
+          "planChange": {
+            "delta": -0.3,
+            "margin": 0.9,
+            "runs": [
+              0.9,
+              -1.4
+            ]
+          },
+          "from": "GH1",
+          "to": "G8",
+          "count": 1,
+          "add": [
+            "onSwap"
+          ],
+          "lose": [],
+          "reason": "Typing Indicator draws two when the wearer swaps out, so it can reward bringing Siren in. Bandage helps an Active stay in play.",
+          "seen": 47.1,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Bandage → Typing Indicator"
+        },
+        {
+          "win": 47.7,
+          "plan": 33.6,
+          "draw": 0,
+          "byOrder": [
+            47.1,
+            48.4
+          ],
+          "byPilot": [
+            47.8,
+            47.6
+          ],
+          "winChange": {
+            "delta": -2.6,
+            "margin": 1.7,
+            "runs": [
+              -2.5,
+              -2.7
+            ]
+          },
+          "planChange": {
+            "delta": 0.3,
+            "margin": 1.2,
+            "runs": [
+              2.2,
+              -1.6
+            ]
+          },
+          "from": "GH1",
+          "to": "G8",
+          "count": 2,
+          "add": [
+            "onSwap"
+          ],
+          "lose": [],
+          "reason": "Typing Indicator draws two when the wearer swaps out, so it can reward bringing Siren in. Bandage helps an Active stay in play.",
+          "seen": 70,
+          "verdict": "The signature gain did not repeat across the two samples.",
+          "label": "2 × Bandage → Typing Indicator"
+        }
+      ],
+      "choice": 0,
+      "highlight": 0
+    },
+    {
+      "id": "F24",
+      "form": "F24",
+      "leader": "Relationship Tracker, Kindred Spirits",
+      "title": "Gather round",
+      "description": "Rotate a wounded ally in. Heal both Actives together to draw two cards.",
+      "metric": "Earn Shared Moment",
+      "base": {
+        "win": 48.4,
+        "plan": 10,
+        "draw": 0.1,
+        "byOrder": [
+          45.7,
+          51.1
+        ],
+        "byPilot": [
+          46.9,
+          51.4
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 47.7,
+          "plan": 10.1,
+          "draw": 0.3,
+          "byOrder": [
+            44.4,
+            51.1
+          ],
+          "byPilot": [
+            46.2,
+            50.8
+          ],
+          "winChange": {
+            "delta": -0.6,
+            "margin": 1.3,
+            "runs": [
+              -1.4,
+              0.2
+            ]
+          },
+          "planChange": {
+            "delta": 0.2,
+            "margin": 1.1,
+            "runs": [
+              0.7,
+              -0.4
+            ]
+          },
+          "from": "F25",
+          "to": "F07",
+          "count": 1,
+          "add": [
+            "healBoth"
+          ],
+          "lose": [],
+          "reason": "Peacekeeper can heal both Actives in one attack for Shared Moment. Supply Runner heals one or recovers an Ace.",
+          "seen": 40.4,
+          "verdict": "The signature gain did not repeat across the two samples.",
+          "label": "1 × Supply Runner → Peacekeeper"
+        },
+        {
+          "win": 48.2,
+          "plan": 11.3,
+          "draw": 0.4,
+          "byOrder": [
+            45.1,
+            51.3
+          ],
+          "byPilot": [
+            46.7,
+            51.1
+          ],
+          "winChange": {
+            "delta": -0.2,
+            "margin": 1.9,
+            "runs": [
+              -2,
+              1.6
+            ]
+          },
+          "planChange": {
+            "delta": 1.4,
+            "margin": 1.3,
+            "runs": [
+              1.8,
+              0.9
+            ]
+          },
+          "from": "F25",
+          "to": "F07",
+          "count": 2,
+          "add": [
+            "healBoth"
+          ],
+          "lose": [],
+          "reason": "Peacekeeper can heal both Actives in one attack for Shared Moment. Supply Runner heals one or recovers an Ace.",
+          "seen": 60.2,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "2 × Supply Runner → Peacekeeper"
+        },
+        {
+          "win": 46.6,
+          "plan": 10.5,
+          "draw": 0,
+          "byOrder": [
+            44.6,
+            48.7
+          ],
+          "byPilot": [
+            45.7,
+            48.6
+          ],
+          "winChange": {
+            "delta": -1.7,
+            "margin": 1.4,
+            "runs": [
+              -2.2,
+              -1.3
+            ]
+          },
+          "planChange": {
+            "delta": 0.5,
+            "margin": 0.8,
+            "runs": [
+              0.7,
+              0.4
+            ]
+          },
+          "from": "G5",
+          "to": "FG7",
+          "count": 1,
+          "add": [
+            "healPayoff"
+          ],
+          "lose": [],
+          "reason": "Bell Charm pays for a successful heal with attack damage. Removing Second Chance can leave fewer wounded allies alive for the double heal.",
+          "seen": 40.3,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "1 × Second Chance → Bell Charm"
+        },
+        {
+          "win": 44.9,
+          "plan": 9.4,
+          "draw": 0,
+          "byOrder": [
+            42.6,
+            47.3
+          ],
+          "byPilot": [
+            44.2,
+            46.5
+          ],
+          "winChange": {
+            "delta": -3.4,
+            "margin": 1.8,
+            "runs": [
+              -3.8,
+              -3.1
+            ]
+          },
+          "planChange": {
+            "delta": -0.5,
+            "margin": 1.2,
+            "runs": [
+              -0.4,
+              -0.7
+            ]
+          },
+          "from": "G5",
+          "to": "FG7",
+          "count": 2,
+          "add": [
+            "healPayoff"
+          ],
+          "lose": [],
+          "reason": "Bell Charm pays for a successful heal with attack damage. Removing Second Chance can leave fewer wounded allies alive for the double heal.",
+          "seen": 61.8,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Second Chance → Bell Charm"
+        }
+      ],
+      "choice": -1,
+      "highlight": 1
+    },
+    {
+      "id": "F26",
+      "form": "F26",
+      "leader": "Quartermaster, Fully Equipped",
+      "title": "Spare parts",
+      "description": "Return gear from the Bench. Replay Offline Cache or equip your attacker.",
+      "metric": "Check out Equipment",
+      "base": {
+        "win": 49.5,
+        "plan": 27.1,
+        "draw": 0.1,
+        "byOrder": [
+          48.7,
+          50.4
+        ],
+        "byPilot": [
+          50.7,
+          47.3
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 50.5,
+          "plan": 26.3,
+          "draw": 0.1,
+          "byOrder": [
+            49.8,
+            51.1
+          ],
+          "byPilot": [
+            51.5,
+            48.4
+          ],
+          "winChange": {
+            "delta": 0.9,
+            "margin": 2.4,
+            "runs": [
+              0.5,
+              1.3
+            ]
+          },
+          "planChange": {
+            "delta": -0.8,
+            "margin": 2.2,
+            "runs": [
+              -0.4,
+              -1.3
+            ]
+          },
+          "from": "F12",
+          "to": "C1",
+          "count": 1,
+          "add": [
+            "gearPayoff",
+            "quick"
+          ],
+          "lose": [
+            "quick"
+          ],
+          "reason": "Equipment Manager rewards several equipped allies and recovers discarded gear. Thread Puller helps against enemy gear and can use any Ace to apply Vulnerable.",
+          "seen": 82,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Thread Puller → Equipment Manager"
+        },
+        {
+          "win": 50.9,
+          "plan": 26.3,
+          "draw": 0.4,
+          "byOrder": [
+            48.7,
+            53.1
+          ],
+          "byPilot": [
+            53.1,
+            46.5
+          ],
+          "winChange": {
+            "delta": 1.4,
+            "margin": 2.9,
+            "runs": [
+              0.4,
+              2.4
+            ]
+          },
+          "planChange": {
+            "delta": -0.8,
+            "margin": 2.7,
+            "runs": [
+              0.4,
+              -2
+            ]
+          },
+          "from": "F12",
+          "to": "C1",
+          "count": 2,
+          "add": [
+            "gearPayoff",
+            "quick"
+          ],
+          "lose": [
+            "quick"
+          ],
+          "reason": "Equipment Manager rewards several equipped allies and recovers discarded gear. Thread Puller helps against enemy gear and can use any Ace to apply Vulnerable.",
+          "seen": 89.5,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Thread Puller → Equipment Manager"
+        },
+        {
+          "win": 52.5,
+          "plan": 33.8,
+          "draw": 0.1,
+          "byOrder": [
+            52,
+            53.1
+          ],
+          "byPilot": [
+            54.2,
+            49.2
+          ],
+          "winChange": {
+            "delta": 3,
+            "margin": 1.8,
+            "runs": [
+              2.2,
+              3.8
+            ]
+          },
+          "planChange": {
+            "delta": 6.7,
+            "margin": 1.9,
+            "runs": [
+              7.1,
+              6.3
+            ]
+          },
+          "from": "FG3",
+          "to": "GC3",
+          "count": 1,
+          "add": [
+            "playGearDraw",
+            "gear"
+          ],
+          "lose": [
+            "gear",
+            "quick"
+          ],
+          "reason": "Check Out returns Offline Cache from the Bench. Replay it for another draw. Supply Apron offers recurring recovery but replaces the first move.",
+          "seen": 79.7,
+          "verdict": "Both samples show more of the signature play with wins in range.",
+          "label": "1 × Supply Apron → Offline Cache"
+        }
+      ],
+      "choice": 2,
+      "highlight": 2
+    },
+    {
+      "id": "M1A",
+      "form": "M1",
+      "leader": "Classic Mari",
+      "title": "Borrowed thunder",
+      "description": "Borrow a wide attack, then swap in the ally who taught it.",
+      "metric": "Borrow a wide attack",
+      "base": {
+        "win": 53,
+        "plan": 11.5,
+        "draw": 0.4,
+        "byOrder": [
+          51.8,
+          54.2
+        ],
+        "byPilot": [
+          53.7,
+          51.6
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 49.1,
+          "plan": 11.5,
+          "draw": 0.2,
+          "byOrder": [
+            47.1,
+            51.1
+          ],
+          "byPilot": [
+            51.4,
+            44.6
+          ],
+          "winChange": {
+            "delta": -3.9,
+            "margin": 3.2,
+            "runs": [
+              -4.5,
+              -3.3
+            ]
+          },
+          "planChange": {
+            "delta": 0,
+            "margin": 2.2,
+            "runs": [
+              -1.6,
+              1.6
+            ]
+          },
+          "from": "GS2",
+          "to": "P1AG",
+          "count": 1,
+          "add": [
+            "wideAttack",
+            "quick"
+          ],
+          "lose": [],
+          "reason": "Lecture Notes gives a Spade wearer a one-Ace wide attack that can be borrowed from the Bench. Spikes keeps the printed move and adds damage against healthy foes.",
+          "seen": 63.3,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Spikes → Lecture Notes"
+        },
+        {
+          "win": 48,
+          "plan": 14.2,
+          "draw": 0.3,
+          "byOrder": [
+            46.4,
+            49.6
+          ],
+          "byPilot": [
+            50.8,
+            42.4
+          ],
+          "winChange": {
+            "delta": -5,
+            "margin": 3.3,
+            "runs": [
+              -5.1,
+              -4.9
+            ]
+          },
+          "planChange": {
+            "delta": 2.7,
+            "margin": 2.5,
+            "runs": [
+              1.4,
+              4
+            ]
+          },
+          "from": "GS2",
+          "to": "P1AG",
+          "count": 2,
+          "add": [
+            "wideAttack",
+            "quick"
+          ],
+          "lose": [],
+          "reason": "Lecture Notes gives a Spade wearer a one-Ace wide attack that can be borrowed from the Bench. Spikes keeps the printed move and adds damage against healthy foes.",
+          "seen": 76.4,
+          "verdict": "The win rate fell more than three points.",
+          "label": "2 × Spikes → Lecture Notes"
+        },
+        {
+          "win": 53.4,
+          "plan": 12,
+          "draw": 0.4,
+          "byOrder": [
+            52.7,
+            54.2
+          ],
+          "byPilot": [
+            54.5,
+            51.4
+          ],
+          "winChange": {
+            "delta": 0.5,
+            "margin": 1.8,
+            "runs": [
+              0.4,
+              0.5
+            ]
+          },
+          "planChange": {
+            "delta": 0.5,
+            "margin": 1.5,
+            "runs": [
+              1.4,
+              -0.5
+            ]
+          },
+          "from": "ES1",
+          "to": "FU3",
+          "count": 1,
+          "add": [
+            "singleDraw"
+          ],
+          "lose": [],
+          "reason": "Tea Break can draw into a teacher and trigger Spark. Rally gives immediate attack power and needs no injured ally to get full value.",
+          "seen": 35.3,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "1 × Rally → Tea Break"
+        },
+        {
+          "win": 51.7,
+          "plan": 11.2,
+          "draw": 0.4,
+          "byOrder": [
+            51.4,
+            52
+          ],
+          "byPilot": [
+            52.4,
+            50.3
+          ],
+          "winChange": {
+            "delta": -1.3,
+            "margin": 2.2,
+            "runs": [
+              0,
+              -2.5
+            ]
+          },
+          "planChange": {
+            "delta": -0.3,
+            "margin": 1.8,
+            "runs": [
+              -0.7,
+              0.2
+            ]
+          },
+          "from": "ES1",
+          "to": "FU3",
+          "count": 2,
+          "add": [
+            "singleDraw"
+          ],
+          "lose": [],
+          "reason": "Tea Break can draw into a teacher and trigger Spark. Rally gives immediate attack power and needs no injured ally to get full value.",
+          "seen": 55.5,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Rally → Tea Break"
+        }
+      ],
+      "choice": -1,
+      "highlight": 1
+    },
+    {
+      "id": "M1B",
+      "form": "M1B",
+      "leader": "Classic Mari, Risk Taker",
+      "title": "Calculated risks",
+      "description": "Trade recoil for an Empowered partner. Heal up between hits.",
+      "metric": "Trigger Live and Learn",
+      "base": {
+        "win": 55.8,
+        "plan": 73.5,
+        "draw": 0.2,
+        "byOrder": [
+          56.2,
+          55.4
+        ],
+        "byPilot": [
+          56.4,
+          54.6
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 56.2,
+          "plan": 72.6,
+          "draw": 0.5,
+          "byOrder": [
+            55.4,
+            56.9
+          ],
+          "byPilot": [
+            56.7,
+            55.2
+          ],
+          "winChange": {
+            "delta": 0.4,
+            "margin": 1.7,
+            "runs": [
+              0.4,
+              0.4
+            ]
+          },
+          "planChange": {
+            "delta": -0.9,
+            "margin": 1.2,
+            "runs": [
+              -0.7,
+              -1.1
+            ]
+          },
+          "from": "H9",
+          "to": "F02",
+          "count": 1,
+          "add": [
+            "recoil"
+          ],
+          "lose": [],
+          "reason": "Stunt Double takes recoil with one Spade and can trigger Live and Learn. Keepsake Curator protects a partner and recovers a Character.",
+          "seen": 38.9,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Keepsake Curator → Stunt Double"
+        },
+        {
+          "win": 55.2,
+          "plan": 72.5,
+          "draw": 0.5,
+          "byOrder": [
+            52.5,
+            57.8
+          ],
+          "byPilot": [
+            56.5,
+            52.4
+          ],
+          "winChange": {
+            "delta": -0.6,
+            "margin": 2.4,
+            "runs": [
+              0.4,
+              -1.6
+            ]
+          },
+          "planChange": {
+            "delta": -1,
+            "margin": 1.7,
+            "runs": [
+              -1.6,
+              -0.4
+            ]
+          },
+          "from": "H9",
+          "to": "F02",
+          "count": 2,
+          "add": [
+            "recoil"
+          ],
+          "lose": [],
+          "reason": "Stunt Double takes recoil with one Spade and can trigger Live and Learn. Keepsake Curator protects a partner and recovers a Character.",
+          "seen": 62.1,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Keepsake Curator → Stunt Double"
+        },
+        {
+          "win": 54.6,
+          "plan": 75,
+          "draw": 0.6,
+          "byOrder": [
+            53.6,
+            55.6
+          ],
+          "byPilot": [
+            54.8,
+            54.3
+          ],
+          "winChange": {
+            "delta": -1.2,
+            "margin": 2.9,
+            "runs": [
+              -0.4,
+              -2
+            ]
+          },
+          "planChange": {
+            "delta": 1.5,
+            "margin": 2.1,
+            "runs": [
+              3.3,
+              -0.2
+            ]
+          },
+          "from": "G1",
+          "to": "P1BG",
+          "count": 1,
+          "add": [
+            "recoil"
+          ],
+          "lose": [],
+          "reason": "Spring Shoes can give a new wearer a recoil attack, replacing its first move. Reserve pack draws two after an attack knockout.",
+          "seen": 53.3,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "1 × Reserve pack → Spring Shoes"
+        }
+      ],
+      "choice": -1,
+      "highlight": 2
+    },
+    {
+      "id": "M1C",
+      "form": "M1C",
+      "leader": "Classic Mari, Class Captain",
+      "title": "Cover the class",
+      "description": "Protect your partner to power their next attack.",
+      "metric": "Attack beside Captain while Protected",
+      "base": {
+        "win": 48.6,
+        "plan": 54.7,
+        "draw": 0,
+        "byOrder": [
+          47.5,
+          49.6
+        ],
+        "byPilot": [
+          49.7,
+          46.2
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 48.6,
+          "plan": 55,
+          "draw": 0,
+          "byOrder": [
+            48.6,
+            48.7
+          ],
+          "byPilot": [
+            50.4,
+            45.1
+          ],
+          "winChange": {
+            "delta": 0.1,
+            "margin": 1.5,
+            "runs": [
+              2.4,
+              -2.2
+            ]
+          },
+          "planChange": {
+            "delta": 0.3,
+            "margin": 1.1,
+            "runs": [
+              0.7,
+              -0.2
+            ]
+          },
+          "from": "G2",
+          "to": "P2AG",
+          "count": 1,
+          "add": [
+            "protect",
+            "quick"
+          ],
+          "lose": [],
+          "reason": "A Calendar on the Captain lets her hit while protecting her partner. Padding prevents damage but never grants the Protected condition.",
+          "seen": 30.6,
+          "verdict": "The signature gain did not repeat across the two samples.",
+          "label": "1 × Padding → Desk Calendar"
+        },
+        {
+          "win": 48.5,
+          "plan": 55.9,
+          "draw": 0,
+          "byOrder": [
+            48.6,
+            48.4
+          ],
+          "byPilot": [
+            49.3,
+            46.7
+          ],
+          "winChange": {
+            "delta": -0.1,
+            "margin": 2,
+            "runs": [
+              0.5,
+              -0.7
+            ]
+          },
+          "planChange": {
+            "delta": 1.2,
+            "margin": 1.7,
+            "runs": [
+              0.4,
+              2
+            ]
+          },
+          "from": "G2",
+          "to": "P2AG",
+          "count": 2,
+          "add": [
+            "protect",
+            "quick"
+          ],
+          "lose": [],
+          "reason": "A Calendar on the Captain lets her hit while protecting her partner. Padding prevents damage but never grants the Protected condition.",
+          "seen": 55.3,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "2 × Padding → Desk Calendar"
+        },
+        {
+          "win": 48.4,
+          "plan": 53.4,
+          "draw": 0.1,
+          "byOrder": [
+            47.6,
+            49.1
+          ],
+          "byPilot": [
+            49.3,
+            46.5
+          ],
+          "winChange": {
+            "delta": -0.2,
+            "margin": 1.4,
+            "runs": [
+              0.7,
+              -1.1
+            ]
+          },
+          "planChange": {
+            "delta": -1.3,
+            "margin": 1.2,
+            "runs": [
+              -1.4,
+              -1.1
+            ]
+          },
+          "from": "E3",
+          "to": "FU4",
+          "count": 1,
+          "add": [
+            "protect"
+          ],
+          "lose": [],
+          "reason": "Hold the Line can put Protected directly on the Captain’s partner and heal them. Rotate instead changes which Character occupies the slot.",
+          "seen": 31.4,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Rotate → Hold the Line"
+        },
+        {
+          "win": 48.6,
+          "plan": 51.6,
+          "draw": 0.2,
+          "byOrder": [
+            49.3,
+            47.8
+          ],
+          "byPilot": [
+            48.1,
+            49.5
+          ],
+          "winChange": {
+            "delta": 0,
+            "margin": 1.9,
+            "runs": [
+              0.9,
+              -0.9
+            ]
+          },
+          "planChange": {
+            "delta": -3.1,
+            "margin": 1.8,
+            "runs": [
+              -3.4,
+              -2.7
+            ]
+          },
+          "from": "E3",
+          "to": "FU4",
+          "count": 2,
+          "add": [
+            "protect"
+          ],
+          "lose": [],
+          "reason": "Hold the Line can put Protected directly on the Captain’s partner and heal them. Rotate instead changes which Character occupies the slot.",
+          "seen": 54.5,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Rotate → Hold the Line"
+        }
+      ],
+      "choice": -1,
+      "highlight": 1
+    },
+    {
+      "id": "M2A",
+      "form": "M2",
+      "leader": "Office Mari",
+      "title": "Paper trail",
+      "description": "Block attacks to file paperwork. Drag a vulnerable target off the Bench.",
+      "metric": "Spend a File on Red Tape",
+      "base": {
+        "win": 50.7,
+        "plan": 29.7,
+        "draw": 0.1,
+        "byOrder": [
+          53.1,
+          48.4
+        ],
+        "byPilot": [
+          49,
+          54.1
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 48.3,
+          "plan": 30.5,
+          "draw": 0.2,
+          "byOrder": [
+            51.4,
+            45.1
+          ],
+          "byPilot": [
+            47,
+            50.8
+          ],
+          "winChange": {
+            "delta": -2.4,
+            "margin": 1.3,
+            "runs": [
+              -3.1,
+              -1.8
+            ]
+          },
+          "planChange": {
+            "delta": 0.8,
+            "margin": 1.2,
+            "runs": [
+              0.9,
+              0.7
+            ]
+          },
+          "from": "GH1",
+          "to": "FG4",
+          "count": 1,
+          "add": [
+            "protect",
+            "protectAttack"
+          ],
+          "lose": [],
+          "reason": "The Lamp lets a wearer use any Ace to attack and protect a partner. Bandage heals its wearer every turn and leaves the first move intact.",
+          "seen": 39.9,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "1 × Bandage → Signal Lamp"
+        },
+        {
+          "win": 46.7,
+          "plan": 30.2,
+          "draw": 0.1,
+          "byOrder": [
+            49.6,
+            43.8
+          ],
+          "byPilot": [
+            45.8,
+            48.6
+          ],
+          "winChange": {
+            "delta": -4,
+            "margin": 1.8,
+            "runs": [
+              -4.7,
+              -3.3
+            ]
+          },
+          "planChange": {
+            "delta": 0.5,
+            "margin": 1.7,
+            "runs": [
+              0.9,
+              0
+            ]
+          },
+          "from": "GH1",
+          "to": "FG4",
+          "count": 2,
+          "add": [
+            "protect",
+            "protectAttack"
+          ],
+          "lose": [],
+          "reason": "The Lamp lets a wearer use any Ace to attack and protect a partner. Bandage heals its wearer every turn and leaves the first move intact.",
+          "seen": 62.8,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Bandage → Signal Lamp"
+        },
+        {
+          "win": 50.9,
+          "plan": 31,
+          "draw": 0.1,
+          "byOrder": [
+            51.8,
+            50
+          ],
+          "byPilot": [
+            49.3,
+            54.1
+          ],
+          "winChange": {
+            "delta": 0.2,
+            "margin": 1.4,
+            "runs": [
+              0.5,
+              -0.2
+            ]
+          },
+          "planChange": {
+            "delta": 1.3,
+            "margin": 1.3,
+            "runs": [
+              1.3,
+              1.3
+            ]
+          },
+          "from": "E1",
+          "to": "P1CU",
+          "count": 1,
+          "add": [
+            "protect",
+            "singleDraw"
+          ],
+          "lose": [],
+          "reason": "Safety Drill gives Protected and draws one, offering a chance to earn a File when a hit lands. Refill draws two immediately.",
+          "seen": 33.4,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "1 × Refill → Safety Drill"
+        },
+        {
+          "win": 52.3,
+          "plan": 32,
+          "draw": 0,
+          "byOrder": [
+            52,
+            52.5
+          ],
+          "byPilot": [
+            51.8,
+            53.3
+          ],
+          "winChange": {
+            "delta": 1.5,
+            "margin": 1.8,
+            "runs": [
+              2,
+              1.1
+            ]
+          },
+          "planChange": {
+            "delta": 2.3,
+            "margin": 1.7,
+            "runs": [
+              1.8,
+              2.7
+            ]
+          },
+          "from": "E1",
+          "to": "P1CU",
+          "count": 2,
+          "add": [
+            "protect",
+            "singleDraw"
+          ],
+          "lose": [],
+          "reason": "Safety Drill gives Protected and draws one, offering a chance to earn a File when a hit lands. Refill draws two immediately.",
+          "seen": 54.9,
+          "verdict": "Both samples show more of the signature play with wins in range.",
+          "label": "2 × Refill → Safety Drill"
+        }
+      ],
+      "choice": 3,
+      "highlight": 3
+    },
+    {
+      "id": "M2B",
+      "form": "M2B",
+      "leader": "Office Mari, Archivist",
+      "title": "Records department",
+      "description": "Turn Protected into mill and finish with Audit.",
+      "metric": "Trigger Paper Shredder",
+      "base": {
+        "win": 48.4,
+        "plan": 39.8,
+        "draw": 0,
+        "byOrder": [
+          48.2,
+          48.6
+        ],
+        "byPilot": [
+          46.7,
+          51.6
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 45.8,
+          "plan": 39.7,
+          "draw": 0,
+          "byOrder": [
+            46.4,
+            45.3
+          ],
+          "byPilot": [
+            44.7,
+            48.1
+          ],
+          "winChange": {
+            "delta": -2.5,
+            "margin": 1.6,
+            "runs": [
+              -3.3,
+              -1.8
+            ]
+          },
+          "planChange": {
+            "delta": -0.1,
+            "margin": 1,
+            "runs": [
+              0,
+              -0.2
+            ]
+          },
+          "from": "D10",
+          "to": "P6B1",
+          "count": 1,
+          "add": [
+            "mill",
+            "millPayoff"
+          ],
+          "lose": [],
+          "reason": "Paper Moth mills and attacks harder after the enemy discard reaches six. Grandmaster applies Confused and can punish an isolated target.",
+          "seen": 28.2,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Grandmaster → Paper Moth"
+        },
+        {
+          "win": 45.5,
+          "plan": 39.6,
+          "draw": 0.1,
+          "byOrder": [
+            47.1,
+            43.8
+          ],
+          "byPilot": [
+            44,
+            48.4
+          ],
+          "winChange": {
+            "delta": -2.9,
+            "margin": 2.2,
+            "runs": [
+              -3.8,
+              -2
+            ]
+          },
+          "planChange": {
+            "delta": -0.2,
+            "margin": 1.4,
+            "runs": [
+              -0.5,
+              0.2
+            ]
+          },
+          "from": "D10",
+          "to": "P6B1",
+          "count": 2,
+          "add": [
+            "mill",
+            "millPayoff"
+          ],
+          "lose": [],
+          "reason": "Paper Moth mills and attacks harder after the enemy discard reaches six. Grandmaster applies Confused and can punish an isolated target.",
+          "seen": 51.1,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Grandmaster → Paper Moth"
+        },
+        {
+          "win": 48.6,
+          "plan": 43.8,
+          "draw": 0,
+          "byOrder": [
+            50,
+            47.1
+          ],
+          "byPilot": [
+            46.7,
+            52.2
+          ],
+          "winChange": {
+            "delta": 0.2,
+            "margin": 2.8,
+            "runs": [
+              1.1,
+              -0.7
+            ]
+          },
+          "planChange": {
+            "delta": 4,
+            "margin": 2.7,
+            "runs": [
+              2.5,
+              5.4
+            ]
+          },
+          "from": "ED3",
+          "to": "P2BU",
+          "count": 1,
+          "add": [
+            "protect",
+            "mill"
+          ],
+          "lose": [],
+          "reason": "The Red Tape Utility grants Protected and mills two. The next blocked hit can trigger Paper Shredder. Uninstall removes enemy Equipment instead.",
+          "seen": 57,
+          "verdict": "Both samples show more of the signature play with wins in range.",
+          "label": "1 × Uninstall → Red Tape"
+        }
+      ],
+      "choice": 2,
+      "highlight": 2
+    },
+    {
+      "id": "M2C",
+      "form": "M2C",
+      "leader": "Office Mari, Shift Lead",
+      "title": "Shift change",
+      "description": "Protect your partner for Paid Leave, then force a swap into Continuity Checker’s trap.",
+      "metric": "Trigger Paid Leave",
+      "base": {
+        "win": 47.7,
+        "plan": 14,
+        "draw": 0.1,
+        "byOrder": [
+          50,
+          45.5
+        ],
+        "byPilot": [
+          48.1,
+          47
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 46.9,
+          "plan": 13.3,
+          "draw": 0.1,
+          "byOrder": [
+            48.2,
+            45.7
+          ],
+          "byPilot": [
+            46.7,
+            47.3
+          ],
+          "winChange": {
+            "delta": -0.8,
+            "margin": 1.3,
+            "runs": [
+              -1.1,
+              -0.5
+            ]
+          },
+          "planChange": {
+            "delta": -0.7,
+            "margin": 1.1,
+            "runs": [
+              -0.9,
+              -0.5
+            ]
+          },
+          "from": "GD2",
+          "to": "P2AG",
+          "count": 1,
+          "add": [
+            "protect"
+          ],
+          "lose": [],
+          "reason": "On Shift Lead, the Calendar adds protection to an attack, but her printed Clock In already does that. Mute Button weakens both opponents after a knockout.",
+          "seen": 37.3,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Mute Button → Desk Calendar"
+        },
+        {
+          "win": 46.4,
+          "plan": 12.5,
+          "draw": 0.1,
+          "byOrder": [
+            48.7,
+            44
+          ],
+          "byPilot": [
+            46.3,
+            46.5
+          ],
+          "winChange": {
+            "delta": -1.4,
+            "margin": 1.7,
+            "runs": [
+              -1.8,
+              -0.9
+            ]
+          },
+          "planChange": {
+            "delta": -1.5,
+            "margin": 1.4,
+            "runs": [
+              -1.3,
+              -1.8
+            ]
+          },
+          "from": "GD2",
+          "to": "P2AG",
+          "count": 2,
+          "add": [
+            "protect"
+          ],
+          "lose": [],
+          "reason": "On Shift Lead, the Calendar adds protection to an attack, but her printed Clock In already does that. Mute Button weakens both opponents after a knockout.",
+          "seen": 59.8,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Mute Button → Desk Calendar"
+        },
+        {
+          "win": 50.5,
+          "plan": 15.1,
+          "draw": 0.1,
+          "byOrder": [
+            52.2,
+            48.9
+          ],
+          "byPilot": [
+            49.7,
+            52.2
+          ],
+          "winChange": {
+            "delta": 2.8,
+            "margin": 1.5,
+            "runs": [
+              2.9,
+              2.7
+            ]
+          },
+          "planChange": {
+            "delta": 1.1,
+            "margin": 1.3,
+            "runs": [
+              1.1,
+              1.1
+            ]
+          },
+          "from": "ED3",
+          "to": "P1CU",
+          "count": 1,
+          "add": [
+            "protect"
+          ],
+          "lose": [],
+          "reason": "Safety Drill can protect Shift Lead’s partner even if the opponent has no gear. Paid Leave can then heal that partner after a blocked hit. Uninstall answers gear instead.",
+          "seen": 32.5,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "1 × Uninstall → Safety Drill"
+        },
+        {
+          "win": 51.3,
+          "plan": 17.7,
+          "draw": 0.2,
+          "byOrder": [
+            54,
+            48.6
+          ],
+          "byPilot": [
+            50.1,
+            53.5
+          ],
+          "winChange": {
+            "delta": 3.5,
+            "margin": 2.1,
+            "runs": [
+              3.3,
+              3.8
+            ]
+          },
+          "planChange": {
+            "delta": 3.6,
+            "margin": 1.8,
+            "runs": [
+              3.3,
+              4
+            ]
+          },
+          "from": "ED3",
+          "to": "P1CU",
+          "count": 2,
+          "add": [
+            "protect"
+          ],
+          "lose": [],
+          "reason": "Safety Drill can protect Shift Lead’s partner even if the opponent has no gear. Paid Leave can then heal that partner after a blocked hit. Uninstall answers gear instead.",
+          "seen": 56.5,
+          "verdict": "Both samples show more of the signature play with wins in range.",
+          "label": "2 × Uninstall → Safety Drill"
+        }
+      ],
+      "choice": 3,
+      "highlight": 3
+    },
+    {
+      "id": "M3A",
+      "form": "M3",
+      "leader": "Dottore Mari, Superfan",
+      "title": "Dynamic Duo",
+      "description": "Lock a foe with Mari or weaken one with Dr. Quill. His notes draw a card and she cheers on the next attacker.",
+      "metric": "Cheer with Dr. Quill Active",
+      "base": {
+        "win": 49.8,
+        "plan": 55.6,
+        "draw": 0.2,
+        "byOrder": [
+          49.5,
+          50.2
+        ],
+        "byPilot": [
+          55.3,
+          38.9
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 51.4,
+          "plan": 56.8,
+          "draw": 0.2,
+          "byOrder": [
+            52.4,
+            50.5
+          ],
+          "byPilot": [
+            55.4,
+            43.5
+          ],
+          "winChange": {
+            "delta": 1.6,
+            "margin": 1.5,
+            "runs": [
+              1.4,
+              1.8
+            ]
+          },
+          "planChange": {
+            "delta": 1.2,
+            "margin": 1.3,
+            "runs": [
+              1.8,
+              0.5
+            ]
+          },
+          "from": "ED3",
+          "to": "FU6",
+          "count": 1,
+          "add": [
+            "negative",
+            "singleDraw"
+          ],
+          "lose": [],
+          "reason": "Small Print draws one for Superfan and applies Locked for Dr. Quill if it is new. Uninstall needs enemy gear. Locked can overlap with her own attack.",
+          "seen": 46,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "1 × Uninstall → Small Print"
+        },
+        {
+          "win": 50.5,
+          "plan": 55.3,
+          "draw": 0.1,
+          "byOrder": [
+            49.8,
+            51.1
+          ],
+          "byPilot": [
+            55.4,
+            40.5
+          ],
+          "winChange": {
+            "delta": 0.6,
+            "margin": 1.6,
+            "runs": [
+              -0.7,
+              2
+            ]
+          },
+          "planChange": {
+            "delta": -0.4,
+            "margin": 1.3,
+            "runs": [
+              -0.5,
+              -0.2
+            ]
+          },
+          "from": "S10",
+          "to": "F08",
+          "count": 1,
+          "add": [
+            "negative",
+            "singleDraw"
+          ],
+          "lose": [],
+          "reason": "Rumor Broker can poison a foe for Research Notes or draw one to trigger a cheer. The ordinary Director can empower a partner and hit both foes.",
+          "seen": 30,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Narrative Director → Rumor Broker"
+        },
+        {
+          "win": 48.8,
+          "plan": 54.3,
+          "draw": 0.1,
+          "byOrder": [
+            49.3,
+            48.4
+          ],
+          "byPilot": [
+            54.2,
+            38
+          ],
+          "winChange": {
+            "delta": -1,
+            "margin": 2.3,
+            "runs": [
+              -1.1,
+              -0.9
+            ]
+          },
+          "planChange": {
+            "delta": -1.3,
+            "margin": 1.6,
+            "runs": [
+              -1.3,
+              -1.3
+            ]
+          },
+          "from": "S10",
+          "to": "F08",
+          "count": 2,
+          "add": [
+            "negative",
+            "singleDraw"
+          ],
+          "lose": [],
+          "reason": "Rumor Broker can poison a foe for Research Notes or draw one to trigger a cheer. The ordinary Director can empower a partner and hit both foes.",
+          "seen": 55.4,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Narrative Director → Rumor Broker"
+        }
+      ],
+      "choice": -1,
+      "highlight": 0
+    },
+    {
+      "id": "M3B",
+      "form": "M3B",
+      "leader": "Dottore Mari, Fan Club President",
+      "title": "Fan club",
+      "description": "Draw in pairs to cheer on a partner. Save Standing Ovation for a big draw.",
+      "metric": "Trigger Encore!",
+      "base": {
+        "win": 51.7,
+        "plan": 59.2,
+        "draw": 0.4,
+        "byOrder": [
+          54.9,
+          48.6
+        ],
+        "byPilot": [
+          53,
+          49.2
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 49.5,
+          "plan": 58.3,
+          "draw": 0.5,
+          "byOrder": [
+            52.9,
+            46
+          ],
+          "byPilot": [
+            50.1,
+            48.1
+          ],
+          "winChange": {
+            "delta": -2.3,
+            "margin": 1.5,
+            "runs": [
+              -2.2,
+              -2.4
+            ]
+          },
+          "planChange": {
+            "delta": -0.9,
+            "margin": 1,
+            "runs": [
+              -1.1,
+              -0.7
+            ]
+          },
+          "from": "G5",
+          "to": "G8",
+          "count": 1,
+          "add": [
+            "multiDraw"
+          ],
+          "lose": [],
+          "reason": "Typing Indicator draws two on a swap out, potentially triggering Encore! It needs a swap and costs the deck its knockout insurance.",
+          "seen": 48,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Second Chance → Typing Indicator"
+        },
+        {
+          "win": 52.4,
+          "plan": 63.7,
+          "draw": 0.2,
+          "byOrder": [
+            55.3,
+            49.5
+          ],
+          "byPilot": [
+            53.5,
+            50
+          ],
+          "winChange": {
+            "delta": 0.6,
+            "margin": 1.5,
+            "runs": [
+              -0.9,
+              2.2
+            ]
+          },
+          "planChange": {
+            "delta": 4.4,
+            "margin": 1.7,
+            "runs": [
+              3.4,
+              5.4
+            ]
+          },
+          "from": "ES5",
+          "to": "B5",
+          "count": 1,
+          "add": [
+            "multiDraw"
+          ],
+          "lose": [],
+          "reason": "Choose Your Path can draw two for Encore! or heal both allies. Cliffhanger can finish a weakened enemy without spending an attack.",
+          "seen": 48.6,
+          "verdict": "Both samples show more of the signature play with wins in range.",
+          "label": "1 × Cliffhanger → Choose Your Path"
+        }
+      ],
+      "choice": 1,
+      "highlight": 1
+    },
+    {
+      "id": "M3C",
+      "form": "M3C",
+      "leader": "Dottore Mari, Hype Squad",
+      "title": "Going viral",
+      "description": "Give your own team a condition, spread it, then pass it on.",
+      "metric": "Trigger It’s Catching!",
+      "base": {
+        "win": 47.8,
+        "plan": 60.2,
+        "draw": 0.3,
+        "byOrder": [
+          49.1,
+          46.6
+        ],
+        "byPilot": [
+          51.4,
+          40.8
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 45.9,
+          "plan": 64.7,
+          "draw": 0.5,
+          "byOrder": [
+            46.4,
+            45.5
+          ],
+          "byPilot": [
+            50.5,
+            36.7
+          ],
+          "winChange": {
+            "delta": -1.9,
+            "margin": 2.8,
+            "runs": [
+              -3.3,
+              -0.5
+            ]
+          },
+          "planChange": {
+            "delta": 4.4,
+            "margin": 2.6,
+            "runs": [
+              4.3,
+              4.5
+            ]
+          },
+          "from": "E5",
+          "to": "P3CU",
+          "count": 1,
+          "add": [
+            "friendlyNegative"
+          ],
+          "lose": [],
+          "reason": "Butterflies can give Hype Squad a new negative condition and draw two. Poison costs HP while Wild shot offers immediate damage.",
+          "seen": 54,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "1 × Wild shot → Butterflies"
+        },
+        {
+          "win": 51.2,
+          "plan": 63.3,
+          "draw": 0.3,
+          "byOrder": [
+            51.8,
+            50.5
+          ],
+          "byPilot": [
+            54.6,
+            44.3
+          ],
+          "winChange": {
+            "delta": 3.4,
+            "margin": 3.2,
+            "runs": [
+              0.4,
+              6.3
+            ]
+          },
+          "planChange": {
+            "delta": 3.1,
+            "margin": 3.3,
+            "runs": [
+              3.1,
+              3.1
+            ]
+          },
+          "from": "S8",
+          "to": "P3C1",
+          "count": 1,
+          "add": [
+            "ailmentPayoff",
+            "punish"
+          ],
+          "lose": [],
+          "reason": "Enthusiastic Extra can hit both foes for one Spade and gains damage from a friendly negative condition. Aftershock offers stronger immediate single-target damage.",
+          "seen": 58.4,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "1 × Aftershock → Enthusiastic Extra"
+        },
+        {
+          "win": 53.2,
+          "plan": 61.4,
+          "draw": 0.3,
+          "byOrder": [
+            52.5,
+            53.8
+          ],
+          "byPilot": [
+            56,
+            47.6
+          ],
+          "winChange": {
+            "delta": 5.3,
+            "margin": 3.3,
+            "runs": [
+              2.7,
+              8
+            ]
+          },
+          "planChange": {
+            "delta": 1.2,
+            "margin": 3.9,
+            "runs": [
+              1.4,
+              0.9
+            ]
+          },
+          "from": "S8",
+          "to": "P3C1",
+          "count": 2,
+          "add": [
+            "ailmentPayoff",
+            "punish"
+          ],
+          "lose": [],
+          "reason": "Enthusiastic Extra can hit both foes for one Spade and gains damage from a friendly negative condition. Aftershock offers stronger immediate single-target damage.",
+          "seen": 76.6,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Aftershock → Enthusiastic Extra"
+        }
+      ],
+      "choice": -1,
+      "highlight": 0
+    },
+    {
+      "id": "M4A",
+      "form": "M4",
+      "leader": "Mari, the Golden One",
+      "title": "The Golden One",
+      "description": "Hold all five different pieces together. Use Recruit, Storyboard and Prize Exchange to find the missing ones.",
+      "metric": "Win with all five pieces",
+      "base": {
+        "win": 47.8,
+        "plan": 42.8,
+        "draw": 0,
+        "byOrder": [
+          46.4,
+          49.3
+        ],
+        "byPilot": [
+          48.6,
+          46.2
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 52,
+          "plan": 48,
+          "draw": 0,
+          "byOrder": [
+            50.2,
+            53.8
+          ],
+          "byPilot": [
+            52.4,
+            51.1
+          ],
+          "winChange": {
+            "delta": 4.2,
+            "margin": 3.5,
+            "runs": [
+              3.6,
+              4.7
+            ]
+          },
+          "planChange": {
+            "delta": 5.2,
+            "margin": 3.5,
+            "runs": [
+              4.9,
+              5.4
+            ]
+          },
+          "from": "H2",
+          "to": "P4A1",
+          "count": 1,
+          "add": [
+            "recoverCharacter",
+            "singleDraw"
+          ],
+          "lose": [],
+          "reason": "Museum Docent draws for one Heart or recovers a discarded Character for two. Medic buys time. Both leave the five pieces in hand.",
+          "seen": 60.8,
+          "verdict": "Both samples show more of the signature play with wins in range.",
+          "label": "1 × Medic → Museum Docent"
+        },
+        {
+          "win": 54.3,
+          "plan": 49.9,
+          "draw": 0.1,
+          "byOrder": [
+            52.5,
+            56.2
+          ],
+          "byPilot": [
+            54.9,
+            53.3
+          ],
+          "winChange": {
+            "delta": 6.5,
+            "margin": 3.8,
+            "runs": [
+              4.2,
+              8.9
+            ]
+          },
+          "planChange": {
+            "delta": 7.1,
+            "margin": 3.9,
+            "runs": [
+              5.4,
+              8.7
+            ]
+          },
+          "from": "H2",
+          "to": "P4A1",
+          "count": 2,
+          "add": [
+            "recoverCharacter",
+            "singleDraw"
+          ],
+          "lose": [],
+          "reason": "Museum Docent draws for one Heart or recovers a discarded Character for two. Medic buys time. Both leave the five pieces in hand.",
+          "seen": 76.7,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Medic → Museum Docent"
+        },
+        {
+          "win": 49,
+          "plan": 44.1,
+          "draw": 0,
+          "byOrder": [
+            47.1,
+            50.9
+          ],
+          "byPilot": [
+            50.3,
+            46.5
+          ],
+          "winChange": {
+            "delta": 1.2,
+            "margin": 1.1,
+            "runs": [
+              1.3,
+              1.1
+            ]
+          },
+          "planChange": {
+            "delta": 1.3,
+            "margin": 1.1,
+            "runs": [
+              1.3,
+              1.3
+            ]
+          },
+          "from": "EH4",
+          "to": "P5AU",
+          "count": 1,
+          "add": [
+            "recoverCharacter",
+            "multiDraw"
+          ],
+          "lose": [
+            "recoverCharacter"
+          ],
+          "reason": "Campsite Stories can recover a Character and draw two with three distinct reserves. Golden pieces stay in hand, so filling the Bench has a real cost.",
+          "seen": 20.6,
+          "verdict": "The gain is too small or uncertain for this shortlist.",
+          "label": "1 × Long-Term Memory → Campsite Stories"
+        }
+      ],
+      "choice": 0,
+      "highlight": 0
+    },
+    {
+      "id": "M4B",
+      "form": "M4B",
+      "leader": "Golden Mari, Powerlifter",
+      "title": "Backspin",
+      "description": "Break shot discards an Ace. Spotter catches it to power Personal Best.",
+      "metric": "Use Personal Best after Spotter that turn",
+      "base": {
+        "win": 48.2,
+        "plan": 10.6,
+        "draw": 0.3,
+        "byOrder": [
+          48.9,
+          47.5
+        ],
+        "byPilot": [
+          46.5,
+          51.6
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 46.8,
+          "plan": 11.2,
+          "draw": 0.1,
+          "byOrder": [
+            46.4,
+            47.3
+          ],
+          "byPilot": [
+            45.8,
+            48.9
+          ],
+          "winChange": {
+            "delta": -1.4,
+            "margin": 3.1,
+            "runs": [
+              0.5,
+              -3.3
+            ]
+          },
+          "planChange": {
+            "delta": 0.6,
+            "margin": 2,
+            "runs": [
+              2.4,
+              -1.1
+            ]
+          },
+          "from": "GC1",
+          "to": "P4BG",
+          "count": 1,
+          "add": [
+            "spendAce"
+          ],
+          "lose": [],
+          "reason": "Trick Cue gives a Club wearer a one-Ace discard attack for Spotter. The wearer must be the partner. Power Supply instead rewards keeping three Aces attached.",
+          "seen": 59.5,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "1 × Power Supply → Trick Cue"
+        },
+        {
+          "win": 44.6,
+          "plan": 11.4,
+          "draw": 0.3,
+          "byOrder": [
+            42.6,
+            46.6
+          ],
+          "byPilot": [
+            44.7,
+            44.3
+          ],
+          "winChange": {
+            "delta": -3.6,
+            "margin": 3.5,
+            "runs": [
+              -3.3,
+              -4
+            ]
+          },
+          "planChange": {
+            "delta": 0.8,
+            "margin": 2.2,
+            "runs": [
+              1.8,
+              -0.2
+            ]
+          },
+          "from": "GC1",
+          "to": "P4BG",
+          "count": 2,
+          "add": [
+            "spendAce"
+          ],
+          "lose": [],
+          "reason": "Trick Cue gives a Club wearer a one-Ace discard attack for Spotter. The wearer must be the partner. Power Supply instead rewards keeping three Aces attached.",
+          "seen": 73.6,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Power Supply → Trick Cue"
+        },
+        {
+          "win": 48,
+          "plan": 10.5,
+          "draw": 0.3,
+          "byOrder": [
+            48.9,
+            47.1
+          ],
+          "byPilot": [
+            46.2,
+            51.6
+          ],
+          "winChange": {
+            "delta": -0.2,
+            "margin": 1.1,
+            "runs": [
+              -0.2,
+              -0.2
+            ]
+          },
+          "planChange": {
+            "delta": -0.1,
+            "margin": 0.6,
+            "runs": [
+              -0.2,
+              0
+            ]
+          },
+          "from": "C1",
+          "to": "F15",
+          "count": 1,
+          "add": [
+            "spendAce",
+            "recoverAce"
+          ],
+          "lose": [],
+          "reason": "Arcade Keeper can recover an Ace or spend one for Spotter with a costly attack. Equipment Manager recovers gear and can pass it on a swap.",
+          "seen": 32.3,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Equipment Manager → Arcade Keeper"
+        }
+      ],
+      "choice": -1,
+      "highlight": 1
+    },
+    {
+      "id": "M4C",
+      "form": "M4C",
+      "leader": "Golden Mari, Gym Leader",
+      "title": "No pain, no gain",
+      "description": "Stack three Aces on Gym Leader to power up her partner. Equip her for Max Out.",
+      "metric": "Attack beside a fully trained Gym Leader",
+      "base": {
+        "win": 45.5,
+        "plan": 8.8,
+        "draw": 0.4,
+        "byOrder": [
+          46.7,
+          44.2
+        ],
+        "byPilot": [
+          46.3,
+          43.8
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 46.6,
+          "plan": 11.1,
+          "draw": 0.4,
+          "byOrder": [
+            49.1,
+            44
+          ],
+          "byPilot": [
+            45.1,
+            49.5
+          ],
+          "winChange": {
+            "delta": 1.1,
+            "margin": 3.6,
+            "runs": [
+              2.5,
+              -0.4
+            ]
+          },
+          "planChange": {
+            "delta": 2.4,
+            "margin": 2.3,
+            "runs": [
+              2.9,
+              1.8
+            ]
+          },
+          "from": "S7",
+          "to": "P4C2",
+          "count": 1,
+          "add": [
+            "attachExtra",
+            "gearPayoff"
+          ],
+          "lose": [],
+          "reason": "Rack Attendant can charge itself from discard and rewards wearing gear. It cannot charge Gym Leader directly. Combo Breaker spends an Ace for a heavy attack.",
+          "seen": 57.2,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "1 × Combo Breaker → Rack Attendant"
+        },
+        {
+          "win": 46.1,
+          "plan": 14.2,
+          "draw": 0.7,
+          "byOrder": [
+            46.7,
+            45.5
+          ],
+          "byPilot": [
+            46.6,
+            45.1
+          ],
+          "winChange": {
+            "delta": 0.6,
+            "margin": 3.7,
+            "runs": [
+              2.2,
+              -0.9
+            ]
+          },
+          "planChange": {
+            "delta": 5.4,
+            "margin": 2.6,
+            "runs": [
+              4.3,
+              6.5
+            ]
+          },
+          "from": "S7",
+          "to": "P4C2",
+          "count": 2,
+          "add": [
+            "attachExtra",
+            "gearPayoff"
+          ],
+          "lose": [],
+          "reason": "Rack Attendant can charge itself from discard and rewards wearing gear. It cannot charge Gym Leader directly. Combo Breaker spends an Ace for a heavy attack.",
+          "seen": 70.6,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Combo Breaker → Rack Attendant"
+        },
+        {
+          "win": 45.5,
+          "plan": 10.5,
+          "draw": 0.5,
+          "byOrder": [
+            45.7,
+            45.3
+          ],
+          "byPilot": [
+            45.7,
+            45.1
+          ],
+          "winChange": {
+            "delta": 0,
+            "margin": 1.6,
+            "runs": [
+              0.7,
+              -0.7
+            ]
+          },
+          "planChange": {
+            "delta": 1.7,
+            "margin": 1,
+            "runs": [
+              2,
+              1.4
+            ]
+          },
+          "from": "ES1",
+          "to": "EC1",
+          "count": 1,
+          "add": [
+            "attachExtra"
+          ],
+          "lose": [],
+          "reason": "Restore Backup puts an extra Ace on Gym Leader while she is Benched. It needs a discarded Ace and a way to bring her forward. Rally spends no setup time.",
+          "seen": 31.9,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "1 × Rally → Restore Backup"
+        },
+        {
+          "win": 44.5,
+          "plan": 10.4,
+          "draw": 0.6,
+          "byOrder": [
+            46.2,
+            42.8
+          ],
+          "byPilot": [
+            44.4,
+            44.6
+          ],
+          "winChange": {
+            "delta": -1,
+            "margin": 2.1,
+            "runs": [
+              -0.7,
+              -1.3
+            ]
+          },
+          "planChange": {
+            "delta": 1.6,
+            "margin": 1.2,
+            "runs": [
+              2.2,
+              1.1
+            ]
+          },
+          "from": "ES1",
+          "to": "EC1",
+          "count": 2,
+          "add": [
+            "attachExtra"
+          ],
+          "lose": [],
+          "reason": "Restore Backup puts an extra Ace on Gym Leader while she is Benched. It needs a discarded Ace and a way to bring her forward. Rally spends no setup time.",
+          "seen": 50.6,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Rally → Restore Backup"
+        }
+      ],
+      "choice": -1,
+      "highlight": 1
+    },
+    {
+      "id": "M5A",
+      "form": "M5",
+      "leader": "Safari Mari",
+      "title": "Full party",
+      "description": "Bring a scout back to hand, then play a different name. Three different Benched names give The Whole Expedition +30.",
+      "metric": "Use The Whole Expedition with three distinct reserves",
+      "base": {
+        "win": 47.7,
+        "plan": 12.5,
+        "draw": 0,
+        "byOrder": [
+          48,
+          47.5
+        ],
+        "byPilot": [
+          49.2,
+          44.8
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 49.9,
+          "plan": 12.9,
+          "draw": 0,
+          "byOrder": [
+            50.2,
+            49.6
+          ],
+          "byPilot": [
+            52.3,
+            45.1
+          ],
+          "winChange": {
+            "delta": 2.2,
+            "margin": 3.4,
+            "runs": [
+              0.9,
+              3.4
+            ]
+          },
+          "planChange": {
+            "delta": 0.4,
+            "margin": 2.5,
+            "runs": [
+              -1.3,
+              2
+            ]
+          },
+          "from": "H4",
+          "to": "P5A1",
+          "count": 1,
+          "add": [
+            "bounce",
+            "benchPayoff"
+          ],
+          "lose": [],
+          "reason": "Route Scout can return a reserve to make room for a different name. A replay from hand triggers Field Notes. Avenger’s Recall puts a Character directly on the Bench.",
+          "seen": 58,
+          "verdict": "The signature gain did not repeat across the two samples.",
+          "label": "1 × Avenger → Route Scout"
+        },
+        {
+          "win": 46.5,
+          "plan": 15.4,
+          "draw": 0.1,
+          "byOrder": [
+            47.5,
+            45.5
+          ],
+          "byPilot": [
+            50.7,
+            38
+          ],
+          "winChange": {
+            "delta": -1.3,
+            "margin": 3.5,
+            "runs": [
+              -1.4,
+              -1.1
+            ]
+          },
+          "planChange": {
+            "delta": 2.9,
+            "margin": 2.8,
+            "runs": [
+              3.1,
+              2.7
+            ]
+          },
+          "from": "H4",
+          "to": "P5A1",
+          "count": 2,
+          "add": [
+            "bounce",
+            "benchPayoff"
+          ],
+          "lose": [],
+          "reason": "Route Scout can return a reserve to make room for a different name. A replay from hand triggers Field Notes. Avenger’s Recall puts a Character directly on the Bench.",
+          "seen": 73.7,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Avenger → Route Scout"
+        },
+        {
+          "win": 46.6,
+          "plan": 12,
+          "draw": 0.2,
+          "byOrder": [
+            47.6,
+            45.5
+          ],
+          "byPilot": [
+            49.2,
+            41.3
+          ],
+          "winChange": {
+            "delta": -1.2,
+            "margin": 1.6,
+            "runs": [
+              -0.4,
+              -2
+            ]
+          },
+          "planChange": {
+            "delta": -0.5,
+            "margin": 0.9,
+            "runs": [
+              -0.2,
+              -0.9
+            ]
+          },
+          "from": "GC2",
+          "to": "P1BX",
+          "count": 1,
+          "add": [
+            "benchPayoff"
+          ],
+          "lose": [],
+          "reason": "Class Ring rewards a full Bench, even with duplicate names. Tool Belt pays more damage if another teammate has Equipment.",
+          "seen": 52.1,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Tool Belt → Class Ring"
+        },
+        {
+          "win": 44.1,
+          "plan": 11.8,
+          "draw": 0.2,
+          "byOrder": [
+            44.7,
+            43.5
+          ],
+          "byPilot": [
+            47.6,
+            37.2
+          ],
+          "winChange": {
+            "delta": -3.6,
+            "margin": 2.2,
+            "runs": [
+              -3.8,
+              -3.4
+            ]
+          },
+          "planChange": {
+            "delta": -0.7,
+            "margin": 1.2,
+            "runs": [
+              -1.3,
+              -0.2
+            ]
+          },
+          "from": "GC2",
+          "to": "P1BX",
+          "count": 2,
+          "add": [
+            "benchPayoff"
+          ],
+          "lose": [],
+          "reason": "Class Ring rewards a full Bench, even with duplicate names. Tool Belt pays more damage if another teammate has Equipment.",
+          "seen": 73.9,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Tool Belt → Class Ring"
+        }
+      ],
+      "choice": -1,
+      "highlight": 1
+    },
+    {
+      "id": "M5B",
+      "form": "M5B",
+      "leader": "Safari Mari, Field Medic",
+      "title": "Field clinic",
+      "description": "Heal your partner to Empower them. Use Clean Bill after healing for a 60-damage hit.",
+      "metric": "Use First Response",
+      "base": {
+        "win": 48.6,
+        "plan": 48,
+        "draw": 0.1,
+        "byOrder": [
+          50.2,
+          47.1
+        ],
+        "byPilot": [
+          48.4,
+          49.2
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 51.3,
+          "plan": 48.8,
+          "draw": 0.1,
+          "byOrder": [
+            50.9,
+            51.6
+          ],
+          "byPilot": [
+            50.8,
+            52.2
+          ],
+          "winChange": {
+            "delta": 2.6,
+            "margin": 3.2,
+            "runs": [
+              2.7,
+              2.5
+            ]
+          },
+          "planChange": {
+            "delta": 0.8,
+            "margin": 3.6,
+            "runs": [
+              2.2,
+              -0.5
+            ]
+          },
+          "from": "C5",
+          "to": "P5B2",
+          "count": 1,
+          "add": [
+            "heal",
+            "healPayoff",
+            "healBoth"
+          ],
+          "lose": [],
+          "reason": "Spring Keeper can heal both Actives for one Club and hit harder after healing. Cartographer rewards filling the Bench instead.",
+          "seen": 55.1,
+          "verdict": "The signature gain did not repeat across the two samples.",
+          "label": "1 × Cartographer → Spring Keeper"
+        },
+        {
+          "win": 50.6,
+          "plan": 47.4,
+          "draw": 0,
+          "byOrder": [
+            50.5,
+            50.7
+          ],
+          "byPilot": [
+            51.5,
+            48.9
+          ],
+          "winChange": {
+            "delta": 2,
+            "margin": 3.6,
+            "runs": [
+              1.6,
+              2.4
+            ]
+          },
+          "planChange": {
+            "delta": -0.6,
+            "margin": 4,
+            "runs": [
+              1.6,
+              -2.9
+            ]
+          },
+          "from": "C5",
+          "to": "P5B2",
+          "count": 2,
+          "add": [
+            "heal",
+            "healPayoff",
+            "healBoth"
+          ],
+          "lose": [],
+          "reason": "Spring Keeper can heal both Actives for one Club and hit harder after healing. Cartographer rewards filling the Bench instead.",
+          "seen": 69.8,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Cartographer → Spring Keeper"
+        },
+        {
+          "win": 48.9,
+          "plan": 48.8,
+          "draw": 0,
+          "byOrder": [
+            51.1,
+            46.7
+          ],
+          "byPilot": [
+            48.6,
+            49.5
+          ],
+          "winChange": {
+            "delta": 0.3,
+            "margin": 1.4,
+            "runs": [
+              0.5,
+              0
+            ]
+          },
+          "planChange": {
+            "delta": 0.8,
+            "margin": 1.2,
+            "runs": [
+              2.4,
+              -0.7
+            ]
+          },
+          "from": "EH5",
+          "to": "P1AX",
+          "count": 1,
+          "add": [
+            "heal",
+            "healBoth"
+          ],
+          "lose": [],
+          "reason": "Office Hours heals both Actives immediately and draws one. Regenerating heals later, outside the action that can set up Clean Bill.",
+          "seen": 36.1,
+          "verdict": "The signature gain did not repeat across the two samples.",
+          "label": "1 × Sleep Mode → Office Hours"
+        }
+      ],
+      "choice": -1,
+      "highlight": 0
+    },
+    {
+      "id": "M5C",
+      "form": "M5C",
+      "leader": "Safari Mari, Guide",
+      "title": "The long way home",
+      "description": "Pass an Ace to the incoming fighter, recover Equipment and hit harder after a swap.",
+      "metric": "Resolve Trail Guide",
+      "base": {
+        "win": 56.2,
+        "plan": 38.4,
+        "draw": 0.4,
+        "byOrder": [
+          59.1,
+          53.3
+        ],
+        "byPilot": [
+          55.2,
+          58.2
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 52.2,
+          "plan": 37.8,
+          "draw": 0.5,
+          "byOrder": [
+            56,
+            48.4
+          ],
+          "byPilot": [
+            50.1,
+            56.3
+          ],
+          "winChange": {
+            "delta": -4,
+            "margin": 1.7,
+            "runs": [
+              -2.7,
+              -5.3
+            ]
+          },
+          "planChange": {
+            "delta": -0.6,
+            "margin": 1.5,
+            "runs": [
+              -1.6,
+              0.4
+            ]
+          },
+          "from": "G2",
+          "to": "G8",
+          "count": 1,
+          "add": [
+            "onSwap"
+          ],
+          "lose": [],
+          "reason": "Typing Indicator draws two on the outgoing side of a swap that may also move an Ace. Padding protects a Character that stays Active.",
+          "seen": 43.9,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Padding → Typing Indicator"
+        },
+        {
+          "win": 48.1,
+          "plan": 36.1,
+          "draw": 0.5,
+          "byOrder": [
+            52.5,
+            43.7
+          ],
+          "byPilot": [
+            46.9,
+            50.5
+          ],
+          "winChange": {
+            "delta": -8.1,
+            "margin": 2.2,
+            "runs": [
+              -7.4,
+              -8.7
+            ]
+          },
+          "planChange": {
+            "delta": -2.3,
+            "margin": 1.8,
+            "runs": [
+              -3.6,
+              -0.9
+            ]
+          },
+          "from": "G2",
+          "to": "G8",
+          "count": 2,
+          "add": [
+            "onSwap"
+          ],
+          "lose": [],
+          "reason": "Typing Indicator draws two on the outgoing side of a swap that may also move an Ace. Padding protects a Character that stays Active.",
+          "seen": 65.7,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Padding → Typing Indicator"
+        },
+        {
+          "win": 59,
+          "plan": 38.2,
+          "draw": 0.2,
+          "byOrder": [
+            61.4,
+            56.5
+          ],
+          "byPilot": [
+            57.9,
+            61.1
+          ],
+          "winChange": {
+            "delta": 2.8,
+            "margin": 1.4,
+            "runs": [
+              3.1,
+              2.5
+            ]
+          },
+          "planChange": {
+            "delta": -0.2,
+            "margin": 1.1,
+            "runs": [
+              -0.5,
+              0.2
+            ]
+          },
+          "from": "C4",
+          "to": "F16",
+          "count": 1,
+          "add": [
+            "onSwap"
+          ],
+          "lose": [],
+          "reason": "Switch Engineer attacks for 60 after a swap with two Clubs. A transferred Club can help pay that cost. Inventory Tracker scales with equipped allies.",
+          "seen": 33.7,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Inventory Tracker → Switch Engineer"
+        },
+        {
+          "win": 61.4,
+          "plan": 38.6,
+          "draw": 0.2,
+          "byOrder": [
+            63.4,
+            59.4
+          ],
+          "byPilot": [
+            61.1,
+            62
+          ],
+          "winChange": {
+            "delta": 5.3,
+            "margin": 2,
+            "runs": [
+              6.9,
+              3.6
+            ]
+          },
+          "planChange": {
+            "delta": 0.2,
+            "margin": 1.5,
+            "runs": [
+              -0.4,
+              0.7
+            ]
+          },
+          "from": "C4",
+          "to": "F16",
+          "count": 2,
+          "add": [
+            "onSwap"
+          ],
+          "lose": [],
+          "reason": "Switch Engineer attacks for 60 after a swap with two Clubs. A transferred Club can help pay that cost. Inventory Tracker scales with equipped allies.",
+          "seen": 58.3,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Inventory Tracker → Switch Engineer"
+        }
+      ],
+      "choice": -1,
+      "highlight": 3
+    },
+    {
+      "id": "M6A",
+      "form": "M6",
+      "leader": "Feral Raccoon Mari",
+      "title": "Trash to treasure",
+      "description": "Stock the discard pile, throw Equipment at the other opponent and salvage something different.",
+      "metric": "Resolve Trash Panda",
+      "base": {
+        "win": 53.8,
+        "plan": 17.1,
+        "draw": 0.3,
+        "byOrder": [
+          53.4,
+          54.2
+        ],
+        "byPilot": [
+          51.2,
+          59
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 48.8,
+          "plan": 19.1,
+          "draw": 0.4,
+          "byOrder": [
+            48.4,
+            49.3
+          ],
+          "byPilot": [
+            46.6,
+            53.3
+          ],
+          "winChange": {
+            "delta": -5,
+            "margin": 1.7,
+            "runs": [
+              -5.3,
+              -4.7
+            ]
+          },
+          "planChange": {
+            "delta": 2,
+            "margin": 1.2,
+            "runs": [
+              1.6,
+              2.4
+            ]
+          },
+          "from": "GC2",
+          "to": "G8",
+          "count": 1,
+          "add": [
+            "discardGear",
+            "gear"
+          ],
+          "lose": [
+            "gear"
+          ],
+          "reason": "Typing Indicator discards itself on a swap out and can enable Trash Panda on your turn. There must be different gear to recover. Tool Belt gives steady attack damage.",
+          "seen": 47.5,
+          "verdict": "The win rate fell more than three points.",
+          "label": "1 × Tool Belt → Typing Indicator"
+        },
+        {
+          "win": 43.7,
+          "plan": 19.9,
+          "draw": 0.4,
+          "byOrder": [
+            43.1,
+            44.2
+          ],
+          "byPilot": [
+            42.4,
+            46.2
+          ],
+          "winChange": {
+            "delta": -10.1,
+            "margin": 2.2,
+            "runs": [
+              -9.8,
+              -10.5
+            ]
+          },
+          "planChange": {
+            "delta": 2.8,
+            "margin": 1.6,
+            "runs": [
+              3.3,
+              2.4
+            ]
+          },
+          "from": "GC2",
+          "to": "G8",
+          "count": 2,
+          "add": [
+            "discardGear",
+            "gear"
+          ],
+          "lose": [
+            "gear"
+          ],
+          "reason": "Typing Indicator discards itself on a swap out and can enable Trash Panda on your turn. There must be different gear to recover. Tool Belt gives steady attack damage.",
+          "seen": 69.1,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Tool Belt → Typing Indicator"
+        },
+        {
+          "win": 55.8,
+          "plan": 17.9,
+          "draw": 0.3,
+          "byOrder": [
+            55.1,
+            56.5
+          ],
+          "byPilot": [
+            53.8,
+            59.8
+          ],
+          "winChange": {
+            "delta": 2,
+            "margin": 1.7,
+            "runs": [
+              2.4,
+              1.6
+            ]
+          },
+          "planChange": {
+            "delta": 0.8,
+            "margin": 1.5,
+            "runs": [
+              1.6,
+              0
+            ]
+          },
+          "from": "D5",
+          "to": "P6B2",
+          "count": 1,
+          "add": [
+            "selfMill"
+          ],
+          "lose": [],
+          "reason": "Salvage Diver mills your own deck to stock different Equipment for Trash Panda. The Auditor removes an opponent’s gear, which cannot feed your own recovery.",
+          "seen": 33.5,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "1 × Card Evolution Auditor → Salvage Diver"
+        },
+        {
+          "win": 55.6,
+          "plan": 19.5,
+          "draw": 0.2,
+          "byOrder": [
+            55.3,
+            56
+          ],
+          "byPilot": [
+            53.7,
+            59.5
+          ],
+          "winChange": {
+            "delta": 1.8,
+            "margin": 2.1,
+            "runs": [
+              1.3,
+              2.4
+            ]
+          },
+          "planChange": {
+            "delta": 2.4,
+            "margin": 2.1,
+            "runs": [
+              4.2,
+              0.5
+            ]
+          },
+          "from": "D5",
+          "to": "P6B2",
+          "count": 2,
+          "add": [
+            "selfMill"
+          ],
+          "lose": [],
+          "reason": "Salvage Diver mills your own deck to stock different Equipment for Trash Panda. The Auditor removes an opponent’s gear, which cannot feed your own recovery.",
+          "seen": 56.8,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Card Evolution Auditor → Salvage Diver"
+        }
+      ],
+      "choice": -1,
+      "highlight": 1
+    },
+    {
+      "id": "M6B",
+      "form": "M6B",
+      "leader": "Feral Mari, Bin Raider",
+      "title": "Bin raid",
+      "description": "Mill the opponent and hit harder as your own Equipment wears out.",
+      "metric": "Attack as Bin Raider with discarded gear",
+      "base": {
+        "win": 53.4,
+        "plan": 45.3,
+        "draw": 0.1,
+        "byOrder": [
+          52.9,
+          53.8
+        ],
+        "byPilot": [
+          51.6,
+          56.8
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 54.1,
+          "plan": 48,
+          "draw": 0.1,
+          "byOrder": [
+            54.3,
+            53.8
+          ],
+          "byPilot": [
+            52.7,
+            56.8
+          ],
+          "winChange": {
+            "delta": 0.7,
+            "margin": 3.4,
+            "runs": [
+              0.5,
+              0.9
+            ]
+          },
+          "planChange": {
+            "delta": 2.7,
+            "margin": 3.5,
+            "runs": [
+              4.5,
+              0.9
+            ]
+          },
+          "from": "ED1",
+          "to": "P6BU",
+          "count": 1,
+          "add": [
+            "selfMill",
+            "mill"
+          ],
+          "lose": [],
+          "reason": "Paper Chase mills both decks and draws one. Your discarded gear powers Bin Raider and their discard powers Count down. Delete Message attacks the opponent’s hand.",
+          "seen": 55.4,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "1 × Delete Message → Paper Chase"
+        },
+        {
+          "win": 55.5,
+          "plan": 50.3,
+          "draw": 0.1,
+          "byOrder": [
+            54.5,
+            56.5
+          ],
+          "byPilot": [
+            51.8,
+            63
+          ],
+          "winChange": {
+            "delta": 2.2,
+            "margin": 3.7,
+            "runs": [
+              -0.4,
+              4.7
+            ]
+          },
+          "planChange": {
+            "delta": 5,
+            "margin": 4.1,
+            "runs": [
+              6.9,
+              3.1
+            ]
+          },
+          "from": "ED1",
+          "to": "P6BU",
+          "count": 2,
+          "add": [
+            "selfMill",
+            "mill"
+          ],
+          "lose": [],
+          "reason": "Paper Chase mills both decks and draws one. Your discarded gear powers Bin Raider and their discard powers Count down. Delete Message attacks the opponent’s hand.",
+          "seen": 70.7,
+          "verdict": "The trial moved outside the review range for wins.",
+          "label": "2 × Delete Message → Paper Chase"
+        },
+        {
+          "win": 49.3,
+          "plan": 45.3,
+          "draw": 0.1,
+          "byOrder": [
+            49.3,
+            49.3
+          ],
+          "byPilot": [
+            47.1,
+            53.5
+          ],
+          "winChange": {
+            "delta": -4.1,
+            "margin": 1.6,
+            "runs": [
+              -3.4,
+              -4.7
+            ]
+          },
+          "planChange": {
+            "delta": 0,
+            "margin": 1.6,
+            "runs": [
+              -0.2,
+              0.2
+            ]
+          },
+          "from": "GC3",
+          "to": "G8",
+          "count": 1,
+          "add": [
+            "discardGear",
+            "gear"
+          ],
+          "lose": [
+            "gear"
+          ],
+          "reason": "Typing Indicator can end up in discard after a swap and draw two. Offline Cache gives one immediate draw without needing a swap.",
+          "seen": 34.4,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Offline Cache → Typing Indicator"
+        },
+        {
+          "win": 47.9,
+          "plan": 45.4,
+          "draw": 0.1,
+          "byOrder": [
+            47.8,
+            48
+          ],
+          "byPilot": [
+            45.1,
+            53.5
+          ],
+          "winChange": {
+            "delta": -5.4,
+            "margin": 2.1,
+            "runs": [
+              -4.5,
+              -6.3
+            ]
+          },
+          "planChange": {
+            "delta": 0.1,
+            "margin": 2.1,
+            "runs": [
+              1.3,
+              -1.1
+            ]
+          },
+          "from": "GC3",
+          "to": "G8",
+          "count": 2,
+          "add": [
+            "discardGear",
+            "gear"
+          ],
+          "lose": [
+            "gear"
+          ],
+          "reason": "Typing Indicator can end up in discard after a swap and draw two. Offline Cache gives one immediate draw without needing a swap.",
+          "seen": 56.4,
+          "verdict": "The win rate fell more than three points.",
+          "label": "2 × Offline Cache → Typing Indicator"
+        }
+      ],
+      "choice": -1,
+      "highlight": 1
+    },
+    {
+      "id": "M6C",
+      "form": "M6C",
+      "leader": "Feral Mari, Magpie",
+      "title": "Shiny things",
+      "description": "Load the Bench with items to boost your Active Characters.",
+      "metric": "Trigger Finders Keepers",
+      "base": {
+        "win": 47.5,
+        "plan": 47.7,
+        "draw": 0.1,
+        "byOrder": [
+          49.1,
+          45.8
+        ],
+        "byPilot": [
+          45.4,
+          51.6
+        ],
+        "winChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "planChange": {
+          "delta": 0,
+          "margin": 0,
+          "runs": [
+            0,
+            0
+          ]
+        }
+      },
+      "trials": [
+        {
+          "win": 49.5,
+          "plan": 45.2,
+          "draw": 0,
+          "byOrder": [
+            50.4,
+            48.6
+          ],
+          "byPilot": [
+            48.1,
+            52.2
+          ],
+          "winChange": {
+            "delta": 2,
+            "margin": 1.5,
+            "runs": [
+              3.3,
+              0.7
+            ]
+          },
+          "planChange": {
+            "delta": -2.5,
+            "margin": 1.4,
+            "runs": [
+              -2.9,
+              -2.2
+            ]
+          },
+          "from": "C5",
+          "to": "F13",
+          "count": 1,
+          "add": [
+            "recoverGear",
+            "gearPayoff"
+          ],
+          "lose": [],
+          "reason": "Prop Builder can recover gear by attacking. Replay it on the Bench in Prep 2 for Magpie. Cartographer rewards occupied slots without needing Equipment.",
+          "seen": 37.4,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "1 × Cartographer → Prop Builder"
+        },
+        {
+          "win": 52.7,
+          "plan": 44.7,
+          "draw": 0,
+          "byOrder": [
+            53.4,
+            52
+          ],
+          "byPilot": [
+            52.3,
+            53.5
+          ],
+          "winChange": {
+            "delta": 5.3,
+            "margin": 2.1,
+            "runs": [
+              6.2,
+              4.3
+            ]
+          },
+          "planChange": {
+            "delta": -3.1,
+            "margin": 1.8,
+            "runs": [
+              -4.2,
+              -2
+            ]
+          },
+          "from": "C5",
+          "to": "F13",
+          "count": 2,
+          "add": [
+            "recoverGear",
+            "gearPayoff"
+          ],
+          "lose": [],
+          "reason": "Prop Builder can recover gear by attacking. Replay it on the Bench in Prep 2 for Magpie. Cartographer rewards occupied slots without needing Equipment.",
+          "seen": 60,
+          "verdict": "The signature play did not become more frequent.",
+          "label": "2 × Cartographer → Prop Builder"
+        },
+        {
+          "win": 47.7,
+          "plan": 52.3,
+          "draw": 0.1,
+          "byOrder": [
+            52.4,
+            43.1
+          ],
+          "byPilot": [
+            46.6,
+            50
+          ],
+          "winChange": {
+            "delta": 0.3,
+            "margin": 3.3,
+            "runs": [
+              3.1,
+              -2.5
+            ]
+          },
+          "planChange": {
+            "delta": 4.5,
+            "margin": 3.1,
+            "runs": [
+              6.7,
+              2.4
+            ]
+          },
+          "from": "ED4",
+          "to": "P6CU",
+          "count": 1,
+          "add": [
+            "recoverGear",
+            "gearPayoff"
+          ],
+          "lose": [],
+          "reason": "Antique Fair can recover Equipment and draw two with three equipped allies. Replay the item on a reserve for Magpie. Spoiler provides immediate Vulnerable.",
+          "seen": 54.5,
+          "verdict": "Both samples show more of the signature play with wins in range.",
+          "label": "1 × Spoiler → Antique Fair"
+        }
+      ],
+      "choice": 2,
+      "highlight": 2
+    }
+  ]
+}

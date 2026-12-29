@@ -1,0 +1,261 @@
+{
+  "summary": {
+    "drafts": 1000,
+    "distinct": 989,
+    "duels": 400,
+    "localMedianMs": 1.11,
+    "localP95Ms": 2.12
+  },
+  "checks": [
+    {
+      "leader": "L1",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 5,
+      "secondWins": 5,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "F19",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 4,
+      "secondWins": 4,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "F20",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 5,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "F22",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 4,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "F24",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 3,
+      "secondWins": 2,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "F26",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 2,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M1",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 3,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M1B",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 1,
+      "secondWins": 5,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M1C",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 4,
+      "secondWins": 2,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M2",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 2,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M2B",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 4,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M2C",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 4,
+      "secondWins": 5,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M3",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 1,
+      "secondWins": 4,
+      "draws": 1,
+      "warnings": 0
+    },
+    {
+      "leader": "M3B",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 4,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M3C",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 3,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M4",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 3,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M4B",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 6,
+      "secondWins": 4,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M4C",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 3,
+      "secondWins": 2,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M5",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 2,
+      "secondWins": 5,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M5B",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 2,
+      "secondWins": 4,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M5C",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 3,
+      "secondWins": 5,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M6",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 2,
+      "secondWins": 0,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M6B",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 4,
+      "secondWins": 6,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "M6C",
+      "drafts": 40,
+      "distinct": 40,
+      "duels": 16,
+      "firstWins": 3,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    },
+    {
+      "leader": "TestGuest",
+      "drafts": 40,
+      "distinct": 29,
+      "duels": 16,
+      "firstWins": 2,
+      "secondWins": 3,
+      "draws": 0,
+      "warnings": 0
+    }
+  ]
+}

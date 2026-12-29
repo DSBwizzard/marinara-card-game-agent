@@ -1,0 +1,122 @@
+{
+  "F19": {
+    "remove": "S1",
+    "add": "F01",
+    "ability": "Close-Up",
+    "games": 432,
+    "wins": [
+      [
+        110,
+        140
+      ],
+      [
+        118,
+        146
+      ]
+    ],
+    "used": [
+      53,
+      36
+    ],
+    "draws": [
+      1,
+      1
+    ]
+  },
+  "F20": {
+    "remove": "EC1",
+    "add": "EC4",
+    "ability": "Cross-Reference",
+    "games": 432,
+    "wins": [
+      [
+        72,
+        79
+      ],
+      [
+        67,
+        80
+      ]
+    ],
+    "used": [
+      277,
+      292
+    ],
+    "draws": [
+      0,
+      0
+    ]
+  },
+  "F22": {
+    "remove": "E1",
+    "add": "E4",
+    "ability": "Call Forwarding",
+    "games": 432,
+    "wins": [
+      [
+        100,
+        112
+      ],
+      [
+        117,
+        115
+      ]
+    ],
+    "used": [
+      185,
+      155
+    ],
+    "draws": [
+      1,
+      1
+    ]
+  },
+  "F24": {
+    "remove": "GH3",
+    "add": "FG4",
+    "ability": "Shared Moment",
+    "games": 432,
+    "wins": [
+      [
+        73,
+        78
+      ],
+      [
+        72,
+        81
+      ]
+    ],
+    "used": [
+      60,
+      54
+    ],
+    "draws": [
+      1,
+      0
+    ]
+  },
+  "F26": {
+    "remove": "E7",
+    "add": "EC5",
+    "ability": "Check Out",
+    "games": 432,
+    "wins": [
+      [
+        99,
+        110
+      ],
+      [
+        99,
+        103
+      ]
+    ],
+    "used": [
+      129,
+      126
+    ],
+    "draws": [
+      0,
+      1
+    ]
+  }
+}

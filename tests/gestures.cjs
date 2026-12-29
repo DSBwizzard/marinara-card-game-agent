@@ -1,0 +1,98 @@
+const assert=require('node:assert/strict')
+
+// Exercise real pointer capture across the modal → board transition. The page
+// uses the packaged game, and only the initial position comes from a fixture.
+module.exports=async function gestures({p,by,tap,snap,state,stage,base}){
+  const cd=await p.context().newCDPSession(p)
+  const touch=(type,pt)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints:pt?[pt]:[]})
+  const center=async key=>{
+    const r=await by(key).boundingBox()
+    return {x:r.x+r.width/2,y:Math.min(p.viewportSize().height-17,r.y+r.height/2)}
+  }
+  async function drag(start,end){
+    await touch('touchStart',start)
+    for(let i=1;i<=7;i++)await touch('touchMove',{x:start.x+(end.x-start.x)*i/7,y:start.y+(end.y-start.y)*i/7})
+  }
+  const release=async()=>{
+    await touch('touchEnd')
+    await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>resolve())))
+  }
+  const {unit}=await import('../src/duel.js')
+  const game=structuredClone(base),[a,b]=game.players
+  a.b=[{...unit('S4'),energy:['♠','♠'],status:['Empowered']},unit('L1'),unit('H2'),null,null]
+  b.b=[{...unit('H4'),status:['Protected']},{...unit('S2'),hp:50},null,null,null]
+  a.hand=['♠','G2','E1','S3','♥','♠']
+  await stage(game)
+  const friend=await center('slot 0 0'),foe=await center('slot 1 0')
+  await drag(await center('hand 1'),{x:335,y:640})
+  await release()
+  assert.equal(await p.locator('.inHand').getAttribute('data-index'),'5')
+  await p.keyboard.press('Escape')
+  await drag(await center('hand 5'),foe)
+  assert.equal(await p.locator('.lifted').getAttribute('data-index'),'5')
+  assert.equal(await p.locator('.away .target').count(),0)
+  await release()
+  assert.equal(await p.locator('.aiming,.carry,dialog[open]').count(),0)
+  assert.deepEqual(await state(),game)
+  await drag(await center('hand 0'),friend)
+  assert.equal(await p.locator('.aimed').getAttribute('data-slot'),'0-0')
+  await snap('drag-ace')
+  await touch('touchCancel')
+  assert.deepEqual(await state(),game)
+  await drag(await center('hand 0'),friend)
+  await release()
+  assert.deepEqual((await state()).players[0].b[0].energy,['♠','♠','♠'])
+  await drag(await center('hand 0'),friend)
+  await release()
+  assert.equal((await state()).players[0].b[0].gear,'G2')
+  await tap('hand 1')
+  await drag(await center('focus 1'),await center('slot 0 3'))
+  await release()
+  assert.equal((await state()).players[0].b[3].key,'S3')
+  await stage(game)
+  await tap('slot 0 0')
+  const print=await p.locator('.duelPrint').boundingBox()
+  assert.ok((await p.locator('.printCommands').boundingBox()).y>print.y+print.height)
+  await drag(await center('move 0 0'),foe)
+  assert.equal(await p.locator('.aimed').getAttribute('data-slot'),'1-0')
+  assert.deepEqual(await p.locator('.forecast').allTextContents(),['−40 → 70','−60 KO'])
+  assert.equal(await p.locator('.aimLine .trail').count(),1)
+  assert.deepEqual(await state(),game)
+  await release()
+  assert.equal((await state()).players[1].b[0].hp,70)
+  assert.equal((await state()).plays.length,game.plays.length+1)
+  await stage(game)
+  await tap('slot 0 0');await tap('move 0 0')
+  assert.equal(await p.locator('.aimLine .branch').count(),2)
+  await snap('target-comparison')
+  await p.touchscreen.tap(8,300)
+  assert.equal(await p.locator('.aiming').count(),0)
+  assert.deepEqual(await state(),game)
+  b.b[1].gear='G5'
+  a.b[0].status.push('Confused')
+  await stage(game)
+  await tap('slot 0 0');await tap('move 0 0')
+  assert.match(await by('slot 1 1').getAttribute('aria-label'),/on heads, 60 damage, 10 HP left/)
+  await tap('cancel')
+  b.b[0]=unit('H3')
+  a.b[0].status=[]
+  await stage(game)
+  await tap('slot 0 0');await tap('move 0 0')
+  assert.deepEqual(await p.locator('.target').evaluateAll(els=>els.map(el=>el.dataset.slot)),['1-0'])
+  await p.keyboard.press('Escape')
+  await p.mouse.move(friend.x,friend.y)
+  await p.mouse.down()
+  await p.waitForTimeout(545)
+  await p.mouse.up()
+  assert.equal(await p.locator('dialog[open] .duelPrint').count(),1)
+  assert.equal(await p.locator('.printedMove,.cardCommand').count(),0)
+  await p.keyboard.press('Escape')
+  await tap('slot 0 0')
+  const row=await center('move 0 0')
+  await p.mouse.move(row.x,row.y)
+  await p.mouse.down()
+  await p.mouse.move(foe.x,foe.y,{steps:10})
+  await p.mouse.up()
+  assert.equal((await state()).players[1].b[0].hp,80)
+  await cd.detach()
+}

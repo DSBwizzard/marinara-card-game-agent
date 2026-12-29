@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cards · Print room</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#18372f;--muted:#5d6b61;--line:#dcdacc;--paper:#fffef8;--gold:#e5c180;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;background:#f3f1e8;color:var(--ink);font:14px/1.44 system-ui,sans-serif}
+header{padding:15px 3vw;display:flex;align-items:center;gap:22px;background:#102f27;color:var(--paper);border-bottom:3px double #b1965b}
+header strong{font:italic bold 25px var(--serif);white-space:nowrap}
+header strong span{color:var(--gold);margin-right:10px;font-style:normal}
+header small{color:#e2ddc8}
+header button{margin-left:auto;background:#f0d59d;border:0}
+small,.hint{font-size:12px;color:var(--muted);display:block}
+button,input,select,textarea,.upload{font:inherit;color:inherit;max-width:100%;background:var(--paper);border-radius:7px;border:1px solid #c9cbbb;padding:8px 10px;min-width:0}
+button,.upload{font-weight:600;cursor:pointer;color:var(--ink);min-height:40px}
+button:hover,.upload:hover{background:#fae5b8}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible,.upload:focus-within{outline:3px solid #c87a2b;outline-offset:2px}
+input[type=range]{accent-color:#136246;padding:0}
+select,input,textarea{width:100%}
+textarea{resize:vertical}
+label{font-size:13px;font-weight:600;display:block}
+label select,label input,label textarea{margin-top:5px;font-weight:400;font-size:14px}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(24px,2.3vw,35px)/1.12 var(--serif);margin-top:5px;text-wrap:balance}
+h2{font:normal 21px var(--serif)}
+.eyebrow,figcaption{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+main{display:grid;grid-template-columns:minmax(240px,20%) minmax(0,1fr);max-width:1650px;margin:auto;gap:clamp(16px,2vw,36px);padding:24px 3vw}
+aside{min-width:0;display:flex;flex-direction:column;gap:10px;max-height:calc(100dvh - 116px);position:sticky;top:20px}
+#queue{overflow:auto;min-height:95px;border-top:1px solid #c9cbbb}
+#queue button{display:block;border:none;background:none;text-align:left;padding:10px 9px;width:100%;border-radius:0;border-bottom:1px solid var(--line)}
+#queue button:hover{background:#e6e8dd}
+#queue button[aria-current=true]{background:#d8e7d9;box-shadow:inset 3px 0 #15674d}
+#queue b{font:600 15px var(--serif);display:block}
+#queue small{font-size:11px;margin-top:4px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.heading{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-bottom:18px}
+.heading p{font-size:12px;margin-top:7px;color:var(--muted)}
+.heading button{padding:7px 12px;font-size:18px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(232px,24%);gap:18px;align-items:start}
+.stage{padding:17px clamp(10px,1.7vw,28px) 20px;background:radial-gradient(ellipse at 50% 30%,#185c46,#0a362c);border-radius:12px;outline:1px solid #d6b36666;outline-offset:-6px;color:#fff4da}
+#printArea{display:flex;justify-content:center;gap:clamp(10px,1.9vw,32px)}
+figure{text-align:center;min-width:0;flex:1;max-width:418px}
+figcaption{color:var(--gold);margin:3px 0 13px}
+#reason{font-size:12px;text-align:center;color:#f0e7cf;margin:15px auto 0;max-width:54ch}
+#contexts{margin-top:13px;display:flex;align-items:center;justify-content:space-evenly;gap:8px}
+#contexts figcaption{color:#45655a;margin:0 0 8px;letter-spacing:.06em}
+#contexts figure{max-width:130px}
+#contexts .proof{max-width:108px;margin:auto}
+#contexts .compact{max-width:77px}
+.panel{background:var(--paper);border-radius:10px;padding:15px;border:1px solid var(--line)}
+.panel>*+*,.panel>div>label,.panel>div>p,.panel>div>small{margin-top:9px}
+#studyTools{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#alignment{flex:1;min-width:155px}
+#studyTools select{width:auto}
+#studyTools button{margin-left:auto}
+.panel small{overflow-wrap:anywhere}
+#cropTools{display:grid;grid-template-columns:minmax(130px,1fr) auto auto;gap:12px;align-items:center;margin-top:14px}
+.upload{position:relative;display:flex;align-items:center;justify-content:center}
+.upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#cropInfo{margin-top:6px;overflow-wrap:anywhere}
+#empty{padding:28px}
+[hidden]{display:none!important}
+@media(max-width:1150px){
+ .studio{grid-template-columns:1fr}
+ .panel{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+ .panel>*+*{margin:0}
+ header small{font-size:11px}
+}
+@media(max-width:800px){
+ main{display:flex;flex-direction:column;padding:14px 4vw}
+ header small,aside h2{display:none}
+ aside{position:static;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:none}
+ aside .bar,#queue{grid-column:1/-1}
+ #queue{display:flex;min-height:0;border:0}
+ #queue button{min-width:168px;padding:6px 8px;border-right:1px solid var(--line)}
+ #queue b{font-size:13px}
+ .heading{gap:6px;margin-bottom:12px}
+ .heading .bar{gap:4px}
+ .heading button{font-size:16px}
+ .heading p{font-size:11px}
+ input,select,label input,label select,label textarea{font-size:16px}
+}
+@media(max-width:580px){
+ header{padding:10px 4vw}
+ header strong{font-size:20px}
+ header button{font-size:12px;padding:6px}
+ header{gap:6px}
+ .panel,#printArea{display:block}
+ .panel>*+*,.panel>div>label,.panel>div>p,.panel>div>small{margin-top:9px}
+#studyTools{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#alignment{flex:1;min-width:155px}
+#studyTools select{width:auto}
+#studyTools button{margin-left:auto}
+ #printArea figure{margin:auto;max-width:96%}
+ #printArea figure+figure{margin-top:24px}
+ #cropTools{grid-template-columns:1fr auto}
+ #cropTools label:first-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header><strong><span>♠</span>Cards · Print room</strong><small id="totals"></small><button id="export">Export reviews ↓</button></header>
+<main>
+<aside>
+ <h2>Production queue</h2>
+ <input type="search" id="search" placeholder="Name, ID or deck" aria-label="Search by name, ID or deck">
+ <select id="batch" aria-label="Production batch"><option value="">All batches</option></select>
+ <select id="set" aria-label="Set"><option value="">Both sets</option></select>
+ <select id="stage" aria-label="Review status"><option value="">All stages</option></select>
+ <div class="bar"><small id="count" aria-live="polite"></small><button id="clear">Clear filters</button></div>
+ <div id="queue"></div>
+</aside>
+<section id="empty" hidden>No cards match these filters.</section>
+<section id="desk">
+ <div class="heading">
+  <div><div class="eyebrow" id="identity"></div><h1></h1><p id="byline"></p></div>
+  <div class="bar"><button id="prev" aria-label="Previous card">←</button><button id="next" aria-label="Next card">→</button></div>
+ </div>
+ <div class="studio">
+  <div>
+   <div class="stage"><div id="printArea"></div><p id="reason"></p></div>
+   <div id="cropTools">
+    <label>Standard crop · <output id="percent"></output><input type="range" id="crop" min="0" max="100"></label>
+    <label class="upload">Try a master<input id="file" type="file" accept="image/png,image/webp,image/jpeg"></label>
+    <button id="reset">Reset</button>
+   </div>
+   <div id="studyTools">
+    <select id="format" aria-label="Full Art composition"><option value="wide">Wide crop</option><option value="square">Square fit</option></select>
+    <label id="alignment">Full Art position · <output id="fullPos"></output><input type="range" id="y" min="0" max="100"></label>
+    <button id="record">Record crop</button>
+   </div>
+   <small id="cropInfo" aria-live="polite"></small>
+  </div>
+  <div class="panel">
+   <div>
+    <h2>At the table</h2>
+    <div id="contexts"></div>
+    <small id="contextNote"></small>
+   </div>
+   <div>
+    <h2>Review record</h2>
+    <p id="source" class="hint"></p>
+    <p id="direction"></p>
+    <label>Stage<select id="progress"></select></label>
+    <label>Notes<textarea id="notes" rows="4" placeholder="Source, revision, crops, feedback and proof location"></textarea></label>
+    <small id="saved" role="status"></small>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "F20": {
+    "prompt": "traditional woodblock print, indigo ink on warm ivory and burnished gold, intricate hand carved feather hatching, luminous fantasy illustration, an immense indigo owl librarian with shining amber eyes and tiny round golden spectacles rises from an open magical book, wide symmetrical wings patterned with constellations, face and spectacles in sharp focus slightly above center, a shower of lit curling paper leaves, radiating golden light, vaulted library receding into midnight blue below, close view, majestic and wise, single continuous scene to all four edges",
+    "negativePrompt": "text, lettering, watermark, signature, logo, typography, cropped head, UI, border, frame, panels, collage, card layout, letterboxed, black bars, white bars, blank margins, split screen, photorealistic nudity, nsfw, gore, malformed hands, low quality, humanoid, people, multiple owls, illegible writing, letters, words, open margins, photograph",
+    "style": "Woodcut"
+  },
+  "FG4": {
+    "prompt": "stained glass mosaic, exquisite Arts and Crafts design, deep sapphire, glowing emerald and brilliant amber, thick curling black lead lines and faceted jewel glass, a single large old-fashioned brass railway signal lamp with a domed top and arched handle on a station ledge, circular luminous green lens aimed toward the viewer, glowing lens positioned slightly above center, amber rays piercing blue fog, sweeping rail lines curve below toward distant mountains, moon and stars, immersive edge-to-edge pattern, beautifully crafted object, no people",
+    "negativePrompt": "text, lettering, watermark, signature, logo, typography, cropped head, UI, border, frame, panels, collage, card layout, letterboxed, black bars, white bars, blank margins, split screen, photorealistic nudity, nsfw, gore, malformed hands, low quality, traffic lights, modern torch, human, person, multiple lamps, plain white background, sign, alphabet",
+    "style": "Stained glass"
+  },
+  "P6AU": {
+    "prompt": "stop motion animation, handmade claymation miniature diorama, tactile molded clay, tiny felt fibers, warm rim lighting and cool blue night, a mischievous little gray raccoon with a black eye mask and a striped fluffy tail leans out of a toppled green garbage can, holding up a bright golden wrench triumphantly in its paws beside its smiling face, close shot at ground level, colorful bottle caps and discarded toy parts, wet cobblestone alley reflecting street lamps below, shallow depth of field, playful expressive face and shiny wrench in focus together, scenery fills the entire frame",
+    "negativePrompt": "text, lettering, watermark, signature, logo, typography, cropped head, UI, border, frame, panels, collage, card layout, letterboxed, black bars, white bars, blank margins, split screen, photorealistic nudity, nsfw, gore, malformed hands, low quality, anime, cel shading, flat vector, human hands, people, extra animals, many wrenches, empty background",
+    "style": "Miniature diorama"
+  }
+}

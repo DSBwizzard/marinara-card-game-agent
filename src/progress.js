@@ -1,0 +1,140 @@
+// Cards belongs to this browser profile. Never copy a player's decks into
+// Engine chat storage or a shared package directory.
+import {fitsOpponent} from './generated-list.js'
+import { validDeck } from './cards.js'
+import { opponents, knownOpponents, currentId, previousRoster, previousLists, preReviewLists, lastOriginalRules } from './decks.js'
+import { earlierPrints } from './sets.js'
+import { createGame, perform } from './duel.js'
+import { recordAction } from './duel-events.js'
+import { restore } from './binder.js'
+import { collection,canUse,openRival } from './collection.js'
+
+// The original playtest has different decks and legal actions. Never replay
+// or overwrite its saves with this build.
+export const progressKey = 'marinara.cards.professor-mari'
+
+function replay(game,rules,tape) {
+  const { list, playerDeck, initialSeed, plays, practice } = game
+  const old=game.previousRoster
+  if(old!=null&&(typeof old!=='string'||currentId(old)!==list||!Object.hasOwn(previousRoster,old)&&!Object.hasOwn(opponents,old)))throw Error('Invalid original opponent')
+  const source=old||list
+  const lesson = practice === true || practice === 'relay'
+  if (!Number.isInteger(initialSeed) || initialSeed < 0 || initialSeed > 0xffffffff ||
+      !Array.isArray(plays) || typeof list !== 'string' ||
+      (lesson ? list !== 'instructor'
+        : practice !== false || !Object.hasOwn(old?knownOpponents:opponents, list) || !validDeck(playerDeck))) {
+    throw Error('Invalid duel')
+  }
+  // Old actions refer to different deck orders and abilities. Never let a
+  // coincidentally legal replay substitute new cards into a previous match.
+  if(rules==null&&!lesson&&['F19','F20','F22','F24','F26'].some(k=>list===k||playerDeck[k]))return null
+  const duel = createGame(list, playerDeck, initialSeed, practice)
+  if(old)duel.previousRoster=old
+  if(game.generated!=null){
+    if(lesson||![9,10].includes(rules)||!fitsOpponent(list,game.generated,!!old))throw Error('Invalid generated opponent')
+    duel.generated=game.generated
+  }
+  if(((rules??0)<=lastOriginalRules[source]||game.previousList===true)&&Object.hasOwn(previousLists,source))duel.previousList=true
+  if(!duel.previousList&&((rules??0)<=6||game.preReview===true)&&Object.hasOwn(preReviewLists,source))duel.preReview=true
+  const enemy=duel.previousList?previousLists[source]:duel.preReview?preReviewLists[source]:
+    old&&previousRoster[source]?previousRoster[source].list:knownOpponents[list]?.list
+  if(!lesson&&((rules??0)<4||game.previousText===true)&&Object.keys(earlierPrints).some(k=>enemy[k]||playerDeck[k]))duel.previousText=true
+  if(!lesson&&((rules??0)<8||game.previousTraining===true)&&(enemy?.M4C||playerDeck.M4C))duel.previousTraining=true
+  if((rules??0)<5||game.previousRulings===true)duel.previousRulings=true
+  for (const move of plays) {
+    if(tape)tape.append(duel,recordAction(duel,move,perform))
+    else perform(duel,move)
+  }
+  return duel
+}
+
+// Rename opponent IDs once. A retired list keeps its own record and original
+// replay source, even when its old B slot now belongs to a promoted C deck.
+function migrateRoster(data){
+  if(data.rules===10)return
+  if(data.book){
+    const id=currentId(data.book.rival)
+    data.book.rival=Object.hasOwn(opponents,id)?id:knownOpponents[id]?.mari+'A'
+  }
+  const state=data.collection
+  if(state?.wins&&typeof state.wins==='object'&&!Array.isArray(state.wins)){
+    state.wins=Object.fromEntries(Object.entries(state.wins).map(([k,n])=>[currentId(k),n]))
+    if(state.last){
+      const old=state.last.id
+      state.last.id=currentId(old)
+      if(previousRoster[old]?.variant!=='A'&&previousRoster[old]&&state.wins[state.last.id]===1)
+        state.last.originalGift=previousRoster[old].form
+    }
+  }
+  if(data.game&&!data.game.practice&&typeof data.game.list==='string'&&
+      (Object.hasOwn(previousRoster,data.game.list)||['P1B1','P3BX'].some(k=>data.game.playerDeck?.[k]||data.game.generated?.[k]))){
+    data.game.previousRoster=data.game.list
+    data.game.list=currentId(data.game.list)
+  }
+}
+export function openProgress(getStorage = () => globalThis.localStorage,tape) {
+  const stats = { wins: 0, losses: 0, draws: 0, fast: false }
+  let storage, snapshot, problem, archivedGame
+  const state = { stats, book: restore(), collection: collection(), game: null, write, get problem() { return problem } }
+  try {
+    storage = getStorage()
+    snapshot = storage.getItem(progressKey)
+    if (snapshot === null) return state
+    const data=JSON.parse(snapshot)
+    migrateRoster(data)
+    const { stats: saved, book, game, collection: savedCollection } = data
+    if(data.rules!=null&&![2,3,4,5,6,7,8,9,10].includes(data.rules))throw Error('Unknown rules')
+    if (!book || typeof saved.fast !== 'boolean' ||
+        !['wins', 'losses', 'draws'].every(k => Number.isSafeInteger(saved[k]) && saved[k] >= 0)) {
+      throw Error('Invalid progress')
+    }
+    const current = collection(savedCollection)
+    const restored = restore(book)
+    const duel = game === null ? null : replay(game,data.rules,tape)
+    const gate=duel?.previousRoster&&knownOpponents[duel.list]?.mari?knownOpponents[duel.list].mari+'A':duel?.list
+    if (!openRival(current, restored.rival) ||
+        (restored.selected >= 0 && !canUse(current, restored.decks[restored.selected].list)) ||
+        (duel && !duel.result && !duel.practice &&
+          ((duel.generated&&!current.free)||!openRival(current, gate) || !canUse(current, duel.playerDeck)))) throw Error('Invalid collection progress')
+    state.book = restored
+    archivedGame=data.archivedGame
+    if(game&&!duel){
+      archivedGame=game
+      state.archived=true
+    }
+    state.collection = current
+    state.game = duel
+    Object.assign(stats, saved)
+  } catch {
+    problem = snapshot == null ? 'unavailable' : 'unreadable'
+  }
+  return state
+
+  function write({ g, stats, book }) {
+    if (problem) return
+    try {
+      // A stale Home tab must not roll back another tab's more recent move.
+      if (storage.getItem(progressKey) !== snapshot) {
+        problem = 'stale'
+        return
+      }
+      const game = g && {
+        practice: g.practice, list: g.list,
+        ...(g.generated?{generated:g.generated}:{}),
+        ...(g.previousRoster?{previousRoster:g.previousRoster}:{}),
+        ...(g.preReview?{preReview:true}:{}),
+        ...(g.previousList?{previousList:true}:{}),
+        ...(g.previousText?{previousText:true}:{}),
+        ...(g.previousTraining?{previousTraining:true}:{}),
+        ...(g.previousRulings?{previousRulings:true}:{}),
+        playerDeck: g.playerDeck, initialSeed: g.initialSeed, plays: g.plays,
+      }
+      const next = JSON.stringify({ rules:10, stats, game, book, collection: state.collection, archivedGame })
+      if (next === snapshot) return
+      storage.setItem(progressKey, next)
+      snapshot = next
+    } catch {
+      problem = 'unavailable'
+    }
+  }
+}

@@ -1,0 +1,111 @@
+/* Both editions draw the same master at the card’s true 5:7 ratio. */
+.printFace {
+  display:block; width:100%; aspect-ratio:5/7; overflow:hidden; position:relative;
+  border-radius:4.3% / 3.07%; isolation:isolate; color:#0b1734;
+  background:linear-gradient(114deg,#fff1d3,#fff9ec 48%,#fff2d9);
+  box-shadow:0 1px 1px #291b15,0 5px 12px #00160d66;
+}
+.printArt,.printFace svg { position:absolute; inset:0; display:block; width:100%; height:100% }
+.printArt { background:var(--painting) center var(--crop) / cover no-repeat }
+.standard .printArt {
+  inset:var(--art-top) var(--art-inset) auto; width:auto; height:var(--art-height);
+  border-radius:1.37% / 2.19%;
+}
+.printFace svg {
+  stroke:none; stroke-width:0; fill:none; overflow:hidden;
+  font-variant-numeric:lining-nums; text-transform:none;
+  text-shadow:none; text-rendering:geometricPrecision; pointer-events:none;
+}
+.printFace text { paint-order:stroke fill }
+/* Only the suit at the top changes. Costs and chips retain the table palette. */
+.print-suits.onDark [data-pip="♠"] { color:#b9bec3 }
+.bleed .print-suits:not(.onDark) [data-pip="♠"] { color:#45494d }
+.printArt:has(.art){overflow:hidden}
+.printArt .art.people{position:absolute;top:50%;transform:translateY(-50%)}
+/* Leave space above the Character for live HP and below for the Equipment
+   magstripe. Show the same amount of artwork on either side of the stripe. */
+.activeStack{position:absolute;left:13%;top:11.2%;width:74%;aspect-ratio:5/7;isolation:isolate;pointer-events:none}
+.activeStack>.printFace{box-shadow:0 1px 2px #0008,0 4px 11px #0008}
+.activeStack .tucked{position:absolute;left:1%;width:98%;top:15.2143%;filter:drop-shadow(0 2px 2px #00130bc9)}
+.activeStack .tucked .print-effect{visibility:hidden}
+.liveStats{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke:none;stroke-width:0;fill:none;filter:drop-shadow(0 1px 2px #0a100eb0)}
+/* Keep chip counts legible when a short screen constrains the Active rows. */
+@container (max-width:108px){
+  .aceRail{transform-origin:-70px 300px;transform:scale(1.24)}
+}
+@container (max-width:78px){
+  .aceRail{transform:scale(1.5)}
+}
+.active .target .activeStack>.printFace{box-shadow:0 0 0 3px var(--mint),0 0 14px #52ffbc}
+.active .source .activeStack>.printFace{box-shadow:0 0 0 2px white}
+.bleed .print-value { stroke:#ffda60; stroke-width:2 }
+/* Contrast is a layer in the frame. Protect the full text area even on
+   white, black or highly patterned art. Keep the middle unfiltered. */
+.bleed .printArt { isolation:isolate }
+.bleed .printArt::before,.bleed .printArt::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+}
+.bleed.Character .printArt::before {
+  background:linear-gradient(#fff3d8 0%,#fff3d8f5 5%,#fff3d8db 6%,transparent 10%);
+}
+.bleed.Character:has(.print-legend) .printArt::before {
+  /* Soften very fine detail under dense rules, without blurring the subject. */
+  background:inherit;
+  filter:blur(1.2px);
+  mask-image:linear-gradient(transparent 59%,#000 66%);
+}
+.bleed.Character .printArt.square { background-size:auto 90.5%; background-position:center bottom }
+.bleed.Character .printArt::after {
+  background:linear-gradient(transparent 57%,#061c1b40 61%,#061c1bbd 64.8%,#031719cc 90%,#031719da);
+}
+/* A wider crop leaves space below a square master. Carry the colors of its
+   lower edge behind the rules without stretching the visible subject. */
+.bleed.Character:has(.print-legend) { background:#031719 }
+.bleed.Character .printArt.wide { background-size:var(--art-width) auto }
+.bleed.Character .printArt.wide::before {
+  background:var(--painting) center bottom / 100% var(--underlay) no-repeat;
+  filter:blur(2px);
+  mask-image:linear-gradient(transparent 63%,#000 70%);
+}
+.bleed.Character .printArt.wide::after {
+  background:linear-gradient(transparent 58%,#03171944 61.5%,#031719cb 65%,#031719d4 84%,#031719d9);
+}
+.bleed.Character :is(.print-ability,.print-passive,.print-effect) {
+  stroke:#03191791; stroke-width:3; stroke-linejoin:round;
+}
+/* Preserve the illustrated edges of the ticket stub and the space for
+   the magnetic stripe. Their text fields use dark ink on a light wash. */
+.bleed:is(.Utility,.Equipment) .printArt::before {
+  background:radial-gradient(ellipse 28% 6% at 5% 100%,#fff2dcde 50%,transparent 95%),
+    linear-gradient(#011127e6,#011127c9 7%,transparent 12%);
+}
+.bleed:is(.Utility,.Equipment) .printArt::after {
+  inset:64% 0 5%;
+  background:linear-gradient(transparent,#fff4decc 18%,#fff4decc 82%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);
+}
+.bleed.Equipment .printArt::after { inset:62% 0 8% }
+.bleed.Equipment .print-label { stroke:#fff2d6; stroke-width:6 }
+.printHeading { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap }
+dialog:has(.printHeading) { width:min(96vw,545px) }
+article:has(.printHeading) { padding:9px 14px 15px }
+.printReader { margin:0 auto 14px; width:min(100%,max(258px,calc((87dvh - 150px) * 5 / 7))) }
+.printEdition {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  min-height:40px; margin-bottom:11px; color:#f7e2b4;
+  font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.14em;
+}
+.printEdition::before,.printEdition::after { content:''; width:12%; height:1px; background:#dbb57575 }
+.printTabs {
+  display:flex; max-width:246px; width:calc(100% - 60px); margin:0 auto 11px;
+  border-radius:24px; background:#042e24; box-shadow:inset 0 0 0 1px #d9bc7c6b;
+}
+.printTabs button { flex:1; font-size:14px; font-weight:600; border-radius:24px; min-height:40px }
+.printTabs [aria-pressed=true] { color:#102d23; background:linear-gradient(#fff2cd,#e9ca8e) }
+.printAlbum { grid-template-columns:repeat(auto-fill,minmax(min(163px,47%),1fr)); gap:16px 10px }
+.printAlbum .sheetCard { aspect-ratio:5/7 }
+.printAlbum .catalogueItem { background:transparent; border-color:transparent; box-shadow:none; overflow:visible }
+.printAlbum .included .adjust { color:#ffdb92; background:#00241e; border-radius:20px }
+.printAlbum .sheetCard:focus-visible { outline-offset:2px }
+.onTable summary { cursor:pointer; padding:10px 0; color:#ffdf98; font-weight:600 }
+.onTable { margin-bottom:6px }

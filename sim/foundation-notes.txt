@@ -1,0 +1,250 @@
+L1 P1CU Shield first with Safety Drill. Bet only when the other slot can finish the marked target.
+S1 S6 Sweep is the low-cost test for any partner that cares about hitting two enemies.
+S2 ED4 Spoiler can lift a 50-damage finishing hit to 70. Check HP before spending the Utility.
+S4 M4B Spend a Spade on the big hit and let Spotter catch it. Test that only partner spending counts.
+S5 GS4 Recoil draws a card while Haptic Feedback chips both enemies. A clean two-reward test.
+H1 P5B2 Let Spring Keeper heal Escort and itself. Escort can empower the healer.
+H2 M2C A damaged defender can take Paid Leave, then receive a targeted cleanse on the next turn.
+H3 M2 Protect Guard with Office Mari so Taunt channels the next single-target hit into a File.
+H4 P1C1 Both watch whether the partner was hit. Avenger trades an early shield for a one-time return.
+H5 M2B A defender that protects its partner and regenerates can keep Paper Shredder online.
+E1 M3B Neutral two-card draw sets the baseline for Encore. Compare all draw-plus-bonus Utilities against it.
+E2 M4 Universal Character search keeps five-piece hands possible. Measure dependence before adding more search.
+E3 M5C The easiest way to move an Ace without spending an attack. Locked still stops the voluntary swap.
+EH1 M5B Patch a wounded partner for 30 to enable First Response. A Bench heal alone cannot do it.
+ES1 S3 Empower a full-health Duelist before the first hit. Protecting HP matters more than healing later.
+EH2 M2 Clear a condition and protect a likely target for Paper Trail. The File requires damage prevention.
+G1 M3B Leave another ally wearing this. A knockout draw and an own-turn Encore have different timing.
+G2 M2 Padding alone prevents damage without granting Protected. Keep this distinction visible for Office decks.
+GS1 M1B Turn injury into extra attack damage, then decide when Study Break is worth losing that bonus.
+GS2 P1A1 Equip Guest Lecturer before a first sweep against two fresh targets. Check the bonus on each.
+GH1 M5B The end-of-turn heal can prepare a wounded partner for next turn but misses the current attack window.
+GH2 M5C Exit with First aid kit to heal the outgoing ally while Guide moves its Ace to the incoming one.
+G3 M3 The same single draw can trigger Spark and Superfan. Use this as the trigger-order example.
+G4 M3B Drawing two empowers the wearer. Put Surge on the President so Encore empowers the other slot.
+G5 M4B Saving a charged attacker preserves attached Aces and prevents a Prize. Test KO rewards against it.
+G6 RQ Any Ace can apply Vulnerable for Research Notes. Teach that a replacement removes the old first move.
+E4 RQ Choose a fresh condition for Research Notes or repeat one to control a threat without drawing again.
+E5 M6B Self-mill may add gear to Junk Heap. The random hit makes this less reliable than targeted damage.
+S7 M4B Act second for steady damage or spend an Ace to charge Powerlifter. Keep both routes open.
+S8 M1B Recoil empowers the partner, while the other attack punishes two exposed enemies.
+S10 S6 Choose whether the partner needs Empowered or the team needs a draw from two hits.
+H6 P4AU Recover a missing piece with Museum Pass while Memory Nag recovers another lost ally on knockout.
+H7 M5B Heal both allies to trigger First Response and ready the Field Medic’s healing bonus.
+H8 M5C Swap first to hit for 60. Guide can supply the incoming Ace from the Bench.
+H9 M4 Recover a discarded Golden piece to hand. Its place in Prizes still needs Prize Exchange.
+H10 P5B2 Let Spring Keeper restore real HP before The Mimic attacks. Check the full-health failure case.
+D2 RQ Weaken a foe for a draw. On later turns mill if that same condition is still present.
+D3 M3 Draw exactly one for Superfan or attack the opposing deck with the cheaper move.
+D4 P3AU Signed Photograph primes the bonus attack in one turn. Compare with using Beholder’s setup attack.
+D5 M6B Stripping the opponent’s gear hurts their engine but never adds to your own Junk Heap.
+D6 M2B A protected hit can put the opponent within three cards of World State’s threshold.
+D7 M3C Poison both sides to support Hype Squad. Keep the risk that the partner also takes poison damage.
+D9 P2AX Formal Warning can cross six discarded cards and turn on The Tallyman’s bonus immediately.
+D10 M2C Swapping a defender still fills that slot. Use the isolation attack after a knockout leaves one foe.
+C1 M5C A single swap can transfer fitting gear and an Ace. Test mismatched suits and full gear slots.
+C2 P4CG Charge the Keeper from discard. A partner wearing Lifting Straps benefits from its third Ace.
+C4 M6C Bench gear pays twice through Magpie’s draw and Tracker’s damage count.
+C5 M5 Play a new Bench name for Field notes. Cartographer counts even duplicates for damage.
+C6 M4C Quest Tracker rewards its own Aces while Gym Leader rewards charging the other Active slot.
+C7 P4AX Recover an Ace with a Utility and set up the next draw. Index Diver still needs another effect to boost this turn’s draw attack.
+C9 M6 Use Illustrator to recover the very item that Trash Panda cannot return from that discard event.
+B3 M3C One afflicted ally is enough for Going viral. Two conditions do not double the bonus.
+E6 ED5 Search safely with Context Window or take Poisoned when Hype Squad can profit from it.
+E7 M6 Fetch the gear just lost and draw one. Trash Panda can return a different item.
+E8 M5 Draw before filling the Bench and then trigger Field notes. Compare with waiting for Adventure Log.
+ES2 S6 Utility damage to both foes cannot trigger the partner-attack draw. Keep this boundary explicit.
+ES3 M1B Utility damage can turn on Bracer but cannot trigger Live and Learn, which needs recoil.
+ES4 M3B Injured allies raise the draw to three. Both quantities satisfy Encore once per batch.
+ES5 M1 Pick off a weak foe before deciding which Bench attack to borrow against the survivor.
+EH3 P5B2 A group heal can power Spring Keeper while also repairing Benched allies for a later swap.
+EH4 M4 Reliable retrieval with no self-mill. Keep a safe answer when only a few cards remain in deck.
+EH5 M5B Midturn regeneration and an own-turn healing attack have different timing. Explain this on inspection.
+ED1 M4 A random discard can break a Golden hand. Keep recovery viable and avoid targeted hand removal.
+ED2 M2B Four cards at once speeds the discard threshold. Keep it distinct from smaller mill plus defense.
+ED3 M6C A direct answer to gear parked on the Bench. Preserve this counter in the base pool.
+EC1 M5C Attach from discard to a reserve, then swap it in. Guide can move another Ace in the same turn.
+EC3 M5 Adventure Log pays for occupied Bench slots even when Safari’s damage needs distinct names.
+EC4 M6B Keep one Ace and leave any milled Equipment in discard. A recovery effect can feed Junk Heap.
+EC5 M6 Recover two spent items on a quiet turn. Avoid pulling back the only gear Trash Panda can fetch.
+G7 M4B An Ace returned on knockout goes to hand. Spotter catches only an Ace spent to attack.
+G8 M5C On exit draw two while the incoming ally inherits an Ace. Keep departure and arrival separate.
+GS3 S9 Music DJ wants to attack second. Spending the other slot on a swap also qualifies.
+GH3 M2C Protect the partner against repeat hits. Flat prevention alone does not activate Paid Leave.
+GD1 D8 Both printed attacks can set up Red Pen for a later hit. The first condition arrives after damage.
+GD3 M2B A knockout can push the opponent past six discards. Check the wearer’s survival before milling.
+GC1 M4C A three-Ace partner can boost this wearer while Power Supply separately needs three on the wearer.
+GC2 M6C Equip a reserve for a Magpie draw and an immediate Tool Belt bonus on the attacker.
+GC3 M6C Equipping a reserve can produce two separate draws of one. It never becomes a single draw of two.
+♠ M1 A borrowed Spade move still costs the acting partner its printed requirement.
+♥ M2 Use a Heart attachment to enable protection before committing a Diamond for Red Tape.
+♦ RQ A Diamond opens the low-cost Weakened attack without needing both suits in play.
+♣ M4B The Club contributes to Personal Best whether attached normally or caught via Spotter.
+EC6 B4 Recover a spent Ace and draw one even when Pool Shark is unable to act again.
+F01 M1C Empower the Captain with Overture to set up Final Exam after Curtain Caller acts.
+F02 M1B Risk recoil for an empowered partner or use two hits to work past a single shield.
+F03 M3B Draw one early or injure the Courier for Hot Streak. One draw alone never powers Encore.
+F04 M4B Spending an Ace can feed Spotter. Use the cheap heal when the lifter is already charged.
+F05 M1 Lend a sweep for any Spade plus one other Ace. Both enemies must lose HP for the draw. Runner trades that draw for a stronger hit.
+F06 M2C Cleanse the partner before shielding later. Stage Nurse keeps its healing in the replaceable first slot.
+F07 P2A1 The Clerk currently heals the same pair for more damage and a looser cost. Differentiate the Clerk.
+F08 M3C Poison an enemy without poisoning an ally. Use the draw attack when the condition is already present.
+F09 D1 Mill early or force a survivor to swap into Plot hole. The defender chooses the replacement.
+F10 P2A2 Both open with Locked. Hall Monitor punishes that condition while Process Server mills two to set up discard effects.
+F11 RQ Copy a condition to a fresh foe for another Research Notes opportunity on a later turn.
+F12 P6A2 Thread Puller applies Vulnerable with any Ace. Skip Inspector needs a Diamond but hits harder when removing gear.
+F13 M6C Recover gear for a fresh Bench equip or wear it for the personal damage bonus.
+F14 M5 A new Bench name that heals after promotion. Its own damage counts occupied slots, including repeats.
+F15 M4B Discard a Club to charge Powerlifter. Compare with the faster Break Artist before increasing copies.
+F16 M5C Pass an Ace via Guide. Switch Engineer can then use a one-Ace setup or a stronger swapped attack.
+F17 M4 Dig for pieces and return one to hand. Track the turn cost and deck-out risk of digging twice.
+F18 M1C The Captain can protect Tag Partner and spend the first action, enabling both bonuses together.
+F19 P1AG Lecture Notes gives the other Spade attacker a one-Ace route to Close-Up. Check prevention first.
+F20 P4BG Trick Cue lets the partner spend a Club. Combine with a spent Spade to recover a lost Character.
+F21 M4C Wear gear to hit for 60 and leave the third Ace on Gym Leader for the team bonus.
+F22 D1 Rotate in On Call to disturb the lineup. Plot hole primes Busy Signal against the new arrival.
+F23 M2 Weaken one enemy when the shield is down. A smaller hit can still produce a File if reduced.
+F24 B5 Choose healing when both allies are hurt and Shared Moment turns that choice into a draw as well.
+F25 M5C Recover an Ace to hand when there is no outgoing attachment for Guide to pass.
+F26 M6C Return Offline Cache, then equip it to a reserve to trigger Magpie. Returning skips discard abilities.
+F27 M6B Retrieving Equipment shrinks Junk Heap. Choose the mill attack when the discard bonus is worth keeping.
+FU1 M3 Deal targeted damage and draw one to set up an empowered follow-up. Compare with drawing two.
+FU2 P4CU Double Dare always draws at the higher injury cost. One More Rep draws only when training a three-Ace ally.
+FU3 M5B Heal the partner to trigger First Response while keeping a card in hand.
+FU4 M2C A real heal now and another if the protected partner survives a reduced hit.
+FU5 M2B Delay a dangerous attacker and build the discard count. Confusion can also prevent a shield trigger.
+FU6 RQ Lock an unmarked target to draw twice in separate batches. Avoid counting the pair as Encore.
+FU7 M6 Recover one item immediately. This mills the deck without discarding gear from play.
+FU8 M4 Rescue a piece or gamble on digging one up. Check remaining deck size before trading safe retrieval.
+FG1 M1 A Benched Spade can lend the finishing move for any Ace. The wearer loses its original opener.
+FG2 RQ Give a Diamond attacker a fresh condition to apply. Repeating Confused cannot draw again.
+FG3 M6C A Club ally can recover a lost item cheaply for a Bench replay in Prep 2.
+FG4 M2 Use any Ace on a Heart ally to protect Office Mari. Keep its flexible cost against Desk Calendar.
+FG5 M1C Let the Captain set up a Protected finisher. The target still has to be at 50 HP or less.
+FG6 S3 A full-health Duelist gets two separate incentives to avoid chip damage.
+FG7 M5B Healing a wounded ally turns on Bell Charm. Avoid counting a heal that restored zero.
+M1 S1 Teach a borrowed Sweep from the Bench. The acting partner pays and may swap with Runner afterward.
+M1B F02 Stunt Double can trigger Live and Learn with recoil. Double Dare cannot because it is Utility damage.
+M1C F18 Protect Tag Partner before its second-slot attack to combine Team Spirit and the action-order bonus.
+M2 H3 Protect a taunting Guard. If prevention earns a File, choose both sides of the later forced swap.
+M2B D6 Prevent damage to mill two, then use World State to reach the six-card payoff.
+M2C FU4 Shield a wounded partner and repair it twice if it survives a reduced attack.
+M3 FU1 A single draw lets Superfan encourage either ally. She can draw independently with Signed Copy.
+M3B E1 Neutral Refill gives Encore a reliable two-card batch even without any other expansion cards.
+M3C D7 Test Subject Zero can poison Hype Squad to draw and improve the first attack. Keep the partner risk.
+M4 E2 Keep the five-piece win exclusive. Recruit finds a Character in deck, never a Prize.
+M4B S4 Spotter catches a partner’s spent Ace. Save it for Personal Best or use the cheap opener first.
+M4C F21 Park three Aces on Gym Leader to reward an equipped Sparring Dummy in the other slot.
+M5 F14 Field notes rewards a play from hand. Trail Cook adds a distinct name and later heals the other Active.
+M5B H7 A partner using Heart to heart can earn Empowered from First Response. Healing must restore HP.
+M5C C1 From the Bench, move an Ace while Equipment Manager passes gear. Show each decision separately.
+M6 F26 Trash Panda watches discard from play. Check Out returns gear to hand, so it cannot start another recovery.
+M6B EC4 Mill gear without removing it from discard. The damage bonus caps at three items.
+M6C F26 Replay returned gear on a reserve for a draw. A gear transfer alone is not a new equip.
+S3 FG6 Stack two full-HP incentives. Chip damage breaks both, making this an easy counter to teach.
+S6 S1 Precisely one partner attack must damage both foes. Utility sweeps and double taps fail the test.
+S9 GS3 Act after the partner to combine Drop the bass with Crit Die. Keep Music DJ as the stronger second attacker.
+D1 F22 Force a swap on entry and mark the new arrival. The opponent still chooses who comes in.
+D8 GD1 Apply Locked before attacking with Poisoned to make Red Pen count an existing condition.
+C3 GC2 Capsule Smith can wear Tool Belt for a personal bonus and a second bonus with another wearer. Its recoil cannot use a Spade-only Bracer.
+C8 C5 A bigger full-Bench finisher beside Cartographer. Keep simple occupied-slot counting outside Safari A.
+C10 E2 Look at three cards before searching. Shuffle afterward to avoid leaving useful pieces stuck at the bottom.
+B2 H3 Guard can direct attacks toward the Protected slot. Rush Hour Regular needs both suits for Weakened.
+B4 F20 Spend an Ace to attack, then decide between retrieving it now and saving two suits for the Archive.
+B5 F24 Heal two wounded allies with one effect to draw from Shared Moment. Against focus fire, draw directly.
+B6 C4 Both scale with equipped allies. Poltergeist adds a Diamond mill opener for gear-control decks.
+ED4 S2 A Diamond Active enables Spoiler. Let the Spade partner spend the resulting Vulnerable on a finisher.
+ED5 D7 The Utility supplies an Ace at a poison cost. Compare with poisoning both sides through an attack.
+EC2 GC3 Search for a Cache and equip it to turn a tutor into a fresh draw. Requires an eligible empty slot.
+GD2 F10 A knockout can leave foes Weakened and ready for Hall Monitor’s bonus. Test survival first.
+RQ FU6 Small Print can produce two single draws. Quill can also apply Weakened himself even without Mari.
+LA EH4 A one-copy Character that can be recovered from discard. Retain the different limb names.
+RA H9 Recover to hand with a Keeper attack. Never require playing the limb to collect it.
+LL FU8 Cast Reunion can mill and retrieve this same piece in one instruction.
+RL E2 A search finds this piece only in deck. A buried copy needs Prize Exchange.
+PX E8 Draw first for a spare exchange card. A piece moved out of hand cannot complete the set mid-exchange.
+GS4 F02 Real recoil hits both enemies through Haptic Feedback. Utility self-damage should still fail.
+GC4 E3 Rotate a Club wearer in for protection without spending its attack. A promotion is different.
+P1A1 F19 Its two-Ace sweep primes Close-Up. A single surviving target is enough if both took damage.
+P1A2 C5 Protect a drawing Cartographer before pivoting to two full-Bench attacks.
+P1B1 ES4 Recoil creates an injury for Hot Streak. The resulting draw powers the Acrobat’s larger attack.
+P1B2 H10 Heal a wounded Mimic before its attack. The Marshal can also profit from group healing.
+P1C1 H4 Avenger already rewards partners taking hits. Flag Bearer adds deliberate shielding instead of recall.
+P1C2 FG6 Lucky Pin rewards preserving full HP. Check how often the cheap attack can still matter after chip damage.
+P2A1 F24 A partner that shields and heals feeds two different leaders. Its current second attack eclipses Peacekeeper.|Reduce Courtesy call from 40 to 20 at ♥☆. Keep both heals and the flexible cost. Peacekeeper remains the heavier healer.
+P2A2 F10 Serve notice applies Locked for Hall Monitor. Enforce now mills two for World State or The Tallyman.
+P2B1 D9 Cover the other slot while discard builds. Both allies attack harder after six cards.
+P2B2 D3 Swapping the order of draw and mill creates a different opening. Test with Spark before changing either.
+P2C1 E3 Rotate in before acting for the bonus. A low-cost partner heal still works without swapping.
+P2C2 F22 A forced replacement can clear a negative condition before Busy Signal. Choose attack order carefully.
+P3A1 G3 The opening draw triggers Spark. Best angle gives the partner Empowered before its attack.
+P3A2 GD1 Weaken first and collect the Red Pen bonus with the draw attack. Also works alone.
+P3B1 F19 Choose between setting up a single large attack and hitting both to offer Close-Up.
+P3B2 E1 Refill builds the draw bonus in one batch. The two-Ace attack needs a draw deck to excel.
+P3C1 D7 Test Subject Zero puts conditions on both sides, enabling both attacks through different checks.
+P3C2 E4 A transferred negative condition and direct Crosswind answer different threats. Only the former clears the user.
+P4A1 H6 Safe repeatable recovery in a Heart shell. Each Character returned also reduces Memory Nag’s damage count.
+P4A2 G3 A draw attack can trigger Spark even with no Golden pieces in the deck.
+P4B1 F20 Discard a Spade with Break Artist while the Keeper spends a Club to pay for next turn’s recovery.
+P4B2 GC2 Retrieve Aces early and fit Tool Belt for an equipped finish. A second wearer enables the Belt.
+P4C1 C2 A Spade alternative for decks assembling three Aces. The Keeper self-charges while the Coach sets up a partner.
+P4C2 EC4 Cache may leave a second Ace to attach with Charge. Check which Ace to return to hand.
+P5A1 C1 Returning a reserve to hand discards attachments. It does not count as a swap for Equipment Manager.
+P5A2 G3 A cheap draw for Spark while waiting for the Bench to fill. Keep it playable without Safari.
+P5B1 H10 Heal Mimic directly or attack while healing it. The choice matters when an attack can take a Prize.
+P5B2 F24 A single Club can restore both partners. Shared Moment still needs both to be wounded.
+P5C1 E3 Rotate before attacking to hit for 60. Recycle an Ace instead if short on attachments.
+P5C2 H8 Two Heart swap attackers compete for the same slot. Give the Host a defensive arrival job.|Keep the shield opener. Replace the second move with ♥☆ 30 and heal the partner for 10. Leave the swap burst to Siren.
+P6A1 EC5 Self-mill can fill Workshop. Choose one item with the attack if the Utility is already spent.
+P6A2 F12 Skip Inspector has the heavier strip. Thread Puller’s flexible opener works even with an off-suit Ace.
+P6B1 D6 Mill before using World State next turn, then use the six-card condition on the follow-up.
+P6B2 GC2 Self-mill risks missing the gear needed on board. Use Tool Belt to reward preserving a second wearer.
+P6C1 GC3 Stack a draw from equipping with a draw from attacking. They are separate Spark windows.
+P6C2 C4 A Diamond version of the equipped-allies payoff. Give it a distinct reason to join a gear deck.|Change its first move to ♦ 10 and discard the target’s Equipment. Keep its team bonus. Offer a gear mirror answer.
+P1AU ES2 Push Story has no draw. Keep a reason to choose the base sweep over this version.|Retain 10 to each opposing Active. Draw one only if both actually took damage. Test against an empty slot.
+P1AX F24 Two real heals can draw two more cards. Resolve its own one-card draw as a separate batch.
+P1BU H6 Include a Spade Active for this Utility. Self-mill can feed Memory Nag without using recoil.
+P1CU L1 Protect the bettor while replacing a card spent on Call Your Shot. Cover still has a cleanse niche.
+P2AU FU4 Paid Holiday treats a wounded reserve and shields an Active. Hold the Line works with no Bench and heals the defender directly.
+P2AX D6 A lock and three discarded cards give a control deck an alternative to plain four-card mill.
+P2BU H5 A Diamond user protects Warden while milling. The shield and discard plans advance independently.
+P2CU GD1 Weaken first so a Diamond wearer can attack with Red Pen this turn.
+P3AU D4 Apply Vulnerable before Beholder attacks. The free draw can make plain Spoiler redundant.|Keep Vulnerable. Draw only when the target already had another negative condition.
+P3AX ES1 Rally powers up an Active immediately. A shield trade would reward protecting the partner first.|Remove Protected from one of your Active Characters to give the other Empowered and draw a card. Require both Actives and a shield.
+P3BU FU1 Meet and Greet draws two only on a knockout. Second Take draws one even on a nonlethal hit.
+P3CU D7 A second self-poison route alongside Test Subject Zero. Keep the cost meaningful by watching repeat applications.
+P4AU EH4 Long-Term Memory reliably recovers a Character even when your hand is empty. Give Museum Pass a real exchange cost.|Put a Character from your hand on the bottom of your deck. Return a differently named Character from your discard pile to your hand and draw one. Require both cards.
+P4AX EC6 Recover an Ace and plan the next two draws. Knowledge Retrieval puts a card in hand immediately.
+P4BU S4 Empower Heavy Hitter and return a spent Ace. A Club Active has to enable the Utility.
+P4CU FU2 Training an ally with three Aces earns one draw. Double Dare always draws but costs more HP.
+P5AU EC3 Both cards care about the Bench. Adventure Log counts duplicates. Campsite Stories needs three distinct names to draw two.
+P5AX FU3 Compare a 10 HP heal and two cards against Tea Break’s 20 HP and one. Track empty-heal draw use.
+P5BU H5 A shortcut to Regenerating that also treats an injury. Reapplying the same condition must not stack.
+P5CU C2 Recover a spent Ace while healing a friendly Active. It competes with the Keeper’s self-charge.
+P6AU F13 Mill and recover gear to set up Prop Builder. Recovery from discard is distinct from a fresh equip.
+P6AX S2 Enable with a Diamond ally, then move a 60 HP enemy into finishing range with Vulnerable.
+P6BU D9 The Tallyman counts only opposing discards. Self-mill feeds a different plan.
+P6CU E7 Recover gear and draw two if three allies are already equipped. Regenerate reliably draws one even with no gear in play.
+P1AG F19 Put Lecture Notes on the Director’s partner. A single shield can deny the two-hit trigger.
+P1BX F14 A full Bench pays the Ring wearer while Trail Cook counts all occupied slots. The Ring needs a Heart wearer.
+P1BG S5 Spring Shoes gives Daredevil an early recoil option and preserves its second printed attack.
+P1CG L1 A Protected High Roller can combine a low-HP finishing bonus with the Badge. Opponents can break the shield first.
+P2AG H8 A stronger shield opener than Signal Lamp at a stricter cost. It replaces Siren’s draw.
+P2BX D9 Pair the same six-card threshold on the wearer and gear. Test damage at five versus six discards.
+P2BG D9 Charge Tallyman’s threshold from a one-Ace attack regardless of suit. The original opener is lost.
+P2CG F22 This gives an ordinary Diamond ally a way to force another swap. It does not bring the friendly Siren in.
+P3AG D4 Trade a Vulnerable opener for Weakened with a flexible cost. Both set up the second attack.
+P3BX ES4 Hot Streak satisfies the draw threshold. The Spade wearer keeps its original first move.
+P3BG E1 Refill powers a cheap attack. Contrast with Light Stick’s smaller bonus on an existing move.
+P3CG D7 Let Test Subject Zero poison a Diamond partner wearing this. Be explicit about which slot takes the condition.
+P4AG H7 Swap out a plain opener for a draw. The Tracker keeps its group heal for later.
+P4BG F20 Put the Cue on the Keeper’s partner. One Club becomes half of the next Archive payment.
+P4CG S4 Equip a Spade ally of Heavy Hitter. Spending the third Ace before the ally attacks loses the bonus.
+P5AG C5 A Club attacker can count reserves for one Ace, at the cost of its cheap draw move.
+P5BG F24 Give another Heart ally an inexpensive double heal. The Tracker can then use its own action freely.
+P5CG F16 A swap can power both the Stick and Switch Engineer. Measure the combined 80 damage before adding more bonuses.
+P5CX C4 Use Inventory Tracker’s first move for Ace recovery while keeping the equipped-allies attack.
+P6AG F26 Equipping this to the Legendary repeats Take Stock. Prefer a Diamond ally that lacks removal.
+P6BG F20 A Club partner can put Aces and Characters into discard for Cross-Reference with any first Ace.
+P6CG C4 Reward equipping three allies without removing Tracker’s original moves. Uninstall can break the threshold.
+P6CX D5 Strip one foe with Card Evolution Auditor and save the bare target for the second attacker.

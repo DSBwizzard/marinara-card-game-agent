@@ -1,0 +1,340 @@
+{
+  "seed": 250030,
+  "trials": 10000,
+  "winDust": 150,
+  "lossDust": 25,
+  "results": [
+    {
+      "set": "First Message",
+      "target": "L1",
+      "name": "The High Roller",
+      "eligible": [
+        "L1",
+        "F19",
+        "F20",
+        "F22",
+        "F24",
+        "F26",
+        "EH4",
+        "GH3",
+        "S10",
+        "H10",
+        "C9",
+        "B3",
+        "G5",
+        "F11",
+        "GD1",
+        "S7",
+        "H7",
+        "H8",
+        "C2",
+        "E7",
+        "F02",
+        "G4",
+        "ES4",
+        "E2",
+        "E6",
+        "E1",
+        "H3",
+        "S1",
+        "G2",
+        "C1"
+      ],
+      "legendary": 6,
+      "craft": 3200,
+      "pull": {
+        "pack": 0.0004166666666666667,
+        "win": 0.0008331597222220877,
+        "averagePacks": 2400,
+        "averageWins": 1200.2500520943802,
+        "medianWins": 832,
+        "p90Wins": 2763,
+        "at22": 0.018170051188156622,
+        "at50": 0.04081887146565111,
+        "at100": 0.07997156266357275,
+        "sample": {
+          "packs": 1000000,
+          "fullArt": 50132,
+          "legendary": 2494,
+          "hit": 414
+        }
+      },
+      "runs": [
+        {
+          "rate": 30,
+          "income": {
+            "mean": 51.8681,
+            "p10": 43,
+            "median": 52,
+            "p90": 60,
+            "wins": 15.5859,
+            "pulls": 0
+          },
+          "save": {
+            "mean": 51.5136,
+            "p10": 43,
+            "median": 52,
+            "p90": 60,
+            "wins": 15.4772,
+            "pulls": 146
+          },
+          "extras": {
+            "mean": 49.8852,
+            "p10": 41,
+            "median": 50,
+            "p90": 59,
+            "wins": 14.9863,
+            "pulls": 143
+          }
+        },
+        {
+          "rate": 50,
+          "income": {
+            "mean": 37.1973,
+            "p10": 32,
+            "median": 37,
+            "p90": 43,
+            "wins": 18.5903,
+            "pulls": 0
+          },
+          "save": {
+            "mean": 36.8798,
+            "p10": 32,
+            "median": 37,
+            "p90": 43,
+            "wins": 18.4307,
+            "pulls": 170
+          },
+          "extras": {
+            "mean": 35.1199,
+            "p10": 30,
+            "median": 35,
+            "p90": 41,
+            "wins": 17.5346,
+            "pulls": 157
+          }
+        },
+        {
+          "rate": 70,
+          "income": {
+            "mean": 28.9633,
+            "p10": 26,
+            "median": 28,
+            "p90": 33,
+            "wins": 20.2766,
+            "pulls": 0
+          },
+          "save": {
+            "mean": 28.7249,
+            "p10": 25,
+            "median": 28,
+            "p90": 33,
+            "wins": 20.1119,
+            "pulls": 159
+          },
+          "extras": {
+            "mean": 26.9959,
+            "p10": 24,
+            "median": 27,
+            "p90": 31,
+            "wins": 18.9,
+            "pulls": 150
+          }
+        },
+        {
+          "rate": 100,
+          "income": {
+            "mean": 22,
+            "p10": 22,
+            "median": 22,
+            "p90": 22,
+            "wins": 22,
+            "pulls": 0
+          },
+          "save": {
+            "mean": 21.8098,
+            "p10": 22,
+            "median": 22,
+            "p90": 22,
+            "wins": 21.8098,
+            "pulls": 173
+          },
+          "extras": {
+            "mean": 20.0005,
+            "p10": 20,
+            "median": 20,
+            "p90": 21,
+            "wins": 20.0005,
+            "pulls": 163
+          }
+        }
+      ]
+    },
+    {
+      "set": "Professor Mari",
+      "target": "M3",
+      "name": "Dottore Mari, Superfan",
+      "eligible": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M1B",
+        "M1C",
+        "M2B",
+        "M2C",
+        "RQ",
+        "M3B",
+        "M3C",
+        "M4B",
+        "M4C",
+        "M5B",
+        "M5C",
+        "M6B",
+        "M6C",
+        "LA",
+        "RA",
+        "LL",
+        "RL",
+        "B4",
+        "D8",
+        "P2B2",
+        "P5A2",
+        "S9",
+        "P4B1",
+        "P6AU"
+      ],
+      "legendary": 19,
+      "craft": 3200,
+      "pull": {
+        "pack": 0.00013157894736842105,
+        "win": 0.0002631405817173915,
+        "averagePacks": 7600,
+        "averageWins": 3800.250016449317,
+        "medianWins": 2634,
+        "p90Wins": 8750,
+        "at22": 0.005773125697432713,
+        "at50": 0.013072562475736182,
+        "at100": 0.025974233061790475,
+        "sample": {
+          "packs": 1000000,
+          "fullArt": 50035,
+          "legendary": 2496,
+          "hit": 123
+        }
+      },
+      "runs": [
+        {
+          "rate": 30,
+          "income": {
+            "mean": 51.8681,
+            "p10": 43,
+            "median": 52,
+            "p90": 60,
+            "wins": 15.5859,
+            "pulls": 0
+          },
+          "save": {
+            "mean": 51.7673,
+            "p10": 43,
+            "median": 52,
+            "p90": 60,
+            "wins": 15.555,
+            "pulls": 36
+          },
+          "extras": {
+            "mean": 49.4389,
+            "p10": 40,
+            "median": 49,
+            "p90": 59,
+            "wins": 14.8501,
+            "pulls": 36
+          }
+        },
+        {
+          "rate": 50,
+          "income": {
+            "mean": 37.1973,
+            "p10": 32,
+            "median": 37,
+            "p90": 43,
+            "wins": 18.5903,
+            "pulls": 0
+          },
+          "save": {
+            "mean": 37.1077,
+            "p10": 32,
+            "median": 37,
+            "p90": 43,
+            "wins": 18.5446,
+            "pulls": 52
+          },
+          "extras": {
+            "mean": 34.8764,
+            "p10": 29,
+            "median": 35,
+            "p90": 41,
+            "wins": 17.4105,
+            "pulls": 51
+          }
+        },
+        {
+          "rate": 70,
+          "income": {
+            "mean": 28.9633,
+            "p10": 26,
+            "median": 28,
+            "p90": 33,
+            "wins": 20.2766,
+            "pulls": 0
+          },
+          "save": {
+            "mean": 28.8934,
+            "p10": 26,
+            "median": 28,
+            "p90": 33,
+            "wins": 20.2266,
+            "pulls": 57
+          },
+          "extras": {
+            "mean": 26.8317,
+            "p10": 23,
+            "median": 27,
+            "p90": 31,
+            "wins": 18.7834,
+            "pulls": 50
+          }
+        },
+        {
+          "rate": 100,
+          "income": {
+            "mean": 22,
+            "p10": 22,
+            "median": 22,
+            "p90": 22,
+            "wins": 22,
+            "pulls": 0
+          },
+          "save": {
+            "mean": 21.9476,
+            "p10": 22,
+            "median": 22,
+            "p90": 22,
+            "wins": 21.9476,
+            "pulls": 56
+          },
+          "extras": {
+            "mean": 19.9254,
+            "p10": 19,
+            "median": 20,
+            "p90": 21,
+            "wins": 19.9254,
+            "pulls": 49
+          }
+        }
+      ]
+    }
+  ]
+}

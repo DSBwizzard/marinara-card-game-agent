@@ -1,0 +1,14 @@
+{
+  "First Message": {
+    "Legendary": ["L1","F19","F20","F22","F24","F26"],
+    "Rare": ["EH4","GH3","G5","F09","F11","F23","F25","F27"],
+    "Uncommon": ["GD1","FG4","F08","F12","FG2","S5","FU7","F02"],
+    "Common": ["ES4","E2","E4","GS1","H4","F13","E1","FU8"]
+  },
+  "Professor Mari": {
+    "Legendary": ["M1","M1C","M2","M2B","M3","M3C","RQ","M4","M4B","M5","M5C","M6","M6C","M7","M7B"],
+    "Rare": ["SD","SC","P5CX","PT","P3CG"],
+    "Uncommon": ["B4","P5A2","P2B2","P3A2","P1B1"],
+    "Common": ["S9","P6AU","P3B2","P5BU","P4AG"]
+  }
+}

@@ -1,0 +1,66 @@
+name: CI
+on:
+  pull_request:
+    branches: [staging, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cards-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+env:
+  TZ: UTC
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.21.0
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run verify:package
+      - run: git diff --exit-code HEAD
+      - id: package
+        shell: bash
+        run: echo "sha256=$(sha256sum artifacts/cards-*.zip | cut -c1-64)" >> "$GITHUB_OUTPUT"
+    outputs:
+      sha256: ${{ steps.package.outputs.sha256 }}
+  validate-windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.21.0
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run verify:package
+      - run: git diff --exit-code HEAD
+      - id: package
+        shell: bash
+        run: echo "sha256=$(sha256sum artifacts/cards-*.zip | cut -c1-64)" >> "$GITHUB_OUTPUT"
+    outputs:
+      sha256: ${{ steps.package.outputs.sha256 }}
+  package-parity:
+    runs-on: ubuntu-24.04
+    needs: [validate, validate-windows]
+    timeout-minutes: 5
+    steps:
+      - name: Compare Linux and Windows archive digests
+        env:
+          LINUX_SHA: ${{ needs.validate.outputs.sha256 }}
+          WINDOWS_SHA: ${{ needs.validate-windows.outputs.sha256 }}
+        run: |
+          [[ "$LINUX_SHA" =~ ^[0-9a-f]{64}$ ]]
+          test "$LINUX_SHA" = "$WINDOWS_SHA"
+          echo "Identical Cards builds $LINUX_SHA"
