@@ -9,6 +9,11 @@ import {bindTableInput,paintAim} from './table-input.js'
 import {recordAction,TurnReplay} from './duel-events.js'
 import {TableMotion,showStill} from './table-motion.js'
 import motionCSS from './motion.css'
+import {TableToys} from './table-toys.js'
+import {Opening} from './opening.js'
+import openingCSS from './opening.css'
+import cityCSS from './city.css'
+import {cityUI} from './city.js'
 import {assets,portraits,artwork,sprites,prints,printMaster,paintingRevision} from './art.js'
 import {printFace,printPaints,activePrint} from './pinstripe.js'
 import printCSS from './pinstripe.css'
@@ -73,7 +78,7 @@ const summary=k=>`<div class="spec"><div class="sample">${card(k)}</div><div><di
 ${cards[k].hp?`<p>${cards[k].hp} HP</p>`:''}</div></div>`
 const guide=()=>`<h2>How to play</h2>
 <p><b>Take four Prizes.</b> Each knockout lets you choose one of your own face-down Prizes. Clear the opposing field to win, or leave your opponent unable to draw on their turn.</p>
-<p><b>Play modes.</b> Tap the mode in the upper left of the lobby. Free play opens every card and opponent. In Collection, switch between First Message and Professor Mari at the top. Each win gives ${winDust} Dust and two five-card boosters from the opponent’s set. A completed loss gives ${lossDust} Dust. Leaving, practice and Free play give no rewards. Win Deck A to earn the Standard leader once and open that Mari’s other decks. Golden A includes all four limbs. Prizes stay inside the duel.</p>
+<p><b>Play modes.</b> Tap the mode or Dust balance on the map. Free play opens every card and strategy. Choose Who’s playing? to find a rival. In Collection, each win gives ${winDust} Dust and two five-card boosters from the opponent’s set. A completed loss gives ${lossDust} Dust. Leaving, practice and Free play give no rewards. Win Deck A to earn the Standard leader once and open B. Golden A includes all four limbs. Prizes stay inside the duel.</p>
 <p><b>Build decks.</b> Tap a portrait to pick your opponent, then tap the deck to see the strategies. Build from scratch or copy a list. In the editor, tap a card for its rules, use + and − to change quantities, and open Deck and tap Suggest Aces.</p>
 <p><b>Build a team.</b> Place one or two Characters in Active slots and up to three on the Bench. Ordinary copies can fight side by side. A gold crown marks a Legendary. You may have only one of each Legendary name across your Active slots and Bench.</p>
 <p><b>Prep 1.</b> Play Characters, Aces, Equipment and Utilities. Match suited Utilities to an Active Character and Equipment to its wearer. One item per Character. The opening turn ends here and skips Utilities. The second player draws two cards on their first turn, or three if they have at most one Ace in hand before drawing. All later turns draw one.</p>
@@ -97,7 +102,7 @@ class CardsTable extends HTMLElement {
   constructor(){
     super()
     this.attachShadow({mode:'open'})
-    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
+    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${openingCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
     this.root=this.shadowRoot.querySelector('.table')
     this.main=this.root.querySelector('main')
     this.dialog=this.root.querySelector('dialog')
@@ -121,16 +126,25 @@ class CardsTable extends HTMLElement {
       if(b&&!b.disabled)this.click(b.dataset.do)
     })
     this.root.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&this.opening?.layer&&!this.dialog.open){
+        e.stopPropagation();e.preventDefault()
+        return this.opening.back()
+      }
       if(this.motion&&e.key==='Escape'){
         e.stopPropagation();e.preventDefault()
         return this.dialog.open?this.close():this.motion.stop()
       }
       if(e.key==='Escape'&&(this.pick||this.dialog.open)){
         e.stopPropagation();e.preventDefault();this.clear()
+      }else if(e.key==='Escape'&&this.city.active&&!this.editing){
+        e.stopPropagation();e.preventDefault()
+        this.click(this.city.selected||this.g?.result?'dismiss':'visit city')
       }
     })
     this.addEventListener('marinara-capability-props',()=>this.hostProps())
     bindTableInput(this)
+    this.toys=new TableToys(this)
+    this.opening=new Opening(this,button)
     this.progress=openProgress(undefined,this.replay)
     this.collection=this.progress.collection
     this.stats=this.progress.stats
@@ -140,6 +154,7 @@ class CardsTable extends HTMLElement {
     this.editions={}
     this.rivalCache=rivalCache(id=>this.binder.onDraft(id))
     this.binder=collectionUI(this,{button,card,face,suits,info:(k,full)=>this.cardInfo(k,full),print:(k,full)=>this.print(k,full)})
+    this.city=cityUI(this,{button,face,ib})
   }
   fullPrint(k){
     if(this.collection.free)return this.editions[k]??prints[k]?.full
@@ -165,7 +180,7 @@ class CardsTable extends HTMLElement {
     this.draw()
     this.schedule()
   }
-  disconnectedCallback(){this.rivalCache.stop();clearTimeout(this.timer);this.motion?.stop();this.dialog.close()}
+  disconnectedCallback(){this.rivalCache.stop();clearTimeout(this.timer);this.motion?.stop();this.dialog.close();this.opening.stop();this.toys.stop()}
   get volatile(){return !!this.progress.problem}
   hostProps(){
     const {packageId,packageVersion,browserFullscreen,localization}=this.capabilityProps||{}
@@ -254,9 +269,10 @@ class CardsTable extends HTMLElement {
   }
   get canReplay(){return this.replay.game===this.g&&this.replay.actions.length>0}
   apply(a){
-    if(this.motion)return
+    if(this.motion||this.g?.result)return
     const g=this.g,last=g.log.length
     const action=recordAction(g,a,perform)
+    this.toys.queue(action)
     this.replay.append(g,action)
     this.pick=null
     this.flash=''
@@ -265,6 +281,7 @@ class CardsTable extends HTMLElement {
       const stat=['draws','wins','losses'][g.result.winner+1]
       this.stats[stat]++
       this.resultDust=recordResult(this.collection,g)
+      this.city.finish(g)
     }
     if(g.turn){
       const recent=g.log.slice(last)
@@ -275,7 +292,6 @@ class CardsTable extends HTMLElement {
     this.dialog.close()
     const finish=()=>{
       this.draw()
-      if(g.result?.winner===0&&!g.practice&&!this.collection.free)this.binder.victory(g.list)
       if(this.reduced&&action)showStill(this.main,action.events)
       this.schedule()
     }
@@ -304,8 +320,10 @@ class CardsTable extends HTMLElement {
     if(this.motion)return this.modal(button('history',t.history,'row')+
       (this.motion.replay?'':button('speed',t.pace+' · '+(this.stats.fast?t.fast:t.normal),'row')))
     this.modal(`<h2>${t.table}</h2><p>${this.stats.wins} ${t.wins} · ${this.stats.losses} ${t.losses} · ${this.stats.draws} ${t.draws}</p>
+      ${this.city.active?button('modes',t.playMode+' · '+(this.collection.free?t.free:t.collection),'row')+button('quick',t.quick,'row'):this.city.quick&&(!this.g||this.g.result)?button('visit city',t.city,'row'):''}
       ${button('guide',t.guide,'row')+button('deck',t.yourDeck,'row')+button('history',t.history,'row',this.g?.log?.length?'':'disabled')}
       ${button('speed',t.pace+' · '+(this.stats.fast?t.fast:t.normal),'row')}
+      ${button('sounds',t.tableSounds+' · '+(this.toys.muted?t.off:t.on),'row')}
       ${this.g&&!this.g.result?button('abandon',t.leave,'row danger'):''}
       <p class="hint">${this.volatile?t[this.progress.problem]:t.storage}</p>`)
   }
@@ -442,12 +460,22 @@ class CardsTable extends HTMLElement {
   }
   draw(){
     if(this.motion)return
+    if(this.opening.layer?.isConnected&&this.opening.game===this.g&&!this.editing)return
+    this.opening.stop()
+    if(!this.g||this.toys.game!==this.g||this.editing){
+      this.toys.reset()
+      this.toys.game=this.g
+    }
     if(this.g!==this.replay.game)this.replay.reset(this.g)
     if(this.editing)return this.binder.render()
     const g=this.g,scroll=this.main.querySelector('.hand')?.scrollLeft||0
     this.moves=g?legal(g):[]
+    if(this.city.active){
+      this.main.innerHTML=this.city.render()
+      return
+    }
     const tools=`<nav>${ib('menu',this.copy.menu)+this.fullMarkup}</nav>`
-    if(!g||g.result||g.phase==='coin'){
+    if(!g||g.phase==='coin'){
       this.main.innerHTML=tools+(g?.phase==='coin'?this.coin():this.binder.welcome())
       return
     }
@@ -472,6 +500,8 @@ class CardsTable extends HTMLElement {
       </div>`
     const row=this.main.querySelector('.hand')
     if(row)row.scrollLeft=scroll
+    this.toys.sync()
+    if(g.result)return this.opening.start()
     if(this.pick){
       this.main.querySelector('.target')?.focus({preventScroll:true})
       paintAim(this)
@@ -627,10 +657,21 @@ class CardsTable extends HTMLElement {
       this.modal(`<h2>${i<2?'Active':'Bench'}</h2>${promote.map(a=>button('go '+this.moves.indexOf(a),'Promote '+this.cardName(g.players[0].b[a.from].key)+' · Bench '+(a.from-1),'row')).join('')}${chars.length?`<div class="grid">${chars.map(a=>button('go '+this.moves.indexOf(a),card(a.key),'held')).join('')}</div>`:promote.length?'':'<p>No character can enter here right now.</p>'}`)
     }
   }
+  startDuel(generated){
+    if(this.g&&!this.g.result||this.book.rival==='L1'||generated&&!this.collection.free)return
+    if(!openRival(this.collection,this.book.rival)||!canUse(this.collection,this.binder.deck().list))return
+    this.city.start(false)
+    this.g=createGame(this.book.rival,{...this.binder.deck().list})
+    if(generated)this.g.generated={...generated}
+    this.resultDust=0
+    this.flash='';this.save();return this.clear()
+  }
   click(value){
+    if(!value)return
+    if(value.startsWith('loot '))return this.opening.act(value.slice(5))
     const [action,arg,arg2,arg3]=value.split(' '),g=this.g,s=this.stats,i=Number(arg)
     const p=g?.players[0]
-    if(this.binder.click(action,arg,arg2)!==false)return
+    if(this.city.click(action,arg,arg2)!==false||this.binder.click(action,arg,arg2)!==false)return
     switch(action){
       case 'menu':return this.menu()
       case 'full':return this.capabilityProps?.browserFullscreen?.setActive?.(!this.full)
@@ -657,6 +698,8 @@ class CardsTable extends HTMLElement {
       }
       case 'relay':
       case 'lesson':{
+        if(g&&!g.result)return
+        this.city.start(true)
         const relay=action==='relay'
         const game=createGame('instructor',null,relay?4733:207081,relay?'relay':true)
         perform(game,{type:'deal',first:0})
@@ -672,14 +715,12 @@ class CardsTable extends HTMLElement {
         const generated=action==='playGenerated'
         const entry=generated&&this.collection.free&&this.rivalCache.read(this.book.rival)
         if(generated&&!entry)return
-        if(!openRival(this.collection,this.book.rival)||!canUse(this.collection,this.binder.deck().list))return
-        this.g=createGame(this.book.rival,{...this.binder.deck().list})
-        if(entry)this.g.generated={...entry.list}
-        this.flash='';this.save();return this.clear()
+        return this.startDuel(entry?.list)
       }
       case 'abandon':return this.modal(`<h2>${this.copy.leave}?</h2><p>${this.copy.leaveHelp}</p>${button('leave',this.copy.confirmLeave,'row danger')+button('close',this.copy.keep,'gold')}`)
-      case 'leave':this.g=null;this.save();return this.clear()
+      case 'leave':this.city.leave();this.g=null;this.save();return this.clear()
       case 'speed':s.fast=!s.fast;this.save();return this.menu()
+      case 'sounds':this.toys.muted=!this.toys.muted;return this.menu()
       case 'prizes':return this.modal('<h2>Prizes</h2><p>Every knockout claims a Prize from your own stack and adds it to your hand. Claim all four chips to win.</p>')
       case 'stock':{
         if(!i)return this.click('deck')

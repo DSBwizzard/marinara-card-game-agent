@@ -2,6 +2,8 @@
 // the UI, or full matches are required to generate or inspect a list.
 import {mechanics} from './mechanics.js'
 import {foundation,suits,pays} from './cards.js'
+import {auditDeck,preservesSupport} from './activation.js'
+import {change} from './deck-swap.js'
 
 // Predict possible borrowed moves for one board. A move on the Bench can
 // supply a draw, a passive of the teacher cannot. Duel.legal checks live
@@ -141,13 +143,14 @@ export function rate(c,weights,list,book,lead){
   score+=c.offers.includes('multiDraw')?2:c.offers.includes('singleDraw')?1.3:0
   return {score:score+Math.min(3,overlap*.17),jobs:[...jobs]}
 }
-export {change} from './deck-swap.js'
+export {change}
 export function review({form,list},options={}){
   const {book=mechanics,weights=priorities(book[form]),baseOnly=book[form].set===foundation,keep={}}=options
   const pair=suits.filter(s=>list[s])
   const lead=book[form]
   const pool=Object.values(book).filter(c=>ordinary(c)&&(!baseOnly||c.set===foundation)&&matchSuit(c,pair))
   const scores=Object.fromEntries(pool.map(c=>[c.key,rate(c,weights,list,book,lead)]))
+  const before=auditDeck(list,book)
   const trials=[]
   for(const [from,n] of Object.entries(list)){
     const old=book[from]
@@ -163,7 +166,10 @@ export function review({form,list},options={}){
       // Preserve at least one cheap attacker in each originally supported suit.
       if(count===n&&old.offers.includes('quick')&&!pool.some(u=>(u.key===to||u.key!==from&&list[u.key])&&u.suit===old.suit&&u.offers.includes('quick')))continue
       const score=scores[to].score-scores[from].score-1.45*seen+(count-1)*.85
-      if(score>0)trials.push({from,to,count,score,add:scores[to].jobs,lose:scores[from].jobs})
+      if(score<=0)continue
+      const after=auditDeck(change(list,from,to,count),book)
+      if(!preservesSupport(before,after))continue
+      trials.push({from,to,count,score,add:scores[to].jobs,lose:scores[from].jobs})
     }
   }
   return trials.sort((a,b)=>b.score-a.score)

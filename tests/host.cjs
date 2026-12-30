@@ -3,7 +3,7 @@ const {webkit,chromium}=require(process.env.PLAYWRIGHT_MODULE||'@playwright/test
 const {mkdirSync}=require('node:fs')
 const assert=require('node:assert/strict')
 const version=require('../package.json').version
-const zip=new (require('adm-zip'))('artifacts/cards-'+version+'.zip')
+const zip=new (require('adm-zip'))((process.env.CARDS_ARTIFACTS||'artifacts')+'/cards-'+version+'.zip')
 const tag='marinara-capability-cards'
 const key='marinara.cards.professor-mari'
 const {manifest,client}={manifest:JSON.parse(zip.readAsText('manifest.json')),client:zip.readFile('client.js')}
@@ -40,6 +40,10 @@ const main=async()=>{
           }
           setHost({})
         },{tag,version})
+        if(await p.locator('.town').count()){
+          await tap('menu')
+          await tap('quick')
+        }
       }
       const by=id=>p.locator('[data-do="'+id+'"]').first()
       const tap=id=>by(id).tap({timeout:5000})
@@ -137,16 +141,18 @@ const main=async()=>{
       },{key,game:{list:'M1A',initialSeed:result.seed,practice:false,playerDeck:starter,plays:result.actions}})
       await load()
       await p.locator(tag).evaluate((e,move)=>e.apply(move),final)
-      assert.match(await p.locator('dialog').innerText(),/Classic Mari/)
+      assert.match(await p.locator('.outcome').innerText(),/Classic Mari/)
       const earned=(await savedRecord()).collection
       assert.equal(earned.dust,150)
-      assert.equal(await p.locator('dialog .payout').innerText(),'+150 Dust')
-      assert.equal(await p.locator('.pack .held').count(),11)
-      assert.ok(await p.locator('dialog').evaluate(n=>n.scrollWidth<=n.clientWidth+1))
+      assert.equal((await p.locator('.outcome .payout').innerText()).trim(),'+150 Dust')
+      await tap('loot summary')
+      assert.equal(await p.locator('.collected').count(),11)
+      assert.ok(await p.locator('.receiptView').evaluate(n=>n.scrollWidth<=n.clientWidth+1))
       await snap('collection-win')
       await load()
       assert.deepEqual((await savedRecord()).collection.wins,{M1A:1})
       assert.deepEqual((await savedRecord()).collection,earned)
+      await tap('loot summary');await tap('quick')
       await tap('chooseList')
       assert.ok(await by('list B').isEnabled())
       await tap('list B')
@@ -184,10 +190,18 @@ const main=async()=>{
       const regularWin=(await savedRecord()).collection
       assert.equal(regularWin.dust,300)
       const {setOf,foundation}=await import('../src/cards.js')
-      assert.equal(await p.locator('.pack .held').count(),10)
+      await tap('loot toss')
+      assert.equal(await p.locator('.afterDuel:not(.professor) .booster').count(),2)
+      await tap('loot unseal')
+      await p.locator('.pull').first().waitFor()
+      await tap('loot flipAll')
+      await tap('loot summary')
+      assert.equal(await p.locator('.collected').count(),10)
+      assert.deepEqual(await p.locator('.collected .printFace').evaluateAll(els=>els.map(e=>e.dataset.card)),regularWin.last.packs.flat())
       assert.ok(regularWin.last.packs.flat().every(k=>setOf(k)===foundation))
       await load()
       assert.deepEqual((await savedRecord()).collection,regularWin)
+      await tap('loot summary');await tap('quick')
       await tap('modes');await tap('receipt')
       assert.equal(await p.locator('.pack .held').count(),10)
       await tap('close')
@@ -203,7 +217,8 @@ const main=async()=>{
       },{key,game:{list:'F19',initialSeed:defeat.seed,practice:false,playerDeck:starter,plays:defeat.actions}})
       await load()
       await p.locator(tag).evaluate((e,move)=>{if(!e.g.result)e.apply(move)},lastMove)
-      assert.equal(await p.locator('.lobby .payout').innerText(),'+25 Dust')
+      assert.equal((await p.locator('.outcome .payout').innerText()).trim(),'+25 Dust')
+      await tap('quick')
       await checkSet('First Message','Professor Mari')
       assert.deepEqual((await savedRecord()).collection,{...regularWin,dust:325})
       await load()

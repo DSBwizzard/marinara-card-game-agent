@@ -2,7 +2,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'@playwright/test')
 const assert=require('node:assert/strict')
 const {createHash}=require('node:crypto')
 const fs=require('node:fs')
-const archive='artifacts/cards-'+require('../package.json').version+'.zip'
+const archive=(process.env.CARDS_ARTIFACTS||'artifacts')+'/cards-'+require('../package.json').version+'.zip'
 const zip=new (require('adm-zip'))(archive)
 const manifest=JSON.parse(zip.readAsText('manifest.json'))
 const base=process.env.CARDS_LOOPBACK
@@ -91,6 +91,8 @@ async function main(){
     const capture=label=>p.screenshot({path:'.playtest/'+manifest.version+'-'+label+'.png'})
     const save=()=>p.evaluate(key=>localStorage.getItem(key),savedKey)
     await capture('home')
+    await act('menu')
+    await act('quick')
     await act('rival M4')
     await act('chooseList')
     await act('list A')
@@ -118,6 +120,7 @@ async function main(){
     await capture('full')
     await act('full')
     await act('menu');await act('abandon');await act('leave')
+    if(await agent.locator('.town').count()){await act('menu');await act('quick')}
     await act('build');await act('edit 0')
     assert.equal(await agent.locator('.catalogueItem').count(),250)
     const search=agent.locator('input[type=search]')

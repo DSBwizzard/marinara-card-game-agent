@@ -15,7 +15,8 @@ export const firstReward=id=>id==='M4A'?golden:strategies[id]?.variant==='A'?[st
 export function collection(data={free:true,wins:{}}){
   // copies counts every earned copy, including those in fullArt. Older
   // collections have only standard copies. Keep their balance and receipts.
-  const {free,wins,copies={},fullArt={},last=null,dust=0}=data
+  const {free,wins,copies={},fullArt={},last=null,dust=0,legacySpark=false}=data
+  if(typeof legacySpark!=='boolean')throw Error('Invalid starter history')
   if(typeof free!=='boolean'||!record(wins)||!record(copies)||!record(fullArt)||!nonnegative(dust))throw Error('Invalid collection')
   for(const [id,n] of Object.entries(wins)){
     if(!Object.hasOwn(knownOpponents,id)||!Number.isSafeInteger(n)||n<1||knownOpponents[id].mari&&!wins[knownOpponents[id].mari+'A']){
@@ -33,15 +34,17 @@ export function collection(data={free:true,wins:{}}){
     !last.fullArt.every((k,i)=>k===null||hasFullArt(k)&&last.packs[i].includes(k))))throw Error('Invalid pack editions')
   if(last?.originalGift!==undefined&&(last.originalGift!==knownOpponents[last.id].form||!knownOpponents[last.id].mari||knownOpponents[last.id].variant==='A'||wins[last.id]!==1))throw Error('Invalid previous gift')
   if(last?.dust!==undefined&&!nonnegative(last.dust))throw Error('Invalid pack reward')
-  return {free,wins,copies,fullArt,last,dust}
+  return {free,wins,copies,fullArt,last,dust,legacySpark}
 }
 export function openRival(state,id){
   if(Object.hasOwn(regulars,id))return true
   return Object.hasOwn(strategies,id)&&(state.free||strategies[id].variant==='A'||!!state.wins[strategies[id].mari+'A'])
 }
+// Preserve the first starter's protected copies outside the Dust ledger.
+export const protectedCopies=(state,key)=>(starter[key]||0)+(state.legacySpark&&key==='G3'?2:0)
 export function owned(state,key){
   if(cards[key].type==='Ace')return Infinity
-  return (starter[key]||0)+(state.copies[key]||0)
+  return protectedCopies(state,key)+(state.copies[key]||0)
 }
 export function available(state,key){
   return state.free?limit(key):Math.min(owned(state,key),limit(key))
@@ -58,7 +61,7 @@ export function earned(state,key,full=false){
 }
 export function canCraft(state,key,full=false){
   if(state.free||retired.has(key)||!collectible(key)||!price(key,full))return false
-  const count=earned(state,key,full)+(full?0:starter[key]||0)
+  const count=earned(state,key,full)+(full?0:protectedCopies(state,key))
   return state.dust>=price(key,full).craft&&count<limit(key)
 }
 function grant(state,key,full=false){

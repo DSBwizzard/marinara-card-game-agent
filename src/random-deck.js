@@ -2,7 +2,8 @@
 // counts usable copies (all editions together). Basic Aces are shared.
 import {suits,foundation} from './cards.js'
 import {mechanics} from './mechanics.js'
-import {priorities,rate,findPartner} from './generator.js'
+import {priorities,rate,findPartner,change} from './generator.js'
+import {auditDeck} from './activation.js'
 
 function randomSource(seed){
   let n=seed>>>0
@@ -38,7 +39,51 @@ function aces(list,book,palette){
   for(const s of order)if(spare-->0)amounts[s]++
   for(const s of palette)if(amounts[s])list[s]=amounts[s]
 }
-export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,partners=[],weights}={}){
+// Inspect the complete list, including the actual Ace split. Prefer adding
+// a missing source. If the pool cannot do that, replace the stranded card.
+// Only accept a strict improvement so sparse collections always terminate.
+function supportDraft(list,book,eligible,capacity,locked,score,reasons){
+  let audit=auditDeck(list,book)
+  while(audit.missing.length||audit.thin.length){
+    const gaps=audit.missing.length?audit.missing:audit.thin
+    const pool=eligible.filter(c=>capacity(c)>(list[c.key]||0))
+    const values=new Map()
+    function value(c){
+      if(!values.has(c))values.set(c,score(c,list).score)
+      return values.get(c)
+    }
+    const options=[]
+    for(const gap of gaps)for(const c of pool){
+      const supplies=c.offers.includes(gap.job)
+      const free=capacity(c)-(list[c.key]||0)
+      for(const [from,n] of Object.entries(list)){
+        if(locked.has(from)||from===c.key||book[from].type!==c.type)continue
+        const replace=from===gap.key&&gap.status==='missing'&&free>=n
+        if(!replace&&(!supplies||gap.key===from))continue
+        const count=replace?n:Math.min(n,free,Math.max(1,3-gap.count))
+        options.push({from,c,count,replace,job:gap.job,gain:value(c)-value(book[from])})
+      }
+    }
+    options.sort((a,b)=>Number(a.replace)-Number(b.replace)||b.gain-a.gain)
+    let improved=false
+    for(const {from,c,count,replace,job} of options){
+      const next=change(list,from,c.key,count)
+      const test=auditDeck(next,book)
+      if(test.missing.some(t=>!audit.missing.some(r=>r.key===t.key&&r.index===t.index)))continue
+      if(test.missing.length===audit.missing.length&&test.thin.length>=audit.thin.length)continue
+      if(!next[from])delete reasons[from]
+      const jobs=score(c,list).jobs
+      reasons[c.key]=replace?(jobs.length?jobs:['support']):[...new Set([...reasons[c.key]||[],job])]
+      list=next
+      audit=test
+      improved=true
+      break
+    }
+    if(!improved)break
+  }
+  return {list,audit}
+}
+export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,partners=[],weights,inspectDraft}={}){
   const rand=randomSource(seed)
   const pick=arr=>arr[Math.floor(rand()*arr.length)]
   const capacity=c=>{
@@ -109,6 +154,7 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
       if(total(list)<12)reserve(k,2)
     }
   }
+  const locked=new Set(Object.keys(list))
   const focus=Object.fromEntries(Object.entries(plan).map(([k,v])=>[k,v*(.75+rand()*.5)]))
   const target=38+Math.floor(rand()*3)
   const characterCount=18+Math.floor(rand()*3)+(assembly?2:0)
@@ -162,7 +208,10 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
   if(playable<12)warnings.push('Only '+playable+' opening Characters available in this draft.')
   if(total(list)<35)warnings.push('The available pool left more than 25 Ace slots.')
   if(assembly&&!Object.keys(list).some(k=>book[k].offers.includes('prizeExchange')))warnings.push('No Prize recovery. A piece may start in the Prizes.')
-  if(!Object.keys(list).some(k=>book[k].type==='Character'&&book[k].offers.includes('quick')))warnings.push('No cheap opening attack.')
   aces(list,book,palette)
-  return {list,lead:leader.key,seed,reasons,warnings}
+  inspectDraft?.({...list})
+  const draft=supportDraft(list,book,eligible,capacity,locked,(c,d)=>rate(c,focus,d,book,leader),reasons)
+  if(!Object.keys(draft.list).some(k=>book[k].type==='Character'&&book[k].offers.includes('quick')))warnings.push('No cheap opening attack.')
+  for(const {key,job} of draft.audit.missing)warnings.push(book[key].name+' lacks support for '+job+'.')
+  return {list:draft.list,lead:leader.key,seed,reasons,warnings}
 }

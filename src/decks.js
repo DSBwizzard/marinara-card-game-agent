@@ -3,7 +3,7 @@ import {change} from './deck-swap.js'
 import {cards, suits, validDeck} from './cards.js'
 import {cards as originals} from './printings.js'
 
-export const starter={"L1":3,"S1":3,"S2":3,"S4":2,"H1":2,"H3":3,"H4":2,"E1":3,"E2":3,"EH1":2,"E3":3,"G2":2,"GS2":1,"GH1":2,"G3":2,"♠":12,"♥":10,"E6":2}
+export const starter={"L1":3,"S1":3,"S2":3,"S4":2,"H1":2,"H3":3,"H4":2,"E1":3,"E2":3,"EH1":2,"E3":3,"G2":2,"GS2":1,"GH1":2,"G4":2,"♠":12,"♥":10,"E6":2}
 export const practice={"M1":4,"S1":3,"S5":3,"S4":3,"H1":2,"H2":2,"S2":2,"H4":1,"E1":4,"E2":2,"E3":2,"ES1":1,"EH1":1,"E4":1,"E5":1,"G3":3,"G4":1,"GS1":2,"G6":1,"G5":1,"♠":12,"♥":8}
 export const relay={"L1":3,"S1":3,"S2":3,"S4":3,"H1":3,"H3":3,"H4":2,"E1":3,"E2":3,"EH1":2,"E3":3,"E4":1,"G2":2,"GS2":1,"GH1":2,"G3":2,"G6":1,"♠":11,"♥":9}
 const instructor={"M1":4,"S1":4,"S2":3,"H1":3,"H3":2,"S3":2,"H5":2,"E1":4,"E2":3,"ES1":2,"EH2":1,"E4":2,"G1":2,"GS2":1,"GH1":2,"G4":2,"G6":1,"♠":11,"♥":9}

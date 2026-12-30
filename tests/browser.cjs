@@ -2,7 +2,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || '@playwright/test')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
-const archive=new (require('adm-zip'))('artifacts/cards-'+require('../package.json').version+'.zip')
+const archive=new (require('adm-zip'))((process.env.CARDS_ARTIFACTS||'artifacts')+'/cards-'+require('../package.json').version+'.zip')
 const {version,id}=JSON.parse(archive.readAsText('manifest.json'))
 const tag='marinara-capability-'+id
 const problems=[]
@@ -34,6 +34,12 @@ async function run(){
         }}}
         e.dispatchEvent(new CustomEvent('marinara-capability-props'))
       },{tag,id,version})
+      // This suite covers the quick duel controls. The city has its own
+      // end-to-end suite, including the first screen of a fresh install.
+      if(await p.locator('.town').count()){
+        await p.locator('[data-do=menu]').tap()
+        await p.locator('[data-do=quick]').tap()
+      }
     }
     await load()
     fs.mkdirSync('.playtest',{recursive:true})
@@ -418,7 +424,7 @@ async function run(){
     assert.equal((await state()).result,null)
     await p.locator('dialog button',{hasText:'Ace of Clubs'}).tap()
     assert.equal((await state()).result.winner,0)
-    assert.ok((await p.locator('.lounge').innerText()).includes('All five pieces'))
+    assert.ok((await p.locator('.feltTable .outcome').innerText()).includes('All five pieces'))
     // Test a real recovery decision in a narrow viewport, including the older Ace.
     const pool=structuredClone(g)
     pool.players[0].b[0]=u('B4',120,['♣'])
@@ -500,6 +506,7 @@ async function run(){
     await tap('slot 0 1');await tap('move 1 1');await tap('slot 1 1')
     assert.equal((await state()).result.winner,0)
     await snap('win')
+    await tap('quick')
     await tap('chooseList');await tap('list B');await tap('shelf');await tap('edit -1');await tap('done')
     await tap('new')
     const rematch=await state()
@@ -578,6 +585,7 @@ async function run(){
       console.log(width+'px duel',completed.turn,'turns',completed.result.reason)
       await load()
       assert.deepEqual(await state(),completed)
+      await tap('quick')
       assert.ok(await has('new'))
     }
     // Reach both new decisions using legal games, then resume each pending

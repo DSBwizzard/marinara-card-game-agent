@@ -97,7 +97,7 @@ test('An edition is collectible at a full deck limit. Bulk dusting protects Full
 test('Old receipts, copies and balances load intact. Inconsistent editions are rejected',()=>{
   const old={free:false,wins:{M1A:1},copies:{M1:2},dust:7,
     last:{id:'M1A',packs:[['M1','M2','M3','M4','M5'],['M1','M2','M3','M4','M5']]}}
-  assert.deepEqual(collection(old),{...old,fullArt:{}})
+  assert.deepEqual(collection(old),{...old,fullArt:{},legacySpark:false})
   for(const fullArt of [{M1:3},{M1:-1},{M3:0},{bad:1},[]])assert.throws(()=>collection({...old,fullArt}))
   for(const fullArt of [['M1'],['M1','L1'],['P1AG',null]])assert.throws(()=>collection({...old,last:{...old.last,fullArt}}))
 })
