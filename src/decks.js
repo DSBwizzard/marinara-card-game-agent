@@ -208,6 +208,34 @@ const transfers={
   M7A:[['P3C1','P3B1'],['G3','P3BX']],
   M7B:[['H2','TN'],['E3','P5BU'],['G8','P5BG']]
 }
+// Encounter data lives alongside the deck recipes. A difficulty label never
+// grants extra resources, information or exceptions to the duel rules.
+const encounters={
+  F19:{quote:'One take. Both of you in the shot, please.'},
+  F20:{quote:'I remember everyone who’s ever sat at this table.'},
+  F22:{quote:'Hold, please. I’ve got your replacement on the line.'},
+  F24:{quote:'They always get better together.'},
+  F26:{quote:'You’d be amazed how much use I can get out of one little cache.'},
+  M1A:{quote:'You’re watching my partner. Good. Now watch who taught her.'},
+  M1B:{quote:'I’ll take the hit. You take the next one.'},
+  M2A:{quote:'Oh, you’re on the Bench? I have your transfer right here.'},
+  M2B:{quote:'I’ll need a copy of that. Actually, the whole deck.'},
+  M3A:{quote:'Dr. Quill saved me a seat! Right next to him!'},
+  M3B:{quote:'I got a little carried away. It’s catching!'},
+  M4A:{
+    difficulty:'Hard',conditions:{prizes:0},swap:['PX','C10',3],
+    quote:'I don’t need to attack you to win.',
+    description:'When I reveal all five pieces, you have one turn to stop me.',
+    recipe:{M4:1,LA:1,RA:1,LL:1,RL:1,P4A1:4,C5:4,H6:1,P4A2:1,E1:4,E2:4,PX:3,B5:3,EC3:1,GC3:4,G1:3,P4AG:1,'♥':9,'♣':6,P4AU:1,P4AX:1,C10:1,H8:4}
+  },
+  M4B:{quote:'One more rep. Spot me?',swap:['E6','PX',1]},
+  M5A:{quote:'There’s room for one more. Who haven’t we met yet?'},
+  M5B:{quote:'Follow my lead. We’ll trade places at the bend.'},
+  M6A:{quote:'You’re throwing that away? Dibs!'},
+  M6B:{quote:'That’s my good shiny. Those are my other good shinies.'},
+  M7A:{quote:'One, two… wait, wait! Let me do the countdown!'},
+  M7B:{quote:'One attack. Then we’re going back to bed.'}
+}
 export function buildRival(mari,variant){
   const id=mari+variant
   const d=holidayRivals[id]||previousRoster[variant==='B'?rematches[mari]:id]
@@ -217,8 +245,13 @@ export function buildRival(mari,variant){
     if(!(list[from]>=n)||!cards[to]||[from,to].some(k=>cards[k].type==='Ace'))throw Error('Invalid swap '+id+' '+from+' '+to)
     list=change(list,from,to,n)
   }
-  if(!validDeck(list)||!list[d.form])throw Error('Invalid deck '+id)
-  return {...d,variant,list}
+  const rival={...d,variant,list,...encounters[id]}
+  if(rival.swap){
+    rival.prior=rival.recipe??list
+    rival.list=change(rival.prior,...rival.swap)
+  }
+  if(!validDeck(rival.list)||!rival.list[d.form])throw Error('Invalid deck '+id)
+  return rival
 }
 export const strategies=Object.fromEntries(rivals.flatMap(m=>variants.map(v=>[m+v,buildRival(m,v)])))
 
@@ -237,7 +270,7 @@ export const previousLists={
 function regular(form,title,description,list){
   list=revisedList(form,list)
   if(!validDeck(list)||!list[form])throw Error('Invalid deck '+title)
-  return {form,title,description,list}
+  return {form,title,description,list,...encounters[form]}
 }
 export const regulars={
   L1:regular('L1','Double or nothing','Open with a shield, then let your partner finish the job.',
@@ -259,11 +292,13 @@ export function deckFor(list){
   if(!validDeck(list))throw Error('Invalid deck')
   return Object.entries(list).flatMap(([key,count])=>Array(count).fill(key))
 }
-export function opponentDeck(id,previous=false,preReview=false,oldId){
+export function opponentDeck(id,previous=false,preReview=false,oldId,previousFinish=false,previousEncounter=false){
   if(oldId)id=oldId
   if(typeof id==='object')return id
   if(previous&&Object.hasOwn(previousLists,id))return previousLists[id]
   if(preReview&&Object.hasOwn(preReviewLists,id))return preReviewLists[id]
   if(oldId&&Object.hasOwn(previousRoster,id))return previousRoster[id].list
+  if(previousFinish&&opponents[id]?.recipe)return previousRoster[id].list
+  if((previousFinish||previousEncounter)&&opponents[id]?.prior)return opponents[id].prior
   return id==='instructor'?instructor:opponents[id].list
 }

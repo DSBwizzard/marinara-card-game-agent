@@ -73,6 +73,7 @@ main:has(.feltTable) nav{top:5%;right:10%;z-index:6}
 .oppo{top:4.9%;left:26.5%;transform:translate(-50%,-100%);--step:min(calc(var(--back)*.45),calc(22cqw / var(--size)));--r:max(-7deg,calc(-32deg / var(--size)));--dy:max(-.5cqh,calc(-10cqh / var(--size) / var(--size)))}
 .oppo .leaf{width:var(--back);transform-origin:50% 0;transform:translateY(calc(var(--a)*var(--dy))) rotate(calc(var(--n)*var(--r)))}
 .oppo .leaf+.leaf{margin-left:calc(var(--step) - var(--back))}
+.oppo:has(.printFace){--back:min(5.4cqh,6cqw);--step:min(calc(var(--back)*.79),calc(24cqw / var(--size)));--dy:0px;--r:0deg;top:8.5%}
 .oppo .feltBack{box-shadow:inset 0 0 0 3px #fbe9cd,0 0 0 1px #39140c,-1px 2px 6px #0008}
 .fan.mine{
   --step:clamp(min(12cqw,44px),calc((93cqw - var(--hand)) / var(--size)),calc(var(--hand)*.68));
@@ -104,6 +105,8 @@ main:has(.feltTable) nav{top:5%;right:10%;z-index:6}
 .timepiece{left:16.5%;color:#e4d6b5cf}
 .timepiece svg{width:min(6cqh,32px);height:auto}
 .northwest{gap:1cqw;left:var(--edge);top:11%}
+.northwest.lastTurn{color:#ffdf82;filter:drop-shadow(0 0 5px #ad6108)}
+.northwest.lastTurn i,.oppo .leaf>.printFace{box-shadow:0 0 9px #ffdb68}
 .northwest b{font:700 italic clamp(12px,2.2cqh,22px) Georgia;text-shadow:0 2px 4px #0007}
 .northwest i{width:6cqh;aspect-ratio:1;border-radius:50%;border:2px solid #ffe1a6;background:var(--pic) 50% 17%/175% auto;box-shadow:0 0 0 2px #5d4425,0 4px 10px #011912}
 .timepiece{width:44px;height:44px}

@@ -52,6 +52,104 @@ test('A fresh profile saves the deck, draft, selection and record alongside a de
   assert.equal(open().game,null)
 })
 
+test('Rules 11 keeps the original Golden deck, unlimited hands and instant win after another save',()=>{
+  const {storage,open}=profile()
+  const state=open(),g=createGame('M4A',starter,3)
+  g.previousFinish=true
+  perform(g,{type:'deal',first:0})
+  save(state,g)
+  const snapshot=JSON.parse(storage.value)
+  snapshot.rules=11
+  delete snapshot.game.previousFinish
+  storage.value=JSON.stringify(snapshot)
+  const loaded=open()
+  assert.deepEqual(loaded.game,g)
+  assert.match(duelCard(loaded.game,'M4').passive,/at the same time/)
+  assert.deepEqual([...g.players[1].hand,...g.players[1].deck].sort(),deckFor(previousRoster.M4A.list).sort())
+  save(loaded,g)
+  assert.deepEqual(open().game,g)
+  const fresh=createGame('M4A',starter,3)
+  perform(fresh,{type:'deal',first:0})
+  assert.notDeepEqual(fresh.players[1],g.players[1])
+  assert.match(duelCard(fresh,'RL').passive,/next turn starts/)
+})
+test('A saved game can resume at a discard choice and in the response turn after a reveal',()=>{
+  const {open}=profile(),state=open()
+  let trim=false,reveal=false
+  for(let seed=1;seed<80&&!(trim&&reveal);seed+=2){
+    const g=createGame('M4A',starter,seed)
+    perform(g,{type:'deal',first:0})
+    if(g.phase==='bonus')perform(g,{type:'bonus',count:0})
+    perform(g,legal(g).find(a=>a.type==='play'&&a.to===0))
+    perform(g,{type:'ready'})
+    for(let i=0;i<400&&!g.result;i++){
+      if(!trim&&g.choice?.actions[0].type==='trim'||!reveal&&g.players[1].revealed){
+        save(state,g)
+        const loaded=open()
+        assert.deepEqual(loaded.game,g)
+        assert.deepEqual(legal(loaded.game),legal(g))
+        if(g.players[1].revealed)reveal=true
+        if(g.choice?.actions[0].type==='trim')trim=true
+      }
+      perform(g,think(g))
+    }
+  }
+  assert.ok(trim&&reveal)
+})
+test('Rules 10 duels keep direct placement and free Prep promotions across resaves',()=>{
+  for(const promote of [true,false]){
+    const {storage,open}=profile()
+    const state=open(),g=createGame('M1A',starter,3)
+    g.previousFinish=true;g.previousFieldRules=true
+    perform(g,{type:'deal',first:0})
+    if(g.phase==='bonus')perform(g,{type:'bonus',count:0})
+    perform(g,{type:'play',key:'S1',to:0})
+    perform(g,{type:'ready'})
+    perform(g,{type:'play',key:'S2',to:promote?2:1})
+    if(promote)perform(g,{type:'promote',from:2,to:1})
+    save(state,g)
+    const snapshot=JSON.parse(storage.value)
+    snapshot.rules=10
+    delete snapshot.game.previousFinish;delete snapshot.game.previousFieldRules
+    storage.value=JSON.stringify(snapshot)
+    const resumed=open()
+    assert.equal(resumed.problem,undefined)
+    assert.deepEqual(resumed.game,g)
+    save(resumed,resumed.game)
+    assert.deepEqual(open().game,g)
+    const fresh=createGame('M1A',starter,3)
+    for(const a of g.plays.slice(0,g.plays.findIndex(a=>a.type==='ready')+1))perform(fresh,a)
+    assert.ok(!legal(fresh).some(a=>a.key==='S2'&&a.to===1))
+  }
+})
+
+test('Save and reload between two promotions without drawing early or twice',()=>{
+  const {open}=profile(),state=open(),g=createGame('M1A',starter,3)
+  perform(g,{type:'deal',first:1})
+  if(g.phase==='bonus')perform(g,{type:'bonus',count:0})
+  for(const [to,key] of mariOpening(g.players[0]).entries())perform(g,{type:'play',key,to})
+  perform(g,{type:'ready'})
+  for(let step=0;step<250&&!g.result;step++){
+    if(g.phase==='promote'&&legal(g).length>=4)break
+    perform(g,think(g))
+  }
+  assert.equal(g.phase,'promote')
+  const p=g.players[g.side],size=p.hand.length
+  perform(g,think(g))
+  assert.equal(g.phase,'promote')
+  assert.equal(p.hand.length,size)
+  save(state,g)
+  const resumed=open()
+  assert.deepEqual(resumed.game,g)
+  const pick=think(g)
+  perform(g,pick)
+  perform(resumed.game,pick)
+  assert.equal(g.phase,'prep')
+  assert.equal(p.hand.length,size+1)
+  save(resumed,resumed.game)
+  assert.deepEqual(open().game,g)
+})
+
 test('Fresh players have two protected Surges and no Spark, even after reloading',()=>{
   const {open}=profile()
   const state=open()
@@ -180,6 +278,7 @@ test('All seven version 6 opponents resume their ordered deal through resaves, i
     state.book.decks.push({title:'Saved list',list})
     if(previousRoster[id])g.previousRoster=id
     g.preReview=true
+    g.previousFinish=true;g.previousFieldRules=true
     perform(g,{type:'deal',first})
     if(g.phase==='bonus')perform(g,{type:'bonus',count:0})
     perform(g,legal(g).find(a=>a.type==='play'&&a.to===0))
@@ -188,6 +287,7 @@ test('All seven version 6 opponents resume their ordered deal through resaves, i
     save(state,g)
     const old=JSON.parse(storage.value)
     old.rules=6
+    delete old.game.previousFinish;delete old.game.previousFieldRules
     delete old.game.previousRoster
     delete old.game.preReview
     g.list=currentId(id)
@@ -217,7 +317,7 @@ test('Earlier rules keep the affected replay and owned copies without substituti
     storage.value=JSON.stringify(old)
     const restored=open()
     assert.equal(restored.problem,undefined)
-    assert.deepEqual(restored.game,key==='L1'?{...game,previousRulings:true}:null)
+    assert.deepEqual(restored.game,key==='L1'?{...game,previousRulings:true,previousFieldRules:true,previousFinish:true}:null)
     assert.equal(restored.stats.wins,7)
     assert.equal(restored.collection.copies.F26,2)
     assert.deepEqual(restored.book.decks,state.book.decks)
@@ -248,11 +348,11 @@ test('Rules 4 keeps its combat rules through multiple saves without falling back
   perform(g,{type:'deal',first:0})
   save(state,g)
   const old=JSON.parse(storage.value)
-  assert.equal(old.rules,10)
+  assert.equal(old.rules,13)
   old.rules=4
   storage.value=JSON.stringify(old)
   const resumed=open()
-  assert.deepEqual(resumed.game,{...g,previousRulings:true})
+  assert.deepEqual(resumed.game,{...g,previousRulings:true,previousFieldRules:true,previousFinish:true})
   assert.equal(duelCard(resumed.game,'P2AU').play.target,'benchShield')
   save(resumed,resumed.game)
   const restored=open()
@@ -267,6 +367,7 @@ test('Pre-revision battles keep their moves and Utility text across reloads with
   g.previousList=true
   g.previousText=true
   g.previousRulings=true
+  g.previousFinish=true;g.previousFieldRules=true
   perform(g,{type:'deal',first:1})
   if(g.phase==='bonus')perform(g,{type:'bonus',count:0})
   perform(g,legal(g).find(a=>a.type==='play'&&a.to===0))
@@ -275,6 +376,7 @@ test('Pre-revision battles keep their moves and Utility text across reloads with
   save(state,g)
   const snapshot=JSON.parse(storage.value)
   snapshot.rules=3
+  delete snapshot.game.previousFinish;delete snapshot.game.previousFieldRules
   delete snapshot.game.previousList
   delete snapshot.game.previousText
   delete snapshot.game.previousRulings

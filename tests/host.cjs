@@ -57,6 +57,14 @@ const main=async()=>{
       await load()
       // Exercise the bundled worker with a disposable profile. The first
       // offer can be dismissed without cancelling a running batch.
+      await tap('rival M4')
+      await tap('setLevel Expert')
+      assert.equal(await by('setLevel Expert').getAttribute('aria-pressed'),'true')
+      await tap('new');await tap('go 0')
+      await load()
+      assert.deepEqual(await p.locator(tag).evaluate(e=>e.g.seats.map(s=>[s.difficulty,s.prizes])),[['Standard',4],['Expert',0]])
+      await p.evaluate(()=>localStorage.clear())
+      await load()
       await tap('rival M3')
       await tap('chooseList')
       await tap('draftRival')
@@ -70,6 +78,8 @@ const main=async()=>{
       const readDraft=()=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)).game,key)
       const pinned=await readDraft()
       assert.ok(pinned.generated.M3&&pinned.generated.RQ)
+      assert.ok(pinned.difficulty)
+      assert.equal(await p.locator(tag).evaluate(e=>e.g.seats[1].difficulty),pinned.difficulty)
       assert.equal(Object.values(pinned.generated).reduce((a,b)=>a+b,0),60)
       await load()
       assert.deepEqual(await readDraft(),pinned)

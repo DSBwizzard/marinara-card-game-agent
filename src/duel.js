@@ -1,18 +1,22 @@
-import {starter, practice, relay, deckFor, opponentDeck, regulars} from './decks.js'
+import {starter, practice, relay, deckFor, opponentDeck, regulars, opponents} from './decks.js'
 import {cards, golden, name, pays, negatives, validDeck} from './cards.js'
 import {earlierPrints,preRosterPrints} from './sets.js'
 import {namedRules} from './printings.js'
 import {effect} from './duel-events.js'
+import {normal,seat,rulesFor} from './encounter.js'
 
 const originalGym={...cards.M4C,...namedRules({kind:'Training Partner',
   text:'While this Character is Active and has at least three Aces attached, your partner deals 20 more attack damage.'})}
 export function duelCard(context,key){
+  if(context?.previousFinish&&cards[key]?.golden)return {...cards[key],...namedRules({kind:'The Golden One',
+    text:'You win when you have Mari, the Golden One and all four different Golden limbs in hand at the same time.'})}
   if(context?.previousRoster&&preRosterPrints[key])return preRosterPrints[key]
   if(context?.previousTraining&&key==='M4C')return originalGym
   return context?.previousText&&earlierPrints[key]||cards[key]
 }
 
 export const slots=[0,1,2,3,4], front=[0,1], bench=[2,3,4]
+export const handLimit=normal.handLimit
 export const actives = p => front.map(i=>p.b[i]).filter(Boolean)
 export const hasRoom = p => bench.some(i=>p.b[i]) && front.includes(p.b.indexOf(null))
 const unique = arr => Array.from(new Set(arr))
@@ -348,12 +352,18 @@ function movesFor(g,p,out){
 function fitsEquipment(u,c,legacyPass=false){
   return u&&!u.gear&&cards[u.key].suit.includes(c.suit)&&(legacyPass||!c.replace||cards[u.key].moves.length>0)
 }
+function supportsUtility(g,p,c){
+  if(!c.suit)return true
+  const team=g.previousFieldRules?actives(p):p.b
+  return team.some(u=>u&&cards[u.key].suit.includes(c.suit))
+}
 function handPlays(g,p,out){
   for(const key of unique(p.hand)){
     const c=duelCard(p,key)
     const add=(extra={})=>out.push({type:'play',key,...extra})
     if(c.hp){
-      if(canField(p,key))for(const to of slots)if(!p.b[to])add({to})
+      const destinations=g.phase==='setup'||g.previousFieldRules?slots:bench
+      if(canField(p,key))for(const to of destinations)if(!p.b[to])add({to})
     }else if(g.phase==='prep'||g.phase==='prep2'){
       if(c.type==='Ace'){
         if(!g.attached)for(const to of slots)if(p.b[to])add({to})
@@ -362,7 +372,7 @@ function handPlays(g,p,out){
           const u=p.b[to]
           if(fitsEquipment(u,c))add({to})
         }
-      }else if(!g.event && g.turn!==1 && (!c.suit||actives(p).some(u=>cards[u.key].suit.includes(c.suit)))){
+      }else if(!g.event&&g.turn!==1&&supportsUtility(g,p,c)){
         const enemy=g.players[1-g.side]
         if(c.play){
           const {target}=c.play
@@ -412,7 +422,7 @@ function normalPlays(g) {
   if(g.phase==='coin')return g.wonFlip?[{type:'deal',first:0},{type:'deal',first:1}]:[{type:'deal',first:0}]
   if(g.phase==='bonus')return Array.from({length:g.bonus+1},(_,count)=>({type:'bonus',count}))
   const p=g.players[g.side],out=[]
-  if(['promote','prep','prep2'].includes(g.phase)){
+  if(g.phase==='promote'||(g.previousFieldRules&&['prep','prep2'].includes(g.phase))){
     for(const from of bench)if(p.b[from])for(const to of front)if(!p.b[to])out.push({type:'promote',from,to})
     if(g.phase==='promote')return out
   }
@@ -641,20 +651,51 @@ function claim(g,side,index){
   mark(g,side,side?who(side,g)+' took a Prize.':'You took '+name(key)+' as a Prize.')
 }
 function win(g,prize){
-  const done=g.players.map((p,s)=>prize?!p.prizes.length:!g.players[1-s].b.some(Boolean))
+  const done=g.players.map((p,s)=>prize?rulesFor(g,s).prizes>0&&!p.prizes.length:!g.players[1-s].b.some(Boolean))
   if(done.every(Boolean))endGame(g,-1,prize?'Both players claimed their final Prize.':'Both fields are empty.')
-  else if(done.some(Boolean))endGame(g,done.indexOf(true),prize?'All four Prizes claimed.':'The opposing field is empty.')
+  else if(done.some(Boolean)){
+    const winner=done.indexOf(true),count=rulesFor(g,winner).prizes
+    endGame(g,winner,prize?(count===4?'All four Prizes claimed.':'Final Prize claimed.'):'The opposing field is empty.')
+  }
 }
-// This is a hand-state victory, never a field trigger. Only check after a
-// complete instruction. A pending exchange cannot briefly complete the set.
-function assembled(g){
-  if((!g.turn&&g.phase!=='ready'))return false
-  const wins=g.players.map(p=>p.assembly&&golden.every(k=>p.hand.includes(k)))
-  if(!wins.some(Boolean))return false
-  endGame(g,wins.every(Boolean)?-1:wins.indexOf(true),wins.every(Boolean)?'Both players assembled the Golden One.':'The Golden One · All five pieces in hand.')
+const complete=p=>p.assembly&&golden.every(k=>p.hand.includes(k))
+function goldenWin(g,winner){
+  endGame(g,winner,winner===-1?'Both players assembled the Golden One.':'The Golden One · All five pieces in hand.')
   g.result.golden=true
-  effect(g,'golden',{side:g.result.winner})
+  effect(g,'golden',{side:winner})
+}
+// Older replays checked both hands after each complete instruction.
+function assembled(g){
+  if(!g.previousFinish){
+    for(const p of g.players)if(p.revealed&&!complete(p))delete p.revealed
+    return false
+  }
+  if((!g.turn&&g.phase!=='ready'))return false
+  const wins=g.players.map(complete)
+  if(!wins.some(Boolean))return false
+  goldenWin(g,wins.every(Boolean)?-1:wins.indexOf(true))
   return true
+}
+// Only the outgoing player cleans up. Midturn draws wait for their next finish.
+function finishHand(g,a){
+  const side=g.turnSide,p=g.players[side]
+  if(a){
+    // Keep the rest of the fan in place when two copies share a name.
+    p.hand.splice(a.index,1)
+    p.discard.push(a.pick)
+    mark(g,side,who(side,g)+' discarded '+name(a.pick)+'.')
+    effect(g,'discard',{side,key:a.pick,...(side?{}:{index:a.index})})
+  }
+  const limit=rulesFor(g,side).handLimit
+  if(p.hand.length>limit){
+    return ask(g,side,'Discard to '+(limit===7?'seven':limit),p.hand.map((pick,index)=>({type:'trim',pick,index})))
+  }
+  g.queue.shift()
+  if(complete(p)){
+    p.revealed=true
+    mark(g,side,who(side,g)+' revealed the Golden One. Keep all five until the next turn to win.')
+    effect(g,'revealGolden',{side})
+  }
 }
 const sourceOf=(g,t)=>g.players[t.side].b.find(u=>u?.id===t.source)
 const namedTriggers={M3C:'It’s Catching!',M5C:'Trail Guide',M5B:'First Response',TN:'First Response',M2B:'Paper Shredder'}
@@ -872,7 +913,9 @@ function beginTurn(g,side){
   g.spent=[false,false]
   g.attached=g.event=false
   for(const p of g.players)p.drawn=0
-  if(!actives(g.players[side]).length&&hasRoom(g.players[side]))g.phase='promote'
+  const p=g.players[side]
+  if(p.revealed&&complete(p))return goldenWin(g,side)
+  if(hasRoom(p)&&(!g.previousFieldRules||!actives(p).length))g.phase='promote'
   else startDraw(g)
 }
 function midturn(g){
@@ -1040,6 +1083,7 @@ function drain(g,answer){
   while(g.queue.length&&!g.result&&!g.choice){
     if(assembled(g))break
     const task=g.queue[0]
+    if(task.type==='finishHand'){finishHand(g,answer);answer=null;continue}
     if(task.type==='decision'){decision(g,task,answer);answer=null;continue}
     if(task.type==='recover'){finishRecovery(g,task,answer);answer=null;continue}
     if(task.type==='share'){
@@ -1360,13 +1404,15 @@ export function perform(g,proposal) {
   switch(a.type) {
     case 'deal': {
       g.first=a.first
+      const plan=g.previousFinish||g.previousEncounter?undefined:opponents[g.list]
+      g.seats??=[normal,seat(plan,g.difficulty)]
       deal(g,deckFor(g.playerDeck))
-      deal(g,deckFor(g.generated??opponentDeck(g.list,g.previousList,g.preReview,g.previousRoster)))
+      deal(g,deckFor(g.generated??opponentDeck(g.list,g.previousList,g.preReview,g.previousRoster,g.previousFinish,g.previousEncounter)))
       const diff=g.players[1].miss-g.players[0].miss
       // The bonus is optional. Mari stops once she has a second hand’s worth.
-      // Reserve at least four cards for Prizes even in an extreme redraw run.
-      if(diff<0)take(g.players[1],Math.min(7,-diff))
-      g.bonus=Math.min(g.players[0].deck.length-4,Math.max(0,diff))
+      // Reserve the agreed Prizes even in an extreme redraw run.
+      if(diff<0)take(g.players[1],Math.min(7,-diff,Math.max(0,g.players[1].deck.length-rulesFor(g,1).prizes)))
+      g.bonus=Math.min(g.players[0].deck.length-rulesFor(g,0).prizes,Math.max(0,diff))
       g.phase=g.bonus?'bonus':'setup'
       break
     }
@@ -1374,7 +1420,7 @@ export function perform(g,proposal) {
     case 'undo':p.hand.push(p.b[a.from].key);p.b[a.from]=null;break
     case 'ready':
       setupMari(g)
-      for(const player of g.players)player.prizes=player.deck.splice(0,4)
+      for(const [side,player] of g.players.entries())player.prizes=player.deck.splice(0,rulesFor(g,side).prizes)
       g.phase='ready'
       if(!assembled(g))beginTurn(g,g.first)
       break
@@ -1384,7 +1430,8 @@ export function perform(g,proposal) {
       p.b[a.from]=null
       effect(g,'promote',{side:g.side,from:a.from,to:a.to})
       log(g,name(p.b[a.to].key)+' moved up from the Bench.')
-      if(g.phase==='promote')startDraw(g)
+      // Fill every available vacancy before taking the single opening draw.
+      if(g.phase==='promote'&&(g.previousFieldRules||!hasRoom(p)))startDraw(g)
       break
     case 'archive':case 'bet':g.queue.push({type:'decision',side:g.side,kind:a.type,from:a.from,to:a.to});break
     case 'checkout':{
@@ -1421,7 +1468,9 @@ export function perform(g,proposal) {
     }
       for(const u of actives(p))if(cards[u.gear]?.trigger==='bandage'&&u.hp<cards[u.key].hp)enqueue(g,g.side,u,u.gear,'bandage')
       settle(g)
-      g.queue.push({type:'field'},{type:'mid'},{type:'field'},{type:'start'})
+      g.queue.push({type:'field'})
+      if(!g.previousFinish)g.queue.push({type:'finishHand'})
+      g.queue.push({type:'mid'},{type:'field'},{type:'start'})
       break
   }
   if(g.turn)g.queue.push({type:'field'})

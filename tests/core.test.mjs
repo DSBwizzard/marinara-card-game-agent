@@ -90,28 +90,64 @@ test('250 legal, distinct designs and 14 distinct Mari decks',()=>{
   for(const bad of [{'♣':60},{H6:5,'♥':55},{H6:1},{bogus:1,'♣':59},{toString:1,'♣':59},null])assert.equal(validDeck(bad),false)
   assert.deepEqual(aceSplit({D1:4,C2:4},24),{'♦':14,'♣':10})
 })
-test('Promote one before draw ONLY when empty, and for free in either Prep',()=>{
+test('Fill vacancies from the Bench before a single draw, including both empty slots',()=>{
   for(const empty of [true,false]){
     const g=board('M1','S4'),q=g.players[1]
     q.b[0]=null
     if(empty)q.b[1]=null
     q.b[2]=unit('D2');q.b[3]=unit('C8')
     perform(g,{type:'end'})
-    assert.equal(g.phase,empty?'promote':'prep')
-    assert.equal(q.hand.length,empty?0:1)
+    assert.equal(g.phase,'promote')
+    assert.ok(legal(g).every(a=>a.type==='promote'))
+    assert.equal(q.hand.length,0)
     perform(g,{type:'promote',from:2,to:0})
+    if(empty){
+      assert.equal(g.phase,'promote')
+      assert.equal(q.hand.length,0)
+      assert.deepEqual(legal(g),[{type:'promote',from:3,to:1}])
+      perform(g,{type:'promote',from:3,to:1})
+    }
     assert.equal(q.hand.length,1)
     assert.equal(g.phase,'prep')
     assert.deepEqual(g.spent,[false,false])
-    if(empty){
-      q.b[0].energy=['♦']
-      perform(g,{type:'move',from:0,n:0,to:0})
-      assert.equal(g.phase,'prep2')
-      perform(g,{type:'promote',from:3,to:1})
-      assert.equal(g.phase,'prep2')
-      assert.equal(q.hand.length,1)
-      assert.ok(!legal(g).some(a=>a.type==='move'))
-    }
+    assert.ok(!legal(g).some(a=>a.type==='promote'))
+  }
+})
+test('A lone reserve can fill either vacancy. A newly drawn Character must wait on the Bench',()=>{
+  for(const to of [0,1]){
+    const g=board('S1','S2',null,null),p=g.players[1]
+    p.b[2]=unit('H1')
+    p.deck.unshift('S1')
+    perform(g,{type:'end'})
+    assert.equal(g.phase,'promote')
+    assert.deepEqual(legal(g).map(a=>a.to),[0,1])
+    perform(g,{type:'promote',from:2,to})
+    assert.equal(g.phase,'prep')
+    assert.deepEqual(p.hand,['S1'])
+    perform(g,{type:'play',key:'S1',to:2})
+    assert.equal(p.b[1-to],null)
+    assert.ok(!legal(g).some(a=>a.type==='promote'))
+    perform(g,{type:'end'})
+    perform(g,{type:'end'})
+    assert.deepEqual(legal(g),[{type:'promote',from:2,to:1-to}])
+  }
+})
+test('A friendly dual-suit reserve supplies either Utility suit. Equipment still checks the wearer',()=>{
+  for(const phase of ['prep','prep2']){
+    const g=board('C4','C5'),p=g.players[0]
+    g.phase=phase
+    p.hand=['ES4','EH3','GS1','ED1','E1']
+    g.players[1].hand=['E1']
+    const playable=k=>legal(g).filter(a=>a.key===k)
+    assert.equal(playable('ES4').length,0)
+    assert.equal(playable('EH3').length,0)
+    p.b[3]=unit('M1')
+    assert.ok(playable('ES4').length&&playable('EH3').length)
+    assert.equal(playable('ED1').length,0)
+    assert.deepEqual(playable('GS1').map(a=>a.to),[3])
+    perform(g,playable('ES4')[0])
+    assert.equal(g.event,true)
+    assert.ok(!legal(g).some(a=>cards[a.key]?.type==='Utility'))
   }
 })
 test('Dottore Mari shares poison, Office protects, Safari draws, Chad boosts and Raccoon salvages',()=>{

@@ -295,12 +295,36 @@ async function run(){
       vacancy.players[0].hand=['S1']
       vacancy.players[0].b[1]=null
       await stage(vacancy)
+      assert.equal(await p.locator('.promotable').count(),0)
       await tap('play S1')
-      await tap('slot 0 2')
-      await p.locator('dialog button',{hasText:'Promote'}).tap()
-      assert.equal((await state()).players[0].b[1].key,'H1')
-      assert.deepEqual((await state()).players[0].hand,['S1'])
+      assert.deepEqual(await p.locator('.slot.target').evaluateAll(slots=>slots.map(s=>s.dataset.slot)),['0-4'])
+      await tap('slot 0 4')
+      assert.equal((await state()).players[0].b[1],null)
+      assert.equal((await state()).players[0].b[4].key,'S1')
     }
+    const promote=structuredClone(g)
+    promote.phase='promote'
+    promote.players[0].b[0]=promote.players[0].b[1]=null
+    await stage(promote)
+    assert.equal(await p.locator('.promotable').count(),2)
+    await tap('slot 0 2')
+    await tap('slot 0 1')
+    assert.equal((await state()).phase,'promote')
+    assert.deepEqual((await state()).players[0].hand,promote.players[0].hand)
+    await tap('slot 0 3')
+    const filled=await state()
+    assert.equal(filled.phase,'prep')
+    assert.deepEqual(filled.players[0].b.slice(0,2).map(u=>u.key),['H4','H1'])
+    assert.equal(filled.players[0].hand.length,promote.players[0].hand.length+1)
+    const suited=structuredClone(g)
+    suited.players[0].hand=['ES4']
+    suited.players[0].b[1]=u('H1',100)
+    suited.players[0].b[2]=u('S1',90)
+    await stage(suited)
+    await tap('play ES4')
+    await p.locator('dialog .handView .cardCommand').tap()
+    assert.equal((await state()).event,true)
+    assert.ok((await state()).players[0].discard.includes('ES4'))
     await stage(g)
     for(const u of g.players.flatMap(p=>p.b).filter(Boolean)){
       assert.ok(await p.locator('.slot .activeStack > .printFace[data-card="'+u.key+'"]').count(),u.key)
@@ -417,14 +441,49 @@ async function run(){
     await p.locator('dialog button',{hasText:'Guard'}).tap()
     assert.equal((await state()).players[1].b[1].key,'H3')
     const gold=structuredClone(duo)
+    // Leave room for the opposing draw so this response needs no discard.
+    gold.players[1].hand=[]
     Object.assign(gold.players[0],{assembly:true,hand:['M4','LA','RA','LL','PX','♣'],prizes:['RL','E4','G5','♥']})
     await stage(gold)
     await tap('play PX');await dialog.locator('.cardCommand').tap()
     await p.locator('dialog button',{hasText:'Right Leg'}).tap()
     assert.equal((await state()).result,null)
     await p.locator('dialog button',{hasText:'Ace of Clubs'}).tap()
+    assert.equal((await state()).result,null)
+    await p.locator(tag).evaluate(e=>{e.apply({type:'end'});clearTimeout(e.timer)})
+    assert.equal((await state()).players[0].revealed,true)
+    assert.match(await p.locator('.lastTurn').innerText(),/You win next turn/)
+    await p.locator(tag).evaluate(e=>e.apply({type:'end'}))
     assert.equal((await state()).result.winner,0)
     assert.ok((await p.locator('.feltTable .outcome').innerText()).includes('All five pieces'))
+    const danger=structuredClone(duo)
+    Object.assign(danger,{list:'M4A',turnSide:1,side:1})
+    Object.assign(danger.players[1],{assembly:true,hand:['M4','LA','RA','LL','RL','E2','♥']})
+    await p.locator(tag).evaluate((e,g)=>{e.g=g;e.apply({type:'end'})},danger)
+    assert.equal(await p.locator('.oppo .printFace').count(),5)
+    assert.equal(await p.locator('.oppo .feltBack').count(),2)
+    assert.match(await p.locator('.lastTurn').innerText(),/Mari wins next turn/)
+    await snap('golden-warning')
+    const trim=structuredClone(duo)
+    trim.players[0].hand.push('E2','♥')
+    await stage(trim)
+    await p.locator(tag).evaluate(e=>e.apply({type:'end'}))
+    // Tap the exposed edge of the overlapping print, as in the hand fan.
+    const selectDiscard=async i=>{
+      const leaf=await by('focus '+i).boundingBox()
+      await p.touchscreen.tap(leaf.x+leaf.width*.18,leaf.y+leaf.height*.39)
+    }
+    await selectDiscard(7)
+    assert.match(await dialog.locator('.cardCommand').innerText(),/Discard.*9.*7/)
+    await snap('discard-to-seven')
+    await dialog.locator('.cardCommand').tap()
+    assert.equal((await state()).players[0].discard.at(-1),'E2')
+    assert.equal((await state()).players[0].hand[1],'E2')
+    assert.match(await dialog.locator('.cardCommand').innerText(),/Discard.*8.*7/)
+    await selectDiscard(2)
+    await dialog.locator('.cardCommand').tap()
+    assert.equal((await state()).players[0].hand.length,7)
+    assert.equal((await state()).players[0].discard.at(-1),'♥')
     // Test a real recovery decision in a narrow viewport, including the older Ace.
     const pool=structuredClone(g)
     pool.players[0].b[0]=u('B4',120,['♣'])
@@ -537,6 +596,7 @@ async function run(){
           }
           const slot=(side,i)=>click('slot '+side+' '+i)
           const run=()=>click('go '+e.moves.findIndex(x=>JSON.stringify(x)===JSON.stringify(a)))
+          if(a.type==='trim')click('focus '+a.index)
           if(e.g.choice)return run()
           if(a.type==='play'){
             click('hand '+e.g.players[0].hand.indexOf(a.key))
@@ -595,7 +655,7 @@ async function run(){
     const {cards}=await import('../src/cards.js')
     const {strategies,regulars}=await import('../src/decks.js')
     const {legal:available}=await import('../src/duel.js')
-    for(const [want,id,seed] of [['archive','F20',5],['checkout','F26',1],['closeUp','F19',19],['forward','F22',1],['P2AU','M2A',107],['arrange','M4A',13]]){
+    for(const [want,id,seed] of [['archive','F20',1],['checkout','F26',1],['closeUp','F19',19],['forward','F22',3],['P2AU','M2A',5],['arrange','M4A',23]]){
       const match=createGame('L1',(regulars[id]||strategies[id]).list,seed)
       const wanted=a=>a.type===want||a.key===want
       perform(match,{type:'deal',first:1})
@@ -603,7 +663,7 @@ async function run(){
       openingTeam(match.players[0],k=>cards[k].legendary?10:1).forEach((key,to)=>perform(match,{type:'play',key,to}))
       perform(match,{type:'ready'})
       while(match.side||!available(match).some(wanted)){
-        assert.ok(!match.result&&match.turn<20)
+        assert.ok(!match.result&&match.turn<20,'No legal '+want+' on seed '+seed)
         perform(match,think(match))
       }
       const {list,playerDeck,initialSeed,plays}=match

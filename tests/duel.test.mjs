@@ -57,6 +57,7 @@ test('Mari finds both two-Prize lines, and cannot see a secret hand',()=>{
     assert.equal(g.players[0].prizes.length,2)
     assert.equal(g.result,null)
     perform(g,{type:'end'})
+    while(g.choice?.actions[0].type==='trim')perform(g,think(g))
     assert.equal(g.phase,'promote')
     assert.ok(legal(g).every(a=>a.type==='promote'))
   }

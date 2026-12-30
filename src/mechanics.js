@@ -44,7 +44,7 @@ const ability={
   forward:['swap enemyBench','forceSwap',{event:'selfSwappedIn',target:'enemyActive',choice:'opponentPicksReserve'}],
   shared:['healBoth injury','multiDraw',{event:'bothActivesHealedBySameEffect',minEach:10,draw:2}],
   taunt: ['','redirect',{if:'active',target:'enemySingleTargetAttacks'}],
-  golden:['searchCharacter prizeExchange recoverCharacter select singleDraw multiDraw','win',{zone:'hand',allDifferent:golden}]
+  golden:['searchCharacter prizeExchange recoverCharacter select singleDraw multiDraw','win',{zone:'hand',allDifferent:golden,reveal:'afterCleanup',holdUntil:'nextTurnStart'}]
 }
 const onceOwn=words('bet archive checkout lend closeUp research photo encore lift notes shiny salvage forward shared')
 function passive(c){
@@ -142,7 +142,7 @@ const legacy={
 }
 const statusOffers={Protected:'protect',Empowered:'empower',Regenerating:'regenerate'}
 function utility(c){
-  const spec={phase:'prep',resource:'utility',afterTurn:1,activeSuit:c.suit,target:'self',text:c.text}
+  const spec={phase:'prep',resource:'utility',afterTurn:1,battlefieldSuit:c.suit,target:'self',text:c.text}
   if(!c.play){
     const [w,o,data]=checked(legacy,c.key)
     return line('utility',w,o,{...spec,...data})

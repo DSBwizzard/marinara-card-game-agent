@@ -21,10 +21,10 @@ function position(g,u){
 }
 function publicTable(g){
   const {turn,turnSide,side,phase,list}=g
-  return {turn,turnSide,side,phase,list,spent:[...g.spent],bet:g.bet&&{...g.bet},
+  return {turn,turnSide,side,phase,list,seats:g.seats,spent:[...g.spent],bet:g.bet&&{...g.bet},
     players:g.players.map((p,s)=>({
       deck:{length:p.deck.length},prizes:{length:p.prizes.length},
-      discard:p.discard.slice(),hand:s?{length:p.hand.length}:p.hand.slice(),
+      discard:p.discard.slice(),hand:s?{length:p.hand.length}:p.hand.slice(),revealed:!!p.revealed,
       b:p.b.map(u=>!u||s&&!turn?null:{
         id:u.id,key:u.key,gear:u.gear,hp:Math.max(0,u.hp),status:[...u.status],
         energy:[...u.energy],files:u.files,cheers:u.cheers

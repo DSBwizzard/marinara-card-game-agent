@@ -4,7 +4,17 @@ import {prints} from './art.js'
 import {firstMessageGuests} from './visitors.js'
 import {available,canUse,missing,openRival,owned,protectedCopies,earned,canCraft,craft,dustOne,dustExtras,surplus,firstReward,rewardSet} from './collection.js'
 import {price,rarity,hasFullArt} from './rarity.js'
+import {levels,conditions,seat,rulesFor} from './encounter.js'
 export const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+export function specialRules(rules){
+  const lines=conditions(rules)
+  return lines.length?'<section class="specialRules"><b>Special Conditions</b><ul>'+lines.map(text=>'<li>'+escape(text)+'</li>').join('')+'</ul></section>':''
+}
+export function introduction(plan,difficulty=seat(plan).difficulty){
+  if(!plan.quote)return ''
+  return '<div class="rivalQuote">'+(difficulty==='Standard'?'':'<strong>'+escape(difficulty)+'</strong>')+
+    '<q>'+escape(plan.quote)+'</q></div>'
+}
 const types=['Character','Utility','Equipment','Ace']
 const sets={first:foundation,professor:expansion}
 const typeLabel=t=>t==='Ace'?'Aces':t
@@ -39,6 +49,10 @@ function collectionUI(host,{button,card,face,suits,info,print}){
   const deck=()=>host.book.decks[host.book.selected]||starterDeck
   const rival=()=>opponents[host.book.rival]
   const chosen=on=>on?' aria-pressed="true"':' aria-pressed="false"'
+  const preference=new Map()
+  const level=()=>state.free&&preference.get(host.book.rival)||seat(rival()).difficulty
+  const levelsUI=(draft=false)=>!state.free?'':'<div class="skillLevels" role="group" aria-label="Difficulty">'+
+    Object.keys(levels).map(k=>button((draft?'generateLevel ':'setLevel ')+k,k,'skill',chosen(k===level()))).join('')+'</div>'
   const lead=()=>rival().mari||rival().form
   const wallet=()=>host.copy.dust+' · '+state.dust
   const tier=k=>host.copy[rarity(k)]||''
@@ -84,7 +98,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     const currentSet=rewardSet(host.book.rival)
     const switchHint=host.copy.switchSet+' '+(mari?foundation:expansion)
     const headline=over?.winner===-2?'No Contest':over?['Draw','You win!',mari?'Mari wins':'Opponent wins'][over.winner+1]:cards[display].name
-    const pre=over?'Turn '+g.turn+' · '+(4-g.players[0].prizes.length)+' – '+(4-g.players[1].prizes.length)+' prizes':currentSet+'  /  '+host.copy.chooseRival
+    const pre=over?'Turn '+g.turn+' · '+(rulesFor(g,0).prizes-g.players[0].prizes.length)+' – '+(rulesFor(g,1).prizes-g.players[1].prizes.length)+' prizes':currentSet+'  /  '+host.copy.chooseRival
     const showcase=over?.golden
       ? `<div class="hero assembled" role="img" aria-label="The Golden One assembled"><div>${['RA','LA','RL','LL','M4'].map(k=>face(k)).join('')}</div></div>`
       : `<div class="hero"><i class="back"></i><i class="back blue"></i><div>${card(plan.form)}</div></div>`
@@ -95,7 +109,8 @@ function collectionUI(host,{button,card,face,suits,info,print}){
       <div class="lobbyInfo">${button('modes',(state.free?host.copy.free:host.copy.collection)+' ▾','modePicker','aria-label="'+host.copy.playMode+'"')}
       ${button('roster',currentSet+' ⇄','modePicker roster',`aria-label="${currentSet}. ${switchHint}" title="${switchHint}"`)}
       <div class="eyebrow">${pre}</div><h1>${headline}</h1>
-      ${over?`<p>${over.reason}${host.resultDust?' · <b class="payout">+'+host.resultDust+' '+host.copy.dust+'</b>':''}</p>`:''}
+      ${over?`<p>${over.reason}${host.resultDust?' · <b class="payout">+'+host.resultDust+' '+host.copy.dust+'</b>':''}</p>`:introduction(plan,level())+(plan.conditions?'<p>'+escape(plan.description)+'</p>':'')}
+      ${specialRules(seat(plan))+levelsUI()}
       ${button('chooseList',`<span><small>${over?cards[display].name:host.copy.opponent} · ${mari?host.copy.deck+' '+plan.variant:foundation}</small><b>${plan.title}</b></span><i class="onDark">${suits(cards[plan.form].suit)} ›</i>`,'selector')}
       ${button('shelf',`<span><small>${host.copy.yourDeck} · 60 ${host.copy.cards}</small><b>${escape(deck().title)}</b></span><i>${host.copy.change} ›</i>`,'selector')}
       <div class="lobbyActions">${button('new',over?host.copy.again:host.copy.duel,'gold')+button('build',host.copy.build,'lesson')}</div>
@@ -125,20 +140,22 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     if(!host.dialog.open||id!==host.book.rival||!state.free)return
     const status=host.dialog.querySelector('[data-draft-status]')
     if(!status)return
-    if(host.rivalCache.job?.id===id)status.textContent=draftStatus()
+    if(host.rivalCache.job?.id===id&&host.rivalCache.job.difficulty===level())status.textContent=draftStatus()
     else showDraft()
   }
   function showDraft(){
     if(!state.free||host.g&&!host.g.result)return
     const id=host.book.rival,t=host.copy,cache=host.rivalCache
-    const active=cache.job?.id===id,entry=cache.read(id)
-    const notice=cache.problem?.id===id?t[cache.problem.error]:''
-    host.modal('<div class="eyebrow">'+t.free+' · '+t.generatedTitle+'</div><h2>'+escape(cards[rival().form].name)+'</h2>'+
+    const active=cache.job?.id===id&&cache.job.difficulty===level(),entry=cache.read(id,level())
+    const notice=cache.problem?.id===id&&cache.problem.difficulty===level()?t[cache.problem.error]:''
+    const summary=entry?'<p class="verifiedLevel">'+(entry.difficulty!==level()?'Closest verified level · ':'')+
+      escape(entry.difficulty)+' · '+(100*entry.check.wins/entry.check.games).toFixed(1)+'% wins in '+entry.check.games+' test games</p>':''
+    host.modal('<div class="eyebrow">'+t.free+' · '+t.generatedTitle+'</div><h2>'+escape(cards[rival().form].name)+'</h2>'+specialRules(seat(rival()))+levelsUI(true)+
       (active?'<p data-draft-status>'+draftStatus()+'</p><p class="hint">'+t.backgroundHint+'</p>'+button('stopDraft',t.cancel,'row'):
         (notice?'<p role="status">'+notice+'</p>':'')+
-        (entry?'<h3>'+counts(entry.list)+'</h3><p>'+t.checked+'</p>'+button('playGenerated',t.playGenerated,'gold'):'')+
+        (entry?summary+'<h3>'+counts(entry.list)+'</h3>'+button('playGenerated',t.playGenerated+' · '+entry.difficulty,'gold'):'')+
         button('redraft',entry?t.another:t.retry,'row'))+
-      button('new',t.official,'row')+
+      button('new',t.official+' · '+level(),'row')+
       (entry&&!active?'<div class="grid">'+Object.entries(entry.list).map(([k,n])=>
         '<div class="held">'+card(k)+'<b>× '+n+'</b></div>').join('')+'</div>':''))
   }
@@ -334,10 +351,17 @@ function collectionUI(host,{button,card,face,suits,info,print}){
         if(arg==='shop'||arg==='trades')return browse(arg)
         return host.clear()
       case 'shelf':case 'build':return shelf()
-      case 'draftRival':case 'redraft':
+      case 'setLevel':case 'generateLevel':case 'draftRival':case 'redraft':{
         if(!state.free||editing||host.g&&!host.g.result)return
-        if(action==='redraft'||(!host.rivalCache.read(book.rival)&&host.rivalCache.job?.id!==book.rival))host.rivalCache.start(book.rival)
+        if(action==='setLevel'||action==='generateLevel'){
+          if(!Object.hasOwn(levels,k))return
+          preference.set(book.rival,k)
+          if(action==='setLevel')return host.clear()
+        }
+        const cache=host.rivalCache,busy=cache.job?.id===book.rival&&cache.job.difficulty===level()
+        if(action==='redraft'||(!cache.read(book.rival,level())&&!busy))cache.start(book.rival,level())
         return showDraft()
+      }
       case 'stopDraft':host.rivalCache.stop();return host.city.selected?host.close():chooseList()
       case 'chooseList':return chooseList()
       case 'list':
@@ -419,6 +443,6 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     host.save()
     render()
   }
-  return {render,welcome,click,deck,victory,onDraft}
+  return {render,welcome,click,deck,victory,onDraft,level,levelsUI}
 }
 export {restore,collectionUI}

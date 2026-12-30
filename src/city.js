@@ -1,7 +1,8 @@
 import {cards} from './cards.js'
 import {opponents} from './decks.js'
 import {firstReward,openRival,rewardSet,winDust} from './collection.js'
-import {escape} from './binder.js'
+import {escape,introduction,specialRules} from './binder.js'
+import {seat} from './encounter.js'
 import {haunts,venues,visitors,finishVisit} from './visitors.js'
 import {locations,signs,cityIcon as icon} from './city-map.js'
 
@@ -89,7 +90,8 @@ export function cityUI(host,{button,face,ib}){
       '<div class="winnings">'+icon('dust')+t.winLabel+' · '+winDust+' '+t.dust+' + 2 '+rewardSet(id)+' '+t.boosters+bonus+'</div>'
     return '<section class="invitation" aria-label="'+title+'">'+ib('dismiss',t.close,'close')+
       '<header>'+portrait(r.form)+'<div>'+address(state.room)+'<h2>'+title+'</h2></div></header>'+
-      options+'<p>'+r.description+'</p>'+button('opponentList',t.list,'link')+
+      options+introduction(r,host.binder.level())+'<p>'+escape(r.description)+'</p>'+specialRules(seat(r))+
+      host.binder.levelsUI()+button('opponentList',t.list,'link')+
       button('shelf','<span><small>'+t.yourDeck+'</small><b>'+escape(host.binder.deck().title)+'</b></span><i>'+t.change+' ›</i>','selector')+
       payout+button('new',t.duel,'gold')+
       (selection==='pickup'?button('others',t.otherGuests,'link'):'')+'</section>'
@@ -135,7 +137,8 @@ export function cityUI(host,{button,face,ib}){
       case 'rematch':{
         const g=host.g
         if(!g?.result||g.practice||g.list==='L1')return
-        return host.startDuel(g.generated)
+        if(g.generated&&(g.previousEncounter||g.previousFinish))return host.click('draftRival')
+        return host.startDuel(g.generated,g.difficulty)
       }
       case 'dismiss':return visit(state.room)
       default:return false

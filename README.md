@@ -28,7 +28,7 @@ The five replaced Legendary slots keep their IDs and copy counts. Their decks ha
 
 The [seven Mari rivals](PROFESSOR_MARI.md) each have an A and a B deck. The holiday pair share one portrait slot. Choose Party Mari for Countdown to Midnight or After-Party Mari for Five More Minutes. [Current results and coverage](output/battles/seven-maris/REPORT.md) include both starting orders. Saved victories follow the opponent when a former C moves to B. Retired wins stay separate and old matches keep their original cards. See the [city guide](CITY_PLAYTEST.md) for the four locations.
 
-In Free play, choose an opponent and strategy. Open the opponent deck selector and choose **Generate a rival**. You may close the panel while the browser checks lists in the background. Open the same panel again to start a generated duel or choose the official deck. Generated lists never pay rewards. Rules 9 saves the exact opponent list so a rematch, a new batch or an expired cache cannot change an unfinished duel.
+In Free play, choose an opponent and strategy. Open the opponent deck selector and choose **Generate a rival**. You may close the panel while the browser checks lists in the background. Open the same panel again to start a generated duel or choose the official deck. Generated lists never pay rewards. Choose **Casual**, **Standard**, **Hard** or **Expert** on the invitation. With an official list the choice changes how the opponent plans. For generated rivals it also sets a [deck strength target](DECK_GENERATION.md). Check the level on the Play button if the generator offers an alternative. The save records the list and pilot so that a new batch or an expired cache cannot change an unfinished duel.
 
 ## Choose how to play
 
@@ -62,7 +62,7 @@ The city offers 19 of the 20 official lists. The original High Roller deck stays
 
 [The deck builder](src/decks.js) uses a fixed draft pool from the original playtest. It trades selected duplicate slots for [new support](src/sets.js) before calculating Aces. Each strategy has three ranked themes. Most start with three copies of the featured Mari, two Recruit and two Context Window. It scores eligible cards by theme, suit match and early attacks, then fills in the roles the strategy needs. The plans reserve picks for specific synergies, including forced swaps and Equipment recovery. The usual mix has 23 Aces. Move costs and copy counts drive automatic suit splits, with explicit mixes for strategies that need them.
 
-[The card definitions](src/printings.js) give each strategy a distinct Mari. Dottore and Golden use complete recipes for both strategies. Dynamic Duo pairs Superfan with Dr. Quill. Golden A keeps all five Restricted pieces in hand and uses search, recovery and Prize Exchange to complete the set. A deck containing all five must include another Character for setup. Golden B pairs Powerlifter with Pool Shark for Spotter and Personal Best.
+[The card definitions](src/printings.js) give each strategy a distinct Mari. Dottore and Golden use complete recipes for both strategies. Dynamic Duo pairs Superfan with Dr. Quill. Golden A keeps all five Restricted pieces in hand and uses search, recovery and Storyboard to complete the set. A deck containing all five must include another Character for setup. Golden B pairs Powerlifter with Pool Shark for Spotter and Personal Best.
 
 Official decks keep a stable list across loads. Generated rivals are optional in Free play and can be redrafted. The game shuffles them per duel. [The bot](src/mari.js) plays the selected list using its hand, the public board and legal actions. The opponent’s hidden hand, order and Prize faces are absent from its action simulations.
 
@@ -86,7 +86,11 @@ Spark and Surge are neutral Equipment. On an Active Character, Spark deals 10 wh
 2. Place one or two Characters in Active slots. Add up to three Benched Characters. **Suggest team** proposes a legal opening you can change before **Ready**.
 3. Tap a hand card to fan out the hand. Slide along the fan or use ← and → to browse. Tap **Play** and pick a highlighted recipient, or drag a Character, Ace or Equipment directly from your hand. Release on empty felt to cancel. Scroll long hands sideways. You may attach one Ace each turn. The first player draws one and skips Utilities and actions on turn one. The second player draws two on turn two, or three if they have at most one Ace in hand before drawing. Every later turn draws one.
 4. Play cards in Prep 1. Tap an Active Character and choose a highlighted move on its print. Tap a target or drag directly from the move to a target. A single-target attack must choose an opposing Active with Taunt if one is available. An attack that hits each opposing Active needs no individual target. Ordinary hand plays pause while you act. A normal swap spends the slot. After both slots act, Prep 2 opens automatically. You can also tap **Prep 2** to forgo remaining actions. Both phases share one Utility and one normal Ace attachment. Rotate can switch in a fresh Character after combat. Actions stay closed.
-5. Knock out four opponents to claim your four Prizes, clear the opposing field, or survive until your opponent fails their opening draw. If both Active slots are empty, promote one Benched Character before drawing. During either Prep, tap an empty Active slot or a Benched Character for free promotion.
+5. Knock out four opponents to claim your four Prizes, clear the opposing field, or survive until your opponent fails their opening draw.
+
+**Promotion and suits.** Before your draw, tap a reserve or an empty Active slot to promote. Fill as many vacancies as you can. After setup, play new Characters onto your Bench. Characters in either row can supply a Utility's suit. Suited Equipment must match its wearer.
+
+**Finish.** Resolve end effects, then choose cards to discard until you have seven or fewer. Holding all five Golden pieces now reveals them to your opponent. Keep them through the opposing turn to win before your next Promotion or Draw. Golden A defaults to Hard. At every difficulty she starts with zero Prizes and cannot claim Prizes or win through them. You still get four. Golden B defaults to Standard and both players get four. Copying a rival’s list never changes your rules. Older saved duels retain their original rules and opponent list.
 
 Ordinary duplicates can fight side by side and share trigger events. Each player can field one of each Legendary name, marked with a gold crown. Each Mari deck features its own Legendary form. The starter includes The High Roller.
 
@@ -131,7 +135,7 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/cards-0.6.5.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/cards-0.6.6.zip`. Run the build before the browser or Engine checks.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
 - To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Cards package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.

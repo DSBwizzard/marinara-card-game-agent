@@ -52,10 +52,10 @@ Superfan can use Signed Copy to draw and cheer even without Dr. Quill. Dr. Quill
 
 The local split implements the original Golden decision.
 
-- **A · The Golden One** — Mari, the Golden One (M4) focuses exclusively on the five-piece win. Hold Mari and all four distinct Golden limbs in hand at the same time. Build around draw, deck manipulation and recovery of pieces from Prizes. Keep each of the five pieces limited to one copy per deck. The opponent should keep the pieces in hand and never field them.
-- **B · Backspin** — Keep Golden Mari, Powerlifter (M4B) as the Legendary for the **Spotter** and **Personal Best** archetype. An Active partner discards an Ace to attack, Spotter catches it, and Personal Best spends an attached Ace for a big hit. Preserve that loop as the reason to build the deck.
+- **A · The Golden One (Hard)** — At the end of your turn, after discarding to seven, reveal Mari and all four distinct Golden limbs from your hand. Hold all five until your next turn starts to win. Each piece has a one-copy limit. Golden keeps the pieces in hand. Museum Docent, Cartographer and Switchboard Siren draw while attacking. Golden A starts without Prizes in every new encounter. Her knockouts grant her no cards and she cannot win through Prizes. The player keeps all four. Four copies of Storyboard help her find pieces. A player who copies her list can add Prize Exchange for their own Prizes.
+- **B · Backspin (Standard)** — Each side starts with four Prizes. The list includes one Prize Exchange. Keep Golden Mari, Powerlifter (M4B) as the Legendary for the **Spotter** and **Personal Best** archetype. An Active partner discards an Ace to attack, Spotter catches it, and Personal Best spends an attached Ace for a big hit. Preserve that loop as the reason to build the deck.
 
-M4 has no printed attack. The five-piece rule checks the hand, even when a piece is recovered during the opponent’s turn. M4B keeps Warm-up, Spotter and Personal Best. Training Partner gives Personal Trainer’s partner +10 attack damage at two attached Aces and +20 at three or more while she is Active. Each printing has separate coverage in the duel tests.
+M4 has no printed attack. Recovering a piece during the opponent’s turn still requires a reveal at the end of your own turn. M4B keeps Warm-up, Spotter and Personal Best. Training Partner gives Personal Trainer’s partner +10 attack damage at two attached Aces and +20 at three or more while she is Active. Each printing has separate coverage in the duel tests.
 
 ## Collecting both sets
 

@@ -4,6 +4,7 @@ import {cards,golden,validDeck,limit} from '../src/cards.js'
 import {aceSplit,strategies} from '../src/decks.js'
 import {createGame,perform,legal,unit,damage,openingTeam,canField} from '../src/duel.js'
 import {think} from '../src/mari.js'
+import {recordAction} from '../src/duel-events.js'
 
 const play=(g,type,props={})=>{
   const a=legal(g).find(a=>a.type===type&&Object.keys(props).every(k=>props[k]===a[k]))
@@ -159,10 +160,85 @@ function almost(p){
   p.assembly=true
   p.hand=golden.slice(0,4)
 }
-test('Five distinct in hand win on Recruit, draw, Prize, recovery or the opponent’s turn without playing Mari',()=>{
+test('Cleanup discards extra copies one at a time before Midturn, then reveals the five kept pieces',()=>{
+  const g=table('H3','C5'),[p,q]=g.players
+  almost(p)
+  p.hand.push('RL','♥','♥','♥','E2')
+  q.hand=Array(9).fill('♣')
+  p.b[0].status=['Poisoned']
+  const hp=p.b[0].hp
+  play(g,'end')
+  assert.equal(g.result,null)
+  assert.equal(p.revealed,undefined)
+  assert.equal(legal(g).length,9)
+  assert.ok(legal(g).every(a=>a.type==='trim'))
+  assert.throws(()=>perform(g,{type:'end'}))
+  assert.equal(think(g).pick,'♥')
+  play(g,'trim',{pick:'♥'})
+  assert.equal(p.b[0].hp,hp)
+  const action=recordAction(g,think(g),perform)
+  assert.equal(action.events[0].kind,'discard')
+  assert.equal(action.events[1].kind,'revealGolden')
+  assert.deepEqual(p.discard,['♥','♥'])
+  assert.equal(p.b[0].hp,hp-10)
+  assert.equal(p.hand.length,7)
+  assert.ok(p.revealed)
+  assert.equal(q.hand.length,10)
+  assert.equal(g.result,null)
+  p.deck=[]
+  p.b[2]=p.b[1];p.b[1]=null
+  play(g,'end')
+  while(g.choice)perform(g,think(g))
+  assert.equal(g.result.golden,true)
+  assert.equal(g.result.winner,0)
+  assert.equal(p.b[1],null)
+})
+test('Finding the last piece on an opposing turn still gives the other player a full response turn',()=>{
+  const g=table('H3','C5'),q=g.players[1]
+  almost(q)
+  q.b[0].hp=10;q.b[0].gear='G1';q.deck=['RL','♥','♣','♣']
+  move(g,1,0,0);play(g,'claim',{index:0})
+  assert.ok(q.hand.includes('RL'))
+  assert.equal(q.revealed,undefined)
+  play(g,'end')
+  assert.equal(g.result,null)
+  const action=recordAction(g,{type:'end'},perform)
+  assert.ok(action.after.players[1].revealed)
+  assert.deepEqual(action.after.players[1].hand,{length:q.hand.length})
+  assert.equal(g.side,0)
+  play(g,'end')
+  assert.equal(g.result.winner,1)
+})
+test('A broken set needs a new reveal, a discarded piece never counts and a fourth Prize wins the race',()=>{
+  for(const path of ['discard','disrupt','prize']){
+    const g=table('H3','C5','D1','D3'),[p,q]=g.players
+    almost(p);p.hand.push('RL')
+    if(path==='discard')p.hand.push('♥','♥','♥')
+    q.hand=['ED1']
+    play(g,'end')
+    if(path==='discard'){
+      play(g,'trim',{pick:'RL'})
+      assert.equal(p.revealed,undefined)
+    }else if(path==='disrupt'){
+      assert.ok(p.revealed)
+      play(g,'play',{key:'ED1'})
+      assert.equal(p.revealed,undefined)
+      p.hand.push(p.discard.pop())
+    }else{
+      p.b[0].hp=10;q.prizes=['♥']
+      move(g,0,0,0)
+      assert.equal(g.result.winner,1)
+      continue
+    }
+    play(g,'end')
+    assert.equal(g.result,null)
+  }
+})
+test('An older duel still wins immediately on Recruit, draw, Prize, recovery or the opponent’s turn',()=>{
   for(const key of ['E2','E1','EH4','claim','reserve']){
     const g=table('H3','C5'),[p,q]=g.players
     const owner=key==='reserve'?q:p
+    g.previousFinish=true
     almost(owner)
     if(key==='claim'||key==='reserve'){
       q.b[0].hp=10
@@ -199,9 +275,13 @@ test('Prize Exchange reveals only after commitment. The fifth piece arrives only
   assert.equal(exchange.result,null)
   assert.ok(exchange.players[0].prizes.includes('LA'))
   perform(g,think(g))
-  assert.equal(g.result.winner,0)
+  assert.equal(g.result,null)
   assert.ok(p.prizes.includes('♥')&&p.prizes.length===4)
   assert.equal(g.event,true)
+  play(g,'end')
+  assert.ok(p.revealed)
+  play(g,'end')
+  assert.equal(g.result.winner,0)
 })
 test('Call Your Shot counts a knockout exactly once and expires without payoff on survival or replacement',()=>{
   for(const gear of [null,'G5']){
@@ -579,6 +659,7 @@ test('Call Forwarding lets the opponent pick, respects turns and works with Plot
   assert.equal(h.choice,null)
   assert.ok(h.spent[0])
   const j=table('H1','D1')
+  j.phase='promote'
   j.players[0].b[0]=null;j.players[0].b[2]=object('F22',10)
   j.players[1].b[2]=object('S1',11)
   play(j,'promote',{from:2,to:0})
