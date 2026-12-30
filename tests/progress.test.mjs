@@ -30,6 +30,8 @@ test('A fresh profile saves the deck, draft, selection and record alongside a de
   assert.deepEqual(calls,[progressKey])
   assert.equal(s.game,null)
   assert.deepEqual(s.book.decks,[])
+  assert.equal(s.collection.free,false)
+  s.collection.free=true
   s.stats.wins=3
   s.stats.fast=true
   const list=strategies.M4A.list
@@ -210,6 +212,7 @@ test('Both lessons save a deal and reopen independently of the selected rival',(
 test('A stale tab cannot overwrite progress from another tab',()=>{
   const {open}=profile()
   const a=open(),b=open()
+  a.collection.free=true
   a.book.rival='M2B'
   save(a)
   save(b)
@@ -236,6 +239,7 @@ test('Rebuilt opponents deal the new 60 cards and resume pre-rebuild matches wit
   for(const id of ['F20','F24','F19','M1A','M2A'])for(const first of [0,1]){
     const {storage,open}=profile()
     const state=open()
+    state.collection.free=true
     state.book.rival=id
     state.book.decks.push({title:'Original',list:previousLists[id]})
     const deal={type:'deal',first}
@@ -274,6 +278,7 @@ test('All seven version 6 opponents resume their ordered deal through resaves, i
   for(const [id,list] of Object.entries(preReviewLists))for(const first of [0,1]){
     const {storage,open}=profile()
     const state=open(),g=createGame(id,starter,31)
+    state.collection.free=true
     state.book.rival=id
     state.book.decks.push({title:'Saved list',list})
     if(previousRoster[id])g.previousRoster=id
@@ -306,6 +311,7 @@ test('All seven version 6 opponents resume their ordered deal through resaves, i
 test('Earlier rules keep the affected replay and owned copies without substituting a new duel',()=>{
   for(const key of ['F19','F20','F22','F24','F26','L1']){
     const {storage,open}=profile(),state=open()
+    state.collection.free=true
     state.stats.wins=7
     state.collection.copies.F26=2
     state.book.decks.push({title:'Keep',list:regulars.F26.list})
@@ -330,6 +336,7 @@ test('Earlier rules keep the affected replay and owned copies without substituti
 test('An owned Gym Leader keeps her original effect across v7 replay and resave',()=>{
   const {open,storage}=profile()
   const state=open(),g=createGame('M1A',previousRoster.M4C.list,35)
+  state.collection.free=true
   perform(g,{type:'deal',first:0})
   save(state,g)
   const old=JSON.parse(storage.value)
@@ -345,6 +352,7 @@ test('An owned Gym Leader keeps her original effect across v7 replay and resave'
 test('Rules 4 keeps its combat rules through multiple saves without falling back to earlier decks or Utility effects',()=>{
   const {storage,open}=profile()
   const state=open(),g=createGame('F20',strategies.M2A.list,3)
+  state.collection.free=true
   perform(g,{type:'deal',first:0})
   save(state,g)
   const old=JSON.parse(storage.value)
@@ -363,6 +371,7 @@ test('Rules 4 keeps its combat rules through multiple saves without falling back
 test('Pre-revision battles keep their moves and Utility text across reloads without affecting new games',()=>{
   const {storage,open}=profile()
   const state=open()
+  state.collection.free=true
   const g=createGame('F19',strategies.M2A.list,3)
   g.previousList=true
   g.previousText=true
@@ -432,7 +441,7 @@ test('The starter is all First Message. Every rival mixes sets and every Profess
 })
 
 test('Actual copies limit Collection decks. Alternate lists can share a copy and unlimited basic Aces',()=>{
-  const state=collection()
+  const state=collection({free:true,wins:{}})
   assert.ok(canUse(state,strategies.M4A.list))
   assert.equal(owned(state,'M4'),0)
   state.free=false
@@ -502,6 +511,8 @@ test('Dust spans sets. Starter and Aces stay safe even after dusting all earned 
   assert.equal(state.dust,1820+300)
   assert.equal(owned(state,first[0]),starter[first[0]]||0)
   assert.deepEqual(collection(JSON.parse(JSON.stringify(state))),state)
+  assert.throws(()=>craft(state,'RQ'))
+  state.seen.push('RQ')
   craft(state,'RQ')
   assert.equal(state.dust,1820+300-price('RQ').craft)
   assert.ok(canUse(state,{RQ:1,'♠':59}))
@@ -535,14 +546,14 @@ test('Wins pay 150. Completed losses pay 25 and leave boosters and unlocks intac
   const loss={...victory('M1A'),result:{winner:1}}
   const never=()=>assert.fail('Loss rolled a booster')
   assert.equal(recordResult(state,loss,never),25)
-  assert.deepEqual(state,collection({free:false,wins:{},dust:25}))
+  assert.deepEqual(state,collection({free:false,wins:{},dust:25,shop:{played:1}}))
   assert.equal(openRival(state,'M1B'),false)
   assert.equal(recordResult(state,victory('M4A')),150)
   const prior=structuredClone(state)
   assert.equal(prior.dust,175)
   assert.equal(prior.last.dust,150)
   recordResult(state,loss,never)
-  assert.deepEqual(state,{...prior,dust:200})
+  assert.deepEqual(state,{...prior,dust:200,shop:{...prior.shop,played:3}})
   assert.equal(recordResult(state,victory('M4A')),150)
   assert.equal(state.dust,350)
   assert.throws(()=>recordResult(state,{...loss,list:'M1B'}))
@@ -550,10 +561,10 @@ test('Wins pay 150. Completed losses pay 25 and leave boosters and unlocks intac
 })
 
 test('Unfinished games, draws, no contests, practice and free play never pay rewards',()=>{
-  const state=collection()
+  const state=collection({free:true,wins:{}})
   const game={list:'M1A',playerDeck:starter,result:{winner:0}}
   for(const winner of [0,1])assert.equal(recordResult(state,{...game,result:{winner}}),0)
-  assert.deepEqual(state,collection())
+  assert.deepEqual(state,collection({free:true,wins:{}}))
   state.free=false
   for(const result of [null,undefined,{winner:-2},{winner:-1}])assert.equal(recordResult(state,{...game,result}),0)
   for(const practice of [true,'relay'])for(const winner of [0,1]){

@@ -1,6 +1,8 @@
 import {cards,pays,statusText,negatives,aceStacks,golden} from './cards.js'
 import {createGame,damage,legal,perform,who,front,bench,moveFor,openingTeam,duelCard} from './duel.js'
 import {think} from './mari.js'
+import journalCSS from './album.css'
+import {observeTable,discovered} from './discovery.js'
 import css from './table.css'
 import framingCSS from './illustration-frames.css'
 import feltCSS from './felt.css'
@@ -105,7 +107,7 @@ class CardsTable extends HTMLElement {
   constructor(){
     super()
     this.attachShadow({mode:'open'})
-    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${openingCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
+    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${openingCSS}\n${journalCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
     this.root=this.shadowRoot.querySelector('.table')
     this.main=this.root.querySelector('main')
     this.dialog=this.root.querySelector('dialog')
@@ -169,7 +171,7 @@ class CardsTable extends HTMLElement {
   // A preview can show either edition. Collection play uses an owned Full
   // Art only. Both editions still share one gameplay ID and deck limit.
   reader(k,full=this.fullPrint(k)){
-    if(!prints[k]||prints[k].standardOnly)return `<div class="printReader"><div class="printEdition">${this.copy.standard}</div>${this.print(k)}</div>`
+    if(!prints[k]||prints[k].standardOnly||!this.collection.free&&!discovered(this.collection,k,true))return `<div class="printReader"><div class="printEdition">${this.copy.standard}</div>${this.print(k)}</div>`
     const tabs=[this.copy.standard,this.copy.fullArt].map((label,i)=>
       button('edition '+k+' '+i,label,'',`aria-pressed="${full===!!i}"`)).join('')
     return `<div class="printReader"><div class="printTabs">${tabs}</div>${this.print(k,full)}</div>`
@@ -275,6 +277,7 @@ class CardsTable extends HTMLElement {
     if(this.motion||this.g?.result)return
     const g=this.g,last=g.log.length
     const action=recordAction(g,a,perform)
+    observeTable(this.collection,g,action)
     this.toys.queue(action)
     this.replay.append(g,action)
     this.pick=null
@@ -467,7 +470,7 @@ class CardsTable extends HTMLElement {
   }
   draw(){
     if(this.motion)return
-    if(this.opening.layer?.isConnected&&this.opening.game===this.g&&!this.editing)return
+    if(this.opening.layer?.isConnected&&this.opening.game===this.g&&(!this.editing||this.opening.purchase))return
     this.opening.stop()
     if(!this.g||this.toys.game!==this.g||this.editing){
       this.toys.reset()
@@ -686,7 +689,7 @@ class CardsTable extends HTMLElement {
       case 'full':return this.capabilityProps?.browserFullscreen?.setActive?.(!this.full)
       case 'guide':return this.modal(guide(this.g?.previousFieldRules,this.g?.previousFinish))
       case 'edition':{
-        if(!prints[arg]||prints[arg].standardOnly)return
+        if(!prints[arg]||prints[arg].standardOnly||!this.collection.free&&!discovered(this.collection,arg,true))return
         const reader=this.dialog.querySelector('.printReader')
         this.editions[arg]=arg2==='1'
         reader.querySelector('.printFace').outerHTML=this.print(arg,this.editions[arg])

@@ -24,7 +24,7 @@ export function cityUI(host,{button,face,ib}){
     const t=host.copy,room=state.room,map=room==='city'
     const overlay=!!selection
     const mode=inventory.free?t.free:inventory.dust.toLocaleString(host.root.lang)+' '+t.dust
-    const top=map?paper('build',t.collection,'collection')+paper('modes',mode+' ▾','dust'):
+    const top=map?paper('catalogue',t.collection,'collection')+paper('modes',mode+' ▾','dust'):
       paper('visit city',t.city,'next')+'<h1>'+icon(locations[room][1])+name(room)+'</h1>'
     const nav='<nav>'+ib('menu',t.menu)+host.fullMarkup+'</nav>'
     const step=transition
@@ -91,7 +91,7 @@ export function cityUI(host,{button,face,ib}){
     return '<section class="invitation" aria-label="'+title+'">'+ib('dismiss',t.close,'close')+
       '<header>'+portrait(r.form)+'<div>'+address(state.room)+'<h2>'+title+'</h2></div></header>'+
       options+introduction(r,host.binder.level())+'<p>'+escape(r.description)+'</p>'+specialRules(seat(r))+
-      host.binder.levelsUI()+button('opponentList',t.list,'link')+
+      host.binder.levelsUI()+(inventory.free?button('opponentList',t.list,'link'):'')+
       button('shelf','<span><small>'+t.yourDeck+'</small><b>'+escape(host.binder.deck().title)+'</b></span><i>'+t.change+' ›</i>','selector')+
       payout+button('new',t.duel,'gold')+
       (selection==='pickup'?button('others',t.otherGuests,'link'):'')+'</section>'
@@ -117,7 +117,7 @@ export function cityUI(host,{button,face,ib}){
       case 'pickup':return guests(false)
       case 'desk':
         return host.modal('<div class="guests">'+address('club')+'<h2>Classic Mari</h2>'+
-          button('personal',t.duelMari,'gold')+button('guide',t.learn,'row')+button('practice',t.practice,'row')+'</div>')
+          button('personal',t.duelMari,'gold')+button('records',t.victories,'row')+button('guide',t.learn,'row')+button('practice',t.practice,'row')+'</div>')
       case 'tournament':
         return host.modal('<div class="guests">'+address(state.room)+'<h2>'+t.tournament+'</h2><p>'+
           t.unavailableTournament+'</p>'+button('pickup',t.pickup,'gold')+'</div>')

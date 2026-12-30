@@ -99,9 +99,10 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
         !['wins', 'losses', 'draws'].every(k => Number.isSafeInteger(saved[k]) && saved[k] >= 0)) {
       throw Error('Invalid progress')
     }
-    const current = collection(savedCollection)
-    // Old decks and in-progress duels still refer to the original two Sparks.
-    if(savedCollection?.legacySpark===undefined)current.legacySpark=true
+    // Pre-collection profiles played freely. Include both original Sparks
+    // before deriving discoveries so they remain visible on the next load.
+    const current = collection(savedCollection===undefined?{free:true,wins:{},legacySpark:true}:
+      {...savedCollection,legacySpark:savedCollection?.legacySpark===undefined?true:savedCollection.legacySpark})
     const restored = restore(book)
     const duel = game === null ? null : replay(game,data.rules,tape)
     const gate=duel?.previousRoster&&knownOpponents[duel.list]?.mari?knownOpponents[duel.list].mari+'A':duel?.list

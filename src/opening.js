@@ -18,9 +18,36 @@ export class Opening{
     this.toys=table.toys
     this.button=button
   }
+  get wrappers(){return wrappers}
   get t(){return this.table.copy}
   get quick(){return this.table.reduced}
+  fromCounter(){
+    const h=this.table,c=h.collection
+    const {pack,set,full}=c.shop.receipt
+    this.stop()
+    this.toys.reset()
+    this.game=h.g
+    this.purchase=true
+    this.receipt={packs:[pack]}
+    this.set=set
+    this.bonus=[]
+    this.rows=pack.map(k=>({k,full:full===k,count:full===k?c.fullArt[k]:owned(c,k)-(c.fullArt[k]||0)}))
+    h.main.innerHTML='<div class="feltTable finished"><section class="afterDuel"></section></div>'
+    this.layer=h.main.querySelector('.afterDuel')
+    this.layer.classList.toggle('professor',set===expansion)
+    this.layer.style.setProperty('--wrappers','url("'+wrappers+'")')
+    this.toys.sync()
+    this.opened=new Set()
+    this.stage='result'
+    this.toss()
+  }
+  leaveCounter(){
+    this.stop()
+    this.toys.reset()
+    this.table.binder.render()
+  }
   start(){
+    this.purchase=false
     const h=this.table,g=this.game=h.g,c=h.collection,t=this.t
     this.toys.cancel()
     const {reason,winner:w,golden}=g.result
@@ -71,6 +98,7 @@ export class Opening{
   }
   stop(){
     clearTimeout(this.timer)
+    this.purchase=false
     if(this.layer){
       this.layer.remove()
       this.toys.clear()
@@ -86,6 +114,7 @@ export class Opening{
   back(){
     if(this.layer.querySelector('.showPull'))return this.dismiss()
     if(this.stage==='result')return this.receipt?this.toss():this.table.click(this.table.city.quick?'quick':'dismiss')
+    if(this.stage==='summary'&&this.purchase)return this.leaveCounter()
     if(this.stage==='summary')return this.table.click(this.table.city.quick?'quick':'dismiss')
     this.summary()
   }
@@ -101,9 +130,11 @@ export class Opening{
       case 'next':return this.returnToTable()
       case 'inspect':return this.inspect(i)
       case 'dismiss':return this.dismiss()
+      case 'counter':return this.leaveCounter()
       case 'collection':
+        if(this.purchase){this.leaveCounter();return this.table.click('catalogue')}
         this.table.click(this.table.city.quick?'quick':'dismiss')
-        return this.table.click('build')
+        return this.table.click('catalogue')
     }
   }
   footer(){
@@ -117,12 +148,12 @@ export class Opening{
     layer.innerHTML='<div class="loose"></div>'+this.footer()
     this.toys.board.classList.add('withPacks')
     this.loose=layer.querySelector('.loose')
-    for(let i=0;i<2;i++){
+    for(let i=0;i<this.receipt.packs.length;i++){
       this.loose.insertAdjacentHTML('beforeend',this.button('loot unseal '+i,
         '<span class="wrapping">'+foil+'<span class="rip"></span></span>',
         'booster','aria-label="'+this.set+' · '+this.t.pack+' '+(i+1)+'"'))
       const el=this.loose.lastElementChild
-      const dir=i?1:-1,w=board.w,h=board.h
+      const dir=this.purchase?0:i?1:-1,w=board.w,h=board.h
       const b=board.add('pack',el,w*.5,h*.44)
       b.pack=i
       const tx=w*.5+dir*b.w*.59,ty=h*.448+dir*b.h*.056
@@ -235,7 +266,7 @@ export class Opening{
     this.stage='deal'
     const t=this.t
     this.loose.inert=true
-    this.layer.insertAdjacentHTML('beforeend','<div class="spread"><header><div>'+t.pack+' '+this.opened.size+' / 2</div><h2>'+this.set+'</h2></header>'+
+    this.layer.insertAdjacentHTML('beforeend','<div class="spread"><header><div>'+t.pack+' '+this.opened.size+' / '+this.receipt.packs.length+'</div><h2>'+this.set+'</h2></header>'+
       '<div class="pullLine">'+this.order.map((n,i)=>{
         const c=this.rows[n],lit=c.full||cards[c.k].legendary
         return this.button('loot flip '+n,back,'pull'+(lit?' glint':''),'aria-label="'+t.turnOver+' '+(i+1)+'"')
@@ -253,7 +284,7 @@ export class Opening{
     this.focus('.pull')
   }
   actions(){
-    const t=this.t,done=this.up.size===5,last=this.opened.size===2
+    const t=this.t,done=this.up.size===5,last=this.opened.size===this.receipt.packs.length
     this.layer.querySelector('.dealActions').innerHTML=(done?
       this.button(last?'loot summary':'loot next',last?t.results:t.nextPack,'gold'):
       this.button('loot flipAll',t.flipPack,'gold'))+(done&&last?'':this.button('loot summary',t.results,'link'))
@@ -328,9 +359,9 @@ export class Opening{
       this.button('loot inspect '+(start+j),this.face(start+j)+(count?'<small class="'+(count===1?'fresh':'')+'">'+(count===1?t.newCopy:'× '+count)+'</small>':''),
         'collected '+material(k,full),'aria-label="'+escape(cards[k].name)+' · '+(full?t.fullArt:t.standard)+'"')).join('')+'</div>'
     this.layer.innerHTML='<div class="receiptView"><div class="receiptBody"><h2>'+this.set+'</h2>'+
-      '<p>'+t.earned+' · +'+(this.receipt.dust??winDust)+' '+t.dust+'</p>'+row(0,5)+row(5,10)+
+      (this.purchase?row(0,5):'<p>'+t.earned+' · +'+(this.receipt.dust??winDust)+' '+t.dust+'</p>'+row(0,5)+row(5,10))+
       (this.bonus.length?'<b>'+t.firstBonus+'</b>'+row(10):'')+
-      '<div class="afterLinks">'+this.table.city.resultLinks()+this.button('loot collection',t.collection,'link')+'</div></div></div>'
+      '<div class="afterLinks">'+(this.purchase?this.button('loot counter',t.shop,'gold'):this.table.city.resultLinks())+this.button('loot collection',t.collection,'link')+'</div></div></div>'
     this.focus()
   }
 }

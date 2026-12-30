@@ -1,5 +1,9 @@
 import {cards,retired,limit,countList,validDeck,suits as suitKeys,suitNames,foundation,expansion,setOf} from './cards.js'
 import {aceSplit,starter,rivals,opponents,knownOpponents,regulars,strategies,variants} from './decks.js'
+import {albumView} from './album.js'
+import {counterView} from './counter-view.js'
+import {discovered} from './discovery.js'
+import {completeDeck,cuts,exchange} from './workshop.js'
 import {prints} from './art.js'
 import {firstMessageGuests} from './visitors.js'
 import {available,canUse,missing,openRival,owned,protectedCopies,earned,canCraft,craft,dustOne,dustExtras,surplus,firstReward,rewardSet} from './collection.js'
@@ -37,6 +41,8 @@ function restore(data){
 }
 function collectionUI(host,{button,card,face,suits,info,print}){
   const state=host.collection
+  const counter=counterView(host,{button,print})
+  const journal=albumView(host,{button,print,escape,matches})
   const playable=list=>canUse(state,list)
   const shortage=list=>host.copy.missing+' · '+missing(state,list)
   const buttonRow=(k,list,total=countList(list).total)=>{
@@ -66,14 +72,17 @@ function collectionUI(host,{button,card,face,suits,info,print}){
       ${button('switch collection',`<b>${t.collection}${state.free?'':' ✓'}</b><small>${t.collectionInfo}</small>`,'move',chosen(!state.free))}
       ${button('switch free',`<b>${t.free}${state.free?' ✓':''}</b><small>${t.freeInfo}</small>`,'move',chosen(state.free))}
       ${state.last?button('receipt',t.lastPacks+' · '+rewardSet(state.last.id),'row'):''}
-      <p class="hint">${t.packInfo}</p>
-      <h3>${t.victories} · ${Object.keys(opponents).filter(k=>k!=='L1'&&state.wins[k]).length}/${Object.keys(opponents).length-1}</h3>
+      <p class="hint">${t.switchInfo}</p>`)
+  }
+  function records(){
+    const t=host.copy
+    host.modal(`<h3>${t.victories} · ${Object.keys(opponents).filter(k=>k!=='L1'&&state.wins[k]).length}/${Object.keys(opponents).length-1}</h3>
       <h3>First Message</h3>
       ${firstMessageGuests.map(k=>`<div class="record"><span class="thumb">${face(k)}</span><b>${cards[k].name}</b><span>${state.wins[k]||0}</span></div>`).join('')}
       <h3>Professor Mari</h3>
       ${rivals.map(m=>`<div class="record"><span class="thumb">${face(m)}</span><b>${cards[m].name}</b>${variants.map(v=>`<span>${v} · ${state.wins[m+v]||0}</span>`).join('')}</div>`).join('')}
       ${Object.keys(state.wins).filter(k=>!Object.hasOwn(opponents,k)).map(k=>'<p class="hint">'+t.retired+' · '+cards[knownOpponents[k].form].name+' · '+state.wins[k]+'</p>').join('')}
-      <p class="hint">${t.switchInfo}</p>`)
+      `)
   }
   function victory(id){
     const {form,variant}=knownOpponents[id],n=state.wins[id],t=host.copy
@@ -117,20 +126,61 @@ function collectionUI(host,{button,card,face,suits,info,print}){
       <div class="secondary">${button('visit city','‹ '+host.copy.city,'link')+button('guide',host.copy.guide,'link')+button('practice',host.copy.practice,'link')+button(over?'history':'deck',over?host.copy.history:host.copy.list,'link')}</div>
       </div></div>`
   }
+  const known=k=>state.free||discovered(state,k)
+  const visible=d=>Object.keys(d.list).every(known)
+  const unlocked=id=>id!=='L1'&&openRival(state,id)&&(state.free||state.wins[id])
+  const entry=i=>i===-1?starterDeck:host.book.decks[i]
   function shelf(){
-    const {book}=host
-    const row=(d,i)=>{
-      const current=book.selected===i,ready=playable(d.list)
-      return `<div class="saved"><div><strong>${escape(d.title)}</strong><small>${ready?(current?host.copy.selected:host.copy.ready):missing(state,d.list)?shortage(d.list):host.copy.draft} · ${countList(d.list).total}/60</small></div>
-      ${button('edit '+i,i===-1?host.copy.copy:host.copy.edit,'link')+button('use '+i,current?'✓':host.copy.use,'lesson',!ready||current?'disabled':'')}</div>`
+    const {book,copy:t}=host
+    const box=(d,i)=>{
+      if(!visible(d))return ''
+      const keys=Object.keys(d.list),ready=playable(d.list)
+      const cover=keys.find(k=>cards[k].legendary)||keys.find(k=>cards[k].type==='Character')||keys[0]
+      const palette=suitKeys.filter(k=>keys.some(id=>cards[id].type==='Character'&&cards[id].suit.includes(k)))
+      const label=book.selected===i?t.selected:ready?t.ready:t.draft+' · '+countList(d.list).total+'/60'
+      return button('preview '+i,'<i>'+(cover?face(cover):'♠')+'</i><span><strong>'+escape(d.title)+'</strong><small>'+label+'</small></span><b class="onDark">'+suits(palette.join(''))+'</b>','deckBox',chosen(book.selected===i))
     }
-    host.modal(`<h2>${host.copy.myDecks}</h2><p>Mix First Message and Professor Mari in a 60-card deck with at least one Character. Use up to four copies of each card and any number of basic Aces. Restricted cards allow one copy each. A full Golden set needs another Character to open.</p>
-      <p class="hint">${state.free?host.copy.freeInfo:host.copy.countInfo}</p>
-      ${state.free?'':'<h3>'+wallet()+'</h3><p>'+host.copy.dustInfo+'</p>'+button('extras',host.copy.extras+' · +'+surplus(state),'row',surplus(state)?'':'disabled')}
-      ${button('blank','+ '+host.copy.addDeck,'gold')}
-      ${button('catalogue',host.copy.yourCards,'row')}
-      ${host.book.rival==='L1'?'':button('copyRival',host.copy.copy+' '+cards[rival().form].name+' · '+rival().title,'row')}
-      ${row(starterDeck,-1)}${book.decks.map(row).join('')}`)
+    host.modal('<h2>'+t.myDecks+'</h2><div class="deckShelf">'+box(starterDeck,-1)+book.decks.map(box).join('')+'</div>'+
+      button('newDeck','+ '+t.addDeck,'gold')+button('catalogue',t.collection,'link'))
+  }
+  function preview(i){
+    const d=entry(i),t=host.copy
+    if(!d||!visible(d))return
+    host.modal('<h2>'+escape(d.title)+'</h2><p>'+counts(d.list)+'</p>'+
+      (missing(state,d.list)?'<p>'+shortage(d.list)+'</p>':'')+
+      button('use '+i,host.book.selected===i?t.selected:t.useDeck,'gold',playable(d.list)&&host.book.selected!==i?'':'disabled')+
+      button('edit '+i,i===-1?t.copy:t.edit,'row')+button('shelf','‹ '+t.myDecks,'link')+
+      '<div class="grid">'+Object.entries(d.list).map(([k,n])=>button('previewCard '+k+' '+i,card(k)+'<span class="count">×'+n+'</span>','held')).join('')+'</div>')
+  }
+  function sources(){
+    const t=host.copy
+    host.modal('<h2>'+t.copy+'</h2>'+button('edit -1',starterDeck.title,'row')+
+      host.book.decks.map((d,i)=>visible(d)?button('copyDeck '+i,escape(d.title),'row'):'').join('')+
+      Object.entries(opponents).filter(([id])=>unlocked(id)).map(([id,d])=>button('inspire '+id,escape(d.title)+(visible(d)?'':' · '+t.knownOnly),'row')).join(''))
+  }
+  function inspire(id){
+    if(!unlocked(id))return
+    const d=opponents[id]
+    return editor(null,{title:d.title,list:Object.fromEntries(Object.entries(d.list).filter(([k])=>known(k)))})
+  }
+  function suggest(k){
+    const t=host.copy,e=host.editing
+    const base=k?{}:draft().list
+    const list=completeDeck(state,base,k,Math.floor(Math.random()*4294967296))
+    if(!list)return host.modal('<h2>'+t.draft+'</h2><p>'+t.noBuild+'</p>')
+    e.suggestion={list,title:k?cards[k].name:draft().title}
+    const changes=Object.entries(list).filter(([id,n])=>n>(base[id]||0))
+    host.modal('<h2>'+escape(e.suggestion.title)+'</h2><p>'+counts(list)+'</p>'+
+      button('acceptDraft',t.edit,'gold')+button('suggestList'+(k?' '+k:''),t.another,'row')+
+      '<div class="grid">'+changes.map(([id,n])=>'<div class="held">'+card(id)+'<b>+'+(n-(base[id]||0))+'</b></div>').join('')+'</div>')
+  }
+  function swapOptions(k){
+    const t=host.copy,list=draft().list
+    if(!known(k)||(list[k]||0)>=available(state,k))return
+    const rows=cuts(list,k).map(({cut,reason})=>button('tradeSlot '+k+' '+cut,
+      '<b>'+cards[cut].name+' ×'+list[cut]+'</b><small>'+t[reason]+'</small>','move'))
+    host.modal('<h2>'+t.swapFor+' '+cards[k].name+'</h2>'+rows.slice(0,3).join('')+
+      (rows.length>3?'<details><summary>'+t.moreCuts+'</summary>'+rows.slice(3).join('')+'</details>':''))
   }
   function draftStatus(){
     const t=host.copy,cache=host.rivalCache
@@ -161,19 +211,22 @@ function collectionUI(host,{button,card,face,suits,info,print}){
   }
   function chooseList(){
     const r=rival()
+    const actions=(state.free?button('opponentList',host.copy.view+' '+r.title,'row'):'')+
+      (unlocked(host.book.rival)?button('copyRival',host.copy.copyRival,'gold'):'')
     const generate=state.free?button('draftRival',host.copy.generated+' · '+cards[r.form].name,'row'):''
     const packs=state.free?'':'<p class="hint">'+host.copy.winPacks+' · '+rewardSet(host.book.rival)+'</p>'
     if(!r.mari)return host.modal(`<div class="eyebrow">First Message</div><h2>${cards[r.form].name}</h2><p>${r.description}</p>${packs}`+
       firstMessageGuests.map(k=>regulars[k]).map(p=>button('rival '+p.form,`<b>${cards[p.form].name}${r===p?' ✓':''}</b><small>${p.title}</small>`,'move')).join('')+
-      button('opponentList',host.copy.view+' '+r.title,'row')+button('copyRival',host.copy.copyRival,'gold')+generate)
+      actions+generate)
     host.modal(`<div class="eyebrow">${host.copy.chooseStrategy}</div><h2>${cards[r.mari==='M7'?r.form:r.mari].name}</h2><p>${cards[r.form].passive}</p>${packs}`+
       variants.map(v=>{
         const id=r.mari+v,p=strategies[id]
         const open=openRival(state,id)
         return button('list '+v,`<b>${v} · ${p.title}${v===r.variant?' ✓':''}</b><small>${cards[p.form].name} · ${p.description}</small>${open?'':'<small class="lock">'+host.copy.beatA+'</small>'}`,'move'+(v===r.variant?' learned':''),open?'':'disabled')
-      }).join('')+button('opponentList',host.copy.view+' '+r.title,'row')+button('copyRival',host.copy.copyRival,'gold')+generate)
+      }).join('')+actions+generate)
   }
   function viewList(opponent){
+    if(opponent&&!state.free)return
     const g=host.g,inGame=g&&!g.result
     let d=opponent?rival():deck()
     if(inGame){
@@ -185,7 +238,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
   }
   const draft=()=>host.editing.browse?{list:{}}:host.book.decks[host.editing.index]
   function browse(browse){
-    host.editing={browse,query:'',suit:'',type:'',set:browse==='catalogue'&&!state.free?'owned':'all',tab:'pool'}
+    host.editing={browse,query:'',suit:'',type:'',set:!state.free&&browse!=='trades'?'owned':'all',tab:'pool'}
     host.dialog.close()
     render()
   }
@@ -194,7 +247,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
       host.book.decks.push({title:source.title.slice(0,36),list:{...source.list}})
       index=host.book.decks.length-1
     }
-    host.editing={index,query:'',suit:'',type:'',set:'all',tab:'pool'}
+    host.editing={index,query:'',suit:'',type:'',set:state.free?'all':'owned',tab:'pool'}
     host.dialog.close()
     host.save()
     render()
@@ -218,62 +271,67 @@ function collectionUI(host,{button,card,face,suits,info,print}){
   const fullArtSearch=term=>term===host.copy.fullArt.toLowerCase()||term==='full art'
   function filter(){
     const {query,type,suit,set}=host.editing
-    const list=draft().list,total=countList(list).total
+    const list=draft().list
     const term=query.trim().toLowerCase()
-    const keys=catalogue.filter(k=>(!retired.has(k)||owned(state,k)||list[k])&&(set==='all'||(set==='owned'?owned(state,k)>0:setOf(k)===sets[set]))&&(!type||type===cards[k].type)&&
+    const keys=catalogue.filter(k=>known(k)&&(!retired.has(k)||owned(state,k)||list[k])&&(set==='all'||(set==='owned'?owned(state,k)>0:setOf(k)===sets[set]))&&(!type||type===cards[k].type)&&
       (!suit||(suit==='neutral'?!cards[k].suit:cards[k].suit.includes(suit)))&&matches(k,term))
     const grid=host.main.querySelector('.album')
-    // Keep the mixed collection at the same compact scale as the hand.
-    // When all matches have print art we can show actual 5:7 cards.
-    const gallery=keys.length>0&&keys.every(k=>prints[k])
+    // Collection always uses the same prints as the binder. Free play
+    // keeps its compact mixed catalogue for unrestricted browsing.
+    const gallery=!state.free||keys.length>0&&keys.every(k=>prints[k])
     const full=fullArtSearch(term)
     grid.classList.toggle('printAlbum',gallery)
     grid.classList.toggle('fullArtAlbum',full)
     grid.innerHTML=keys.map(k=>`<div class="catalogueItem ${list[k]?'included':''}">
       ${button('examine '+k,'<span hidden>'+(gallery?print(k,full||undefined):card(k))+'</span>','sheetCard',`aria-label="${host.copy.inspect} ${cards[k].name} ${tier(k)}"`)}
       ${rarity(k)?badge(k,!state.free&&earned(state,k,true)>0):''}
-      ${host.editing.browse?'<div class="inventoryCount">'+(host.editing.browse==='shop'&&!state.free&&cards[k].type!=='Ace'?price(k,full).craft+' '+host.copy.dust:host.copy.owned+' × '+(owned(state,k)===Infinity?'∞':owned(state,k)))+'</div>':buttonRow(k,list,total)}</div>`).join('')||`<p class="noResult">${host.copy.noMatches}</p>`
+      <div class="inventoryCount">${list[k]?'×'+list[k]+' · ':''}${state.free?'':host.copy.owned+' ×'+(owned(state,k)===Infinity?'∞':owned(state,k))}</div></div>`).join('')||`<p class="noResult">${host.copy.noMatches}</p>`
     observeAlbum(grid)
     host.main.querySelector('.found').textContent=keys.length+' '+(keys.length===1?host.copy.card:host.copy.cards)
   }
   function matches(k,term){
     if(term==='pinstripe')return prints[k]
-    if(fullArtSearch(term))return state.free?!!prints[k]&&!prints[k].standardOnly:hasFullArt(k)
+    if(fullArtSearch(term))return state.free?!!prints[k]&&!prints[k].standardOnly:discovered(state,k,true)
     if(['Common','Uncommon','Rare','Legendary'].some(r=>[r,host.copy[r]].some(t=>t.toLowerCase()===term))){
       return term===tier(k).toLowerCase()||term===rarity(k)?.toLowerCase()
     }
     return printable[k].includes(term)
   }
   function render(){
+    if(host.editing.browse==='catalogue')return journal.render()
+    if(host.editing.browse==='shop')return counter.render()
     const {tab,suit,type,query,set,browse}=host.editing,d=draft(),list=d.list,c=countList(list),ok=playable(list)
     const filtersBySet=state.free?{all:host.copy.bothSets,...sets}:{all:host.copy.all,owned:host.copy.owned,...sets}
     const albumY=host.main.querySelector('.album')?.scrollTop||0
     const sideY=host.main.querySelector('.stackList')?.scrollTop||0
-    const tabs=['pool','list'].map((id,i)=>button('tab '+id,i?host.copy.deck+' · '+c.total+'/60':host.copy.allCards,'',chosen(id===tab))).join('')
+    const tabs=['pool','list'].map((id,i)=>button('tab '+id,i?host.copy.deck+' · '+c.total+'/60':set==='owned'?host.copy.owned:host.copy.allCards,'',chosen(id===tab))).join('')
     const filters=['',...suitKeys,'neutral'].map(k=>button('suit '+(k||'all'),k==='neutral'?'☆':k?suits(k):host.copy.all,k===suit?'':'onDark',chosen(k===suit)+` aria-label="${suitNames[k]||k||host.copy.allSuits}"`)).join('')
-    const summary=[['Character','Characters'],['Utility','Utilities'],['Equipment','Gear'],['Ace','Aces']].map(([t,label])=>`<span><b>${c[t]}</b> ${label}</span>`).join('')
     const grouped=types.map(t=>{
       const items=catalogue.filter(k=>cards[k].type===t&&list[k])
       if(!items.length)return ''
-      return `<h3>${typeLabel(t)} · ${c[t]}</h3>`+items.map(k=>`<div class="stackItem">${button('examine '+k,`<span class="thumb">${face(k)}</span><span>${cards[k].name}</span>`,'inspectRow')}${buttonRow(k,list,c.total)}</div>`).join('')
+      return `<h3>${typeLabel(t)} · ${c[t]}</h3>`+items.map(k=>`<div class="stackItem">${button('examine '+k,`<span class="thumb">${face(k)}</span><span>${cards[k].name}</span>`,'inspectRow')}<b class="${list[k]>available(state,k)?'short':''}">×${list[k]}</b></div>`).join('')
     }).join('')
-    const header=browse?button('exitBrowse','‹ '+host.copy.done,'link')+'<b>'+(browse==='catalogue'?host.copy.yourCards:host.copy[browse])+'</b>'+
+    const header=browse?button('exitBrowse','‹ '+host.copy.done,'link')+'<b>'+host.copy[browse]+'</b>'+
       (state.free?host.copy.free:wallet()):button('backShelf','‹ '+host.copy.decks,'link')+button('rename',escape(d.title)+' ✎','draftName')+button('done',ok?host.copy.useDeck:host.copy.done,'gold')
     host.main.innerHTML=`<section class="builder ${tab}${browse?' shopping':''}">
       <header>${header}${host.fullMarkup}</header>
-      <div class="totals">${summary}</div>
+      <div class="totals">${browse==='trades'?button('extras',host.copy.extras+' · +'+surplus(state),'link',surplus(state)?'':'disabled')+
+        button('catalogue',host.copy.collection,'link'):browse?'':button('details',host.copy.analysis,'link')+
+        button('suggestList',host.copy.finishDeck,'link',c.total>=60||missing(state,list)?'disabled':'')}</div>
       <div class="switchView">${tabs}</div>
       <section class="poolPanel">
       <div class="searchBar"><input type="search" placeholder="${host.copy.find}" aria-label="${host.copy.search}" maxlength="90" value="${escape(query)}">
-        <select aria-label="${host.copy.type}">${['',...types].map(t=>`<option value="${t}" ${type===t?'selected':''}>${typeLabel(t)||host.copy.allTypes}</option>`).join('')}</select></div>
-      <div class="setFilter">${Object.entries(filtersBySet).map(([id,label])=>button('set '+id,label,'',chosen(set===id))).join('')}</div>
+        ${button('refine',host.copy.filters,'refine',chosen(host.editing.refine))}</div>
+      <section class="extraFilters" ${host.editing.refine?'':'hidden'}>
+        <select aria-label="${host.copy.type}">${['',...types].map(t=>`<option value="${t}" ${type===t?'selected':''}>${typeLabel(t)||host.copy.allTypes}</option>`).join('')}</select>
+      <div class="setFilter">${Object.entries(filtersBySet).map(([id,label])=>button('set '+id,label,'',chosen(set===id))).join('')}</div></section>
       <div class="filters">${filters}<span class="found"></span></div>
       <div class="album"></div></section>
       <section class="listPanel">
         <div class="stackHead"><span>${c.total} / 60</span>${button('fill',host.copy.suggest,'lesson',!c.Character||!Object.keys(aceSplit(list,60-c.total+c.Ace)).length?'disabled':'')}</div>
         <div class="stackList">${grouped||'<p>Pick cards to add them to your deck.</p>'}${button('removeDeck',host.copy.removeDeck,'link danger')}</div>
       </section>
-      <footer>${host.volatile?host.copy[host.progress.problem]:(ok?host.copy.fullDeck:missing(state,list)?shortage(list):!c.Character?'Add at least one Character':c.total===60?'Add a non-piece Character':(60-c.total)+' cards to go')+'  ·  '+host.copy.saved}</footer>
+      <footer>${browse?(browse==='lead'?host.copy.buildAround:''):host.volatile?host.copy[host.progress.problem]:(ok?host.copy.fullDeck:missing(state,list)?shortage(list):!c.Character?'Add at least one Character':c.total===60?'Add a non-piece Character':(60-c.total)+' cards to go')+'  ·  '+host.copy.saved}</footer>
     </section>`
     filter()
     const get=s=>host.main.querySelector(s)
@@ -291,39 +349,60 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     if(openShelf)shelf()
   }
   function inspect(k){
-    const label=limit(k)===1?host.copy.onePerDeck:host.copy.inDeck
-    const sources=Object.keys(strategies).filter(id=>strategies[id].list[k])
-    const copies=owned(state,k),locked=protectedCopies(state,k),t=host.copy
-    const bonus=sources.find(id=>firstReward(id).includes(k))
-    const access=t.owned+' · '+(copies===Infinity?'∞':copies)
-    const origin=retired.has(k)?t.retired+' · '+access:setOf(k)+(sources.length?' · '+t.inLists+' '+sources.join(' · '):'')+'<br>'+access+
-      (copies===Infinity?'':' · '+setOf(k)+' '+t.boosters+(bonus?' · '+t.firstWin+' '+bonus:''))
+    if(!known(k))return
+    const copies=owned(state,k),locked=protectedCopies(state,k),t=host.copy,e=host.editing
+    const list=draft().list,n=list[k]||0,max=available(state,k)
     const tradeRow=full=>{
       const id=k+(full?' full':''),cost=price(k,full)
-      const n=earned(state,k,full)+(full?0:locked)
-      return `<section class="trade"><b>${edition(full)} × ${n}</b>
-        ${button('make '+id,(host.editing.browse==='shop'?t.buy:t.craft)+' · −'+cost.craft,'row',canCraft(state,k,full)?'':'disabled')}
-        ${host.editing.browse==='shop'?'':button('dust '+id,t.dustOne+' · +'+cost.dust,'row',earned(state,k,full)?'':'disabled')}</section>`
+      const quantity=earned(state,k,full)+(full?0:locked)
+      return '<section class="trade"><b>'+edition(full)+' × '+quantity+'</b>'+
+        (retired.has(k)?'':button('make '+id,t.craft+' · −'+cost.craft,'row',canCraft(state,k,full)?'':'disabled'))+
+        (earned(state,k,full)?button('dust '+id,t.dustOne+' · +'+cost.dust,'row'):'')+'</section>'
     }
-    const trade=state.free||copies===Infinity?'':`<h3>${wallet()}</h3>
-      ${tradeRow(false)}${hasFullArt(k)?tradeRow(true):''}
-      <p class="hint">${locked?t.protected+' · '+locked+'<br>':''}${t.dustInfo}</p>`
-    const preview=hasFullArt(k)&&fullArtSearch(host.editing.query.trim().toLowerCase())
-    host.modal(info(k,preview||undefined)+`<p class="hint">${rarity(k)?tier(k)+' · ':''}${origin}</p>${host.editing.browse?'':'<div class="inspectAdd"><span>'+label+'</span>'+buttonRow(k,draft().list)+'</div>'}${trade}`)
+    const trade=state.free||copies===Infinity?'':'<details class="fold" '+(e.browse==='trades'||n>max?'open':'')+'><summary>'+t.trades+' · '+wallet()+'</summary>'+
+      tradeRow(false)+(hasFullArt(k)?tradeRow(true):'')+(locked?'<small>'+t.protected+' · '+locked+'</small>':'')+'</details>'
+    const preview=e.section==='foils'||fullArtSearch(e.query.trim().toLowerCase())&&(state.free||discovered(state,k,true))
+    const controls=e.browse==='lead'?button('suggestList '+k,t.buildAround,'gold',copies||state.free?'':'disabled'):
+      e.browse?'':'<div class="inspectAdd"><span>'+(limit(k)===1?t.onePerDeck:t.inDeck)+'</span>'+buttonRow(k,list)+'</div>'+
+        (countList(list).total===60&&n<max?button('swapCard '+k,t.swapCard,'gold'):'')
+    const pin=state.free?'':button('pin '+k,state.pinned.includes(k)?'★':'☆','star','aria-label="'+t.pinned+'"'+chosen(state.pinned.includes(k)))
+    host.modal(info(k,preview||undefined)+controls+'<div class="cardMeta">'+pin+'<small>'+setOf(k)+' · '+(tier(k)||'Ace')+
+      (state.free?'':' · '+t.owned+' ×'+(copies===Infinity?'∞':copies))+'</small></div>'+trade)
   }
   function confirm(k,make,full){
     const t=host.copy,n=owned(state,k),cost=price(k,full)
-    const decks=host.book.decks.filter(d=>d.list[k]===n).map(d=>escape(d.title))
+    const decks=host.book.decks.filter(d=>visible(d)&&d.list[k]===n).map(d=>escape(d.title))
     const warning=make?'':(n===1?'<p class="short">'+t.lastCopy+'</p>':full&&earned(state,k,true)===1?'<p class="short">'+t.lastArt+'</p>':'')+
       (decks.length?'<p>'+t.affected+' '+decks.join(' · ')+'</p>':'')
     host.modal(`<h2>${cards[k].name}</h2><h3>${tier(k)} · ${edition(full)}</h3><p>${t.owned} · ${n} → ${n+(make?1:-1)}<br>${wallet()} → ${state.dust+(make?-cost.craft:cost.dust)}</p>${warning}`+
-      button((make?'craftOne ':'dustOne ')+k+(full?' full':''),make?(host.editing.browse==='shop'?t.buy:t.craft):t.dustOne,make?'gold':'row danger')+button('examine '+k,t.cancel,'row'))
+      button((make?'craftOne ':'dustOne ')+k+(full?' full':''),make?(t.craft):t.dustOne,make?'gold':'row danger')+button('examine '+k,t.cancel,'row'))
   }
   function click(action,k,arg){
     const {book,editing}=host
+    const t=host.copy
+    if(counter.click(action,k)!==false)return
     const index=Number(k),full=arg==='full'
     switch(action){
       case 'modes':return modes()
+      case 'records':return records()
+      case 'turn':return editing?.turn?.(index)
+      case 'albumFilters':return journal.filters()
+      case 'albumApply':case 'albumReset':
+        for(const input of host.dialog.querySelectorAll('[data-field]'))editing[input.dataset.field]=action==='albumApply'?input.value:''
+        editing.onlyOwned=action==='albumApply'&&host.dialog.querySelector('input').checked
+        editing.page=0;host.dialog.close();return render()
+      case 'pin':
+        if(state.free||!known(k))return
+        state.pinned=state.pinned.includes(k)?state.pinned.filter(id=>id!==k):[k,...state.pinned]
+        host.save();render();return inspect(k)
+      case 'preview':return preview(index)
+      case 'previewCard':if(known(k))return host.modal(info(k)+button('preview '+arg,'‹ '+t.myDecks,'row'));return
+      case 'newDeck':return host.modal('<h2>'+t.addDeck+'</h2>'+button('lead',t.buildAround,'gold')+
+        button('copySource',t.copyDeck,'row')+button('blank',t.startEmpty,'row'))
+      case 'lead':return browse('lead')
+      case 'copySource':return sources()
+      case 'copyDeck':if(entry(index)&&visible(entry(index)))return editor(null,entry(index));return
+      case 'inspire':return inspire(k)
       case 'receipt':if(state.last)return victory(state.last.id);return
       case 'reward':return host.modal(info(k,full)+badge(k,full)+button('receipt',host.copy.lastPacks,'row'))
       case 'roster':book.rival=rival().mari?firstMessageGuests[0]:'M1A';host.save();return host.clear()
@@ -335,12 +414,12 @@ function collectionUI(host,{button,card,face,suits,info,print}){
       case 'catalogue':return browse(action)
       case 'exitBrowse':return exit(false)
       case 'extras':
-        if(state.free||editing||!surplus(state))return
-        return host.modal('<h2>'+host.copy.extras+'</h2><p>'+host.copy.extrasInfo+'</p>'+
-          button('dustAll',host.copy.confirm+' · +'+surplus(state)+' '+host.copy.dust,'row danger')+button('shelf',host.copy.cancel,'gold'))
+        if(state.free||editing?.browse!=='trades'||!surplus(state))return
+        return host.modal('<h2>'+t.extras+'</h2><p>'+t.extrasInfo+'</p>'+
+          button('dustAll',t.confirm+' · +'+surplus(state)+' '+t.dust,'row danger')+button('close',t.cancel,'gold'))
       case 'dustAll':
-        if(state.free||editing||!surplus(state))return
-        dustExtras(state);host.save();return shelf()
+        if(state.free||editing?.browse!=='trades'||!surplus(state))return
+        dustExtras(state);host.save();host.dialog.close();return render()
       case 'switch':
         if(editing||host.g&&!host.g.result)return
         state.free=k==='free'
@@ -378,9 +457,9 @@ function collectionUI(host,{button,card,face,suits,info,print}){
         return host.modal(info(k)+button(back,'Back to list','row'))
       }
       case 'blank':return editor(null,{title:'Deck '+(book.decks.length+1),list:{}})
-      case 'edit':return editor(index,index===-1?starterDeck:null)
+      case 'edit':if(entry(index)&&visible(entry(index)))return editor(index,index===-1?starterDeck:null);return
       case 'duplicate':return editor(null,{title:deck().title+' copy',list:deck().list})
-      case 'copyRival':return editor(null,rival())
+      case 'copyRival':return inspire(book.rival)
       case 'use':
         if(index!==-1&&!playable(book.decks[index]?.list))return
         book.selected=index;return exit(false)
@@ -389,6 +468,19 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     const d=draft(),list=d.list,c=countList(list)
     const split=()=>aceSplit(list,60-c.total+c.Ace)
     switch(action){
+      case 'details':return host.modal('<h2>'+escape(d.title)+'</h2><p>'+counts(list)+'</p><p>'+t.countInfo+'</p>')
+      case 'refine':editing.refine=!editing.refine;break
+      case 'suggestList':if(!k||known(k))return suggest(k);return
+      case 'acceptDraft':
+        if(!editing.suggestion)return
+        if(editing.browse==='lead')return editor(null,editing.suggestion)
+        d.list=editing.suggestion.list;delete editing.suggestion
+        host.dialog.close();break
+      case 'swapCard':return swapOptions(k)
+      case 'tradeSlot':
+        if(!known(k)||c.total!==60||(list[k]||0)>=available(state,k)||!list[arg]||arg===k)return
+        if(!validDeck(exchange(list,k,arg)))return
+        d.list=exchange(list,k,arg);host.dialog.close();break
       case 'tab':editing.tab=k;break
       case 'set':editing.set=k;host.main.querySelector('.album').scrollTop=0;break
       case 'suit':editing.suit=k==='all'?'':k;host.main.querySelector('.album').scrollTop=0;break
@@ -439,7 +531,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
         return exit(!playable(list))
       default:return false
     }
-    if(book.selected===editing.index&&!playable(list))book.selected=-1
+    if(book.selected===editing.index&&!playable(d.list))book.selected=-1
     host.save()
     render()
   }

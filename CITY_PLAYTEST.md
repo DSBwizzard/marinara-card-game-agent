@@ -15,7 +15,7 @@ The [visitor profiles](src/visitors.js) give each of twelve opponents a favorite
 
 Your profile keeps a city seed, location, match type and completed pickup count. Reopening a location, restarting Cards and conceding keep the lineup. The next visit on a different local day or after every third completed pickup draws a new lineup. Wins, losses and draws count. Desk games, practice, quick duels and No Contest do not count. An immediate rematch keeps your opponent even if they moved.
 
-Select a portrait to inspect the plan, switch between available strategies and change decks. Each Mari occupies one seat. Party Mari changes to After-Party Mari when you choose Five More Minutes. Free play includes generated opponents. Collection uses official lists and the [existing rewards](COLLECTION.md), including Standard A gifts, the four limbs for Golden A, and the B unlocks. The shop uses the existing crafting prices. Browsing never creates a draft.
+Select a portrait to inspect the plan, switch between available strategies and change decks. Each Mari occupies one seat. Party Mari changes to After-Party Mari when you choose Five More Minutes. Free play includes generated opponents. Collection uses official lists and the [existing rewards](COLLECTION.md), including Standard A gifts, the four limbs for Golden A, and the B unlocks. The counter sells five-card packs for 200 Dust and singles at a 25% discount. Craft & dust uses normal prices. Browsing never creates a draft.
 
 This build includes official visitors only. A future Engine Character importer can supply extra profiles to the seating function. It must also supply playable cards, deck definitions, art, save handling and reward rules before a guest can enter a live duel.
 

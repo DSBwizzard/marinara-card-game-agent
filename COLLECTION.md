@@ -6,6 +6,37 @@ Win against any First Message opponent for First Message packs. Beat any Mari fo
 
 The first win against each Mari’s A deck grants its Standard Legendary and opens B. Golden A also gives the four different limbs. Rematches and B wins give normal rewards. Dusting a reward leaves B unlocked. These gifts are separate from the odds below.
 
+## Find cards
+
+New profiles start in Collection. Choose Free play to see every card in a sandbox. In Collection the city map opens a binder. Look through recent acquisitions, both sets, favorites or Full Arts. A numbered sleeve hides a card until you see it in play, at the counter or in your own collection. The binder dims cards you lack and remembers names after you trade away your last copy. Each set tracks 125 names. The four unlimited Aces count toward First Message.
+
+Older profiles keep their current mode, decks, Dust, editions and saved duel. Cards can infer discoveries from starter cards and the existing inventory ledger, including zero counts. Earlier versions kept no record of cards you only saw in a duel.
+
+## Visit Two of Hearts
+
+* **Card counter** offers one new name while any remain, one card per set and one premium slot (60% Rare, 20% Legendary, 20% Full Art). You can buy one copy per offer. Each costs 75% of its normal craft price. The selection changes on a new local date or after three Collection wins or losses since the last restock. Hold one card across restocks until you release or buy it.
+* **Special order** becomes available once you discover 100 names in a set. Ask for up to three unseen names from one eligible set each day. Pick one at the same discount. All the names stay available to craft. You can still buy one of those offers until tomorrow even if the ordinary shelf changes.
+* Open a **booster** from either set for **200 Dust**. Paid and earned packs have identical odds. Drag, tear or shake a purchased booster on the table. Reopen your last purchase at the counter. Its receipt stays separate from your last win.
+* **Craft & dust** handles known names at regular prices. You can craft Full Art after discovering the base card. The binder reveals a Full Art print only after you acquire it or see that premium offer. Dust extra copies preserves starter copies, a playable set and all Full Arts.
+* **My decks** lists the starter and your drafts. Choose New deck to copy a deck, build around a card or start empty. Collection only offers copies of rivals you beat, and only includes the names you discovered. No opponent list changes for discovery. The 26 First Message names outside normal opposing decks and the starter can appear in packs, at the counter and in special orders.
+
+## Price study
+
+Run `node sim/counter.mjs 2000 0.5`. The study pairs the same 60 results per profile, alternating sets at six duels per day. It samples six distinct non-basic opponent faces per duel as a discovery estimate. It includes first victories, protected starter copies and conversion of surplus Standard copies. The shop policy visits every three games and buys affordable missing names cheapest first, with special orders first when available. Pack buyers alternate sets and spend all affordable Dust on packs. These are modeled strategies, not observed player behavior.
+
+| Spending policy | Owned after 12 | Owned after 30 | Owned after 60 | Seen after 60 | Of 26 seen | Dust left |
+|---|---:|---:|---:|---:|---:|---:|
+| Save Dust | 68.7 | 119.1 | 165.9 | 209.8 | 16.9 | 5,522 |
+| Packs at 150 | 89.3 | 149.6 | 192.6 | 222.1 | 20.2 | 83 |
+| Packs at 200 | 83.9 | 142.8 | 187.3 | 219.7 | 19.6 | 107 |
+| Packs at 250 | 80.7 | 138.5 | 183.7 | 218.0 | 19.1 | 133 |
+| Singles at craft price | 75.6 | 132.3 | 183.9 | 229.5 | 21.5 | 345 |
+| Singles at 20% off | 76.3 | 133.7 | 186.7 | 229.5 | 21.5 | 387 |
+| Singles at 25% off | 76.5 | 134.2 | 187.5 | 229.5 | 21.5 | 401 |
+| 25% off with daily orders | 76.5 | 134.6 | 189.6 | 237.5 | 25.5 | 379 |
+
+The 200 price gives packs an early advantage while discounted singles catch up. Even liquidating an entire pack returns about 117 Dust on average. Special orders help with discovery. After 60 duels the buyer owns 21.5 of the 26 on average. At 30% and 70% wins across 1,200 profiles each, the same policy yields 157.3 and 207.9 names respectively.
+
 ## What’s in a pack
 
 Three Commons and one Uncommon come first. The fifth card is **80% Uncommon, 15% Rare and 5% Legendary**. Each pack has five different names, and the four basic Aces are free and excluded. Both packs can give the same cards, including a Legendary you already own. Collecting, crafting and dusting never change the odds.
@@ -25,7 +56,7 @@ Full Art is an edition. The pack rolls for it independently of rarity. When both
 | First Message | 54 | 36 | 25 | 6 | 4 |
 | Professor Mari | 51 | 35 | 24 | 15 | 0 |
 
-Both sets have 30 collectible Full Arts. Every Legendary has one. Open the [gallery](FULL_ART.html) or search for **Full Art** in the deck editor. An album ✦ marks an owned alternate edition. A ✦ on a booster receipt marks the edition received.
+Both sets have 30 collectible Full Arts. Every Legendary has one. For spoilers, open the [gallery](FULL_ART.html) or use Free play to search for **Full Art** in the deck editor. An album ✦ marks an owned alternate edition. A ✦ on a booster receipt marks the edition received.
 
 | Set | Legendary | Rare | Uncommon | Common |
 | --- | ---: | ---: | ---: | ---: |
@@ -48,7 +79,7 @@ Open **Build decks**, open a draft and inspect a card to see its editions, price
 - **Dust extra copies** previews the total from surplus Standard copies. It keeps four playable copies per name, or one for each Restricted Golden piece. Every Full Art is kept, even above the limit. If you have two Heavy Hitters in the starter plus three earned copies, this button converts one for 10 Dust.
 - **Dust one copy** lets you deliberately trade a useful copy, including a Full Art. Check the edition, balance change, last-copy warning and affected decks. Affected lists stay editable. If the selected deck becomes unplayable, Call Your Shot takes its place. Starter copies and basic Aces are permanent.
 - **Craft one copy** can fill gaps in either set. Four spare Standard Rares pay for a Standard Rare. Four spare Standard Legendaries pay for Dr. Quill. You can craft a Full Art even if you already own four Standard copies. Crafting stops at the playable count for each edition. The two editions share the same deck limit and illustration.
-- A previous collection loads with its existing numeric Dust balance and all existing copies classified as Standard. Free play and practice leave inventory alone. Free play and card previews allow both editions. In Collection, owning a Full Art lets you show it for that name in play.
+- A previous collection loads with its existing numeric Dust balance and all existing copies classified as Standard. Free play and practice leave inventory alone. Free play allows both editions. In Collection, owning a Full Art lets you show it for that name in play.
 
 Reopen the mode menu to review the last two packs. The game saves them with the final action. Resuming a completed game never rolls more cards. The four face-down Prizes in the duel remain separate.
 
