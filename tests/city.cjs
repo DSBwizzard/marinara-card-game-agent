@@ -96,6 +96,11 @@ async function run(engine){
       const r=n.getBoundingClientRect(),s=n.parentElement.getBoundingClientRect()
       return r.width>s.width*.85&&Math.abs(r.width/r.height-5/7)<.01
     })))
+    await app.locator('.journal input').fill('Ace of')
+    assert.equal(await app.locator('.sleeve .pip').count(),4)
+    assert.ok(await app.locator('.sleeve .pip').evaluateAll(ns=>ns.every(n=>
+      n.firstElementChild.getBoundingClientRect().height<=n.clientHeight+1)))
+    await app.locator('.journal input').fill('')
     await act('examine L1')
     assert.equal(await app.locator('.printTabs').count(),0)
     await act('pin L1');await act('close')
