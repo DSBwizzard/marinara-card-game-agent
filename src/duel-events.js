@@ -4,6 +4,15 @@ const observers=new WeakMap()
 export function effect(g,kind,fields){
   observers.get(g)?.(kind,fields)
 }
+// Simulations can count committed effects without allocating replay frames.
+export function observeEffects(g,collect,run){
+  const previous=observers.get(g)
+  observers.set(g,collect)
+  try{return run()}finally{
+    if(previous)observers.set(g,previous)
+    else observers.delete(g)
+  }
+}
 function position(g,u){
   for(const [side,p] of g.players.entries()){
     const i=p.b.indexOf(u)
@@ -42,10 +51,7 @@ export function recordAction(g,a,perform){
     }else events.push({kind,side,at,...fields,frame})
   }
   const fault=g.fault
-  observers.set(g,collect)
-  try{
-    perform(g,a)
-  }finally{observers.delete(g)}
+  observeEffects(g,collect,()=>perform(g,a))
   if(g.fault!==fault||!events.length)return
   return {before,events,after:publicTable(g)}
 }

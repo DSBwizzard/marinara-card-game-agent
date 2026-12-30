@@ -1,0 +1,154 @@
+/* Keep the map inside the Agent's actual Home tab, including docked and fullscreen views. */
+main:has(>.town){border:0;border-radius:0;box-shadow:none;overflow:hidden;background:#08131c}
+main:has(>.town):before,main:has(>.town):after{display:none}
+.town{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#163039,#071019 79%);color:#fff1d1;isolation:isolate}
+.district{width:min(100cqw,63cqh);height:min(100cqh,216cqw);container:city / size;position:relative;isolation:isolate;overflow:clip;background:#080c17;user-select:none;-webkit-user-select:none;box-shadow:0 0 60px #000a}
+.district[inert] :is(.points,.skyline,.cityLink){visibility:hidden}
+.streets,.venue,.scenery,.points,.district:after{position:absolute;inset:0}
+.streets{overflow:hidden}
+.streets .scenery{background:var(--city-map-portrait) center / 100% 100%;transform-origin:var(--origin,center)}
+.venue>.scenery{background-image:var(--city-rooms-portrait);background-size:205.42% 200%}
+[data-room=city] .venue>.scenery{display:none}
+[data-room=club] .venue>.scenery{background-size:194.86% 210.85%;background-position:left top}
+[data-room=diamond] .venue>.scenery{background-position:right top}
+[data-room=vesper] .venue>.scenery{background-position:left bottom}
+[data-room=hearts] .venue>.scenery{background-position:right bottom}
+.district:after{content:"";pointer-events:none;background:linear-gradient(180deg,#030e1bed,transparent 12%,transparent 91%,#01142488)}
+.points,.skyline,.district>.cityLink{z-index:2}
+.skyline{position:absolute;inset:0 0 auto;height:max(44px,15cqw);padding:0 2.5cqw;display:flex;align-items:center;gap:1cqw;color:#fff4dc;text-shadow:0 2px 5px #090b12,0 0 6px #150c0c}
+.skyline nav{position:static;display:flex;margin-left:auto;gap:0}
+.skyline .icon{width:clamp(33px,10cqw,44px);min-height:44px}
+.skyline .icon svg{width:21px;height:21px;filter:drop-shadow(0 1px 2px #090b12)}
+.skyline h1{position:absolute;left:49%;transform:translateX(-50%);display:flex;align-items:center;gap:.32em;margin:0;font:italic bold 4.9cqw/1 var(--serif);white-space:nowrap;letter-spacing:-.035em;pointer-events:none}
+.skyline h1 svg,.cityLink svg,.winnings svg,.address svg{color:#ffdb85;filter:drop-shadow(0 1px 2px #211006);width:1.1em;height:1.1em;flex:none}
+.cityLink{gap:.42em;font-weight:650;font-size:clamp(12px,3.6cqw,19px);text-shadow:inherit;min-height:44px;padding:0 .35em;white-space:nowrap}
+.cityLink[data-do=modes]{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cityLink[data-do="visit city"] svg{transform:rotate(180deg);stroke-width:2.6}
+.district>.cityLink{position:absolute;bottom:max(2px,1.1cqh);left:50%;translate:-50% 0;padding:0 1em;min-height:40px;font:700 clamp(14px,3.8cqw,18px) var(--serif);border-radius:40px;background:#05192ae8;box-shadow:0 2px 10px #0009,inset 0 0 0 1px #dbb474ac}
+[data-room=club],[data-place=club]{--lit:#254b81;--shade:#091e44;--pip:#266ac0}
+[data-room=diamond],[data-place=diamond]{--lit:#7b3217;--shade:#411626;--pip:#ee7122}
+[data-room=vesper],[data-place=vesper]{--lit:#174743;--shade:#041e21;--pip:#0a151c}
+[data-room=hearts],[data-place=hearts]{--lit:#812942;--shade:#47102c;--pip:#c72545}
+.landmark{position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);display:block;outline:none!important}
+.placard{position:absolute;z-index:1;left:var(--psx);top:var(--psy);translate:-50% -50%;display:flex;align-items:center;justify-content:center;gap:.42em;white-space:nowrap;font:bold 3.86cqw/1 var(--serif);text-shadow:0 1px 2px #07151b;letter-spacing:-.021em;min-height:2.27em;padding:0 .86em;color:#fff2d6;border:1px solid #ffdf94;border-radius:.54em;background:linear-gradient(175deg,var(--lit),var(--shade) 95%);box-shadow:0 0 0 1px #291904,0 .22em .55em #0e0b11ce,inset 0 0 0 2px var(--shade),inset 0 0 0 3px #fbd68166;transition:filter .14s,scale .17s}
+.placard:before,.placard:after{content:"";position:absolute;left:50%;top:0}
+.placard:before{width:.68em;height:.68em;background:var(--lit);border:solid #ffe8ab;border-width:1px 0 0 1px;transform:translate(-50%,-54%) rotate(45deg);box-shadow:-1px -1px 0 #281907}
+.placard:after{width:.25em;height:.25em;background:#ffda85;transform:translate(-50%,-90%) rotate(45deg)}
+.placard svg{color:#ffdb87;width:1.06em;height:1.06em}
+[data-room=city] .placard{font-size:3.95cqw;min-height:2.3em;padding-left:2.4em;margin-left:.3em}
+.token{position:absolute;left:-.66em;display:grid;place-items:center;border-radius:100%;width:2.59em;height:2.59em;background:linear-gradient(#fff4d8,#ffdb92);border:1px solid #f1b95c;box-shadow:0 0 0 1px #301c12,0 .16em .28em #0006,inset 0 0 0 1.5px #fff0b4,inset 0 0 0 2.5px #94511c}
+.token svg{color:var(--pip);width:1.46em;height:1.46em;filter:drop-shadow(0 1px #fff4b9)}
+[data-room=club] [data-place=pickup] .placard:before{top:100%;transform:translate(-50%,-46%) rotate(225deg);background:var(--shade)}
+[data-room=club] [data-place=pickup] .placard:after{top:100%;transform:translate(-50%,8%) rotate(45deg)}
+.landmark:focus-visible .placard{outline:3px solid white;outline-offset:3px}
+.landmark:active:not(:disabled){transform:none}
+.landmark:active .placard{scale:.95;filter:brightness(1.3)}
+@media(hover:hover){
+  .landmark:hover .placard,.cityLink:hover,.guest:hover,.plan:enabled:hover{filter:brightness(1.25)}
+}
+@container city (aspect-ratio < 992/1586){
+  [data-room=club] .venue>.scenery{mask-image:linear-gradient(180deg,transparent,black 5%,black 95%,transparent)}
+}
+@container city (aspect-ratio < 6/5){
+  /* Keep each portrait at its source proportions. Cap the crop around Mari's table on tall phones. */
+  .streets .scenery,.venue>.scenery{inset:50% auto auto 50%;width:max(100cqw,56.28cqh);height:auto;aspect-ratio:941/1672;translate:-50% -50%}
+  [data-room=club] .venue>.scenery{width:clamp(100cqw,62.55cqh,108cqw);aspect-ratio:992/1586}
+  [data-place=highroller]:before{content:"";position:absolute;right:0;bottom:97%;width:64%;height:50%}
+  [data-place=highroller]:after{content:"";position:absolute;left:-36%;bottom:6%;width:39%;height:63%}
+  [data-place=workshop]:before{content:"";position:absolute;left:97%;bottom:0;width:26%;height:29%}
+  [data-place=shop]:after{content:"";position:absolute;right:99%;bottom:0;width:65%;height:35%}
+  [data-place=hearts] .placard{margin-top:min(-1.7cqh,calc(6.7cqh - 48px - 4.6cqw))}
+  [data-room=diamond] .skyline h1{font-size:4.48cqw}
+  [data-room=club] [data-place=practice] .placard{margin-left:-.7cqw}
+}
+@container (min-aspect-ratio:6/5){
+  .district{width:min(100cqw,186cqh);height:min(100cqh,70cqw)}
+}
+@container city (min-aspect-ratio:6/5){
+  .venue,.streets{inset:50% auto auto 50%;width:max(100cqw,177.68cqh);height:max(100cqh,56.28cqw);translate:-50% -50%}
+  .streets .scenery{background-image:var(--city-map-wide)}
+  .district .venue>.scenery{background-image:var(--city-rooms-wide);background-size:200% 200%}
+  [data-room=club] .venue{width:max(100cqw,min(177.68cqh,110cqw));height:max(56.28cqw,min(100cqh,61.91cqw))}
+  .skyline{height:clamp(44px,9.6cqh,100px);padding:0 2.3cqw}
+  .skyline h1{left:50%;font-size:clamp(18px,min(2.22cqw,3.72cqh),39px)}
+  .skyline h1:before,.skyline h1:after{content:"";width:2.6em;height:1px;background:linear-gradient(to right,transparent,#ffdca6);margin-right:.2em}
+  .skyline h1:after{rotate:180deg;margin-right:0;margin-left:.2em}
+  .cityLink{font-size:clamp(14px,min(1.25cqw,2.13cqh),22px);padding:0 .4em}
+  .cityLink[data-do="visit city"]{font:700 clamp(15px,min(1.32cqw,2.28cqh),24px)/1 var(--serif)}
+  .skyline nav{margin-left:0}
+  .skyline h1+nav{margin-left:auto}
+  .district>.cityLink{bottom:3cqh;font-size:clamp(15px,1.35cqw,22px)}
+  .landmark{left:var(--wx);top:var(--wy);width:var(--ww);height:var(--wh)}
+  .placard,[data-room=city] .placard{left:var(--wsx);top:var(--wsy);font-size:clamp(13px,min(1.38cqw,2.33cqh),24px);min-height:2.15em;line-height:1.15;border-radius:.46em}
+  [data-room=city] .placard{font-size:clamp(13px,min(1.44cqw,2.42cqh),25px)}
+}
+@container city (min-aspect-ratio:6/5) and (max-width:850px){
+  .skyline h1:before,.skyline h1:after{display:none}
+  .district[data-room=club] [data-place=practice] .placard{margin-left:3cqw}
+}
+[data-room=club],.from-club{--origin:26% 23%}
+[data-room=diamond],.from-diamond{--origin:77% 30%}
+[data-room=vesper],.from-vesper{--origin:20% 68%}
+[data-room=hearts],.from-hearts{--origin:80% 76%}
+@keyframes approach{to{transform:scale(2.7)}}
+@keyframes enterRoom{from{opacity:0;scale:1.05}}
+@media(prefers-reduced-motion:no-preference){
+  .entering .streets .scenery{animation:approach .58s both}
+  .entering .venue{animation:enterRoom .38s .2s both}
+  .leaving .streets .scenery{animation:approach .45s reverse both}
+  .leaving .points,.entering .points{animation:enterRoom .2s .31s both}
+}
+.district:not([data-room=city]):not(.entering) .streets{visibility:hidden}
+.entering:not([data-room=city]) .streets{animation:hideTown 0s .58s forwards}
+@keyframes hideTown{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.district:not([data-room=city]) .streets{display:none}}
+
+/* Match selection and the in-room player list. */
+.meeting{position:absolute;inset:0;background:#02112096;display:flex;align-items:safe center;justify-content:center;padding:12px;overflow:auto}
+.invitation,dialog:has(.guests){background:linear-gradient(149deg,#104539,#06202a 86%);border:1px solid #edc57a;border-radius:19px;box-shadow:0 16px 55px #000b,inset 0 0 0 3px #092523,inset 0 0 0 4px #c2a26055}
+.invitation{width:min(420px,100%);padding:23px;position:relative;text-align:center}
+.invitation>.icon{position:absolute;right:6px;top:6px}
+.invitation header{display:flex;align-items:center;text-align:left;gap:14px;margin:0 14px 16px 0}
+.invitation h2,.guests h2{font:700 clamp(22px,6cqw,29px)/1.04 var(--serif);letter-spacing:-.03em}
+.invitation h3{font:700 21px var(--serif);margin:0 auto 8px;color:#ffdc96}
+.invitation p{font-size:15px;line-height:1.35;text-wrap:balance;margin-top:12px}
+.invitation>.gold{width:100%;margin:10px 0 3px}
+.invitation .link{min-height:36px}
+.guestPortrait{flex:none;display:block;overflow:hidden;width:60px;aspect-ratio:1;outline:1px solid #ffcc7f;border:2px solid #2a1d11;border-radius:50%;box-shadow:0 3px 8px #091c22}
+.invitation header .guestPortrait{width:73px}
+.guestPortrait>.art.illustration{background-position:50% 21%!important}
+.address{display:flex;align-items:center;gap:.4em;color:#f2d296;font-weight:600;font-size:14px;margin-bottom:5px}
+.guests h2[tabindex="-1"]{outline:0}
+dialog:has(.guests)::backdrop{background:#0210219c}
+.guests h2+.address,.guest+.address{margin-top:22px}
+.guests h2{margin-bottom:14px}
+.guest{width:100%;gap:14px;padding:13px 0;text-align:left;border-top:1px solid #edc78055}
+.guest>span+span{flex:1}
+.guest strong{font:700 20px/1.1 var(--serif)}
+.guest small{display:block;color:#eedcaf;font-size:13px;margin-top:4px}
+.guest>svg{width:16px;color:#ffd480}
+.plans{display:flex;flex-direction:column;gap:6px}
+.plan{gap:12px;background:#011d227d;border:1px solid #99b5a853;border-radius:11px;min-height:46px;justify-content:start;text-align:left;padding:8px 12px;font:700 18px var(--serif)}
+.plan b{font:700 14px var(--serif);border:1px solid;border-radius:50%;width:24px;height:24px;line-height:22px;flex:none;text-align:center}
+.plan small{display:block;font:12px system-ui;margin-top:2px}
+.plan[aria-pressed=true]{background:#285848;color:#ffe2a6;border-color:#edc784}
+.invitation .plan:disabled{color:#c3cac1;opacity:1}
+.winnings{margin-top:12px;color:#ffdf9d;font-size:14px}
+.winnings svg{vertical-align:text-bottom;margin-right:.3em}
+.winnings small{display:block;font-size:13px;color:#f7ecd5;margin-top:3px}
+.outcome .guestPortrait,.outcome .assembled{margin:0 auto 16px}
+.outcome .guestPortrait{width:90px}
+.outcome .payout{margin-top:10px}
+@container (max-width:370px){
+  .invitation{padding:19px 15px}
+  .invitation header .guestPortrait{width:52px}
+  .guest{gap:10px}
+  .guestPortrait{width:48px}
+}
+@container (max-aspect-ratio:1/1){
+  .meeting{align-items:safe end}
+}
+.builder.shopping{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.builder.shopping :is(.listPanel,.totals,.switchView,footer){display:none}
+.builder.shopping header{font-size:clamp(12px,3.6cqw,18px);color:#ffe2ac}
+.inventoryCount{font-size:13px;text-align:center;padding:6px 0 8px}

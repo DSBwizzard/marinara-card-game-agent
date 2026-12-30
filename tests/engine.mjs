@@ -14,7 +14,7 @@ const {capabilityPackageManifestSchema}=await engine('packages/shared/dist/schem
 const {buildWebCore,SHIPPED_FOLDER,writeShippedFiles}=await engine('scripts/build-web-core.mjs')
 const {loadPhoneBundle}=await engine('scripts/regressions/fixtures/phone-bundle.ts')
 const {MemoryBackend}=await engine('scripts/regressions/fixtures/device-files-backend.ts')
-const bytes=readFileSync('artifacts/cards-'+pkg.version+'.zip')
+const bytes=readFileSync((process.env.CARDS_ARTIFACTS||'artifacts')+'/cards-'+pkg.version+'.zip')
 const manifest=JSON.parse(new AdmZip(bytes).readAsText('manifest.json'))
 capabilityPackageManifestSchema.parse(manifest)
 assert.deepEqual(manifest.permissions,['ui'])
@@ -22,8 +22,14 @@ assert.deepEqual(manifest.entrypoints,{agents:'agents.json',client:'client.js'})
 assert.equal(manifest.restartRequired,false)
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const artifact={url:'https://packages.example/cards.zip',bytes:bytes.length,sha256:hash(bytes)}
-const catalog={schemaVersion:1,generatedAt:'2026-12-26T00:00:00.000Z',packages:[{manifest,artifact}]}
-const responses=new Map([['/catalog.json',Buffer.from(JSON.stringify(catalog))],['/cards.zip',bytes]])
+const responses=new Map()
+function offer(zip,manifest,artifact){
+  const catalog={schemaVersion:1,generatedAt:'2026-12-26T00:00:00.000Z',packages:[{manifest,category:'misc',artifact}]}
+  responses.set('/catalog.json',Buffer.from(JSON.stringify(catalog)))
+  responses.set(new URL(artifact.url).pathname,zip)
+}
+const previous=process.env.CARDS_PREVIOUS_ZIP&&readFileSync(process.env.CARDS_PREVIOUS_ZIP)
+const prior=previous&&JSON.parse(new AdmZip(previous).readAsText('manifest.json'))
 const {text}=await buildWebCore({root,minify:false})
 const files=new MemoryBackend()
 const scratch=mkdtempSync(join(tmpdir(),'cards-phone-'))
@@ -56,14 +62,32 @@ try{
       const ask=(path,body)=>core.handle(new Request('http://localhost/api/capability-packages/'+path,
         body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{}))
       if(!offline){
+        if(previous){
+          assert.equal(prior.id,'cards')
+          const old={url:'https://packages.example/previous.zip',bytes:previous.length,sha256:hash(previous)}
+          offer(previous,prior,old)
+          const first=await ask('cards/install',{expectedVersion:prior.version,expectedArtifactSha256:old.sha256})
+          assert.ok(first.ok,(await first.text()).slice(0,350))
+        }
+        offer(bytes,manifest,artifact)
         const result=await (await ask('catalog')).json()
         assert.ok(result.packages?.some(p=>p.manifest.id==='cards'),JSON.stringify(result).slice(0,350))
+        if(previous){
+          const updates=await (await ask('updates/pending')).json()
+          const update=updates.find(p=>p.id==='cards')
+          assert.equal(update?.installedVersion,prior.version)
+          assert.equal(update.version,pkg.version)
+          assert.equal(update.artifactSha256,artifact.sha256)
+          assert.equal(update.restartRequired,false)
+        }
         const installed=await ask('cards/install',{expectedVersion:pkg.version,expectedArtifactSha256:artifact.sha256})
         assert.ok(installed.ok,(await installed.text()).slice(0,350))
+        if(previous)assert.deepEqual(await (await ask('updates/pending')).json(),[])
       }
       const list=await (await ask('installed')).json()
       const cards=list.find(p=>p.id==='cards')
       assert.equal(cards?.version,pkg.version)
+      if(previous)assert.equal(cards.previousVersion,prior.version)
       assert.equal(cards.readiness,'ready')
       for(const file of manifest.files.filter(f=>f.path!=='agents.json')){
         const route=file.path==='client.js'?'client':'assets/'+file.path
@@ -72,7 +96,7 @@ try{
         assert.equal(hash(new Uint8Array(await served.arrayBuffer())),file.sha256,route)
       }
       assert.equal((await ask('cards/assets/manifest.json')).ok,false)
-      console.log('PASS phone core',offline?'offline restart':'install',pkg.version,manifest.contributions.assets.paths.length,'assets')
+      console.log('PASS phone core',offline?'offline restart':previous?'update from '+prior.version:'install',pkg.version,manifest.contributions.assets.paths.length,'assets')
     }finally{await core.close()}
   }
 }finally{rmSync(scratch,{recursive:true,force:true})}

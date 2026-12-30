@@ -8,6 +8,7 @@ import { createGame, perform } from './duel.js'
 import { recordAction } from './duel-events.js'
 import { restore } from './binder.js'
 import { collection,canUse,openRival } from './collection.js'
+import {cityState} from './visitors.js'
 
 // The original playtest has different decks and legal actions. Never replay
 // or overwrite its saves with this build.
@@ -75,7 +76,7 @@ function migrateRoster(data){
 export function openProgress(getStorage = () => globalThis.localStorage,tape) {
   const stats = { wins: 0, losses: 0, draws: 0, fast: false }
   let storage, snapshot, problem, archivedGame
-  const state = { stats, book: restore(), collection: collection(), game: null, write, get problem() { return problem } }
+  const state = { stats, book: restore(), collection: collection(), city:cityState(), game: null, write, get problem() { return problem } }
   try {
     storage = getStorage()
     snapshot = storage.getItem(progressKey)
@@ -89,6 +90,8 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
       throw Error('Invalid progress')
     }
     const current = collection(savedCollection)
+    // Old decks and in-progress duels still refer to the original two Sparks.
+    if(savedCollection?.legacySpark===undefined)current.legacySpark=true
     const restored = restore(book)
     const duel = game === null ? null : replay(game,data.rules,tape)
     const gate=duel?.previousRoster&&knownOpponents[duel.list]?.mari?knownOpponents[duel.list].mari+'A':duel?.list
@@ -103,6 +106,8 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
       state.archived=true
     }
     state.collection = current
+    state.city = cityState(data.city)
+    if(!duel)state.city.match=null
     state.game = duel
     Object.assign(stats, saved)
   } catch {
@@ -129,7 +134,7 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
         ...(g.previousRulings?{previousRulings:true}:{}),
         playerDeck: g.playerDeck, initialSeed: g.initialSeed, plays: g.plays,
       }
-      const next = JSON.stringify({ rules:10, stats, game, book, collection: state.collection, archivedGame })
+      const next = JSON.stringify({ rules:10, stats, game, book, collection: state.collection, city:state.city, archivedGame })
       if (next === snapshot) return
       storage.setItem(progressKey, next)
       snapshot = next

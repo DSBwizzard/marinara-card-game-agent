@@ -129,6 +129,7 @@ export class TableMotion{
   show(frame){
     this.frame=frame
     this.el('.positions').innerHTML=this.table.layout(frame)
+    this.table.toys.sync()
     if(this.utility){
       const {key,side}=this.utility,pile=this.el(half(side)+' .grave')
       pile.classList.remove('space')

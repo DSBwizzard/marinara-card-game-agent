@@ -4,6 +4,10 @@ This project builds a Marinara Engine Agent App for Home → Cards. Open it on a
 
 The two sets contain 250 distinct cards. Play a rival with the starter deck, open boosters and build a deck from your collection, or use Free play to try any list. Read the [rulebook](RULEBOOK.md) or see [development and the game data](DEVELOPMENT.md).
 
+## Agent Organizer
+
+Cards and Villages share a [custom Agent Organizer catalog](https://raw.githubusercontent.com/DSBwizzard/marinara-villages-agent/agent-catalog/catalog.json). If your Engine already uses this catalog, open Agent Organizer, check for updates and choose **Update** on Cards. Choose **Install** on a new Engine. Open Home → Cards again after the update. The Engine keeps one previous version for rollback. Your browser keeps your game progress separately.
+
 ## License
 
 The [GNU Affero General Public License version 3](LICENSE) covers this project, including the game code, card data, artwork and documentation.
@@ -22,18 +26,24 @@ The [GNU Affero General Public License version 3](LICENSE) covers this project, 
 
 The five replaced Legendary slots keep their IDs and copy counts. Their decks have changed. An earlier Professor Mari match involving one of those five opponents or a player list with a replaced card cannot resume with the new rules. The app retains that match as `archivedGame` on the next save, without awarding a result. Other matches resume normally. The archive has no playback UI.
 
-The [seven Mari rivals](PROFESSOR_MARI.md) each have an A and a B deck. The holiday pair share one portrait slot. Choose Party Mari for Countdown to Midnight or After-Party Mari for Five More Minutes. [Current results and coverage](output/battles/seven-maris/REPORT.md) include both starting orders. Saved victories follow the opponent when a former C moves to B. Retired wins stay separate and old matches keep their original cards. See the [city proposal](CITY_PLAYTEST.md) for the next playtest.
+The [seven Mari rivals](PROFESSOR_MARI.md) each have an A and a B deck. The holiday pair share one portrait slot. Choose Party Mari for Countdown to Midnight or After-Party Mari for Five More Minutes. [Current results and coverage](output/battles/seven-maris/REPORT.md) include both starting orders. Saved victories follow the opponent when a former C moves to B. Retired wins stay separate and old matches keep their original cards. See the [city guide](CITY_PLAYTEST.md) for the four locations.
 
 In Free play, choose an opponent and strategy. Open the opponent deck selector and choose **Generate a rival**. You may close the panel while the browser checks lists in the background. Open the same panel again to start a generated duel or choose the official deck. Generated lists never pay rewards. Rules 9 saves the exact opponent list so a rematch, a new batch or an expired cache cannot change an unfinished duel.
 
 ## Choose how to play
 
-Tap **Free play** in the upper left of the lobby to change modes, review wins or see your last boosters. The button beside it shows the current set. Tap it to switch between **First Message** and **Professor Mari** opponents.
+Visit a building or tap **Who’s playing?** on the map. Each location has three pickup opponents. The lineup changes every three completed pickup games and on a new local day. Tap **Free play** or the Dust balance to change modes, review wins or see your last boosters. **Menu → Quick duel** keeps the direct set and deck selector.
 
 - **Free play** starts with every card and matchup available. Try the whole expansion here, including the five-piece deck and Dynamic Duo. Practice and free play leave collection wins and ownership unchanged.
 - **Collection** starts with Call Your Shot and unlimited basic Aces. Each win gives 150 Dust and two five-card boosters from the opponent’s set. A completed loss gives 25 Dust. Leaving a duel gives nothing. The first win against each Mari’s A list grants its Standard form and opens B. Golden A includes all four limbs. B wins pay normal rewards.
 - **Build decks** shows your shared Dust balance. Inspect a card in a draft for its Standard and Full Art prices. Bulk conversion keeps a playable set and protects every Full Art. The starter and basic Aces are permanent. [Booster odds, Dust prices and pacing](COLLECTION.md)
 - Drafts are shared between modes. A copied list stays editable even when you lack copies. In Collection, the two numbers under a card show copies in this deck and copies owned. The same owned copy can appear in multiple saved decks. Switching to Collection selects the starter if the selected deck needs more copies.
+
+## At the table
+
+Flick a Prize chip across the felt, or hold it briefly to lift it onto another chip. Each chip still represents a Prize. Use **Menu → Table sounds** to mute the table for this session.
+
+After a Collection win, choose **Collect boosters**. Drag either pack, swipe across its top seam, double-tap it or choose **Open a pack**. Flip cards in any order and tap a face-up card to read its print. **Reveal all** goes straight to the results. Cards saves your rewards when the duel ends. Reloading the opening shows the same pulls.
 
 ## Build a deck
 
@@ -41,14 +51,14 @@ Follow the suit shapes and colors on cards, chips and filters. Clubs are blue, D
 
 [First Message](FIRST_MESSAGE.md) and [Professor Mari](PROFESSOR_MARI_CARDS.md) each have 125 cards. Together they include 129 Characters, 65 Utilities, 52 Equipment and four shared basic Aces. Each Ace powers one matching suit symbol or one ☆. The High Roller leads the starter. The starter and six First Message opponents work entirely from the base set. All 14 Mari decks mix the two sets.
 
-1. In **Home → Cards**, pick a set and tap a rival portrait. Tap the deck name to read the plan, inspect the list or copy it. Each Mari offers two strategies.
+1. In **Home → Cards**, choose **Pickup game** at any location. Select a rival to see their strategy and tap **Deck list** to inspect or copy it. Each Mari offers two strategies. The High Roller stays at The Vesper for future challenges. Her card still leads your starter.
 2. Choose **Build decks**. Start an empty deck, copy the starter, copy the selected opponent or edit a saved list. Tap the deck title to rename it. Search by name, ability text or theme. Filter by set, type or suit. ☆ in the filter means neutral. **Owned** shows your collection. Inspect a card to see its set and the rival lists that use it.
 3. Tap a card for its rules. Use + and − to adjust copies. On a phone, **Deck** switches to the list and **All cards** returns to the collection. Both panels stay visible on wide screens. **Suggest Aces** fills the slots left after Characters, Utilities and Equipment. Leave 24 slots open to try a 24-Ace deck. Inspect it before applying.
 4. **Use deck** becomes available with 60 cards, at least one Character and at most four copies of each Character, Utility or Equipment name. Restricted cards have a one-copy limit each. **Done** stores an unfinished draft. **Duel** starts the selected matchup. Close a duel from the menu before editing again.
 
 ### How rival decks are built
 
-Collection uses the 20 official lists. In Free play, choose a leader and select **Generate a rival** to try a [tested alternative](DECK_GENERATION.md). The [offline Deck lab](DECK_LAB.html) preserves the earlier 24-opponent study.
+The city offers 19 of the 20 official lists. The original High Roller deck stays available for simulations and old replays. In Free play, choose a leader and select **Generate a rival** to try a [tested alternative](DECK_GENERATION.md). The [offline Deck lab](DECK_LAB.html) preserves the earlier 24-opponent study.
 
 [The deck builder](src/decks.js) uses a fixed draft pool from the original playtest. It trades selected duplicate slots for [new support](src/sets.js) before calculating Aces. Each strategy has three ranked themes. Most start with three copies of the featured Mari, two Recruit and two Context Window. It scores eligible cards by theme, suit match and early attacks, then fills in the roles the strategy needs. The plans reserve picks for specific synergies, including forced swaps and Equipment recovery. The usual mix has 23 Aces. Move costs and copy counts drive automatic suit splits, with explicit mixes for strategies that need them.
 
@@ -106,7 +116,7 @@ The two editions share [one master illustration](assets/ART.md) and a deck limit
 
 - The downloadable Agent owns the rules, opponents and table. The Engine host owns package validation, Home navigation, fullscreen and serving the declared artwork. A Home update can change the available controls without resetting a pending choice or a search. The main controls follow the host locale in English or Spanish. The authored cards, move descriptions and detailed rules are in English.
 - [Progress](src/progress.js) stores a deck and action log. A reload replays legal moves from the deal seed. Stale tabs and unreadable data disable writes and show a warning. A storage failure still allows in-memory play.
-- The package includes all 252 artwork assets. The game has no server entrypoint, provider integration, chat data, account data or shared package save directory. The test harness alone imports staging's schema and phone core.
+- The package includes 252 card artwork files and four city files. The game has no server entrypoint, provider integration, chat data, account data or shared package save directory. The test harness alone imports staging's schema and phone core.
 - This build targets Engine 2.5.4 staging at `e32cae975be3434abd780ccdb7746ea4b658db1c`. The package keeps its Engine 2.5.3 minimum and Capability API 1.837. The host implements API 1.878. Staging's official-catalog policy applies to standalone iPhone packages.
 
 ## Build and test
@@ -121,8 +131,9 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/cards-0.6.4.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/cards-0.6.5.zip`. Run the build before the browser or Engine checks.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
+- To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Cards package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.
 - To run the Home integration test, install the ZIP in a disposable staging test runtime. Set `CARDS_LOOPBACK` to its loopback HTTP origin and run `node tests/application.cjs`. It checks the runtime and package, verifies asset hashes and exercises the actual Home tab. Use a synthetic runtime only.
 - Run `node sim/catalogue.mjs` to rebuild both catalogues. See the [simulation instructions](sim/README.md) for paired battle tests. [Earlier verification](VERIFICATION.md) describes the original playtest build.

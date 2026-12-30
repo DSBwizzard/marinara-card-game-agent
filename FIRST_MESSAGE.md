@@ -612,7 +612,7 @@ Attach this Ace to target friendly Active or Benched Character. It pays for one 
 
 - **18 Characters** · 3 × The High Roller, 3 × Runner, 3 × Finisher, 2 × Heavy Hitter, 2 × Escort, 3 × Guard, 2 × Avenger
 - **13 Utilities** · 3 × Refill, 3 × Recruit, 2 × Patch up, 3 × Rotate, 2 × Context Window
-- **7 Equipment** · 2 × Padding, 1 × Spikes, 2 × Bandage, 2 × Spark
+- **7 Equipment** · 2 × Padding, 1 × Spikes, 2 × Bandage, 2 × Surge
 - **22 Aces** · 12 × Ace of Spades, 10 × Ace of Hearts
 
 ### L1 · Double or nothing · The High Roller

@@ -12,7 +12,7 @@ function contents(deck){
   if(!expected.has(deck))expected.set(deck,Object.entries(deck).flatMap(([k,n])=>Array(n).fill(k)).sort().join(','))
   return expected.get(deck)
 }
-export function battle(decks,seed,first,pilot=think,trace=false,previousRulings=false,playerOpening=mariOpening){
+export function battle(decks,seed,first,pilot=think,trace=false,previousRulings=false,playerOpening=mariOpening,commit=perform){
   if(!(seed&1))throw Error('Need a won flip to choose either order')
   const g=createGame(decks[1],decks[0],seed)
   if(previousRulings)g.previousRulings=true
@@ -22,7 +22,7 @@ export function battle(decks,seed,first,pilot=think,trace=false,previousRulings=
   const [player]=g.players
   const start=playerOpening(player)
   start.forEach((key,to)=>perform(g,{type:'play',key,to}))
-  perform(g,{type:'ready'})
+  commit(g,{type:'ready'})
   for(const [i,p] of g.players.entries())for(const u of p.b)if(u)sides[i].plays.push(u.key)
   let turn=0,used=false,available=false,firstKO=0
   const fronts=()=>g.players.forEach((p,i)=>{
@@ -50,7 +50,7 @@ export function battle(decks,seed,first,pilot=think,trace=false,previousRulings=
       s.early++
       if(!used&&!available)s.dry++
     }
-    perform(g,a)
+    commit(g,a)
     if(g.fault)throw Error('Chain cap reached')
     if(!firstKO&&g.players.some(p=>p.prizes.length<4))firstKO=turn
   }

@@ -6,6 +6,7 @@ import {supportOptions} from './support-options.js'
 import {combatVariation} from './combat.js'
 import {battle} from './sparring.js'
 import {accepted} from './generated-list.js'
+import {auditDeck} from './activation.js'
 
 // One job owns this worker. A guest is a structured card with supported
 // effects supplied by a pack author. No code or natural language evaluation.
@@ -45,7 +46,7 @@ export function makeRival({id,seed,target=.5,guest,available},update=()=>{}){
     const field=shuffled(Object.keys(opponents).filter(k=>guest||k!==id),seed)
     const lists=[],seen=new Set()
     const add=(list,style)=>{
-      if(!list||!validDeck(list)||!list[lead])return false
+      if(!list||!validDeck(list)||!list[lead]||auditDeck(list).missing.length)return false
       const key=JSON.stringify(Object.entries(list).sort())
       if(seen.has(key))return false
       seen.add(key)

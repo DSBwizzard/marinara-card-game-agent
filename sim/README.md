@@ -1,5 +1,9 @@
 # First Message and Professor Mari battle tests
 
+## Starter and deck support
+
+Run `node sim/activation.mjs` for the [activation report](../output/battles/activation/REPORT.md). The audit checks the starter and 20 official decks against their mechanical descriptions. It records actual duel effects, compares proposed substitutions on the same deals and checks generated lists before and after the generator repairs gaps. This simulation leaves the official rival lists alone.
+
 ## Seven Mari rivals
 
 Run `node sim/roster.mjs 64` for the official [paired field and set coverage](../output/battles/seven-maris/REPORT.md). Every matchup gets 64 seeds with alternating seats and both starting orders. The starter plays all 20 rivals separately. This produces 26,880 games.

@@ -8,6 +8,7 @@ import {cards,limit,golden,foundation,expansion,setOf} from '../src/cards.js'
 import {messages} from '../src/locale.js'
 import {think} from '../src/mari.js'
 import {price,rarity} from '../src/rarity.js'
+import {change} from '../src/deck-swap.js'
 
 function profile(){
   const calls=[]
@@ -49,6 +50,53 @@ test('A fresh profile saves the deck, draft, selection and record alongside a de
   assert.ok(calls.every(k=>k===progressKey))
   save(loaded)
   assert.equal(open().game,null)
+})
+
+test('Fresh players have two protected Surges and no Spark, even after reloading',()=>{
+  const {open}=profile()
+  const state=open()
+  state.collection.free=false
+  save(state)
+  const {collection:c}=open()
+  assert.equal(owned(c,'G4'),2)
+  assert.equal(owned(c,'G3'),0)
+  assert.ok(canUse(c,starter))
+  assert.throws(()=>dustOne(c,'G4'))
+})
+
+test('Earlier profiles keep Sparks, custom decks, earned editions and exact live duel through repeated saves',()=>{
+  const {open,storage}=profile()
+  const old=change(starter,'G4','G3',2)
+  const state=open(),g=createGame('M1A',old,13)
+  state.book={decks:[{title:'My original',list:old}],selected:0,rival:'M1A'}
+  state.collection=collection({free:false,wins:{},dust:1000,copies:{L1:1,G4:1},fullArt:{L1:1}})
+  perform(g,{type:'deal',first:0})
+  save(state,g)
+  const data=JSON.parse(storage.value)
+  delete data.collection.legacySpark
+  storage.value=JSON.stringify(data)
+  for(let i=0;i<2;i++){
+    const loaded=open(),c=loaded.collection
+    assert.equal(loaded.problem,undefined)
+    assert.deepEqual(loaded.game,g)
+    assert.deepEqual(loaded.book,state.book)
+    assert.ok(canUse(c,old)&&canUse(c,starter))
+    assert.equal(owned(c,'G3'),2)
+    assert.equal(owned(c,'G4'),3)
+    assert.deepEqual(c.copies,state.collection.copies)
+    assert.deepEqual(c.fullArt,{L1:1})
+    assert.equal(c.dust,1000)
+    assert.throws(()=>dustOne(c,'G3'))
+    save(loaded,loaded.game)
+  }
+  const c=open().collection
+  craft(c,'G3')
+  craft(c,'G3')
+  assert.throws(()=>craft(c,'G3'))
+  dustOne(c,'G3')
+  dustOne(c,'G3')
+  assert.throws(()=>dustOne(c,'G3'))
+  assert.ok(canUse(c,old))
 })
 
 test('Both lessons save a deal and reopen independently of the selected rival',()=>{

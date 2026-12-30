@@ -1,6 +1,6 @@
 # Cards · Next playable pass
 
-The current playtest includes all 60 collectible Full Arts, the felt board, direct hand controls, targeting and opponent turn playback. The city, guided classroom and tournament await design review.
+The local playtest includes all 60 collectible Full Arts, the felt board, direct hand controls, targeting, opponent turn playback, the four city locations and pickup games.
 
 ## Next up · gameplay, board state and effects
 
@@ -58,14 +58,18 @@ The 246 non-Ace cards have illustrations. The four basic Aces retain their suit 
 
 ## 4. City and the first session
 
-Review the [city proposal](CITY_PLAYTEST.md) before implementation.
+See the [city guide](CITY_PLAYTEST.md) for the current route through the game.
 
-- [ ] Approve a city with five clickable destinations, plus a list for narrow displays and keyboard access. Selecting **Professor Mari’s Campus** goes directly into Classic Mari’s classroom.
+- [x] Open the city map with four suit destinations, separate portrait and landscape illustrations, and a **Who’s playing?** directory for all four locations.
+- [x] Rotate twelve pickup rivals between four locations. Keep The High Roller at The Vesper and Classic Mari at her own desk in the Club. Let Classic Mari visit the other pickup tables.
 - [ ] Build the classroom tutorial using a fixed deal and actual legal moves. Cover both Active slots, Bench, Ace costs, Equipment, Utilities, targeting, a knockout, replacement and Prize selection. Allow hints, skip, resume and replay.
-- [ ] Connect the Duel Hall to set selection and duels. Connect the Workshop to saved decks and owned cards. Connect the Card Shop to existing Dust prices, crafting, salvaging and edition previews.
-- [ ] Build the pack-opening sequence around the existing two-pack receipt and first-win rewards. Test reloads between reveals, duplicate copies, starter protection and insufficient Dust.
+- [x] Connect pickup games to both modes, unlocks, saved duels and rematches. Connect Two of Hearts to the collection, deck editor, Dust prices, crafting, salvaging and edition previews.
+- [ ] Design the High Roller’s challenges and scenarios.
+- [x] Build the pack-opening sequence around the existing two-pack receipt and first-win rewards. Test reloads between reveals, duplicate copies, starter protection and insufficient Dust.
+- [x] Keep results on the duel table. Test Prize chip stacking, pack collisions, both opening gestures, early card flips, Full Art reveals, rematches and returning to the room.
 - [ ] Agree on Tournament Arena format, entry and rewards. The proposed first test is free entry, eight entrants, three elimination rounds, normal match rewards and a trophy. Test withdrawals and interrupted runs.
-- [ ] Commission and review the city, landmarks, classroom, Classic Mari guide poses, building interiors, booster wrappers and tournament bracket art separately from card masters.
+- [x] Approve the city and interiors on desktop and mobile.
+- [ ] Review Classic Mari guide poses, booster wrappers and tournament bracket art separately from card masters.
 
 ## 5. Final playtest gate
 

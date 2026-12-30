@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {strict as assert} from 'node:assert'
 
-const out='artifacts'
+const out=process.env.CARDS_ARTIFACTS||'artifacts'
 const {version}=JSON.parse(await readFile('package.json'))
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 const json=value=>Buffer.from(JSON.stringify(value,null,2)+'\n')
@@ -18,7 +18,7 @@ const {outputFiles:[worker]}=await build({
 const {outputFiles:[client]}=await build({
   define:{__RIVAL_WORKER__:JSON.stringify(worker.text),__RIVAL_REVISION__:JSON.stringify(digest(worker.contents))},
   entryPoints:['src/client.js'],bundle:true,platform:'browser',format:'esm',target:['safari17.4','chrome124'],charset:'utf8',
-  write:false,loader:{'.css':'text'}
+  write:false,loader:{'.css':'text','.webp':'dataurl'}
 })
 const display=({name,description,tab,open})=>({name,description,homeBrowserTab:{label:tab,ariaLabel:open}})
 const {name,description,homeBrowserTab}=display(en)
@@ -39,6 +39,7 @@ const manifest={
 }
 // Client only. A phoneServer entrypoint is for packages with server code.
 assert.equal(new Set(assets).size, assets.length)
+assert.ok(assets.length<=256,'Engine asset limit')
 assert.equal(new Set(Object.values(artwork).map(f=>digest(files[f+'.webp']))).size,Object.keys(artwork).length)
 files['manifest.json']=json(manifest)
 const zip=new AdmZip()

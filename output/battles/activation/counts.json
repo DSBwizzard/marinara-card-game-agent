@@ -1,0 +1,4286 @@
+{
+  "original": {
+    "games": 380,
+    "wins": [
+      85,
+      80
+    ],
+    "golden": 0,
+    "rows": {
+      "L1": {
+        "plays": 436,
+        "played": 322,
+        "uses": 242,
+        "games": 178,
+        "moves": 1111
+      },
+      "S1": {
+        "plays": 307,
+        "played": 261,
+        "uses": 0,
+        "games": 0,
+        "moves": 508
+      },
+      "S2": {
+        "plays": 564,
+        "played": 319,
+        "uses": 0,
+        "games": 0,
+        "moves": 1564
+      },
+      "S4": {
+        "plays": 313,
+        "played": 242,
+        "uses": 0,
+        "games": 0,
+        "moves": 925
+      },
+      "H1": {
+        "plays": 274,
+        "played": 229,
+        "uses": 81,
+        "games": 34,
+        "moves": 523
+      },
+      "H3": {
+        "plays": 451,
+        "played": 312,
+        "uses": 0,
+        "games": 0,
+        "moves": 436
+      },
+      "H4": {
+        "plays": 247,
+        "played": 173,
+        "uses": 0,
+        "games": 0,
+        "moves": 584
+      },
+      "E1": {
+        "plays": 322,
+        "played": 250,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E2": {
+        "plays": 339,
+        "played": 225,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EH1": {
+        "plays": 227,
+        "played": 201,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 322,
+        "played": 204,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G2": {
+        "plays": 279,
+        "played": 262,
+        "uses": 152,
+        "games": 147,
+        "moves": 0
+      },
+      "GS2": {
+        "plays": 162,
+        "played": 162,
+        "uses": 173,
+        "games": 108,
+        "moves": 0
+      },
+      "GH1": {
+        "plays": 316,
+        "played": 274,
+        "uses": 371,
+        "games": 185,
+        "moves": 0
+      },
+      "G3": {
+        "plays": 390,
+        "played": 271,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 310,
+        "played": 250,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      }
+    }
+  },
+  "starter": {
+    "games": 380,
+    "wins": [
+      89,
+      86
+    ],
+    "golden": 0,
+    "rows": {
+      "L1": {
+        "plays": 432,
+        "played": 322,
+        "uses": 240,
+        "games": 174,
+        "moves": 1109
+      },
+      "S1": {
+        "plays": 302,
+        "played": 255,
+        "uses": 0,
+        "games": 0,
+        "moves": 495
+      },
+      "S2": {
+        "plays": 563,
+        "played": 320,
+        "uses": 0,
+        "games": 0,
+        "moves": 1570
+      },
+      "S4": {
+        "plays": 314,
+        "played": 242,
+        "uses": 0,
+        "games": 0,
+        "moves": 926
+      },
+      "H1": {
+        "plays": 274,
+        "played": 230,
+        "uses": 84,
+        "games": 35,
+        "moves": 511
+      },
+      "H3": {
+        "plays": 456,
+        "played": 314,
+        "uses": 0,
+        "games": 0,
+        "moves": 436
+      },
+      "H4": {
+        "plays": 247,
+        "played": 173,
+        "uses": 0,
+        "games": 0,
+        "moves": 587
+      },
+      "E1": {
+        "plays": 320,
+        "played": 249,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E2": {
+        "plays": 336,
+        "played": 223,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EH1": {
+        "plays": 223,
+        "played": 198,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 324,
+        "played": 209,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G2": {
+        "plays": 278,
+        "played": 262,
+        "uses": 153,
+        "games": 148,
+        "moves": 0
+      },
+      "GS2": {
+        "plays": 162,
+        "played": 162,
+        "uses": 167,
+        "games": 107,
+        "moves": 0
+      },
+      "GH1": {
+        "plays": 314,
+        "played": 272,
+        "uses": 368,
+        "games": 181,
+        "moves": 0
+      },
+      "G4": {
+        "plays": 389,
+        "played": 271,
+        "uses": 200,
+        "games": 99,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 305,
+        "played": 250,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      }
+    }
+  },
+  "L1": {
+    "games": 380,
+    "wins": [
+      104,
+      103
+    ],
+    "golden": 0,
+    "rows": {
+      "L1": {
+        "plays": 435,
+        "played": 332,
+        "uses": 208,
+        "games": 141,
+        "moves": 779
+      },
+      "F18": {
+        "plays": 309,
+        "played": 264,
+        "uses": 0,
+        "games": 0,
+        "moves": 490
+      },
+      "F01": {
+        "plays": 486,
+        "played": 329,
+        "uses": 0,
+        "games": 0,
+        "moves": 829
+      },
+      "F06": {
+        "plays": 237,
+        "played": 175,
+        "uses": 0,
+        "games": 0,
+        "moves": 672
+      },
+      "F07": {
+        "plays": 311,
+        "played": 253,
+        "uses": 0,
+        "games": 0,
+        "moves": 568
+      },
+      "H4": {
+        "plays": 337,
+        "played": 276,
+        "uses": 0,
+        "games": 0,
+        "moves": 486
+      },
+      "S2": {
+        "plays": 404,
+        "played": 268,
+        "uses": 0,
+        "games": 0,
+        "moves": 986
+      },
+      "E1": {
+        "plays": 301,
+        "played": 232,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E2": {
+        "plays": 350,
+        "played": 236,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 322,
+        "played": 252,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "FU3": {
+        "plays": 244,
+        "played": 186,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "FU4": {
+        "plays": 309,
+        "played": 230,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ES1": {
+        "plays": 310,
+        "played": 280,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "FG1": {
+        "plays": 325,
+        "played": 274,
+        "uses": 516,
+        "games": 218,
+        "moves": 0
+      },
+      "FG4": {
+        "plays": 374,
+        "played": 319,
+        "uses": 607,
+        "games": 212,
+        "moves": 0
+      },
+      "G2": {
+        "plays": 134,
+        "played": 134,
+        "uses": 87,
+        "games": 87,
+        "moves": 0
+      },
+      "GH1": {
+        "plays": 267,
+        "played": 208,
+        "uses": 480,
+        "games": 164,
+        "moves": 0
+      }
+    }
+  },
+  "F19": {
+    "games": 380,
+    "wins": [
+      88,
+      86
+    ],
+    "golden": 0,
+    "rows": {
+      "F19": {
+        "plays": 384,
+        "played": 297,
+        "uses": 89,
+        "games": 56,
+        "moves": 671
+      },
+      "F05": {
+        "plays": 304,
+        "played": 217,
+        "uses": 0,
+        "games": 0,
+        "moves": 495
+      },
+      "F08": {
+        "plays": 310,
+        "played": 260,
+        "uses": 0,
+        "games": 0,
+        "moves": 482
+      },
+      "F11": {
+        "plays": 242,
+        "played": 204,
+        "uses": 0,
+        "games": 0,
+        "moves": 354
+      },
+      "S1": {
+        "plays": 337,
+        "played": 232,
+        "uses": 0,
+        "games": 0,
+        "moves": 791
+      },
+      "S10": {
+        "plays": 334,
+        "played": 270,
+        "uses": 0,
+        "games": 0,
+        "moves": 570
+      },
+      "B3": {
+        "plays": 141,
+        "played": 141,
+        "uses": 19,
+        "games": 13,
+        "moves": 242
+      },
+      "D7": {
+        "plays": 255,
+        "played": 235,
+        "uses": 123,
+        "games": 71,
+        "moves": 494
+      },
+      "E2": {
+        "plays": 242,
+        "played": 191,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 400,
+        "played": 229,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 260,
+        "played": 198,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "FU1": {
+        "plays": 196,
+        "played": 164,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "FU6": {
+        "plays": 240,
+        "played": 186,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ES2": {
+        "plays": 241,
+        "played": 228,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "FG2": {
+        "plays": 277,
+        "played": 236,
+        "uses": 319,
+        "games": 181,
+        "moves": 0
+      },
+      "FG5": {
+        "plays": 268,
+        "played": 241,
+        "uses": 192,
+        "games": 122,
+        "moves": 0
+      },
+      "G3": {
+        "plays": 364,
+        "played": 241,
+        "uses": 180,
+        "games": 119,
+        "moves": 0
+      }
+    }
+  },
+  "F20": {
+    "games": 380,
+    "wins": [
+      111,
+      91
+    ],
+    "golden": 0,
+    "rows": {
+      "F20": {
+        "plays": 493,
+        "played": 366,
+        "uses": 305,
+        "games": 214,
+        "moves": 975
+      },
+      "F02": {
+        "plays": 143,
+        "played": 131,
+        "uses": 0,
+        "games": 0,
+        "moves": 95
+      },
+      "F03": {
+        "plays": 248,
+        "played": 224,
+        "uses": 0,
+        "games": 0,
+        "moves": 455
+      },
+      "F04": {
+        "plays": 120,
+        "played": 116,
+        "uses": 0,
+        "games": 0,
+        "moves": 257
+      },
+      "F21": {
+        "plays": 324,
+        "played": 234,
+        "uses": 0,
+        "games": 0,
+        "moves": 656
+      },
+      "F15": {
+        "plays": 173,
+        "played": 155,
+        "uses": 0,
+        "games": 0,
+        "moves": 356
+      },
+      "F17": {
+        "plays": 92,
+        "played": 92,
+        "uses": 0,
+        "games": 0,
+        "moves": 64
+      },
+      "S4": {
+        "plays": 354,
+        "played": 258,
+        "uses": 0,
+        "games": 0,
+        "moves": 679
+      },
+      "C2": {
+        "plays": 80,
+        "played": 73,
+        "uses": 0,
+        "games": 0,
+        "moves": 118
+      },
+      "C7": {
+        "plays": 190,
+        "played": 187,
+        "uses": 0,
+        "games": 0,
+        "moves": 270
+      },
+      "E1": {
+        "plays": 417,
+        "played": 258,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E2": {
+        "plays": 261,
+        "played": 185,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 264,
+        "played": 232,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EC1": {
+        "plays": 267,
+        "played": 218,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ES4": {
+        "plays": 249,
+        "played": 199,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "GS1": {
+        "plays": 495,
+        "played": 342,
+        "uses": 673,
+        "games": 268,
+        "moves": 0
+      },
+      "S1": {
+        "plays": 472,
+        "played": 262,
+        "uses": 0,
+        "games": 0,
+        "moves": 488
+      },
+      "G6": {
+        "plays": 301,
+        "played": 228,
+        "uses": 792,
+        "games": 206,
+        "moves": 0
+      },
+      "FU1": {
+        "plays": 326,
+        "played": 272,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G3": {
+        "plays": 371,
+        "played": 285,
+        "uses": 238,
+        "games": 101,
+        "moves": 0
+      }
+    }
+  },
+  "F22": {
+    "games": 380,
+    "wins": [
+      82,
+      63
+    ],
+    "golden": 0,
+    "rows": {
+      "F22": {
+        "plays": 516,
+        "played": 352,
+        "uses": 127,
+        "games": 107,
+        "moves": 1041
+      },
+      "F23": {
+        "plays": 368,
+        "played": 265,
+        "uses": 0,
+        "games": 0,
+        "moves": 909
+      },
+      "F09": {
+        "plays": 380,
+        "played": 286,
+        "uses": 0,
+        "games": 0,
+        "moves": 731
+      },
+      "F10": {
+        "plays": 261,
+        "played": 212,
+        "uses": 15,
+        "games": 12,
+        "moves": 596
+      },
+      "H8": {
+        "plays": 397,
+        "played": 273,
+        "uses": 0,
+        "games": 0,
+        "moves": 978
+      },
+      "H5": {
+        "plays": 160,
+        "played": 148,
+        "uses": 26,
+        "games": 26,
+        "moves": 155
+      },
+      "D9": {
+        "plays": 156,
+        "played": 156,
+        "uses": 0,
+        "games": 0,
+        "moves": 482
+      },
+      "D2": {
+        "plays": 344,
+        "played": 250,
+        "uses": 0,
+        "games": 0,
+        "moves": 598
+      },
+      "E2": {
+        "plays": 431,
+        "played": 296,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 281,
+        "played": 230,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 390,
+        "played": 265,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 331,
+        "played": 248,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "FU6": {
+        "plays": 300,
+        "played": 240,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EH2": {
+        "plays": 344,
+        "played": 275,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 556,
+        "played": 339,
+        "uses": 310,
+        "games": 239,
+        "moves": 0
+      },
+      "GH1": {
+        "plays": 273,
+        "played": 238,
+        "uses": 322,
+        "games": 158,
+        "moves": 0
+      },
+      "GD1": {
+        "plays": 274,
+        "played": 215,
+        "uses": 163,
+        "games": 101,
+        "moves": 0
+      }
+    }
+  },
+  "F24": {
+    "games": 380,
+    "wins": [
+      97,
+      95
+    ],
+    "golden": 0,
+    "rows": {
+      "F24": {
+        "plays": 454,
+        "played": 347,
+        "uses": 50,
+        "games": 39,
+        "moves": 1023
+      },
+      "F25": {
+        "plays": 176,
+        "played": 145,
+        "uses": 0,
+        "games": 0,
+        "moves": 181
+      },
+      "F14": {
+        "plays": 330,
+        "played": 277,
+        "uses": 0,
+        "games": 0,
+        "moves": 545
+      },
+      "F16": {
+        "plays": 159,
+        "played": 159,
+        "uses": 0,
+        "games": 0,
+        "moves": 318
+      },
+      "H7": {
+        "plays": 411,
+        "played": 296,
+        "uses": 0,
+        "games": 0,
+        "moves": 1380
+      },
+      "C5": {
+        "plays": 330,
+        "played": 249,
+        "uses": 0,
+        "games": 0,
+        "moves": 317
+      },
+      "H10": {
+        "plays": 498,
+        "played": 340,
+        "uses": 0,
+        "games": 0,
+        "moves": 803
+      },
+      "E2": {
+        "plays": 409,
+        "played": 280,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 186,
+        "played": 168,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 216,
+        "played": 196,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EH3": {
+        "plays": 374,
+        "played": 273,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EC3": {
+        "plays": 66,
+        "played": 66,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G4": {
+        "plays": 321,
+        "played": 277,
+        "uses": 105,
+        "games": 91,
+        "moves": 0
+      },
+      "G5": {
+        "plays": 329,
+        "played": 248,
+        "uses": 197,
+        "games": 170,
+        "moves": 0
+      },
+      "H8": {
+        "plays": 267,
+        "played": 212,
+        "uses": 0,
+        "games": 0,
+        "moves": 505
+      },
+      "E3": {
+        "plays": 252,
+        "played": 206,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G6": {
+        "plays": 319,
+        "played": 266,
+        "uses": 864,
+        "games": 238,
+        "moves": 0
+      },
+      "G3": {
+        "plays": 342,
+        "played": 290,
+        "uses": 144,
+        "games": 81,
+        "moves": 0
+      }
+    }
+  },
+  "F26": {
+    "games": 380,
+    "wins": [
+      119,
+      106
+    ],
+    "golden": 0,
+    "rows": {
+      "F26": {
+        "plays": 418,
+        "played": 331,
+        "uses": 299,
+        "games": 122,
+        "moves": 869
+      },
+      "F27": {
+        "plays": 184,
+        "played": 145,
+        "uses": 0,
+        "games": 0,
+        "moves": 154
+      },
+      "F12": {
+        "plays": 337,
+        "played": 280,
+        "uses": 0,
+        "games": 0,
+        "moves": 821
+      },
+      "F13": {
+        "plays": 506,
+        "played": 327,
+        "uses": 0,
+        "games": 0,
+        "moves": 1034
+      },
+      "F17": {
+        "plays": 138,
+        "played": 138,
+        "uses": 0,
+        "games": 0,
+        "moves": 245
+      },
+      "C4": {
+        "plays": 417,
+        "played": 277,
+        "uses": 0,
+        "games": 0,
+        "moves": 782
+      },
+      "C1": {
+        "plays": 312,
+        "played": 264,
+        "uses": 54,
+        "games": 45,
+        "moves": 557
+      },
+      "D5": {
+        "plays": 294,
+        "played": 215,
+        "uses": 0,
+        "games": 0,
+        "moves": 446
+      },
+      "E1": {
+        "plays": 359,
+        "played": 256,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E2": {
+        "plays": 303,
+        "played": 234,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 281,
+        "played": 240,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "FU7": {
+        "plays": 87,
+        "played": 87,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 188,
+        "played": 139,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ED3": {
+        "plays": 86,
+        "played": 86,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E7": {
+        "plays": 265,
+        "played": 227,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "FG3": {
+        "plays": 309,
+        "played": 221,
+        "uses": 305,
+        "games": 135,
+        "moves": 0
+      },
+      "GC3": {
+        "plays": 1166,
+        "played": 355,
+        "uses": 1166,
+        "games": 355,
+        "moves": 0
+      },
+      "GC2": {
+        "plays": 463,
+        "played": 238,
+        "uses": 755,
+        "games": 180,
+        "moves": 0
+      }
+    }
+  },
+  "M1A": {
+    "games": 380,
+    "wins": [
+      100,
+      98
+    ],
+    "golden": 0,
+    "rows": {
+      "M1": {
+        "plays": 471,
+        "played": 345,
+        "uses": 451,
+        "games": 229,
+        "moves": 1032
+      },
+      "E2": {
+        "plays": 270,
+        "played": 219,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 324,
+        "played": 283,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "S6": {
+        "plays": 127,
+        "played": 127,
+        "uses": 9,
+        "games": 7,
+        "moves": 231
+      },
+      "S9": {
+        "plays": 250,
+        "played": 216,
+        "uses": 0,
+        "games": 0,
+        "moves": 544
+      },
+      "H8": {
+        "plays": 293,
+        "played": 225,
+        "uses": 0,
+        "games": 0,
+        "moves": 566
+      },
+      "S1": {
+        "plays": 334,
+        "played": 259,
+        "uses": 0,
+        "games": 0,
+        "moves": 612
+      },
+      "S8": {
+        "plays": 409,
+        "played": 291,
+        "uses": 0,
+        "games": 0,
+        "moves": 789
+      },
+      "S10": {
+        "plays": 153,
+        "played": 153,
+        "uses": 0,
+        "games": 0,
+        "moves": 380
+      },
+      "S5": {
+        "plays": 218,
+        "played": 185,
+        "uses": 242,
+        "games": 99,
+        "moves": 332
+      },
+      "E1": {
+        "plays": 238,
+        "played": 208,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ES1": {
+        "plays": 123,
+        "played": 123,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P1BU": {
+        "plays": 147,
+        "played": 147,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ES2": {
+        "plays": 138,
+        "played": 138,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G3": {
+        "plays": 417,
+        "played": 271,
+        "uses": 549,
+        "games": 183,
+        "moves": 0
+      },
+      "GS2": {
+        "plays": 170,
+        "played": 170,
+        "uses": 253,
+        "games": 139,
+        "moves": 0
+      },
+      "GS4": {
+        "plays": 180,
+        "played": 180,
+        "uses": 116,
+        "games": 61,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 123,
+        "played": 123,
+        "uses": 65,
+        "games": 65,
+        "moves": 0
+      },
+      "P1A1": {
+        "plays": 149,
+        "played": 149,
+        "uses": 0,
+        "games": 0,
+        "moves": 228
+      },
+      "P1A2": {
+        "plays": 155,
+        "played": 155,
+        "uses": 0,
+        "games": 0,
+        "moves": 158
+      },
+      "P1AU": {
+        "plays": 159,
+        "played": 159,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P1AG": {
+        "plays": 209,
+        "played": 209,
+        "uses": 250,
+        "games": 112,
+        "moves": 0
+      },
+      "P1AX": {
+        "plays": 91,
+        "played": 91,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      }
+    }
+  },
+  "M1B": {
+    "games": 380,
+    "wins": [
+      104,
+      108
+    ],
+    "golden": 0,
+    "rows": {
+      "M1C": {
+        "plays": 416,
+        "played": 324,
+        "uses": 731,
+        "games": 246,
+        "moves": 1148
+      },
+      "E2": {
+        "plays": 230,
+        "played": 187,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 296,
+        "played": 246,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "S3": {
+        "plays": 294,
+        "played": 230,
+        "uses": 0,
+        "games": 0,
+        "moves": 777
+      },
+      "H5": {
+        "plays": 351,
+        "played": 250,
+        "uses": 192,
+        "games": 185,
+        "moves": 895
+      },
+      "H10": {
+        "plays": 162,
+        "played": 149,
+        "uses": 0,
+        "games": 0,
+        "moves": 404
+      },
+      "P1B2": {
+        "plays": 127,
+        "played": 127,
+        "uses": 0,
+        "games": 0,
+        "moves": 311
+      },
+      "H2": {
+        "plays": 387,
+        "played": 271,
+        "uses": 0,
+        "games": 0,
+        "moves": 643
+      },
+      "H4": {
+        "plays": 100,
+        "played": 100,
+        "uses": 0,
+        "games": 0,
+        "moves": 154
+      },
+      "H1": {
+        "plays": 92,
+        "played": 92,
+        "uses": 149,
+        "games": 34,
+        "moves": 296
+      },
+      "EH2": {
+        "plays": 305,
+        "played": 229,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 176,
+        "played": 155,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ES1": {
+        "plays": 116,
+        "played": 116,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G8": {
+        "plays": 170,
+        "played": 156,
+        "uses": 12,
+        "games": 12,
+        "moves": 0
+      },
+      "P1BX": {
+        "plays": 136,
+        "played": 136,
+        "uses": 137,
+        "games": 62,
+        "moves": 0
+      },
+      "G2": {
+        "plays": 222,
+        "played": 174,
+        "uses": 133,
+        "games": 115,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 134,
+        "played": 134,
+        "uses": 75,
+        "games": 75,
+        "moves": 0
+      },
+      "P1C1": {
+        "plays": 132,
+        "played": 132,
+        "uses": 0,
+        "games": 0,
+        "moves": 278
+      },
+      "P1C2": {
+        "plays": 167,
+        "played": 167,
+        "uses": 0,
+        "games": 0,
+        "moves": 470
+      },
+      "P1CU": {
+        "plays": 161,
+        "played": 161,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P1CG": {
+        "plays": 134,
+        "played": 134,
+        "uses": 47,
+        "games": 23,
+        "moves": 0
+      }
+    }
+  },
+  "M2A": {
+    "games": 380,
+    "wins": [
+      92,
+      79
+    ],
+    "golden": 0,
+    "rows": {
+      "M2": {
+        "plays": 390,
+        "played": 319,
+        "uses": 610,
+        "games": 210,
+        "moves": 599
+      },
+      "E2": {
+        "plays": 258,
+        "played": 199,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 314,
+        "played": 245,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "H5": {
+        "plays": 306,
+        "played": 250,
+        "uses": 129,
+        "games": 121,
+        "moves": 758
+      },
+      "D1": {
+        "plays": 159,
+        "played": 159,
+        "uses": 238,
+        "games": 89,
+        "moves": 545
+      },
+      "P2C2": {
+        "plays": 92,
+        "played": 92,
+        "uses": 6,
+        "games": 6,
+        "moves": 46
+      },
+      "SC": {
+        "plays": 141,
+        "played": 141,
+        "uses": 26,
+        "games": 15,
+        "moves": 224
+      },
+      "H8": {
+        "plays": 160,
+        "played": 145,
+        "uses": 0,
+        "games": 0,
+        "moves": 450
+      },
+      "B2": {
+        "plays": 389,
+        "played": 285,
+        "uses": 0,
+        "games": 0,
+        "moves": 885
+      },
+      "H3": {
+        "plays": 193,
+        "played": 193,
+        "uses": 0,
+        "games": 0,
+        "moves": 231
+      },
+      "EH2": {
+        "plays": 297,
+        "played": 240,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "GH1": {
+        "plays": 225,
+        "played": 208,
+        "uses": 394,
+        "games": 153,
+        "moves": 0
+      },
+      "P2CU": {
+        "plays": 133,
+        "played": 133,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "GH3": {
+        "plays": 248,
+        "played": 202,
+        "uses": 168,
+        "games": 42,
+        "moves": 0
+      },
+      "P2A1": {
+        "plays": 391,
+        "played": 275,
+        "uses": 0,
+        "games": 0,
+        "moves": 1101
+      },
+      "P2A2": {
+        "plays": 127,
+        "played": 127,
+        "uses": 0,
+        "games": 0,
+        "moves": 355
+      },
+      "P2AU": {
+        "plays": 26,
+        "played": 26,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P1CU": {
+        "plays": 281,
+        "played": 235,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P2AG": {
+        "plays": 166,
+        "played": 166,
+        "uses": 305,
+        "games": 99,
+        "moves": 0
+      },
+      "P2AX": {
+        "plays": 208,
+        "played": 208,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G2": {
+        "plays": 113,
+        "played": 113,
+        "uses": 77,
+        "games": 77,
+        "moves": 0
+      }
+    }
+  },
+  "M2B": {
+    "games": 380,
+    "wins": [
+      88,
+      81
+    ],
+    "golden": 0,
+    "rows": {
+      "M2B": {
+        "plays": 462,
+        "played": 334,
+        "uses": 369,
+        "games": 179,
+        "moves": 904
+      },
+      "E2": {
+        "plays": 251,
+        "played": 194,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 262,
+        "played": 223,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "H5": {
+        "plays": 324,
+        "played": 263,
+        "uses": 149,
+        "games": 143,
+        "moves": 898
+      },
+      "D9": {
+        "plays": 383,
+        "played": 269,
+        "uses": 0,
+        "games": 0,
+        "moves": 1039
+      },
+      "B2": {
+        "plays": 334,
+        "played": 264,
+        "uses": 0,
+        "games": 0,
+        "moves": 532
+      },
+      "D3": {
+        "plays": 238,
+        "played": 201,
+        "uses": 0,
+        "games": 0,
+        "moves": 457
+      },
+      "D6": {
+        "plays": 157,
+        "played": 157,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P6BU": {
+        "plays": 93,
+        "played": 93,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "H3": {
+        "plays": 128,
+        "played": 128,
+        "uses": 0,
+        "games": 0,
+        "moves": 69
+      },
+      "EH2": {
+        "plays": 250,
+        "played": 199,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "D10": {
+        "plays": 114,
+        "played": 114,
+        "uses": 0,
+        "games": 0,
+        "moves": 431
+      },
+      "P6B1": {
+        "plays": 115,
+        "played": 115,
+        "uses": 0,
+        "games": 0,
+        "moves": 112
+      },
+      "GD3": {
+        "plays": 137,
+        "played": 137,
+        "uses": 51,
+        "games": 51,
+        "moves": 0
+      },
+      "P2CG": {
+        "plays": 68,
+        "played": 68,
+        "uses": 18,
+        "games": 11,
+        "moves": 0
+      },
+      "G4": {
+        "plays": 122,
+        "played": 122,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "GD2": {
+        "plays": 271,
+        "played": 231,
+        "uses": 135,
+        "games": 126,
+        "moves": 0
+      },
+      "P2B1": {
+        "plays": 141,
+        "played": 141,
+        "uses": 0,
+        "games": 0,
+        "moves": 177
+      },
+      "P2B2": {
+        "plays": 104,
+        "played": 104,
+        "uses": 0,
+        "games": 0,
+        "moves": 380
+      },
+      "P2BU": {
+        "plays": 268,
+        "played": 236,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P2BG": {
+        "plays": 140,
+        "played": 140,
+        "uses": 216,
+        "games": 88,
+        "moves": 0
+      },
+      "P2BX": {
+        "plays": 102,
+        "played": 102,
+        "uses": 222,
+        "games": 77,
+        "moves": 0
+      }
+    }
+  },
+  "M3A": {
+    "games": 380,
+    "wins": [
+      93,
+      87
+    ],
+    "golden": 0,
+    "rows": {
+      "M3": {
+        "plays": 499,
+        "played": 338,
+        "uses": 1102,
+        "games": 299,
+        "moves": 1096
+      },
+      "RQ": {
+        "plays": 447,
+        "played": 322,
+        "uses": 1235,
+        "games": 280,
+        "moves": 1098
+      },
+      "D8": {
+        "plays": 437,
+        "played": 285,
+        "uses": 0,
+        "games": 0,
+        "moves": 782
+      },
+      "S10": {
+        "plays": 284,
+        "played": 247,
+        "uses": 0,
+        "games": 0,
+        "moves": 524
+      },
+      "D9": {
+        "plays": 84,
+        "played": 84,
+        "uses": 0,
+        "games": 0,
+        "moves": 76
+      },
+      "S6": {
+        "plays": 313,
+        "played": 258,
+        "uses": 1,
+        "games": 1,
+        "moves": 575
+      },
+      "D3": {
+        "plays": 178,
+        "played": 178,
+        "uses": 0,
+        "games": 0,
+        "moves": 202
+      },
+      "P3B2": {
+        "plays": 140,
+        "played": 140,
+        "uses": 0,
+        "games": 0,
+        "moves": 276
+      },
+      "E2": {
+        "plays": 432,
+        "played": 266,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 262,
+        "played": 216,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 156,
+        "played": 156,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P3BU": {
+        "plays": 137,
+        "played": 137,
+        "uses": 13,
+        "games": 13,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 148,
+        "played": 148,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ED3": {
+        "plays": 137,
+        "played": 137,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 445,
+        "played": 262,
+        "uses": 215,
+        "games": 157,
+        "moves": 0
+      },
+      "G7": {
+        "plays": 205,
+        "played": 205,
+        "uses": 105,
+        "games": 105,
+        "moves": 0
+      },
+      "P3BG": {
+        "plays": 160,
+        "played": 160,
+        "uses": 155,
+        "games": 73,
+        "moves": 0
+      },
+      "G8": {
+        "plays": 176,
+        "played": 176,
+        "uses": 63,
+        "games": 63,
+        "moves": 0
+      },
+      "P3A1": {
+        "plays": 127,
+        "played": 127,
+        "uses": 0,
+        "games": 0,
+        "moves": 60
+      },
+      "P3A2": {
+        "plays": 138,
+        "played": 138,
+        "uses": 0,
+        "games": 0,
+        "moves": 138
+      },
+      "P3AU": {
+        "plays": 176,
+        "played": 176,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P3AG": {
+        "plays": 210,
+        "played": 210,
+        "uses": 328,
+        "games": 152,
+        "moves": 0
+      },
+      "P3AX": {
+        "plays": 148,
+        "played": 148,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      }
+    }
+  },
+  "M3B": {
+    "games": 380,
+    "wins": [
+      91,
+      92
+    ],
+    "golden": 0,
+    "rows": {
+      "M3C": {
+        "plays": 478,
+        "played": 352,
+        "uses": 479,
+        "games": 258,
+        "moves": 1009
+      },
+      "S5": {
+        "plays": 375,
+        "played": 254,
+        "uses": 340,
+        "games": 165,
+        "moves": 570
+      },
+      "D7": {
+        "plays": 494,
+        "played": 304,
+        "uses": 107,
+        "games": 71,
+        "moves": 867
+      },
+      "B3": {
+        "plays": 394,
+        "played": 256,
+        "uses": 51,
+        "games": 27,
+        "moves": 605
+      },
+      "S8": {
+        "plays": 111,
+        "played": 111,
+        "uses": 0,
+        "games": 0,
+        "moves": 158
+      },
+      "P1B1": {
+        "plays": 73,
+        "played": 73,
+        "uses": 87,
+        "games": 35,
+        "moves": 88
+      },
+      "S2": {
+        "plays": 148,
+        "played": 148,
+        "uses": 0,
+        "games": 0,
+        "moves": 191
+      },
+      "D4": {
+        "plays": 165,
+        "played": 165,
+        "uses": 13,
+        "games": 11,
+        "moves": 272
+      },
+      "E2": {
+        "plays": 242,
+        "played": 207,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 272,
+        "played": 225,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ED5": {
+        "plays": 301,
+        "played": 239,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ES4": {
+        "plays": 220,
+        "played": 187,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E5": {
+        "plays": 113,
+        "played": 113,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "GS1": {
+        "plays": 219,
+        "played": 192,
+        "uses": 246,
+        "games": 140,
+        "moves": 0
+      },
+      "P1BG": {
+        "plays": 113,
+        "played": 113,
+        "uses": 168,
+        "games": 88,
+        "moves": 0
+      },
+      "G5": {
+        "plays": 164,
+        "played": 164,
+        "uses": 93,
+        "games": 93,
+        "moves": 0
+      },
+      "GS3": {
+        "plays": 275,
+        "played": 238,
+        "uses": 404,
+        "games": 209,
+        "moves": 0
+      },
+      "P3C1": {
+        "plays": 158,
+        "played": 158,
+        "uses": 91,
+        "games": 46,
+        "moves": 301
+      },
+      "P3C2": {
+        "plays": 147,
+        "played": 147,
+        "uses": 0,
+        "games": 0,
+        "moves": 450
+      },
+      "P3CU": {
+        "plays": 153,
+        "played": 153,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P3CG": {
+        "plays": 130,
+        "played": 130,
+        "uses": 67,
+        "games": 39,
+        "moves": 0
+      }
+    }
+  },
+  "M4A": {
+    "games": 380,
+    "wins": [
+      80,
+      93
+    ],
+    "golden": 168,
+    "rows": {
+      "M4": {
+        "plays": 0,
+        "played": 0,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "LA": {
+        "plays": 0,
+        "played": 0,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "RA": {
+        "plays": 0,
+        "played": 0,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "LL": {
+        "plays": 0,
+        "played": 0,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "RL": {
+        "plays": 0,
+        "played": 0,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "H9": {
+        "plays": 644,
+        "played": 342,
+        "uses": 0,
+        "games": 0,
+        "moves": 1207
+      },
+      "H6": {
+        "plays": 479,
+        "played": 320,
+        "uses": 96,
+        "games": 92,
+        "moves": 1122
+      },
+      "H3": {
+        "plays": 133,
+        "played": 124,
+        "uses": 0,
+        "games": 0,
+        "moves": 146
+      },
+      "C5": {
+        "plays": 451,
+        "played": 290,
+        "uses": 0,
+        "games": 0,
+        "moves": 822
+      },
+      "H2": {
+        "plays": 173,
+        "played": 161,
+        "uses": 0,
+        "games": 0,
+        "moves": 384
+      },
+      "E2": {
+        "plays": 648,
+        "played": 371,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "PX": {
+        "plays": 325,
+        "played": 323,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 580,
+        "played": 308,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EH4": {
+        "plays": 101,
+        "played": 101,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E8": {
+        "plays": 110,
+        "played": 110,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "GC3": {
+        "plays": 367,
+        "played": 266,
+        "uses": 367,
+        "games": 266,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 372,
+        "played": 303,
+        "uses": 254,
+        "games": 230,
+        "moves": 0
+      },
+      "C10": {
+        "plays": 130,
+        "played": 130,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P4A1": {
+        "plays": 338,
+        "played": 250,
+        "uses": 0,
+        "games": 0,
+        "moves": 333
+      },
+      "P4A2": {
+        "plays": 238,
+        "played": 225,
+        "uses": 0,
+        "games": 0,
+        "moves": 436
+      },
+      "P4AU": {
+        "plays": 159,
+        "played": 159,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P4AG": {
+        "plays": 151,
+        "played": 151,
+        "uses": 310,
+        "games": 122,
+        "moves": 0
+      },
+      "P4AX": {
+        "plays": 81,
+        "played": 81,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      }
+    }
+  },
+  "M4B": {
+    "games": 380,
+    "wins": [
+      119,
+      107
+    ],
+    "golden": 0,
+    "rows": {
+      "M4B": {
+        "plays": 507,
+        "played": 363,
+        "uses": 282,
+        "games": 182,
+        "moves": 1320
+      },
+      "B4": {
+        "plays": 563,
+        "played": 299,
+        "uses": 0,
+        "games": 0,
+        "moves": 1077
+      },
+      "S4": {
+        "plays": 488,
+        "played": 324,
+        "uses": 0,
+        "games": 0,
+        "moves": 942
+      },
+      "P4C1": {
+        "plays": 117,
+        "played": 117,
+        "uses": 0,
+        "games": 0,
+        "moves": 122
+      },
+      "S7": {
+        "plays": 98,
+        "played": 98,
+        "uses": 0,
+        "games": 0,
+        "moves": 98
+      },
+      "C7": {
+        "plays": 261,
+        "played": 227,
+        "uses": 0,
+        "games": 0,
+        "moves": 411
+      },
+      "P4C2": {
+        "plays": 45,
+        "played": 45,
+        "uses": 0,
+        "games": 0,
+        "moves": 70
+      },
+      "PT": {
+        "plays": 128,
+        "played": 128,
+        "uses": 9,
+        "games": 3,
+        "moves": 204
+      },
+      "C1": {
+        "plays": 148,
+        "played": 148,
+        "uses": 49,
+        "games": 24,
+        "moves": 298
+      },
+      "E2": {
+        "plays": 365,
+        "played": 251,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 203,
+        "played": 177,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EC6": {
+        "plays": 157,
+        "played": 157,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 279,
+        "played": 207,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P4CU": {
+        "plays": 125,
+        "played": 125,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "GC1": {
+        "plays": 299,
+        "played": 227,
+        "uses": 59,
+        "games": 37,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 142,
+        "played": 141,
+        "uses": 77,
+        "games": 77,
+        "moves": 0
+      },
+      "P4CG": {
+        "plays": 183,
+        "played": 140,
+        "uses": 14,
+        "games": 11,
+        "moves": 0
+      },
+      "G7": {
+        "plays": 148,
+        "played": 145,
+        "uses": 77,
+        "games": 77,
+        "moves": 0
+      },
+      "P4B1": {
+        "plays": 158,
+        "played": 158,
+        "uses": 0,
+        "games": 0,
+        "moves": 225
+      },
+      "P4B2": {
+        "plays": 125,
+        "played": 125,
+        "uses": 0,
+        "games": 0,
+        "moves": 147
+      },
+      "P4BU": {
+        "plays": 121,
+        "played": 121,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P4BG": {
+        "plays": 185,
+        "played": 182,
+        "uses": 318,
+        "games": 135,
+        "moves": 0
+      }
+    }
+  },
+  "M5A": {
+    "games": 380,
+    "wins": [
+      106,
+      81
+    ],
+    "golden": 0,
+    "rows": {
+      "M5": {
+        "plays": 556,
+        "played": 349,
+        "uses": 843,
+        "games": 308,
+        "moves": 1203
+      },
+      "E2": {
+        "plays": 391,
+        "played": 274,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 430,
+        "played": 302,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "H4": {
+        "plays": 255,
+        "played": 159,
+        "uses": 0,
+        "games": 0,
+        "moves": 186
+      },
+      "TN": {
+        "plays": 166,
+        "played": 112,
+        "uses": 111,
+        "games": 47,
+        "moves": 194
+      },
+      "P5B1": {
+        "plays": 91,
+        "played": 84,
+        "uses": 0,
+        "games": 0,
+        "moves": 262
+      },
+      "C5": {
+        "plays": 551,
+        "played": 278,
+        "uses": 0,
+        "games": 0,
+        "moves": 788
+      },
+      "B5": {
+        "plays": 513,
+        "played": 322,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "C8": {
+        "plays": 645,
+        "played": 324,
+        "uses": 0,
+        "games": 0,
+        "moves": 1376
+      },
+      "C9": {
+        "plays": 207,
+        "played": 181,
+        "uses": 0,
+        "games": 0,
+        "moves": 148
+      },
+      "H10": {
+        "plays": 126,
+        "played": 103,
+        "uses": 0,
+        "games": 0,
+        "moves": 96
+      },
+      "C4": {
+        "plays": 372,
+        "played": 261,
+        "uses": 0,
+        "games": 0,
+        "moves": 576
+      },
+      "EC3": {
+        "plays": 167,
+        "played": 167,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EH3": {
+        "plays": 146,
+        "played": 146,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "GC3": {
+        "plays": 346,
+        "played": 250,
+        "uses": 346,
+        "games": 250,
+        "moves": 0
+      },
+      "P5BG": {
+        "plays": 167,
+        "played": 167,
+        "uses": 284,
+        "games": 94,
+        "moves": 0
+      },
+      "GC2": {
+        "plays": 378,
+        "played": 284,
+        "uses": 625,
+        "games": 201,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 201,
+        "played": 187,
+        "uses": 95,
+        "games": 92,
+        "moves": 0
+      },
+      "P5A1": {
+        "plays": 137,
+        "played": 108,
+        "uses": 0,
+        "games": 0,
+        "moves": 147
+      },
+      "P5A2": {
+        "plays": 163,
+        "played": 125,
+        "uses": 0,
+        "games": 0,
+        "moves": 231
+      },
+      "P5AU": {
+        "plays": 196,
+        "played": 196,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P5AG": {
+        "plays": 222,
+        "played": 220,
+        "uses": 241,
+        "games": 106,
+        "moves": 0
+      },
+      "P5AX": {
+        "plays": 153,
+        "played": 153,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      }
+    }
+  },
+  "M5B": {
+    "games": 380,
+    "wins": [
+      95,
+      75
+    ],
+    "golden": 0,
+    "rows": {
+      "M5C": {
+        "plays": 503,
+        "played": 360,
+        "uses": 219,
+        "games": 142,
+        "moves": 1265
+      },
+      "E2": {
+        "plays": 353,
+        "played": 261,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 370,
+        "played": 292,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "H8": {
+        "plays": 400,
+        "played": 298,
+        "uses": 0,
+        "games": 0,
+        "moves": 857
+      },
+      "C1": {
+        "plays": 288,
+        "played": 236,
+        "uses": 37,
+        "games": 32,
+        "moves": 599
+      },
+      "P5B2": {
+        "plays": 169,
+        "played": 169,
+        "uses": 0,
+        "games": 0,
+        "moves": 429
+      },
+      "C4": {
+        "plays": 366,
+        "played": 275,
+        "uses": 0,
+        "games": 0,
+        "moves": 716
+      },
+      "C7": {
+        "plays": 142,
+        "played": 142,
+        "uses": 0,
+        "games": 0,
+        "moves": 194
+      },
+      "C9": {
+        "plays": 116,
+        "played": 116,
+        "uses": 0,
+        "games": 0,
+        "moves": 117
+      },
+      "E3": {
+        "plays": 201,
+        "played": 171,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E7": {
+        "plays": 109,
+        "played": 109,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P5BU": {
+        "plays": 99,
+        "played": 99,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 235,
+        "played": 195,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "GC3": {
+        "plays": 166,
+        "played": 134,
+        "uses": 166,
+        "games": 134,
+        "moves": 0
+      },
+      "GC4": {
+        "plays": 300,
+        "played": 213,
+        "uses": 39,
+        "games": 38,
+        "moves": 0
+      },
+      "P5C1": {
+        "plays": 391,
+        "played": 276,
+        "uses": 0,
+        "games": 0,
+        "moves": 1109
+      },
+      "P5C2": {
+        "plays": 215,
+        "played": 192,
+        "uses": 0,
+        "games": 0,
+        "moves": 218
+      },
+      "P5CU": {
+        "plays": 125,
+        "played": 125,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P5CG": {
+        "plays": 168,
+        "played": 117,
+        "uses": 50,
+        "games": 32,
+        "moves": 0
+      },
+      "P5CX": {
+        "plays": 274,
+        "played": 173,
+        "uses": 405,
+        "games": 140,
+        "moves": 0
+      },
+      "G2": {
+        "plays": 461,
+        "played": 261,
+        "uses": 263,
+        "games": 153,
+        "moves": 0
+      }
+    }
+  },
+  "M6A": {
+    "games": 380,
+    "wins": [
+      83,
+      88
+    ],
+    "golden": 0,
+    "rows": {
+      "M6": {
+        "plays": 454,
+        "played": 348,
+        "uses": 95,
+        "games": 55,
+        "moves": 921
+      },
+      "E2": {
+        "plays": 291,
+        "played": 211,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 310,
+        "played": 254,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "D5": {
+        "plays": 272,
+        "played": 231,
+        "uses": 0,
+        "games": 0,
+        "moves": 665
+      },
+      "P6B2": {
+        "plays": 128,
+        "played": 128,
+        "uses": 0,
+        "games": 0,
+        "moves": 265
+      },
+      "C1": {
+        "plays": 408,
+        "played": 265,
+        "uses": 43,
+        "games": 21,
+        "moves": 842
+      },
+      "B6": {
+        "plays": 337,
+        "played": 233,
+        "uses": 0,
+        "games": 0,
+        "moves": 546
+      },
+      "C3": {
+        "plays": 364,
+        "played": 252,
+        "uses": 0,
+        "games": 0,
+        "moves": 738
+      },
+      "C4": {
+        "plays": 99,
+        "played": 99,
+        "uses": 0,
+        "games": 0,
+        "moves": 204
+      },
+      "D8": {
+        "plays": 94,
+        "played": 94,
+        "uses": 0,
+        "games": 0,
+        "moves": 141
+      },
+      "E7": {
+        "plays": 203,
+        "played": 177,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ED4": {
+        "plays": 107,
+        "played": 107,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EC2": {
+        "plays": 235,
+        "played": 193,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G2": {
+        "plays": 387,
+        "played": 277,
+        "uses": 210,
+        "games": 157,
+        "moves": 0
+      },
+      "P6BG": {
+        "plays": 93,
+        "played": 82,
+        "uses": 73,
+        "games": 43,
+        "moves": 0
+      },
+      "GC2": {
+        "plays": 524,
+        "played": 258,
+        "uses": 730,
+        "games": 218,
+        "moves": 0
+      },
+      "GC3": {
+        "plays": 396,
+        "played": 245,
+        "uses": 396,
+        "games": 245,
+        "moves": 0
+      },
+      "P6A1": {
+        "plays": 93,
+        "played": 93,
+        "uses": 0,
+        "games": 0,
+        "moves": 154
+      },
+      "P6A2": {
+        "plays": 105,
+        "played": 105,
+        "uses": 0,
+        "games": 0,
+        "moves": 258
+      },
+      "P6AU": {
+        "plays": 172,
+        "played": 172,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P6AG": {
+        "plays": 189,
+        "played": 151,
+        "uses": 234,
+        "games": 74,
+        "moves": 0
+      },
+      "P6AX": {
+        "plays": 75,
+        "played": 75,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      }
+    }
+  },
+  "M6B": {
+    "games": 380,
+    "wins": [
+      90,
+      79
+    ],
+    "golden": 0,
+    "rows": {
+      "M6C": {
+        "plays": 436,
+        "played": 351,
+        "uses": 374,
+        "games": 219,
+        "moves": 1224
+      },
+      "E2": {
+        "plays": 344,
+        "played": 241,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 309,
+        "played": 257,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "D3": {
+        "plays": 149,
+        "played": 149,
+        "uses": 0,
+        "games": 0,
+        "moves": 179
+      },
+      "C3": {
+        "plays": 285,
+        "played": 250,
+        "uses": 0,
+        "games": 0,
+        "moves": 506
+      },
+      "C4": {
+        "plays": 266,
+        "played": 227,
+        "uses": 0,
+        "games": 0,
+        "moves": 493
+      },
+      "C5": {
+        "plays": 167,
+        "played": 167,
+        "uses": 0,
+        "games": 0,
+        "moves": 502
+      },
+      "SD": {
+        "plays": 206,
+        "played": 191,
+        "uses": 59,
+        "games": 28,
+        "moves": 157
+      },
+      "C1": {
+        "plays": 397,
+        "played": 272,
+        "uses": 14,
+        "games": 9,
+        "moves": 833
+      },
+      "B6": {
+        "plays": 359,
+        "played": 273,
+        "uses": 0,
+        "games": 0,
+        "moves": 678
+      },
+      "D5": {
+        "plays": 124,
+        "played": 124,
+        "uses": 0,
+        "games": 0,
+        "moves": 307
+      },
+      "EC2": {
+        "plays": 331,
+        "played": 261,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ED4": {
+        "plays": 106,
+        "played": 106,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "EC3": {
+        "plays": 112,
+        "played": 112,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G2": {
+        "plays": 601,
+        "played": 304,
+        "uses": 295,
+        "games": 192,
+        "moves": 0
+      },
+      "GC3": {
+        "plays": 423,
+        "played": 225,
+        "uses": 423,
+        "games": 225,
+        "moves": 0
+      },
+      "GC2": {
+        "plays": 221,
+        "played": 186,
+        "uses": 259,
+        "games": 115,
+        "moves": 0
+      },
+      "P6C1": {
+        "plays": 149,
+        "played": 149,
+        "uses": 0,
+        "games": 0,
+        "moves": 194
+      },
+      "P6C2": {
+        "plays": 120,
+        "played": 120,
+        "uses": 0,
+        "games": 0,
+        "moves": 256
+      },
+      "P6CU": {
+        "plays": 284,
+        "played": 230,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P6CG": {
+        "plays": 206,
+        "played": 166,
+        "uses": 147,
+        "games": 86,
+        "moves": 0
+      },
+      "P6CX": {
+        "plays": 116,
+        "played": 101,
+        "uses": 152,
+        "games": 63,
+        "moves": 0
+      }
+    }
+  },
+  "M7A": {
+    "games": 380,
+    "wins": [
+      114,
+      106
+    ],
+    "golden": 0,
+    "rows": {
+      "M7": {
+        "plays": 524,
+        "played": 362,
+        "uses": 2413,
+        "games": 345,
+        "moves": 1269
+      },
+      "S9": {
+        "plays": 533,
+        "played": 310,
+        "uses": 0,
+        "games": 0,
+        "moves": 1022
+      },
+      "S1": {
+        "plays": 288,
+        "played": 252,
+        "uses": 0,
+        "games": 0,
+        "moves": 543
+      },
+      "P3C1": {
+        "plays": 90,
+        "played": 90,
+        "uses": 24,
+        "games": 10,
+        "moves": 240
+      },
+      "P3B1": {
+        "plays": 103,
+        "played": 103,
+        "uses": 0,
+        "games": 0,
+        "moves": 234
+      },
+      "H7": {
+        "plays": 239,
+        "played": 202,
+        "uses": 0,
+        "games": 0,
+        "moves": 518
+      },
+      "H1": {
+        "plays": 420,
+        "played": 310,
+        "uses": 95,
+        "games": 48,
+        "moves": 1044
+      },
+      "P1C2": {
+        "plays": 210,
+        "played": 177,
+        "uses": 0,
+        "games": 0,
+        "moves": 444
+      },
+      "E2": {
+        "plays": 418,
+        "played": 288,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 349,
+        "played": 252,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 276,
+        "played": 211,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 198,
+        "played": 158,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E5": {
+        "plays": 222,
+        "played": 179,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G3": {
+        "plays": 238,
+        "played": 218,
+        "uses": 159,
+        "games": 76,
+        "moves": 0
+      },
+      "P3BX": {
+        "plays": 173,
+        "played": 173,
+        "uses": 56,
+        "games": 51,
+        "moves": 0
+      },
+      "G5": {
+        "plays": 261,
+        "played": 232,
+        "uses": 122,
+        "games": 117,
+        "moves": 0
+      },
+      "GH3": {
+        "plays": 336,
+        "played": 274,
+        "uses": 89,
+        "games": 48,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 179,
+        "played": 146,
+        "uses": 85,
+        "games": 78,
+        "moves": 0
+      }
+    }
+  },
+  "M7B": {
+    "games": 380,
+    "wins": [
+      112,
+      110
+    ],
+    "golden": 0,
+    "rows": {
+      "M7B": {
+        "plays": 496,
+        "played": 365,
+        "uses": 133,
+        "games": 82,
+        "moves": 1363
+      },
+      "H3": {
+        "plays": 517,
+        "played": 305,
+        "uses": 0,
+        "games": 0,
+        "moves": 704
+      },
+      "H2": {
+        "plays": 91,
+        "played": 91,
+        "uses": 0,
+        "games": 0,
+        "moves": 48
+      },
+      "TN": {
+        "plays": 168,
+        "played": 168,
+        "uses": 506,
+        "games": 92,
+        "moves": 567
+      },
+      "C2": {
+        "plays": 203,
+        "played": 186,
+        "uses": 0,
+        "games": 0,
+        "moves": 470
+      },
+      "P5C1": {
+        "plays": 289,
+        "played": 225,
+        "uses": 0,
+        "games": 0,
+        "moves": 540
+      },
+      "C7": {
+        "plays": 340,
+        "played": 286,
+        "uses": 0,
+        "games": 0,
+        "moves": 1012
+      },
+      "P2C1": {
+        "plays": 210,
+        "played": 180,
+        "uses": 0,
+        "games": 0,
+        "moves": 242
+      },
+      "E2": {
+        "plays": 373,
+        "played": 283,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 344,
+        "played": 268,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 233,
+        "played": 174,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P5CU": {
+        "plays": 237,
+        "played": 168,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 71,
+        "played": 71,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P5BU": {
+        "plays": 100,
+        "played": 100,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G8": {
+        "plays": 93,
+        "played": 93,
+        "uses": 10,
+        "games": 10,
+        "moves": 0
+      },
+      "P5BG": {
+        "plays": 98,
+        "played": 98,
+        "uses": 45,
+        "games": 38,
+        "moves": 0
+      },
+      "GH3": {
+        "plays": 286,
+        "played": 253,
+        "uses": 130,
+        "games": 36,
+        "moves": 0
+      },
+      "G2": {
+        "plays": 321,
+        "played": 228,
+        "uses": 186,
+        "games": 151,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 241,
+        "played": 212,
+        "uses": 118,
+        "games": 111,
+        "moves": 0
+      }
+    }
+  },
+  "M2B-G3": {
+    "games": 380,
+    "wins": [
+      90,
+      83
+    ],
+    "golden": 0,
+    "rows": {
+      "M2B": {
+        "plays": 456,
+        "played": 333,
+        "uses": 362,
+        "games": 177,
+        "moves": 896
+      },
+      "E2": {
+        "plays": 247,
+        "played": 190,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 263,
+        "played": 223,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "H5": {
+        "plays": 322,
+        "played": 261,
+        "uses": 147,
+        "games": 141,
+        "moves": 895
+      },
+      "D9": {
+        "plays": 382,
+        "played": 269,
+        "uses": 0,
+        "games": 0,
+        "moves": 1038
+      },
+      "B2": {
+        "plays": 334,
+        "played": 264,
+        "uses": 0,
+        "games": 0,
+        "moves": 533
+      },
+      "D3": {
+        "plays": 236,
+        "played": 200,
+        "uses": 0,
+        "games": 0,
+        "moves": 450
+      },
+      "D6": {
+        "plays": 157,
+        "played": 157,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P6BU": {
+        "plays": 93,
+        "played": 93,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "H3": {
+        "plays": 127,
+        "played": 127,
+        "uses": 0,
+        "games": 0,
+        "moves": 66
+      },
+      "EH2": {
+        "plays": 249,
+        "played": 198,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "D10": {
+        "plays": 114,
+        "played": 114,
+        "uses": 0,
+        "games": 0,
+        "moves": 427
+      },
+      "P6B1": {
+        "plays": 114,
+        "played": 114,
+        "uses": 0,
+        "games": 0,
+        "moves": 112
+      },
+      "GD3": {
+        "plays": 137,
+        "played": 137,
+        "uses": 50,
+        "games": 50,
+        "moves": 0
+      },
+      "P2CG": {
+        "plays": 68,
+        "played": 68,
+        "uses": 19,
+        "games": 12,
+        "moves": 0
+      },
+      "G3": {
+        "plays": 122,
+        "played": 122,
+        "uses": 122,
+        "games": 63,
+        "moves": 0
+      },
+      "GD2": {
+        "plays": 271,
+        "played": 231,
+        "uses": 132,
+        "games": 123,
+        "moves": 0
+      },
+      "P2B1": {
+        "plays": 140,
+        "played": 140,
+        "uses": 0,
+        "games": 0,
+        "moves": 173
+      },
+      "P2B2": {
+        "plays": 104,
+        "played": 104,
+        "uses": 0,
+        "games": 0,
+        "moves": 382
+      },
+      "P2BU": {
+        "plays": 268,
+        "played": 236,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P2BG": {
+        "plays": 139,
+        "played": 139,
+        "uses": 214,
+        "games": 87,
+        "moves": 0
+      },
+      "P2BX": {
+        "plays": 103,
+        "played": 103,
+        "uses": 222,
+        "games": 77,
+        "moves": 0
+      }
+    }
+  },
+  "M2B-G1": {
+    "games": 380,
+    "wins": [
+      91,
+      83
+    ],
+    "golden": 0,
+    "rows": {
+      "M2B": {
+        "plays": 471,
+        "played": 339,
+        "uses": 370,
+        "games": 176,
+        "moves": 916
+      },
+      "E2": {
+        "plays": 263,
+        "played": 202,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 269,
+        "played": 228,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "H5": {
+        "plays": 331,
+        "played": 269,
+        "uses": 148,
+        "games": 142,
+        "moves": 898
+      },
+      "D9": {
+        "plays": 381,
+        "played": 269,
+        "uses": 0,
+        "games": 0,
+        "moves": 1048
+      },
+      "B2": {
+        "plays": 339,
+        "played": 263,
+        "uses": 0,
+        "games": 0,
+        "moves": 535
+      },
+      "D3": {
+        "plays": 240,
+        "played": 202,
+        "uses": 0,
+        "games": 0,
+        "moves": 472
+      },
+      "D6": {
+        "plays": 159,
+        "played": 159,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P6BU": {
+        "plays": 97,
+        "played": 97,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "H3": {
+        "plays": 129,
+        "played": 129,
+        "uses": 0,
+        "games": 0,
+        "moves": 70
+      },
+      "EH2": {
+        "plays": 262,
+        "played": 207,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "D10": {
+        "plays": 115,
+        "played": 115,
+        "uses": 0,
+        "games": 0,
+        "moves": 428
+      },
+      "P6B1": {
+        "plays": 116,
+        "played": 116,
+        "uses": 0,
+        "games": 0,
+        "moves": 111
+      },
+      "GD3": {
+        "plays": 139,
+        "played": 139,
+        "uses": 50,
+        "games": 50,
+        "moves": 0
+      },
+      "P2CG": {
+        "plays": 71,
+        "played": 71,
+        "uses": 20,
+        "games": 11,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 122,
+        "played": 122,
+        "uses": 78,
+        "games": 78,
+        "moves": 0
+      },
+      "GD2": {
+        "plays": 274,
+        "played": 233,
+        "uses": 135,
+        "games": 126,
+        "moves": 0
+      },
+      "P2B1": {
+        "plays": 147,
+        "played": 147,
+        "uses": 0,
+        "games": 0,
+        "moves": 178
+      },
+      "P2B2": {
+        "plays": 105,
+        "played": 105,
+        "uses": 0,
+        "games": 0,
+        "moves": 377
+      },
+      "P2BU": {
+        "plays": 273,
+        "played": 240,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P2BG": {
+        "plays": 143,
+        "played": 143,
+        "uses": 212,
+        "games": 85,
+        "moves": 0
+      },
+      "P2BX": {
+        "plays": 106,
+        "played": 106,
+        "uses": 222,
+        "games": 79,
+        "moves": 0
+      }
+    }
+  },
+  "M3A-B3": {
+    "games": 380,
+    "wins": [
+      96,
+      96
+    ],
+    "golden": 0,
+    "rows": {
+      "M3": {
+        "plays": 490,
+        "played": 337,
+        "uses": 1068,
+        "games": 296,
+        "moves": 1081
+      },
+      "RQ": {
+        "plays": 454,
+        "played": 329,
+        "uses": 1210,
+        "games": 282,
+        "moves": 1109
+      },
+      "D8": {
+        "plays": 415,
+        "played": 273,
+        "uses": 0,
+        "games": 0,
+        "moves": 763
+      },
+      "S10": {
+        "plays": 285,
+        "played": 243,
+        "uses": 0,
+        "games": 0,
+        "moves": 566
+      },
+      "D9": {
+        "plays": 82,
+        "played": 82,
+        "uses": 0,
+        "games": 0,
+        "moves": 61
+      },
+      "S6": {
+        "plays": 147,
+        "played": 147,
+        "uses": 1,
+        "games": 1,
+        "moves": 252
+      },
+      "B3": {
+        "plays": 170,
+        "played": 160,
+        "uses": 14,
+        "games": 11,
+        "moves": 239
+      },
+      "D3": {
+        "plays": 178,
+        "played": 178,
+        "uses": 0,
+        "games": 0,
+        "moves": 208
+      },
+      "P3B2": {
+        "plays": 147,
+        "played": 147,
+        "uses": 0,
+        "games": 0,
+        "moves": 279
+      },
+      "E2": {
+        "plays": 445,
+        "played": 271,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 262,
+        "played": 217,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 161,
+        "played": 161,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P3BU": {
+        "plays": 128,
+        "played": 128,
+        "uses": 13,
+        "games": 13,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 149,
+        "played": 149,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ED3": {
+        "plays": 142,
+        "played": 142,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 446,
+        "played": 267,
+        "uses": 218,
+        "games": 158,
+        "moves": 0
+      },
+      "G7": {
+        "plays": 202,
+        "played": 202,
+        "uses": 109,
+        "games": 109,
+        "moves": 0
+      },
+      "P3BG": {
+        "plays": 159,
+        "played": 159,
+        "uses": 95,
+        "games": 60,
+        "moves": 0
+      },
+      "G8": {
+        "plays": 179,
+        "played": 179,
+        "uses": 65,
+        "games": 65,
+        "moves": 0
+      },
+      "P3A1": {
+        "plays": 132,
+        "played": 132,
+        "uses": 0,
+        "games": 0,
+        "moves": 145
+      },
+      "P3A2": {
+        "plays": 138,
+        "played": 138,
+        "uses": 0,
+        "games": 0,
+        "moves": 169
+      },
+      "P3AU": {
+        "plays": 179,
+        "played": 179,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P3AG": {
+        "plays": 215,
+        "played": 215,
+        "uses": 292,
+        "games": 142,
+        "moves": 0
+      },
+      "P3AX": {
+        "plays": 144,
+        "played": 144,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      }
+    }
+  },
+  "M3A-P3B1": {
+    "games": 380,
+    "wins": [
+      97,
+      91
+    ],
+    "golden": 0,
+    "rows": {
+      "M3": {
+        "plays": 496,
+        "played": 340,
+        "uses": 1078,
+        "games": 298,
+        "moves": 1091
+      },
+      "RQ": {
+        "plays": 447,
+        "played": 323,
+        "uses": 1202,
+        "games": 283,
+        "moves": 1097
+      },
+      "D8": {
+        "plays": 439,
+        "played": 290,
+        "uses": 0,
+        "games": 0,
+        "moves": 778
+      },
+      "S10": {
+        "plays": 275,
+        "played": 240,
+        "uses": 0,
+        "games": 0,
+        "moves": 503
+      },
+      "D9": {
+        "plays": 80,
+        "played": 80,
+        "uses": 0,
+        "games": 0,
+        "moves": 63
+      },
+      "S6": {
+        "plays": 146,
+        "played": 146,
+        "uses": 0,
+        "games": 0,
+        "moves": 256
+      },
+      "P3B1": {
+        "plays": 166,
+        "played": 158,
+        "uses": 0,
+        "games": 0,
+        "moves": 307
+      },
+      "D3": {
+        "plays": 175,
+        "played": 175,
+        "uses": 0,
+        "games": 0,
+        "moves": 206
+      },
+      "P3B2": {
+        "plays": 141,
+        "played": 141,
+        "uses": 0,
+        "games": 0,
+        "moves": 265
+      },
+      "E2": {
+        "plays": 434,
+        "played": 266,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 264,
+        "played": 218,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 159,
+        "played": 159,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P3BU": {
+        "plays": 132,
+        "played": 132,
+        "uses": 13,
+        "games": 13,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 150,
+        "played": 150,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ED3": {
+        "plays": 140,
+        "played": 140,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 462,
+        "played": 275,
+        "uses": 218,
+        "games": 157,
+        "moves": 0
+      },
+      "G7": {
+        "plays": 208,
+        "played": 208,
+        "uses": 104,
+        "games": 104,
+        "moves": 0
+      },
+      "P3BG": {
+        "plays": 162,
+        "played": 162,
+        "uses": 165,
+        "games": 72,
+        "moves": 0
+      },
+      "G8": {
+        "plays": 180,
+        "played": 180,
+        "uses": 62,
+        "games": 62,
+        "moves": 0
+      },
+      "P3A1": {
+        "plays": 133,
+        "played": 133,
+        "uses": 0,
+        "games": 0,
+        "moves": 132
+      },
+      "P3A2": {
+        "plays": 140,
+        "played": 140,
+        "uses": 0,
+        "games": 0,
+        "moves": 157
+      },
+      "P3AU": {
+        "plays": 182,
+        "played": 182,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P3AG": {
+        "plays": 216,
+        "played": 216,
+        "uses": 319,
+        "games": 154,
+        "moves": 0
+      },
+      "P3AX": {
+        "plays": 148,
+        "played": 148,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      }
+    }
+  },
+  "M3A-S9": {
+    "games": 380,
+    "wins": [
+      95,
+      98
+    ],
+    "golden": 0,
+    "rows": {
+      "M3": {
+        "plays": 496,
+        "played": 347,
+        "uses": 1184,
+        "games": 313,
+        "moves": 1121
+      },
+      "RQ": {
+        "plays": 467,
+        "played": 333,
+        "uses": 1228,
+        "games": 291,
+        "moves": 1128
+      },
+      "D8": {
+        "plays": 395,
+        "played": 265,
+        "uses": 0,
+        "games": 0,
+        "moves": 728
+      },
+      "S10": {
+        "plays": 260,
+        "played": 236,
+        "uses": 0,
+        "games": 0,
+        "moves": 520
+      },
+      "D9": {
+        "plays": 76,
+        "played": 76,
+        "uses": 0,
+        "games": 0,
+        "moves": 59
+      },
+      "S9": {
+        "plays": 403,
+        "played": 291,
+        "uses": 0,
+        "games": 0,
+        "moves": 681
+      },
+      "D3": {
+        "plays": 183,
+        "played": 183,
+        "uses": 0,
+        "games": 0,
+        "moves": 221
+      },
+      "P3B2": {
+        "plays": 142,
+        "played": 142,
+        "uses": 0,
+        "games": 0,
+        "moves": 241
+      },
+      "E2": {
+        "plays": 470,
+        "played": 285,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 288,
+        "played": 232,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 166,
+        "played": 166,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P3BU": {
+        "plays": 142,
+        "played": 142,
+        "uses": 15,
+        "games": 15,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 170,
+        "played": 170,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "ED3": {
+        "plays": 146,
+        "played": 146,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 499,
+        "played": 293,
+        "uses": 238,
+        "games": 177,
+        "moves": 0
+      },
+      "G7": {
+        "plays": 224,
+        "played": 224,
+        "uses": 109,
+        "games": 109,
+        "moves": 0
+      },
+      "P3BG": {
+        "plays": 184,
+        "played": 184,
+        "uses": 164,
+        "games": 87,
+        "moves": 0
+      },
+      "G8": {
+        "plays": 186,
+        "played": 186,
+        "uses": 58,
+        "games": 58,
+        "moves": 0
+      },
+      "P3A1": {
+        "plays": 135,
+        "played": 135,
+        "uses": 0,
+        "games": 0,
+        "moves": 80
+      },
+      "P3A2": {
+        "plays": 136,
+        "played": 136,
+        "uses": 0,
+        "games": 0,
+        "moves": 119
+      },
+      "P3AU": {
+        "plays": 196,
+        "played": 196,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "P3AG": {
+        "plays": 210,
+        "played": 210,
+        "uses": 310,
+        "games": 153,
+        "moves": 0
+      },
+      "P3AX": {
+        "plays": 155,
+        "played": 155,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      }
+    }
+  },
+  "M7A-P3B1": {
+    "games": 380,
+    "wins": [
+      124,
+      114
+    ],
+    "golden": 0,
+    "rows": {
+      "M7": {
+        "plays": 527,
+        "played": 363,
+        "uses": 2401,
+        "games": 346,
+        "moves": 1260
+      },
+      "S9": {
+        "plays": 531,
+        "played": 307,
+        "uses": 0,
+        "games": 0,
+        "moves": 1013
+      },
+      "S1": {
+        "plays": 284,
+        "played": 247,
+        "uses": 0,
+        "games": 0,
+        "moves": 509
+      },
+      "P3B1": {
+        "plays": 195,
+        "played": 173,
+        "uses": 0,
+        "games": 0,
+        "moves": 479
+      },
+      "H7": {
+        "plays": 221,
+        "played": 190,
+        "uses": 0,
+        "games": 0,
+        "moves": 493
+      },
+      "H1": {
+        "plays": 418,
+        "played": 310,
+        "uses": 95,
+        "games": 48,
+        "moves": 1008
+      },
+      "P1C2": {
+        "plays": 211,
+        "played": 177,
+        "uses": 0,
+        "games": 0,
+        "moves": 439
+      },
+      "E2": {
+        "plays": 419,
+        "played": 290,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E6": {
+        "plays": 350,
+        "played": 254,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E1": {
+        "plays": 260,
+        "played": 196,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E3": {
+        "plays": 199,
+        "played": 159,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "E5": {
+        "plays": 220,
+        "played": 177,
+        "uses": 0,
+        "games": 0,
+        "moves": 0
+      },
+      "G3": {
+        "plays": 237,
+        "played": 218,
+        "uses": 158,
+        "games": 75,
+        "moves": 0
+      },
+      "P3BX": {
+        "plays": 175,
+        "played": 175,
+        "uses": 52,
+        "games": 47,
+        "moves": 0
+      },
+      "G5": {
+        "plays": 257,
+        "played": 233,
+        "uses": 120,
+        "games": 116,
+        "moves": 0
+      },
+      "GH3": {
+        "plays": 334,
+        "played": 272,
+        "uses": 90,
+        "games": 47,
+        "moves": 0
+      },
+      "G1": {
+        "plays": 178,
+        "played": 145,
+        "uses": 84,
+        "games": 77,
+        "moves": 0
+      }
+    }
+  }
+}

@@ -1,7 +1,8 @@
-import {cards,suits,pays,validDeck,foundation,setOf,limit} from './cards.js'
+import {cards,suits,validDeck,foundation,setOf,limit} from './cards.js'
 import {mechanics as book}from './mechanics.js'
 import {legal,damage,unit,moveFor,perform}from './duel.js'
 import {aceSplit}from './decks.js'
+import {auditDeck,preservesSupport}from './activation.js'
 const table=(k,energy=[])=>({...unit(k),energy})
 const player=(a,b)=>({b:[a,b,null,null,null],once:[],deck:[...suits],hand:[],prizes:[...suits],discard:[]})
 // A generic incoming hit measures how much the actual move protects the lead.
@@ -41,19 +42,13 @@ function score(c,lead){
   if(!row.has(c))row.set(c,pressure(c,lead))
   return row.get(c)
 }
-function usable(d){
-  const rows=Object.keys(d).map(k=>book[k])
-  const allies=rows.filter(c=>c.type==='Character'&&!c.offers.includes('win'))
-  const aces=suits.flatMap(s=>Array(d[s]||0).fill(s))
-  return validDeck(d)&&rows.every(c=>c.lines.every(l=>l.phase!=='action'||pays(aces,l.cost))&&
-    (!['Utility','Equipment'].includes(c.type)||allies.some(u=>u.suit.includes(c.suit)&&
-      (!c.lines[0].needsFirstMove||u.offers.includes('benchMove')))))
-}
 
 // This is a challenger, never a forced upgrade. Leave protected partners
 // and hand-only victories alone. Keep the copy counts of each swapped name.
 export function combatVariation({list,lead,baseOnly,available,reasons={}}){
   if(book[lead].offers.includes('win'))return
+  const before=auditDeck(list)
+  const usable=d=>validDeck(d)&&preservesSupport(before,auditDeck(d))
   const palette=suits.filter(k=>list[k])
   const pool=Object.values(cards).filter(c=>c.hp&&!c.legendary&&!c.golden&&c.key!==lead&&
     (!baseOnly||setOf(c.key)===foundation)&&[...c.suit].every(s=>palette.includes(s)))

@@ -69,4 +69,5 @@ export const printMaster=key=>artwork[key]??portraits[key]
 // A private playtest may replace art without changing the package version.
 export const paintingRevision=Object.fromEntries(Object.entries(illustrations).map(([id,item])=>
   [artwork[id]+'.webp',item.sha256.slice(0,12)]))
-export const assets=['people.png','objects.png','mari-golden.webp',...Object.values(artwork).map(id=>id+'.webp')]
+const cityArt=['portrait','wide'].flatMap(view=>['map','rooms'].map(page=>'city-'+page+'-'+view+'.webp'))
+export const assets=['people.png','objects.png','mari-golden.webp',...Object.values(artwork).map(id=>id+'.webp'),...cityArt]

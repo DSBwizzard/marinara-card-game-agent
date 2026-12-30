@@ -2,6 +2,7 @@
 // cards. Redraft support in several styles without any named-card rules.
 import {mechanics} from './mechanics.js'
 import {foundation,pays} from './cards.js'
+import {auditDeck,preservesSupport} from './activation.js'
 export function supportOptions({list,seed,available,baseOnly,book=mechanics,extended=false}){
   let state=seed>>>0
   const rand=()=>((state=(Math.imul(1664525,state)+1013904223)>>>0)/4294967296)
@@ -48,10 +49,11 @@ export function supportOptions({list,seed,available,baseOnly,book=mechanics,exte
     }
     return next
   }
+  const before=auditDeck(list,book)
   const result=[list],seen=new Set([JSON.stringify(Object.entries(list).sort())])
   for(const utility of [false,true])for(let style=0;style<(extended?5:4);style++){
     const d=roll(utility,style),id=JSON.stringify(Object.entries(d).sort())
-    if(!seen.has(id)){seen.add(id);result.push(d)}
+    if(!seen.has(id)&&preservesSupport(before,auditDeck(d,book))){seen.add(id);result.push(d)}
   }
   return result
 }
