@@ -175,6 +175,7 @@ test('Incoming triggers work. A normal swap spends the slot, Rotate leaves it re
     p.b[2]={...unit('C4',p),gear:'GC4',id:23,energy:['♣']}
     if(mode==='promote'){
       p.b[0]=null
+      g.phase='promote'
       step(g,'promote',{from:2,to:0})
     }else if(mode==='rotate'){
       p.hand=['E3']
@@ -184,15 +185,17 @@ test('Incoming triggers work. A normal swap spends the slot, Rotate leaves it re
     assert.equal(legal(g).some(m=>m.type==='move'&&m.from===0),mode!=='swap')
   }
 })
-test('Either seat may promote for free during either Prep, even with a playable Character in hand',()=>{
+test('Both Preps place Characters on the Bench only, even with a vacant Active slot',()=>{
   for(const first of [0,1])for(const phase of ['prep','prep2']){
     const g=table(first),p=g.players[first]
     g.phase=phase
     p.b[1]=null;p.hand=['S1']
-    assert.ok(legal(g).some(m=>m.key==='S1'&&m.to===1))
-    step(g,'promote',{from:2,to:1})
-    assert.equal(p.b[1].key,'H7')
-    assert.deepEqual(p.hand,['S1'])
+    assert.deepEqual(legal(g).filter(m=>m.key==='S1').map(m=>m.to),[3,4])
+    assert.ok(!legal(g).some(m=>m.type==='promote'))
+    step(g,'play',{key:'S1',to:3})
+    assert.equal(p.b[1],null)
+    assert.equal(p.b[3].key,'S1')
+    assert.ok(!legal(g).some(m=>m.type==='promote'))
     assert.equal(g.phase,phase)
   }
 })

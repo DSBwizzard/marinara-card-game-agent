@@ -156,10 +156,10 @@ A failed Confused attack contributes no damage. It keeps the costs paid, spends 
 
 | Verb | What changes |
 |---|---|
-| Play | Use a card through a legal play permission. Record its origin. |
+| Play | Record the card's origin. After setup, play Characters from hand onto the Bench. A friendly Character in either row can supply a Utility's suit. |
 | Put into play | Enter a legal position by effect. Check space and uniqueness. |
 | Swap | Exchange an Active Character and a Benched Character. Record whether voluntary or forced and whether an action paid for it. |
-| Promote | Fill an empty Active slot from the Bench during either Prep. Promote one before the draw if both slots are empty and a Benched Character is available. |
+| Promote | Before the turn draw, fill vacancies from the Bench until both Active slots are full or reserves run out. This costs no action and triggers no swap abilities. |
 | Attach | Put an Ace on a Character. Distinguish the normal allowance from explicit acceleration. |
 | Transfer | Move attached Aces between eligible Characters. No new attachment trigger. |
 | Convert | Change which suit an Ace can satisfy. |

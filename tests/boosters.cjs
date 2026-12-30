@@ -41,7 +41,7 @@ async function run(engine,phone){
     async function load(seed){
       await p.goto('https://cards.test/')
       await p.evaluate(async({seed,tag,key,game,version})=>{
-        if(seed)localStorage.setItem(key,JSON.stringify({rules:10,game,stats:{wins:0,losses:0,draws:0,fast:true},
+        if(seed)localStorage.setItem(key,JSON.stringify({rules:13,game,stats:{wins:0,losses:0,draws:0,fast:true},
           book:{rival:'M1A',selected:-1,decks:[]},collection:{free:false,wins:{}},city:{seed:143,room:'club',match:'desk'}}))
         await import('/client.js')
         const e=document.createElement(tag)

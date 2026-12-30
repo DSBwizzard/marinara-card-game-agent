@@ -5,6 +5,24 @@ import {think} from '../src/mari.js'
 import {cards} from '../src/cards.js'
 import {knownOpponents} from '../src/decks.js'
 import {recordAction,TurnReplay} from '../src/duel-events.js'
+import {opponentDelay,TableMotion} from '../src/table-motion.js'
+
+test('Normal pacing slows the opponent, keeps player input responsive and preserves Fast',()=>{
+  const table={stats:{fast:false},main:{querySelector:()=>null}}
+  const motion=new TableMotion(table,false)
+  assert.equal(motion.speed,1)
+  motion.opponent=true
+  assert.equal(motion.speed,1.25)
+  assert.equal(opponentDelay(false,false),375)
+  assert.equal(opponentDelay(false,true),1200)
+  table.stats.fast=true
+  assert.equal(motion.speed,.51)
+  assert.equal(opponentDelay(true,false),65)
+  assert.equal(opponentDelay(true,true),240)
+  const replay=new TableMotion(table,true)
+  replay.opponent=true
+  assert.equal(replay.speed,1.25)
+})
 
 function start(id='L1',seed=5,first=0){
   const g=createGame(id,undefined,seed)

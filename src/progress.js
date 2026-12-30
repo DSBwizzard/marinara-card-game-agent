@@ -8,11 +8,13 @@ import { createGame, perform } from './duel.js'
 import { recordAction } from './duel-events.js'
 import { restore } from './binder.js'
 import { collection,canUse,openRival } from './collection.js'
+import {levels} from './encounter.js'
 import {cityState} from './visitors.js'
 
 // The original playtest has different decks and legal actions. Never replay
 // or overwrite its saves with this build.
 export const progressKey = 'marinara.cards.professor-mari'
+const currentRules=13
 
 function replay(game,rules,tape) {
   const { list, playerDeck, initialSeed, plays, practice } = game
@@ -31,8 +33,13 @@ function replay(game,rules,tape) {
   if(rules==null&&!lesson&&['F19','F20','F22','F24','F26'].some(k=>list===k||playerDeck[k]))return null
   const duel = createGame(list, playerDeck, initialSeed, practice)
   if(old)duel.previousRoster=old
+  if(game.difficulty!=null){
+    if(lesson||!Object.hasOwn(levels,game.difficulty))throw Error('Unknown difficulty')
+    duel.difficulty=game.difficulty
+  }
+  if((rules===12||game.previousEncounter===true)&&opponents[list]?.prior)duel.previousEncounter=true
   if(game.generated!=null){
-    if(lesson||![9,10].includes(rules)||!fitsOpponent(list,game.generated,!!old))throw Error('Invalid generated opponent')
+    if(lesson||rules==null||rules<9||!fitsOpponent(list,game.generated,!!old||rules<13||game.previousEncounter===true||game.previousFinish===true))throw Error('Invalid generated opponent')
     duel.generated=game.generated
   }
   if(((rules??0)<=lastOriginalRules[source]||game.previousList===true)&&Object.hasOwn(previousLists,source))duel.previousList=true
@@ -42,6 +49,9 @@ function replay(game,rules,tape) {
   if(!lesson&&((rules??0)<4||game.previousText===true)&&Object.keys(earlierPrints).some(k=>enemy[k]||playerDeck[k]))duel.previousText=true
   if(!lesson&&((rules??0)<8||game.previousTraining===true)&&(enemy?.M4C||playerDeck.M4C))duel.previousTraining=true
   if((rules??0)<5||game.previousRulings===true)duel.previousRulings=true
+  // Replaying a direct hand-to-Active play or a Prep promotion needs the old timing.
+  if((rules??0)<11||game.previousFieldRules===true)duel.previousFieldRules=true
+  if((rules??0)<12||game.previousFinish===true)duel.previousFinish=true
   for (const move of plays) {
     if(tape)tape.append(duel,recordAction(duel,move,perform))
     else perform(duel,move)
@@ -52,7 +62,7 @@ function replay(game,rules,tape) {
 // Rename opponent IDs once. A retired list keeps its own record and original
 // replay source, even when its old B slot now belongs to a promoted C deck.
 function migrateRoster(data){
-  if(data.rules===10)return
+  if(data.rules>=10)return
   if(data.book){
     const id=currentId(data.book.rival)
     data.book.rival=Object.hasOwn(opponents,id)?id:knownOpponents[id]?.mari+'A'
@@ -84,7 +94,7 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
     const data=JSON.parse(snapshot)
     migrateRoster(data)
     const { stats: saved, book, game, collection: savedCollection } = data
-    if(data.rules!=null&&![2,3,4,5,6,7,8,9,10].includes(data.rules))throw Error('Unknown rules')
+    if(data.rules!=null&&(!Number.isInteger(data.rules)||data.rules<2||data.rules>currentRules))throw Error('Unknown rules')
     if (!book || typeof saved.fast !== 'boolean' ||
         !['wins', 'losses', 'draws'].every(k => Number.isSafeInteger(saved[k]) && saved[k] >= 0)) {
       throw Error('Invalid progress')
@@ -132,9 +142,13 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
         ...(g.previousText?{previousText:true}:{}),
         ...(g.previousTraining?{previousTraining:true}:{}),
         ...(g.previousRulings?{previousRulings:true}:{}),
+        ...(g.previousFieldRules?{previousFieldRules:true}:{}),
+        ...(g.previousFinish?{previousFinish:true}:{}),
+        ...(g.previousEncounter?{previousEncounter:true}:{}),
+        ...(g.difficulty?{difficulty:g.difficulty}:{}),
         playerDeck: g.playerDeck, initialSeed: g.initialSeed, plays: g.plays,
       }
-      const next = JSON.stringify({ rules:10, stats, game, book, collection: state.collection, city:state.city, archivedGame })
+      const next = JSON.stringify({ rules:currentRules, stats, game, book, collection: state.collection, city:state.city, archivedGame })
       if (next === snapshot) return
       storage.setItem(progressKey, next)
       snapshot = next

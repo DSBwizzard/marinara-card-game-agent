@@ -1,14 +1,21 @@
 import {makeRival} from './rival-generator.js'
+import {levels} from './encounter.js'
 
-// The worker receives a leader ID and seed. It has no player state.
-self.onmessage=({data:{id,seed}})=>{
+// Rank by the requested strength. A fallback already passed an independent
+// check with its own pilot. Never present it as the requested difficulty.
+self.onmessage=({data:{id,seed,difficulty}})=>{
   try{
+    let closest
+    const distance=r=>Math.abs(r.target-levels[difficulty].target)
     for(let attempt=1;attempt<=3;attempt++){
-      const result=makeRival({id,seed:(seed+(attempt-1)*1000000)>>>0},
+      const result=makeRival({id,difficulty,seed:(seed+(attempt-1)*1000000)>>>0},
         played=>self.postMessage({attempt,played}))
-      if(result.list){self.postMessage({done:true,result});return}
+      if(result.list){
+        if(!closest||distance(result)<distance(closest))closest=result
+        if(result.difficulty===difficulty)break
+      }
       if(result.reason==='pool')break
     }
-    self.postMessage({done:true,error:'noMatch'})
+    self.postMessage(closest?{done:true,result:closest}:{done:true,error:'noMatch'})
   }catch{self.postMessage({done:true,error:'unavailable'})}
 }

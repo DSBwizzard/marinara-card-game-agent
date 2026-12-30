@@ -1,4 +1,4 @@
-import {cards,pays,statusText,negatives,aceStacks} from './cards.js'
+import {cards,pays,statusText,negatives,aceStacks,golden} from './cards.js'
 import {createGame,damage,legal,perform,who,front,bench,moveFor,openingTeam,duelCard} from './duel.js'
 import {think} from './mari.js'
 import css from './table.css'
@@ -7,7 +7,7 @@ import feltCSS from './felt.css'
 import {ace,back,fan,printedRows} from './felt.js'
 import {bindTableInput,paintAim} from './table-input.js'
 import {recordAction,TurnReplay} from './duel-events.js'
-import {TableMotion,showStill} from './table-motion.js'
+import {TableMotion,showStill,opponentDelay} from './table-motion.js'
 import motionCSS from './motion.css'
 import {TableToys} from './table-toys.js'
 import {Opening} from './opening.js'
@@ -18,7 +18,8 @@ import {assets,portraits,artwork,sprites,prints,printMaster,paintingRevision} fr
 import {printFace,printPaints,activePrint} from './pinstripe.js'
 import printCSS from './pinstripe.css'
 
-import {collectionUI,escape} from './binder.js'
+import {collectionUI,escape,specialRules} from './binder.js'
+import {rulesFor} from './encounter.js'
 import {openProgress} from './progress.js'
 import {canUse,openRival,recordResult,winDust,lossDust} from './collection.js'
 import {messages} from './locale.js'
@@ -76,22 +77,24 @@ const moveText=m=>`<span class="moveTitle"><span class="cost">${suits(m.cost)||'
 const details=c=>c.moves?.map(m=>`<div class="move">${moveText(m)}</div>`).join('')??`<p>${suitText(c.text)}</p>`
 const summary=k=>`<div class="spec"><div class="sample">${card(k)}</div><div><div class="eyebrow">${cards[k].legendary?'Legendary · ':''}${cards[k].type}</div><h2>${cards[k].name}</h2>
 ${cards[k].hp?`<p>${cards[k].hp} HP</p>`:''}</div></div>`
-const guide=()=>`<h2>How to play</h2>
+const guide=(legacy,previousFinish)=>`<h2>How to play</h2>
 <p><b>Take four Prizes.</b> Each knockout lets you choose one of your own face-down Prizes. Clear the opposing field to win, or leave your opponent unable to draw on their turn.</p>
-<p><b>Play modes.</b> Tap the mode or Dust balance on the map. Free play opens every card and strategy. Choose Who’s playing? to find a rival. In Collection, each win gives ${winDust} Dust and two five-card boosters from the opponent’s set. A completed loss gives ${lossDust} Dust. Leaving, practice and Free play give no rewards. Win Deck A to earn the Standard leader once and open B. Golden A includes all four limbs. Prizes stay inside the duel.</p>
+<p><b>Play modes.</b> Tap the mode or Dust balance on the map. Free play opens every card and strategy. Choose a difficulty before the duel. Special Conditions apply at every difficulty. Choose Who’s playing? to find a rival. In Collection, each win gives ${winDust} Dust and two five-card boosters from the opponent’s set. A completed loss gives ${lossDust} Dust. Leaving, practice and Free play give no rewards. Win Deck A to earn the Standard leader once and open B. Golden A includes all four limbs. Prizes stay inside the duel.</p>
 <p><b>Build decks.</b> Tap a portrait to pick your opponent, then tap the deck to see the strategies. Build from scratch or copy a list. In the editor, tap a card for its rules, use + and − to change quantities, and open Deck and tap Suggest Aces.</p>
 <p><b>Build a team.</b> Place one or two Characters in Active slots and up to three on the Bench. Ordinary copies can fight side by side. A gold crown marks a Legendary. You may have only one of each Legendary name across your Active slots and Bench.</p>
-<p><b>Prep 1.</b> Play Characters, Aces, Equipment and Utilities. Match suited Utilities to an Active Character and Equipment to its wearer. One item per Character. The opening turn ends here and skips Utilities. The second player draws two cards on their first turn, or three if they have at most one Ace in hand before drawing. All later turns draw one.</p>
+<p><b>Promotion.</b> ${legacy?'This older duel uses its original rules. If both Active slots are empty, promote one reserve before drawing. You may promote in either Prep or play a Character straight into an empty Active slot.':'Before you draw, fill open Active slots from your Bench. Choose who moves up and where. If you run out of reserves, leave any remaining slot open.'}</p>
+<p><b>Prep 1.</b> ${legacy?'Play Characters in either row. Match suited Utilities to an Active Character.':'Play new Characters onto your Bench. A matching friendly Character in either row lets you play a suited Utility.'} Match suited Equipment to its wearer. One item per Character. The opening turn ends here and skips Utilities. The second player draws two cards on their first turn, or three if they have at most one Ace in hand before drawing. All later turns draw one.</p>
 <p><b>Act.</b> Tap an Active Character. Each Active slot gets one attack, ability or swap. Hand plays pause while you act. A swap action spends the slot. The incoming Character’s passive and triggered abilities still work. A swap from a Utility in Prep 1 leaves that slot free to act. Benching clears conditions.</p>
 <p><b>Prep 2.</b> After both slots act, or when you tap Prep 2 to skip the rest, play cards again. You can attach one Ace and play one Utility across the whole turn. Rotate can swap a Character here. Actions stay closed.</p>
+${previousFinish?'':'<p><b>Finish.</b> Resolve end-of-turn effects. If you hold more than seven cards, discard down to seven before Midturn.</p>'}
 <p>Each copy’s passive works independently. Identical conditions refresh. Once-per-duel limits still apply across copies.</p>
 <p><b>Pay for moves.</b> Each ${suitText('♠, ♥, ♦ or ♣')} needs one Ace of that suit. ${suitText('☆')} accepts any Ace. Aces stay attached unless a move tells you to discard one.</p>
 <p><b>Target.</b> Choose the highlighted recipient before committing. An ordinary attack targets one opposing Active and must respect Taunt. Utilities and abilities ignore Taunt. “Each” affects the whole group. “Random” lets the game pick. The Bench is safe unless named.</p>
-<p><b>Midturn.</b> Poison and regeneration happen together between turns. If both Active slots are empty, promote one Benched Character before drawing. Tap a Benched Character or a vacant Active slot to promote for free in either Prep.</p>
+<p><b>Midturn.</b> Poison and regeneration happen together between turns, before the next player promotes.</p>
 <p><b>Recovery.</b> Choose from the eligible cards when an effect returns a card from your discard pile. If there’s only one possible result, it happens automatically.</p>
 <h3>Try these combos</h3>
 <p><b>Call Your Shot.</b> In Prep 1, tap The High Roller. Target an opposing Active and discard one card to mark them. Knock out that Character this turn to draw two.</p>
-<p><b>The Golden One.</b> Keep Mari and four different limbs in hand at once for an automatic win. Recruit finds pieces in your deck. Prize Exchange can recover one from your Prizes.</p>
+<p><b>The Golden One.</b> ${previousFinish?'Hold all five pieces at once to win immediately.':'End your turn with Mari and all four different limbs in hand to reveal them. Keep all five until your next turn starts to win, before Promotion or Draw.'} Recruit finds pieces in your deck. Prize Exchange can recover one from your Prizes.</p>
 <p><b>Backspin.</b> Use Pool Shark’s Break shot beside Golden Mari, Powerlifter. Catch the discarded Ace with Spotter and spend an attached Ace on Personal Best.</p>
 <p><b>Dynamic Duo.</b> With Superfan and Dr. Quill Active, use Controlled Trial to give a foe Weakened. Research Notes draws one card and Superfan can cheer herself on for a stronger Signed Copy.</p>
 <p><b>Professor’s Privilege.</b> With Classic Mari Active, tap her partner, tap Borrow, then pick a teacher and tap their move. The partner uses its own Aces, action and cooldown. The Benched teacher stays safe.</p>
@@ -250,7 +253,7 @@ class CardsTable extends HTMLElement {
   schedule(){
     clearTimeout(this.timer)
     if(this.g?.side===1&&!this.g.result&&!this.dialog.open&&this.isConnected&&!this.motion){
-      const delay=this.reduced?(this.stats.fast?240:950):(this.stats.fast?65:155)
+      const delay=opponentDelay(this.stats.fast,this.reduced)
       this.timer=setTimeout(()=>this.apply(think(this.g)),delay)
     }
   }
@@ -292,7 +295,7 @@ class CardsTable extends HTMLElement {
     this.dialog.close()
     const finish=()=>{
       this.draw()
-      if(this.reduced&&action)showStill(this.main,action.events)
+      if(this.reduced&&action)showStill(this.main,action.events,action.before.side===1&&!this.stats.fast)
       this.schedule()
     }
     if(action&&!this.reduced)return this.animate([action],false,finish)
@@ -371,18 +374,19 @@ class CardsTable extends HTMLElement {
     this.modal(`<div class="duelPrint">${this.tableCard(k)}${dismiss}</div>${controls}`,true,this.cardName(k))
   }
   half(s,g=this.g){
-    const p=g.players[s],n=g.turn?p.prizes.length:4
+    const p=g.players[s],limit=rulesFor(g,s).prizes,n=g.turn?p.prizes.length:limit
     const rival=opponents[g.list],id=rival?.mari==='M7'?rival.form:rival?.mari||rival?.form||'M1'
     const owner=s?who(1,g)+'’s':'Your',top=p.discard.at(-1)
     const chips='<i class="prizeChip"><i></i></i>'.repeat(n)
-    const label=s?cards[id]?.name||who(1,g):''
+    const warning=p.revealed?'Mari wins next turn':g.players[0].revealed?'You win next turn':''
+    const label=warning||cards[id]?.name||who(1,g)
     const discard=button('discard '+s,(top?this.tableCard(top):'')+'<b>'+p.discard.length+'</b>',
       'grave'+(top?'':' space'),`aria-label="${owner} discard pile · ${p.discard.length}"`)
     const deck=button('stock '+s,(p.deck.length?back:'')+'<b>'+(g.turn?p.deck.length:'–')+'</b>',
       'drawPile'+(p.deck.length?'':' space'),`aria-label="${owner} deck · ${g.turn?p.deck.length:'–'}"`)
     return `<div class="half ${s?'away':'home'}">
-      ${s?`<div class="northwest"><i style="--pic:var(--${printMaster(id)})"></i><b>${escape(label)}</b></div>`:''}
-      ${button('prizes',chips,'stakes',`aria-label="${owner} Prizes · ${n}"`)}
+      ${s?`<div class="northwest ${warning?'lastTurn':''}"><i style="--pic:var(--${printMaster(warning?'M4':id)})"></i><b role="status">${escape(label)}</b></div>`:''}
+      ${limit?button('prizes',chips,'stakes',`aria-label="${owner} Prizes · ${n}"`):''}
       <div class="piles">${discard+deck}</div>
       ${this.zone(s,bench,g)+this.zone(s,front,g)}
     </div>`
@@ -421,10 +425,11 @@ class CardsTable extends HTMLElement {
   fan(s,g=this.g){
     const keys=g.players[s].hand
     if(s){
-      // Only use the hand size, never its contents or unplayed opening information.
+      // A reveal makes five identities public. Never expose their positions or other cards.
       const n=g.turn?keys.length:0
+      const known=g.players[s].revealed?golden:[]
       return `<div class="fan oppo" aria-label="${n} cards" style="--size:${Math.max(1,n-1)}">
-        ${fan(n,(i,style)=>'<div class="leaf" '+style+'>'+back+'</div>')}</div>`
+        ${fan(n,(i,style)=>'<div class="leaf" '+style+'>'+(known[i]?this.tableCard(known[i]):back)+'</div>')}</div>`
     }
     const chosen=keys[this.handIndex]===this.pick?.key?this.handIndex:keys.indexOf(this.pick?.key)
     return `<div class="fan hand mine ${keys.length>8?'long':''}" aria-label="${this.copy.hand}" style="--size:${Math.max(1,keys.length-1)}">
@@ -451,7 +456,9 @@ class CardsTable extends HTMLElement {
     for(const b of view.querySelectorAll('.browseLeaf'))b.setAttribute('aria-pressed',Number(b.dataset.index)===i)
     const a=!this.g.side&&this.moves.find(a=>a.key===k)
     const play=a&&a.to==null&&!a.pick?'go '+this.moves.indexOf(a):'play '+k
-    const commands=a?'<div class="printCommands">'+command(play,'Play')+'</div>':''
+    const discard=this.moves.findIndex(m=>m.type==='trim'&&m.index===i)
+    const action=discard>=0?command('go '+discard,'Discard · '+this.g.players[0].hand.length+' → '+rulesFor(this.g,0).handLimit,'hand'):a?command(play,'Play'):''
+    const commands=action?'<div class="printCommands">'+action+'</div>':''
     view.querySelector('.fanFocus').innerHTML=button(a?.to!=null?play:'close',this.tableCard(k),'inHand',
       `data-index="${i}" data-key="${k}" aria-label="${escape(this.cardName(k))}"`)+commands
   }
@@ -484,7 +491,7 @@ class CardsTable extends HTMLElement {
       return
     }
     const setup=g.phase==='setup',promote=g.phase==='promote',bot=g.side===1
-    const cmd=g.choice?'waiting':this.pick?'cancel':bot?'waiting':setup?'ready':promote?'draw':g.phase==='action'?'prep2':'end'
+    const cmd=g.choice?'waiting':this.pick?'cancel':bot?'waiting':setup?'ready':promote?'waiting':g.phase==='action'?'prep2':'end'
     const label=cmd==='waiting'?(g.side?who(1,g):this.copy.choose):cmd==='prep2'?'Prep 2':this.copy[cmd]
     const sub=g.choice?'Resolving':setup?(g.first?who(1,g)+' goes first':'You go first'):promote?'Promote':(bot?who(1,g)+' · ':'')+({prep:'Prep 1',action:'Act',prep2:'Prep 2'}[g.phase]||'')
     const valid=this.moves.some(m=>m.type===cmd)||cmd==='cancel'
@@ -512,6 +519,7 @@ class CardsTable extends HTMLElement {
     const g=this.g,c=g.choice,moves=this.moves
     if(!c||g.side)return
     const type=moves[0].type
+    if(type==='trim')return this.openHand(Math.min(this.handIndex??0,g.players[0].hand.length-1))
     const label={activate:'Activate',decline:'Decline'}
     const prize=type==='claim',aim=type==='aim',recover=type==='recover'
     const options=moves.map((a,i)=>{
@@ -657,11 +665,12 @@ class CardsTable extends HTMLElement {
       this.modal(`<h2>${i<2?'Active':'Bench'}</h2>${promote.map(a=>button('go '+this.moves.indexOf(a),'Promote '+this.cardName(g.players[0].b[a.from].key)+' · Bench '+(a.from-1),'row')).join('')}${chars.length?`<div class="grid">${chars.map(a=>button('go '+this.moves.indexOf(a),card(a.key),'held')).join('')}</div>`:promote.length?'':'<p>No character can enter here right now.</p>'}`)
     }
   }
-  startDuel(generated){
+  startDuel(generated,level=this.binder.level()){
     if(this.g&&!this.g.result||this.book.rival==='L1'||generated&&!this.collection.free)return
     if(!openRival(this.collection,this.book.rival)||!canUse(this.collection,this.binder.deck().list))return
     this.city.start(false)
     this.g=createGame(this.book.rival,{...this.binder.deck().list})
+    if(this.collection.free)this.g.difficulty=level
     if(generated)this.g.generated={...generated}
     this.resultDust=0
     this.flash='';this.save();return this.clear()
@@ -675,7 +684,7 @@ class CardsTable extends HTMLElement {
     switch(action){
       case 'menu':return this.menu()
       case 'full':return this.capabilityProps?.browserFullscreen?.setActive?.(!this.full)
-      case 'guide':return this.modal(guide())
+      case 'guide':return this.modal(guide(this.g?.previousFieldRules,this.g?.previousFinish))
       case 'edition':{
         if(!prints[arg]||prints[arg].standardOnly)return
         const reader=this.dialog.querySelector('.printReader')
@@ -713,19 +722,19 @@ class CardsTable extends HTMLElement {
       case 'playGenerated':case 'new':{
         if(g&&!g.result)return
         const generated=action==='playGenerated'
-        const entry=generated&&this.collection.free&&this.rivalCache.read(this.book.rival)
+        const entry=generated&&this.collection.free&&this.rivalCache.read(this.book.rival,this.binder.level())
         if(generated&&!entry)return
-        return this.startDuel(entry?.list)
+        return this.startDuel(entry?.list,entry?.difficulty)
       }
       case 'abandon':return this.modal(`<h2>${this.copy.leave}?</h2><p>${this.copy.leaveHelp}</p>${button('leave',this.copy.confirmLeave,'row danger')+button('close',this.copy.keep,'gold')}`)
       case 'leave':this.city.leave();this.g=null;this.save();return this.clear()
       case 'speed':s.fast=!s.fast;this.save();return this.menu()
       case 'sounds':this.toys.muted=!this.toys.muted;return this.menu()
-      case 'prizes':return this.modal('<h2>Prizes</h2><p>Every knockout claims a Prize from your own stack and adds it to your hand. Claim all four chips to win.</p>')
+      case 'prizes':return this.modal('<h2>Prizes</h2><p>Each knockout lets you take one of your Prizes into your hand. Claim all four to win.</p>'+specialRules(rulesFor(g,1)))
       case 'stock':{
         if(!i)return this.click('deck')
         const player=g.players[i]
-        return this.modal('<h2>'+escape(who(1,g))+'</h2><p>'+escape(opponents[g.list]?.title||this.copy.practice)+'</p>'+(g.turn?'<p>'+player.deck.length+' in deck · '+player.hand.length+' in hand</p>':''))
+        return this.modal('<h2>'+escape(who(1,g))+'</h2><p>'+escape(opponents[g.list]?.title||this.copy.practice)+' · '+rulesFor(g,1).difficulty+'</p>'+specialRules(rulesFor(g,1))+(g.turn?'<p>'+player.deck.length+' in deck · '+player.hand.length+' in hand</p>':''))
       }
       case 'discard':{
         const pile=g.players[i].discard

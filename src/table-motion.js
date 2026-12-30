@@ -26,15 +26,22 @@ const motifs={
 const badge=tag=>'<svg viewBox="0 0 60 60" class="sigil"><path d="'+motifs[tag]+'"/></svg>'
 const transform=(x,y,scale=1,angle=0)=>'translate('+x+'px,'+y+'px) rotate('+angle+'deg) scale('+scale+')'
 
+// Give the opponent's finished action time to register before the next one starts.
+const actionGap=375, stillTime=1200
+export function opponentDelay(fast,reduced){
+  return reduced?(fast?240:stillTime):(fast?65:actionGap)
+}
+
 // Static feedback for reduced motion. Keep the final board immediately playable.
-export function showStill(main,events){
+export function showStill(main,events,opponent=false){
+  const ms=opponent?stillTime:950
   const later=new Map()
   for(const e of events){
     if(e.label&&e.at)later.set(e.at,e.label)
     if(e.at&&['ace','place','equip','trigger'].includes(e.kind)){
       const el=main.querySelector(slot(e.at))
       el?.classList.add('justPlayed')
-      setTimeout(()=>el?.classList.remove('justPlayed'),950)
+      setTimeout(()=>el?.classList.remove('justPlayed'),ms)
     }
     for(const item of e.items||[]){
       const {amount,at}=item
@@ -48,7 +55,7 @@ export function showStill(main,events){
     text.className='stillCue'
     text.textContent=label
     el.append(text)
-    setTimeout(()=>text.remove(),950)
+    setTimeout(()=>text.remove(),ms)
   }
 }
 
@@ -58,10 +65,13 @@ export class TableMotion{
   constructor(table,replay){
     this.table=table
     this.replay=replay
-    this.speed=table.stats.fast&&!replay ? .51 : 1
     this.reduced=table.reduced
     this.animations=new Set()
     this.scroll=table.main.querySelector('.mine')?.scrollLeft||0
+  }
+  get speed(){
+    if(this.table.stats.fast&&!this.replay)return .51
+    return this.opponent?1.25:1
   }
   async play(actions){
     const {table,replay}=this,t=table.copy
@@ -78,7 +88,10 @@ export class TableMotion{
     this.w=rect.width
     this.h=rect.height
     try{
-      for(const {before,events} of actions){
+      for(const [index,{before,events}] of actions.entries()){
+        // Live actions use the table's scheduler. Replay needs its own skippable pause.
+        if(replay&&index)await this.wait(actionGap/this.speed)
+        this.opponent=replay||before.side===1
         this.show(before)
         this.move=null
         for(const event of events){
@@ -109,7 +122,6 @@ export class TableMotion{
   }
   resume(){
     this.paused=false
-    this.speed=this.table.stats.fast&&!this.replay ? .51 : 1
     for(const a of this.animations)a.play()
   }
   inspect(target){
@@ -245,7 +257,8 @@ export class TableMotion{
     const deck=()=>this.point(pile('drawPile')),grave=()=>this.point(pile('grave'))
     const origin=()=>{
       const row=this.el(hand(s))
-      const leaf=s?row.lastElementChild:[...row.children].find(c=>c.dataset.key===key)
+      const leaf=s?row.lastElementChild:kind==='discard'&&e.index!=null?row.children[e.index]:
+        [...row.children].find(c=>c.dataset.key===key)
       if(!leaf)return this.handPoint(s)
       const p=this.point(leaf.querySelector('.paperLeaf')||leaf)
       leaf.style.opacity='0'
@@ -422,7 +435,7 @@ export class TableMotion{
         this.number(p,e.amount+' HP',mint)
         return this.wait(750)
       }
-      case 'golden':{
+      case 'revealGolden':case 'golden':{
         const w=Math.min(this.w*.27,this.h*.255),p={x:this.w/2,y:this.h*.485}
         const gap=Math.min(this.w*.306,this.h*.355)
         const rise=Math.min(this.h*.287,w*1.81)

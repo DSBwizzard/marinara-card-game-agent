@@ -28,6 +28,7 @@ test('250 mechanical profiles cover every action, replacement, ability, Ace, Equ
       for(const k of ['amount','cost','effect','hits','each','cooldown','once','drawOnBoth','drawOnKO'])assert.equal(a[k],t[k],key)
     }
     if(c.play)for(const [k,v] of Object.entries(c.play))assert.equal(m.lines[0][k],v,key)
+    if(c.type==='Utility')assert.equal(m.lines[0].battlefieldSuit,c.suit,key)
     if(c.type==='Ace')assert.deepEqual(m.lines[0].pays,[key,'☆'])
     if(c.type==='Equipment')assert.equal(m.lines[0].wearerSuit,c.suit)
     if(c.type==='Utility')assert.equal(m.lines[0].resource,'utility')

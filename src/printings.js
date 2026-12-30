@@ -5,6 +5,7 @@
 export function namedRules(...rules){
   return {rules,passive:rules.map(r=>r.kind+' · '+r.text).join(' ')}
 }
+const goldenRule=namedRules({kind:"The Golden One",text:"At the end of your turn, reveal Mari, the Golden One and all four limbs from your hand. Keep all five until your next turn starts to win."})
 export const cards = {
   "M1": { key: "M1", name: "Classic Mari", suit: "♠♥", hp: 110,
     ...namedRules({kind:"Professor’s Privilege",text:"Once per turn while Active, your partner may use a Benched ally’s move. Your partner pays and acts, then may swap with that ally if unlocked."}),
@@ -92,7 +93,7 @@ export const cards = {
     { cost: "♠☆", amount: 30, text: "Draw a card.", effect: "draw", kind: "Signed Copy"},
   ] },
   "M4": { key: "M4", name: "Mari, the Golden One", suit: "♠♣", hp: 130,
-    ...namedRules({kind:"The Golden One",text:"You win when you have this card and all four different Golden limbs in hand at the same time."}),
+    ...goldenRule,
     type: "Character", portrait: "M4", form: "A", themes: ["draw","shield","recycle"], legendary: true, golden: true, restricted: true, moves: [] },
   "M5": { key: "M5", name: "Safari Mari", suit: "♥♣", hp: 120,
     ...namedRules({kind:"Field notes",text:"Once on your turn while Active, when you play a Character from your hand onto your Bench, draw a card."}),
@@ -302,16 +303,16 @@ export const cards = {
     { cost: "♠", amount: 20, text: "+20 if this Character has a negative condition.", effect: "afflicted", kind: "Caught the Bug"},
     { cost: "♠♦", amount: 40, text: "If this Character has a negative condition, move one of your choice from them to the target.", effect: "share", kind: "Everyone Needs to Know"},
   ] },
-  "LA": { key: "LA", name: "Left Arm of the Golden One", suit: "♠", hp: 60, ...namedRules({kind:"The Golden One",text:"You win when you have Mari, the Golden One and all four different Golden limbs in hand at the same time."}), type: "Character", golden: true, limb: true, themes: [], restricted: true, moves: [
+  "LA": { key: "LA", name: "Left Arm of the Golden One", suit: "♠", hp: 60, ...goldenRule, type: "Character", golden: true, limb: true, themes: [], restricted: true, moves: [
     { cost: "☆", amount: 10, text: "", effect: "", kind: "Nudge"},
   ] },
-  "RA": { key: "RA", name: "Right Arm of the Golden One", suit: "♠", hp: 60, ...namedRules({kind:"The Golden One",text:"You win when you have Mari, the Golden One and all four different Golden limbs in hand at the same time."}), type: "Character", golden: true, limb: true, themes: [], restricted: true, moves: [
+  "RA": { key: "RA", name: "Right Arm of the Golden One", suit: "♠", hp: 60, ...goldenRule, type: "Character", golden: true, limb: true, themes: [], restricted: true, moves: [
     { cost: "☆", amount: 10, text: "", effect: "", kind: "Nudge"},
   ] },
-  "LL": { key: "LL", name: "Left Leg of the Golden One", suit: "♣", hp: 60, ...namedRules({kind:"The Golden One",text:"You win when you have Mari, the Golden One and all four different Golden limbs in hand at the same time."}), type: "Character", golden: true, limb: true, themes: [], restricted: true, moves: [
+  "LL": { key: "LL", name: "Left Leg of the Golden One", suit: "♣", hp: 60, ...goldenRule, type: "Character", golden: true, limb: true, themes: [], restricted: true, moves: [
     { cost: "☆", amount: 10, text: "", effect: "", kind: "Nudge"},
   ] },
-  "RL": { key: "RL", name: "Right Leg of the Golden One", suit: "♣", hp: 60, ...namedRules({kind:"The Golden One",text:"You win when you have Mari, the Golden One and all four different Golden limbs in hand at the same time."}), type: "Character", golden: true, limb: true, themes: [], restricted: true, moves: [
+  "RL": { key: "RL", name: "Right Leg of the Golden One", suit: "♣", hp: 60, ...goldenRule, type: "Character", golden: true, limb: true, themes: [], restricted: true, moves: [
     { cost: "☆", amount: 10, text: "", effect: "", kind: "Nudge"},
   ] },
   "PX": { key: "PX", name: "Prize Exchange", text: "Look at your Prizes. You may exchange one for a card in your hand. Either way, shuffle your Prizes face down.", suit: "", type: "Utility", themes: ["draw"]},

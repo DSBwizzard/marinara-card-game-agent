@@ -83,7 +83,7 @@ function supportDraft(list,book,eligible,capacity,locked,score,reasons){
   }
   return {list,audit}
 }
-export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,partners=[],weights,inspectDraft}={}){
+export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,partners=[],weights,inspectDraft,prizes=4,explore}={}){
   const rand=randomSource(seed)
   const pick=arr=>arr[Math.floor(rand()*arr.length)]
   const capacity=c=>{
@@ -91,7 +91,7 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
     const n=available?available[c.key]??0:c.limit
     return Number.isSafeInteger(n)&&n>0?Math.min(c.limit,n):0
   }
-  const pool=Object.values(book).filter(c=>c.type!=='Ace'&&capacity(c)>0)
+  const pool=Object.values(book).filter(c=>c.type!=='Ace'&&capacity(c)>0&&(prizes||!c.offers.includes('prizeExchange')))
   const pieces=c=>c.lines.find(l=>l.allDifferent)?.allDifferent
   const complete=c=>pieces(c)?.[0]===c.key&&pieces(c).every(k=>capacity(book[k]))
   const heads=pool.filter(c=>c.type==='Character'&&(!c.offers.includes('win')||complete(c)))
@@ -102,9 +102,15 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
   const plan=weights??priorities(leader)
   // A hand-only win condition has no attacking suit. Choose the two suits
   // that provide the most of the effects this particular hand needs.
-  const palette=assembly?suits.map(s=>({s,n:pool.filter(c=>c.suit===s&&!c.offers.includes('win'))
-    .reduce((n,c)=>n+c.offers.reduce((v,k)=>v+(plan[k]||0),0),0)}))
-    .sort((a,b)=>b.n-a.n).slice(0,2).map(t=>t.s):[...leader.suit]
+  const trial=explore!=null
+  const quickDraw=c=>c.lines.some(l=>l.phase==='action'&&l.cost.length<=1&&l.draw)
+  const demand=c=>c.offers.reduce((v,k)=>v+(plan[k]||0),0)
+  const colours=suits.map(s=>({s,n:pool.filter(c=>c.suit===s&&!c.offers.includes('win'))
+    .reduce((n,c)=>n+demand(c)+(trial&&assembly&&quickDraw(c)?10*capacity(c):0),0)}))
+    .sort((a,b)=>b.n-a.n).map(t=>t.s)
+  const pairs=colours.flatMap((s,i)=>colours.slice(i+1).map(other=>[s,other]))
+  const palette=assembly?pairs[trial?explore%pairs.length:0]:[...leader.suit]
+  if(trial&&palette.length===1)palette.push(colours.filter(s=>s!==palette[0])[explore%3])
   const list={},reasons={},warnings=[]
   const include=(c,n,why)=>{
     if(!c||capacity(c)<n||list[c.key])throw Error('Unavailable or repeated required card')
@@ -144,9 +150,9 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
   }
   reserve('searchCharacter',assembly?4:2)
   if(assembly){
-    reserve('prizeExchange',3)
-    reserve('select',2)
-    reserve('multiDraw',2)
+    if(prizes)reserve('prizeExchange',3)
+    reserve('select',trial?4:2)
+    reserve('multiDraw',trial?4:2)
   }else{
     reserve('searchAce',2)
     if(leader.needs.some(k=>['gear','benchGear','discardGear'].includes(k)))reserve('searchGear',2)
@@ -156,9 +162,28 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
   }
   const locked=new Set(Object.keys(list))
   const focus=Object.fromEntries(Object.entries(plan).map(([k,v])=>[k,v*(.75+rand()*.5)]))
-  const target=38+Math.floor(rand()*3)
-  const characterCount=18+Math.floor(rand()*3)+(assembly?2:0)
-  const utilityCount=assembly?14:11+Math.floor(rand()*3)
+  // Vary fuel, tempo and staying power independently of identity. A hand
+  // objective needs a steady supply of new cards and fewer charged attacks.
+  const target=trial?60-(assembly?[15,18,16]:[19,22,24])[explore%3]:38+Math.floor(rand()*3)
+  const characterCount=trial&&assembly?pieces(leader).length+14:18+Math.floor(rand()*3)+(assembly?2:0)
+  const utilityCount=assembly?(trial?target-characterCount-9:14):11+Math.floor(rand()*3)
+  function objective(c){
+    if(!trial)return 0
+    if(assembly){
+      if(c.type==='Character')return (quickDraw(c)?38:0)+c.hp*.55
+      if(c.type==='Equipment')return c.offers.includes('playGearDraw')?30:c.offers.includes('multiDraw')?18:0
+      // A guaranteed draw today beats a larger draw that first requires
+      // an injury, knockout, equipped team or a particular Bench.
+      const line=c.lines[0]
+      if(line.drawIf||c.offers.includes('friendlyNegative'))return -12
+      if(c.offers.includes('multiDraw'))return line.requires?5:24
+      return c.offers.includes('select')?10:0
+    }
+    if(c.type!=='Character')return 0
+    const tempo=Math.max(0,...c.lines.filter(l=>l.amount&&l.cost).map(l=>l.amount/(l.cost.length||1)))
+    const answers=c.offers.filter(k=>['protect','heal','forceSwap','mill','negative'].includes(k))
+    return explore%3===0?tempo*.45:explore%3===1?c.hp/10+answers.length*3:demand(c)*.6
+  }
   const countType=type=>Object.entries(list).filter(([k])=>book[k].type===type).reduce((n,[,v])=>n+v,0)
   function fill(type,goal){
     let need=goal-countType(type)
@@ -180,13 +205,13 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
         const safety=!quick&&type==='Character'&&c.offers.includes('quick')?30:0
         const payoff=missing.some(k=>v.jobs.includes(k))?10:0
         const penalty=c.offers.includes('prizeExchange')&&!assembly?9:0
-        const value=v.score+safety+payoff-penalty-2.5*Math.log(-Math.log(Math.max(.000001,rand())))
+        const value=v.score+safety+payoff-penalty+objective(c)-2.5*Math.log(-Math.log(Math.max(.000001,rand())))
         if(value>best){best=value;chosen=c;why=v.jobs}
       }
       // Situational Utilities compete for a single play. Start with one
       // when they depend on a particular board or discard pile.
       const narrow=chosen.type==='Utility'&&(chosen.lines[0].requires||chosen.lines[0].drawIf)
-      const n=Math.min(need,capacity(chosen),narrow?1:rand()<.45?2:3)
+      const n=Math.min(need,capacity(chosen),narrow?1:trial&&assembly&&objective(chosen)>15?4:rand()<.45?2:3)
       include(chosen,n,why.length?why:[chosen.offers.includes('quick')?'quick':'support'])
       need-=n
       candidates.splice(candidates.indexOf(chosen),1)
@@ -207,7 +232,7 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
   const playable=countType('Character')-(assembly?pieces(leader).length:0)
   if(playable<12)warnings.push('Only '+playable+' opening Characters available in this draft.')
   if(total(list)<35)warnings.push('The available pool left more than 25 Ace slots.')
-  if(assembly&&!Object.keys(list).some(k=>book[k].offers.includes('prizeExchange')))warnings.push('No Prize recovery. A piece may start in the Prizes.')
+  if(assembly&&prizes&&!Object.keys(list).some(k=>book[k].offers.includes('prizeExchange')))warnings.push('No Prize recovery. A piece may start in the Prizes.')
   aces(list,book,palette)
   inspectDraft?.({...list})
   const draft=supportDraft(list,book,eligible,capacity,locked,(c,d)=>rate(c,focus,d,book,leader),reasons)

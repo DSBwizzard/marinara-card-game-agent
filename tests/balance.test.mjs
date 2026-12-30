@@ -34,7 +34,9 @@ test('In either seat a second player low on Aces gets one extra turn card',()=>{
     assert.deepEqual(p.b[0].status,[])
     p.hand=[]
     perform(g,{type:'end'})
+    while(g.choice?.actions[0].type==='trim')perform(g,legal(g)[0])
     perform(g,{type:'end'})
+    while(g.choice?.actions[0].type==='trim')perform(g,legal(g)[0])
     assert.equal(p.drawn,1)
   }
 })

@@ -16,10 +16,16 @@ module.exports=async function motion({p,tag,stage,tap,state,load}){
   await table.evaluate(e=>{e.apply({type:'end'})})
   while(g.turn<17)perform(g,think(g))
   const line=p.locator('.motion[data-event="move"] .castLine')
-  await line.first().waitFor({timeout:9000})
+  // Check on animation frames so the browser cannot skip the entire short attack
+  // between two locator polls as the opponent resolves the preceding plays.
+  await p.waitForFunction(tag=>document.querySelector(tag).shadowRoot
+    .querySelector('.motion[data-event="move"] .castLine')!==null,tag,{polling:'raf',timeout:12000})
   await p.locator('[data-slot="1-1"]').evaluate(n=>n.click())
   assert.equal(await p.locator('dialog[open] .duelPrint').count(),1)
   assert.equal(await table.evaluate(e=>e.motion.paused),true)
+  // The move label and the attack stay in sync while inspecting a card.
+  const attackLabel=p.locator('.motion .moveName').first()
+  assert.equal(await attackLabel.evaluate(el=>el.getAnimations()[0].effect.getTiming().duration),585*1.25)
   const pos=await table.evaluate(e=>e.g.plays.length)
   await p.waitForTimeout(700)
   assert.equal(await table.evaluate(e=>e.g.plays.length),pos)
@@ -46,7 +52,7 @@ module.exports=async function motion({p,tag,stage,tap,state,load}){
   await tap('menu');await tap('history')
   assert.equal(await p.locator('dialog .entry').count(),g.log.length)
   await p.locator('dialog [data-do=replay]').tap()
-  await p.locator('.motion').waitFor({state:'detached',timeout:25000})
+  await p.locator('.motion').waitFor({state:'detached',timeout:35000})
   assert.equal(await saved(),snapshot)
   assert.deepEqual(await state(),g)
   await p.emulateMedia({reducedMotion:'reduce'})

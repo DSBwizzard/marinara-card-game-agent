@@ -27,19 +27,20 @@ Summon Characters from across the Marinara multiverse. Your two Active Character
 | Deck | 60 cards, at least 1 Character |
 | Opening hand | 7 cards, redraw on no Character |
 | Battlefield | 1 or 2 Active Characters, up to 3 on the Bench |
-| Prizes | 4 cards from your own deck, face down |
+| Prizes | 4 cards from your own deck, face down, unless Special Conditions say otherwise |
 
-### Your turn in five steps
+### Your turn in six steps
 
-1. **Start.** If both Active slots are empty, promote one Benched Character before drawing. Draw one card, or two if you went second and this is your first turn.
-2. **Prep 1.** Play Characters, Equipment, Aces and Utilities in any legal order.
-3. **Act.** Each occupied Active slot may attack, use an activated ability or swap. Finish one action before choosing the next. Ordinary hand plays pause here.
-4. **Prep 2.** Play cards again, including Prizes just taken. Both Preparation phases share one normal Ace attachment and one Utility for the whole turn. Actions are finished.
-5. **Finish.** Resolve end-of-turn effects. Midturn belongs to neither player. Then the next turn begins.
+1. **Promotion.** Fill vacant Active slots from your Bench until both slots are full or your Bench runs out.
+2. **Draw.** Draw one card. On the second player's first turn, draw two instead, or three if you have at most one Ace in hand before drawing.
+3. **Prep 1.** Play Characters onto your Bench. Play Equipment, Aces and Utilities in any legal order.
+4. **Act.** Each occupied Active slot may attack, use an activated ability or swap. Finish one action before choosing the next. Ordinary hand plays pause here.
+5. **Prep 2.** Play cards again, including Prizes just taken. Both Preparation phases share one normal Ace attachment and one Utility for the whole turn. Actions are finished.
+6. **Finish.** Resolve end-of-turn effects, discard down to seven cards and reveal the Golden One if you hold all five pieces. Resolve Midturn. Then the next turn begins.
 
-**First turn of the duel only.** Draw, use Prep 1 without Utilities and end your turn.
+**First turn of the duel only.** Promote if needed, draw, use Prep 1 without Utilities and end your turn.
 
-> **Win** by assembling the Golden One, taking your fourth Prize, leaving the opposing field empty after all triggers or leaving your opponent unable to make their required start-of-turn draw.
+> **Win** by keeping the revealed Golden One until your next turn, taking your fourth Prize, leaving the opposing field empty after all triggers or leaving your opponent unable to make their required start-of-turn draw.
 
 ## 02 Winning a duel
 
@@ -51,13 +52,21 @@ Players have no life total. Each opposing Character knocked out (KO'd) earns you
 
 > **An Ace as a Prize.** Your second attack earns you an Ace. If you still have your normal attachment, you can use it in Prep 2 once all triggers and choices finish.
 
+### Special Conditions
+
+Read the invitation before accepting a duel. **Golden Mari A** starts with **no Prizes** at every difficulty. Her knockouts still remove Characters and trigger abilities. She cannot take Prizes or win through Prizes. You still set aside four and can win by taking the fourth. She can win with the five pieces, by clearing your field or if you cannot draw at the start of your turn.
+
+**Golden Mari B** uses the usual four Prizes on both sides. Copying either deck gives you the cards. Only the opponent in the specified encounter gets its special rules.
+
+In Collection, Golden A plays on Hard and Golden B plays on Standard. In Free play you can change the opponent’s difficulty. Difficulty affects planning and generated deck selection. It leaves the Special Conditions intact.
+
 ### The Golden One
 
-Hold **Mari, the Golden One**, the Left Arm, Right Arm, Left Leg and Right Leg of the Golden One in your hand together. You win automatically. No field ability needs to resolve. A piece on the field or in a Prize does not count.
+At the end of your turn, after discarding down to seven, reveal **Mari, the Golden One**, her Left Arm, Right Arm, Left Leg and Right Leg if you hold all five. They stay in your hand and count toward your limit. Your opponent sees only those five cards. A piece on the field, in the discard pile or in a Prize does not count.
 
-Check both hands after setup and after each complete instruction, including draws, searches, recovery and taking a Prize, even during the other player’s turn. Simultaneous completion is a draw. A player may play a piece as a Character, but it must be back in hand to complete the set.
+Keep all five in hand until your next turn starts to win before Promotion or Draw. Your opponent gets a full turn to answer. If a piece leaves your hand, you must reveal the complete set again at the end of one of your turns. Finding the last piece during setup, Midturn or your opponent’s turn still requires a reveal at the end of your own turn.
 
-**Prize Exchange** uses your Utility for the turn. Look at your remaining Prizes, then optionally trade one for one card in your hand. Finish the entire exchange before checking the win. Shuffle the remaining Prizes face down even if you declined. The Prize count stays the same.
+**Prize Exchange** uses your Utility for the turn. Look at your remaining Prizes, then optionally trade one for one card in your hand. Shuffle the remaining Prizes face down even if you declined. The Prize count stays the same.
 
 ### When the duel ends
 
@@ -149,27 +158,29 @@ No abilities trigger during opening setup. This includes entering play, taking a
 
 ## 07 Turn sequence
 
-### 1. Start
+### 1. Promotion
 
-Refresh the turn's allowances, including the action for each Active slot. If both Active slots are empty and you have a Benched Character, promote exactly one before drawing. Otherwise proceed directly to the draw. During either Prep, you may promote Benched Characters into open Active slots for free.
+Refresh the turn's allowances, including the action for each Active slot. Before you draw, choose a Benched Character and move them into a vacant Active slot. Repeat until both slots are full or your Bench runs out. If you have just one reserve and two vacancies, choose which slot to fill. Skip Promotion if you have no vacancies or no reserves. The reason a slot opened makes no difference.
+
+### 2. Draw
 
 The starting player draws one card. On the second player’s first turn, count the Aces in their hand before drawing. With zero or one Ace they draw three cards. With two or more they draw two. Draw one card on every later turn. If your deck is empty when this step begins, you lose immediately. Otherwise draw as many as you can.
 
-### 2. Prep 1
+### 3. Prep 1
 
 Play hand cards in any legal order. Resolve each play and its follow-ups before the next. Committing your first action closes Prep 1. You can end your turn directly if you are finished.
 
-### 3. Act
+### 4. Act
 
 Choose either occupied, unspent Active slot. Resolve its action and all follow-ups. Ordinary plays from hand, including Aces, pause until Prep 2. You can use the other slot, skip remaining actions to enter Prep 2 or end your turn. Once every occupied Active slot has acted, finish all triggers and choices, then enter Prep 2 automatically if the duel continues.
 
-### 4. Prep 2
+### 5. Prep 2
 
 Play hand cards again with the same limits as Prep 1. Used allowances stay spent. Filling or swapping an Active slot cannot reopen actions. You can go straight to the end of the turn.
 
-### 5. End the turn
+### 6. End the turn
 
-Finish end-of-turn effects. Both players resolve the neutral Midturn phase (§16). Once-per-turn uses refresh at the next turn's start. Stop if the duel ends.
+Resolve end-of-turn effects, discard down to seven (§25), then reveal the Golden One if you hold all five pieces (§02). Both players resolve the neutral Midturn phase (§16). Once-per-turn uses refresh at the next turn's start. Stop if the duel ends.
 
 > **Opening exception.** On the very first turn of the duel the starting player may play Characters and Equipment and attach an Ace. They cannot play a Utility, attack, use an activated move or spend an action to swap. After their opening draw, the second player may use a Utility and take actions as usual.
 
@@ -177,7 +188,7 @@ Finish end-of-turn effects. Both players resolve the neutral Midturn phase (§16
 
 ### Characters
 
-Place a Character from hand into an empty Active slot or onto your Bench. Check the Legendary limit and board capacity each time. You may play several Characters, including identical ordinary copies. There is no summoning fee. A Character played into an Active slot during Prep 1 may act this turn if actions are allowed.
+After setup, play Characters from hand into empty Bench slots. You may play several Characters, including identical ordinary copies. Check the Legendary limit and Bench space each time. A vacancy in the Active row gives you no extra Bench space. You can still swap or use a card effect that explicitly moves or places a Character.
 
 ### Aces
 
@@ -185,7 +196,7 @@ Once on your turn, you may attach one Ace from hand to any friendly Character, i
 
 ### Utilities
 
-Play at most one Utility per turn. A suited Utility requires a matching friendly Active Character at play time. Resolve the card, then discard it unless its text sends it elsewhere. Playing a Utility from discard uses the same allowance.
+Play at most one Utility per turn. A suited Utility requires a matching friendly Character in either row at play time. A dual-suit Character supplies both suits. Check the Utility's targets and other requirements separately. Resolve the card, then discard it unless its text sends it elsewhere. Playing a Utility from discard uses the same allowance.
 
 ### Equipment
 
@@ -205,7 +216,7 @@ Each **Active slot** has one action per turn. The allowance belongs to the posit
 
 ### Three ways to change who is Active
 
-**Promote.** Move a Benched Character into an empty Active slot for free in either Prep. Promotion does not refresh actions or reopen Act. When both Active slots are empty at the start of the turn, promote one Benched Character before drawing.
+**Promote.** During Promotion, move a Benched Character into an empty Active slot. Promotion costs no action. If a slot opens later, wait for your next Promotion step unless a card explicitly fills it.
 
 **Swap as an action.** The swap spends that slot’s action and closes Prep 1 if it was still open. The incoming Character can trigger abilities and use its passive, but cannot spend the same action again. An effect that prevents voluntary swaps stops this play.
 
@@ -303,7 +314,7 @@ Apply flat attack bonuses once per recipient, on the first hit. Protected, Vulne
 
 1. Finish all hits and instructions in order, including recoil. Check everyone at zero HP or less together, before resolving ordinary follow-up triggers.
 2. Apply any KO replacements. For each actual KO, remember the departing Character, its attachments and eligible triggers. A Character's own death trigger and its Equipment can both qualify.
-3. Remove the KO'd Characters and discard their attachments unless replaced. Award Prizes for the entire group of KOs and check for a final Prize immediately (§02). The KO itself grants no promotion. Free promotion is available when the player next has control during their own Prep.
+3. Remove the KO'd Characters and discard their attachments unless replaced. Award Prizes for the entire group of KOs and check for a final Prize immediately (§02). A knockout leaves a vacancy until that player's next Promotion step unless a card explicitly fills it.
 4. If play continues, resolve pending triggers. Repeat the KO and Prize checks after each effect. Check for an empty battlefield only when the entire chain is finished.
 
 > **Example.** A defender has 30 HP and takes 30. A triggered heal cannot keep that defender in play. Its “when knocked out, draw two” ability can still resolve after it leaves.
@@ -546,7 +557,7 @@ If the fault is unavoidable, including during a mandatory Midturn step, end the 
 
 ## 25 Deck and hand
 
-There is no hand size limit. Keep unused cards between turns.
+**Hand limit · Seven.** You can hold more than seven cards during play. After all your end-of-turn effects, choose and discard one card at a time until you have at most seven. You cannot play cards between discards. Only the player ending their turn discards. Cards you gain during Midturn or your opponent’s turn wait until your next cleanup.
 
 | Instruction | Meaning |
 |---|---|
