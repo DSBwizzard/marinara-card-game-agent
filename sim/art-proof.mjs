@@ -1,5 +1,4 @@
 // Local proof book only. Never build or load the Agent or a player profile.
-import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {build} from 'esbuild'
 import {production,stages} from './art-production.mjs'
@@ -17,15 +16,7 @@ if(process.argv.includes('--complete')&&verified!==rows.length){
 if(!process.argv.includes('--check')){
   const read=path=>readFileSync(path,'utf8')
   const result=await build({
-    entryPoints:['sim/art-room.js'],bundle:true,write:false,minify:true,loader:{'.css':'text'},
-    plugins:[{name:'compact-faces',setup(builder){
-      // Reuse the real hand and Bench helpers without registering the table custom element.
-      builder.onLoad({filter:/[\\/]client\.js$/},({path})=>{
-        const src=read(path),end=src.indexOf('const moveText=')
-        assert.ok(end>src.indexOf('function card(')&&end>0,'Update compact face extraction')
-        return {contents:src.slice(0,end)+'\nexport {face,card}'}
-      })
-    }}]
+    entryPoints:['sim/art-room.js'],bundle:true,write:false,minify:true,loader:{'.css':'text'}
   })
   const data=JSON.stringify({rows,reviews,stages}).replaceAll('<','\\u003c')
   const script=result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')

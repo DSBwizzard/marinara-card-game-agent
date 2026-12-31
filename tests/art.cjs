@@ -60,11 +60,11 @@ async function check(engine,width){
         const roots=selector=>Array.from(document.querySelectorAll(selector+' .proof'),el=>el.shadowRoot)
         const area=roots('#printArea')
         const contexts=roots('#contexts')
-        check(contexts.some(r=>r.querySelector('.paper')),'deck builder')
+        check(contexts.at(c.hp?-3:-2).querySelector('[data-card="'+id+'"]'),'deck builder')
         check(contexts.some(r=>r.querySelector(c.type==='Ace'?'.feltAce':'.printFace[data-card="'+id+'"]')),'hand')
         if(c.hp)check(contexts.filter(r=>r.querySelector('.standard[data-card="'+id+'"]')).length>=3,'Active, Bench and hand prints')
         if(c.type==='Ace'){
-          check(area[0].querySelector('.pip [data-pip="'+id+'"]'),'suit')
+          check(area[0].querySelector('.feltAce[data-pip="'+id+'"]'),'suit')
           check(contexts[0].querySelector('.aceChip[data-ace="'+id+'"] text').textContent==='×3','stack')
           report.aces++
           continue

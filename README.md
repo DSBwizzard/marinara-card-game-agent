@@ -32,12 +32,13 @@ In Free play, choose an opponent and strategy. Open the opponent deck selector a
 
 ## Choose how to play
 
-Visit a building or tap **Who’s playing?** on the map. Each location has three pickup opponents. The lineup changes every three completed pickup games and on a new local day. Tap **Free play** or the Dust balance to change modes, review wins or see your last boosters. **Menu → Quick duel** keeps the direct set and deck selector.
+Visit a building or tap **Who’s playing?** on the map. Each location has three pickup opponents. The lineup changes every three completed pickup games and on a new local day. Tap **Free play** or the Dust balance to change modes or see your last boosters. Visit Classic Mari’s desk for your win record. **Menu → Quick duel** keeps the direct set and deck selector.
 
 - **Free play** starts with every card and matchup available. Try the whole expansion here, including the five-piece deck and Dynamic Duo. Practice and free play leave collection wins and ownership unchanged.
 - **Collection** starts with Call Your Shot and unlimited basic Aces. Each win gives 150 Dust and two five-card boosters from the opponent’s set. A completed loss gives 25 Dust. Leaving a duel gives nothing. The first win against each Mari’s A list grants its Standard form and opens B. Golden A includes all four limbs. B wins pay normal rewards.
-- **Build decks** shows your shared Dust balance. Inspect a card in a draft for its Standard and Full Art prices. Bulk conversion keeps a playable set and protects every Full Art. The starter and basic Aces are permanent. [Booster odds, Dust prices and pacing](COLLECTION.md)
-- Drafts are shared between modes. A copied list stays editable even when you lack copies. In Collection, the two numbers under a card show copies in this deck and copies owned. The same owned copy can appear in multiple saved decks. Switching to Collection selects the starter if the selected deck needs more copies.
+- **Collection** on the city map opens your binder. Browse recent pulls, either set, your favorites or the Full Arts you’ve seen. Face-up play and shop offers reveal cards. The binder keeps your discoveries when you dust your last copy. New profiles start in Collection. Existing profiles keep their mode.
+- **Two of Hearts** sells single boosters for 200 Dust and individual cards at 25% off the crafting price. Hold one offer while you save. The counter changes each local day or after three Collection wins or losses. See [booster odds, daily orders and pricing](COLLECTION.md).
+- **My decks** shows drafts you can browse in the current mode. Free play lists with unknown cards stay in storage until you discover those cards or return to Free play. If your current deck lacks copies when you switch, Call Your Shot takes its place.
 
 ## At the table
 
@@ -51,10 +52,11 @@ Follow the suit shapes and colors on cards, chips and filters. Clubs are blue, D
 
 [First Message](FIRST_MESSAGE.md) and [Professor Mari](PROFESSOR_MARI_CARDS.md) each have 125 cards. Together they include 129 Characters, 65 Utilities, 52 Equipment and four shared basic Aces. Each Ace powers one matching suit symbol or one ☆. The High Roller leads the starter. The starter and six First Message opponents work entirely from the base set. All 14 Mari decks mix the two sets.
 
-1. In **Home → Cards**, choose **Pickup game** at any location. Select a rival to see their strategy and tap **Deck list** to inspect or copy it. Each Mari offers two strategies. The High Roller stays at The Vesper for future challenges. Her card still leads your starter.
-2. Choose **Build decks**. Start an empty deck, copy the starter, copy the selected opponent or edit a saved list. Tap the deck title to rename it. Search by name, ability text or theme. Filter by set, type or suit. ☆ in the filter means neutral. **Owned** shows your collection. Inspect a card to see its set and the rival lists that use it.
-3. Tap a card for its rules. Use + and − to adjust copies. On a phone, **Deck** switches to the list and **All cards** returns to the collection. Both panels stay visible on wide screens. **Suggest Aces** fills the slots left after Characters, Utilities and Equipment. Leave 24 slots open to try a 24-Ace deck. Inspect it before applying.
-4. **Use deck** becomes available with 60 cards, at least one Character and at most four copies of each Character, Utility or Equipment name. Restricted cards have a one-copy limit each. **Done** stores an unfinished draft. **Duel** starts the selected matchup. Close a duel from the menu before editing again.
+1. Choose **Pickup game** at any location. Select a rival to see their strategy. Free play also shows their deck list. Each Mari offers two strategies. The High Roller stays at The Vesper for future challenges. Her card still leads your starter.
+2. Open **My decks** from your binder or Two of Hearts. Build around a card, start empty or copy a deck. A win unlocks a copy of the rival’s list using only the names you’ve discovered.
+3. **Add cards** slides your collection into view. **Search** matches printed text, including abilities, costs, rules, HP, damage, flavor and collector codes. Choose a type or suit to narrow the results. Tap a print to read it or **+** to add a copy. At 60 cards, tap the swap arrows to compare possible cuts. Undo reverses the last edit.
+4. Open **…** to rename the deck, change sets, review totals or choose **Finish deck** or **Suggest Aces**. The editor saves each change.
+5. **Use deck** becomes available with 60 cards, at least one Character and at most four copies of each Character, Utility or Equipment name. Restricted cards have a one-copy limit each. **Done** stores an unfinished draft. **Duel** starts the selected matchup. Close a duel from the menu before editing again.
 
 ### How rival decks are built
 
@@ -106,7 +108,7 @@ For the 250-card art pass, see the [production workflow](ART_PRODUCTION.md) and 
 
 All 246 non-Ace cards have illustrations. The [production batch](production/ART_REQUESTS.md) adds 69 First Message and 90 Professor Mari illustrations. The four basic Aces keep their suit symbols. Search the editor for a rarity or **Full Art** to see matching cards.
 
-In **Build decks**, search for **Full Art** to browse all 60 alternate prints. Set filters show 30 from First Message and 30 from Professor Mari. Tap a card to compare editions. Every Legendary, including Superfan and Dr. Quill, can be pulled or crafted in Full Art. **Pinstripe** shows all 185 registered prints. Run `npm run art:gallery` to rebuild the [local comparison gallery](FULL_ART.html).
+In **Free play → Build decks**, search for **Full Art** to browse all 60 alternate prints. Set filters show 30 from First Message and 30 from Professor Mari. Tap a card to compare editions. Every Legendary, including Superfan and Dr. Quill, can be pulled or crafted in Full Art. **Pinstripe** shows all 185 registered prints. Run `npm run art:gallery` to rebuild the [local comparison gallery](FULL_ART.html).
 
 Both rows use Pinstripe cards with live HP. Hold a card, right-click it or press ↑ with the card in focus to read the print alone. Tap the felt to close it. Gold arrows mark available moves. Swap, Borrow and other actions sit below the print. For Professor’s Privilege, tap Borrow and choose a teacher if several qualify, then tap a move on the teacher’s card.
 
@@ -114,7 +116,7 @@ When you aim, each target shows direct damage and the HP it would have left, or 
 
 Tap an Equipment stripe to read the item or a condition badge to check its effect. The table groups matching Aces into counted chips. The green and red chips track the Prizes you and your rival still have to claim. Tap a face-up discard pile beside its deck to browse it, newest first. Tap a card to read it and tap it again to return to the pile.
 
-The two editions share [one master illustration](assets/ART.md) and a deck limit. Preview either edition freely. Collection saves copies by edition and shows owned Full Arts on the table by default. Free play makes both available. The display preference lasts while the table stays open.
+The two editions share [one master illustration](assets/ART.md) and a deck limit. Free play lets you preview either edition. Collection saves copies by edition and shows owned Full Arts on the table by default. Free play makes both available. The display preference lasts while the table stays open.
 
 ## Engine integration
 
@@ -135,7 +137,7 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/cards-0.6.6.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/cards-0.6.8.zip`. Run the build before the browser or Engine checks.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
 - To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Cards package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.

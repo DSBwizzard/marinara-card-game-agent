@@ -1,8 +1,7 @@
 import {cards} from '../src/cards.js'
 import {assets,prints} from '../src/art.js'
-import {card,face} from '../src/client.js'
+import {cardPrint} from '../src/card-view.js'
 import {printFace,activePrint,printPaints} from '../src/pinstripe.js'
-import {ace as aceFace} from '../src/felt.js'
 import felt from '../src/felt.css'
 import framing from '../src/illustration-frames.css'
 import table from '../src/table.css'
@@ -60,10 +59,10 @@ function presentation(){
   $('percent').textContent=image?crop+'%':'needs master'
   $('printArea').replaceChildren()
   $('contexts').replaceChildren()
-  const current=k=>printFace(cards[k],false,prints[k]?'':face(k))
+  const current=k=>cardPrint(cards[k],false)
   // Only the browser bundle sees this trial entry. Restore it before any other proof.
   function render(bleed){
-    if(!study)return registered?printFace(c,bleed):current(id)
+    if(!study)return cardPrint(c,bleed)
     try{
       prints[id]={crop:50,...old,standardCrop:crop,standardOnly:false,
         square:square&&!wide,fullWindow:wide?{...old?.fullWindow,y:Number($('y').value)}:undefined}
@@ -76,10 +75,9 @@ function presentation(){
       else delete prints[id]
     }
   }
-  const standard=ace?'':render(false)
-  const mini='<span class="slot">'+card(id)+'</span>'
+  const standard=render(false)
   proof('printArea',ace?'Basic Ace':study?'Standard · study':registered?'Standard':'Standard · current fallback',
-    ace?mini:standard)
+    standard)
   if(full||study)proof('printArea',full?'Full Art':'Full Art · study only',render(true))
   const gear=c.type==='Equipment'
   if(c.hp||gear||ace){
@@ -89,11 +87,11 @@ function presentation(){
       {key,hp:cards[key].hp-20},stacks)
     proof('contexts',gear?'Tucked':ace?'Stack ×3':'Active','<div class="active"><div class="slot">'+active+'</div></div>')
   }
-  proof('contexts','Deck builder',mini,'compact')
-  proof('contexts','Hand',ace?aceFace(id):standard,'compact')
+  proof('contexts','Deck builder',standard,'compact')
+  proof('contexts','Hand',standard,'compact')
   if(c.hp)proof('contexts','Bench',standard,'compact')
   $('contextNote').textContent=ace?'Check the single pip and the grouped count.':
-    c.type==='Utility'?'Compare the deck icon with the print in your hand.':
+    c.type==='Utility'?'Compare the printed card in the deck builder and in your hand.':
     'Check HP, the Equipment stripe and both Ace colors at phone size.'
   $('reason').textContent=ace?'Unlimited basic Ace · keep the existing suit treatment.':
     full?(row.collectible?'Both editions use the same master.':'Full Art preview · unavailable in boosters or crafting.'):reference?'Approved Standard only.':

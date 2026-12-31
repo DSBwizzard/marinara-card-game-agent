@@ -3,6 +3,9 @@ import {starter,strategies,knownOpponents,regulars} from './decks.js'
 import {hasFullArt,price} from './rarity.js'
 import {booster,pools} from './booster.js'
 
+import {notice,discovered,journal} from './discovery.js'
+import {readShop} from './offers.js'
+
 export const rewardSet=id=>Object.hasOwn(regulars,id)?foundation:expansion
 export const winDust=150,lossDust=25
 const collectible=k=>Object.hasOwn(cards,k)&&cards[k].type!=='Ace'
@@ -12,7 +15,7 @@ export const firstReward=id=>id==='M4A'?golden:strategies[id]?.variant==='A'?[st
 
 // The starter belongs to the player. Keep the victory record by list so
 // replaying a saved result never awards another copy.
-export function collection(data={free:true,wins:{}}){
+export function collection(data={free:false,wins:{}}){
   // copies counts every earned copy, including those in fullArt. Older
   // collections have only standard copies. Keep their balance and receipts.
   const {free,wins,copies={},fullArt={},last=null,dust=0,legacySpark=false}=data
@@ -34,7 +37,7 @@ export function collection(data={free:true,wins:{}}){
     !last.fullArt.every((k,i)=>k===null||hasFullArt(k)&&last.packs[i].includes(k))))throw Error('Invalid pack editions')
   if(last?.originalGift!==undefined&&(last.originalGift!==knownOpponents[last.id].form||!knownOpponents[last.id].mari||knownOpponents[last.id].variant==='A'||wins[last.id]!==1))throw Error('Invalid previous gift')
   if(last?.dust!==undefined&&!nonnegative(last.dust))throw Error('Invalid pack reward')
-  return {free,wins,copies,fullArt,last,dust,legacySpark}
+  return {free,wins,copies,fullArt,last,dust,legacySpark,...journal(data),shop:readShop(data.shop)}
 }
 export function openRival(state,id){
   if(Object.hasOwn(regulars,id))return true
@@ -60,11 +63,13 @@ export function earned(state,key,full=false){
   return full?art:(state.copies[key]||0)-art
 }
 export function canCraft(state,key,full=false){
-  if(state.free||retired.has(key)||!collectible(key)||!price(key,full))return false
+  if(state.free||!discovered(state,key)||retired.has(key)||!collectible(key)||!price(key,full))return false
   const count=earned(state,key,full)+(full?0:protectedCopies(state,key))
   return state.dust>=price(key,full).craft&&count<limit(key)
 }
-function grant(state,key,full=false){
+export function grant(state,key,full=false){
+  notice(state,key,full)
+  state.recent=[key,...state.recent.filter(k=>k!==key)]
   state.copies[key]=(state.copies[key]||0)+1
   if(full)state.fullArt[key]=(state.fullArt[key]||0)+1
 }
@@ -101,6 +106,7 @@ export function recordResult(state,g,random=Math.random){
   if(state.free||g.generated||g.practice||(winner!==0&&winner!==1))return 0
   const oldMatch=g.previousRoster&&g.list==='retired-'+g.previousRoster&&Object.hasOwn(knownOpponents,g.list)&&state.wins[knownOpponents[g.list].mari+'A']
   if(!(oldMatch||openRival(state,g.list))||!canUse(state,g.playerDeck))throw Error('Invalid collection duel')
+  state.shop.played++
   if(winner===1){
     state.dust+=lossDust
     return lossDust

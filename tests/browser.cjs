@@ -42,6 +42,8 @@ async function run(){
       }
     }
     await load()
+    await p.locator('[data-do=modes]').first().tap()
+    await p.locator('[data-do="switch free"]').tap()
     fs.mkdirSync('.playtest',{recursive:true})
     const snap=async label=>{await p.waitForTimeout(130);await p.screenshot({path:'.playtest/'+label+'.png'})}
     const by=key=>p.locator(`[data-do="${key}"]`)
@@ -57,7 +59,7 @@ async function run(){
     const stage=async(g)=>{
       await p.locator(tag).evaluate((e,g)=>{e.g=g;e.flash='';e.clear()},g)
     }
-    const {artwork}=await import('../src/art.js')
+    const {artwork,prints}=await import('../src/art.js')
     const portraits=['pinstripe-m1','fm-m2','fm-m3','mari-golden','fm-m5','fm-m6']
     const newSizes=Object.fromEntries(Object.entries(require('../src/illustrations.json')).map(([id,v])=>[artwork[id],[v.width,v.height]]))
     const checkPortrait=async(el,label)=>{
@@ -71,20 +73,21 @@ async function run(){
         return [image.naturalWidth,image.naturalHeight]
       },url),label==='mari-golden'?[1254,1254]:label==='pinstripe-m1'?[1042,1510]:label.startsWith('pinstripe-')?[1060,1484]:label.startsWith('art-')?newSizes[label]:[720,720])
     }
+    const painting=key=>prints[key]?'.printArt':'.printArt .art'
     for(const [i,label] of portraits.entries()){
       await checkPortrait(by('rival M'+(i+1)).locator('.art'),label)
       await tap('rival M'+(i+1))
-      await checkPortrait(p.locator('.hero .art'),label)
+      await checkPortrait(p.locator('.hero '+painting('M'+(i+1))),label)
       await snap('approved-'+label)
     }
     await tap('rival M7')
     assert.equal(await p.locator('.lineup .rival').count(),7)
     assert.equal(await p.locator('.lounge h1').innerText(),'Party Mari')
-    await checkPortrait(p.locator('.hero .art'),artwork.M7||'fm-m3b')
+    await checkPortrait(p.locator('.hero '+painting('M7')),artwork.M7||'fm-m3b')
     await tap('chooseList');await tap('list B');await load()
     assert.equal(await p.locator('.lounge h1').innerText(),'After-Party Mari')
     assert.match(await by('chooseList').innerText(),/Five More Minutes/i)
-    await checkPortrait(p.locator('.hero .art'),artwork.M7B||'fm-m2c')
+    await checkPortrait(p.locator('.hero '+painting('M7B')),artwork.M7B||'fm-m2c')
     for(const [w,h] of [[320,560],[720,380],[390,710]]){
       await size(w,h)
       const visible=await p.locator('.lineup').evaluate(el=>{
@@ -98,16 +101,36 @@ async function run(){
     await tap('rival M1')
     await snap('opening')
     await tap('rival M6');await tap('chooseList');await tap('list B')
-    await tap('build');await tap('blank')
+    await tap('build');await tap('newDeck');await tap('blank');await tap('showCards')
+    const drawer=p.locator('.deckTray'),search=drawer.locator('input')
+    assert.equal(await search.getAttribute('placeholder'),'Search')
+    assert.equal(await drawer.locator('select').inputValue(),'')
+    for(const [line,id] of [['130hp','S4'],['10x2','S4'],['same target twice','S4'],
+      ["professor's privilege",'M1'],['the tracks were hers','D8'],['friendly active character regenerating','EH5']]){
+      await search.fill(line)
+      assert.equal(await by('examine '+id).count(),1,line)
+    }
+    await tap('cardSize')
+    await tap('insert EH5')
+    assert.equal(await p.locator('.deckTotal').innerText(),'1/60')
+    assert.equal(await by('deckRead EH5').count(),1)
+    assert.equal(await drawer.locator('.largeCards').count(),1)
+    await tap('hideCards')
+    await tap('showCards')
+    assert.equal(await search.inputValue(),'friendly active character regenerating')
+    await tap('undoDeck')
+    assert.equal(await p.locator('.deckTotal').innerText(),'0/60')
+    await tap('cardSize')
+    await search.fill('')
     assert.equal(await p.locator('.catalogueItem').count(),250)
-    for(const [i,label] of portraits.entries())await checkPortrait(by('examine M'+(i+1)).locator('.art'),label)
+    for(const [i,label] of portraits.entries())await checkPortrait(by('examine M'+(i+1)).locator(painting('M'+(i+1))),label)
     const {retired}=await import('../src/cards.js')
     for(const [key,path] of Object.entries(artwork)){
       if(retired.has(key)){
         assert.equal(await by('examine '+key).count(),0)
         continue
       }
-      await checkPortrait(by('examine '+key).locator('.art'),path)
+      await checkPortrait(by('examine '+key).locator(painting(key)),path)
     }
     await snap('binder')
     assert.ok((await p.locator('.catalogueItem').first().boundingBox()).height>110)
@@ -117,19 +140,18 @@ async function run(){
     const cardType=p.locator('select[aria-label="Card type"]')
     await cardType.selectOption({label:'Aces'})
     assert.equal(await p.locator('.catalogueItem').count(),4)
-    const checkAceCaptions=async locator=>{
-      const captions=locator.locator('.paper:has(.pip) .caption em')
-      assert.ok(await captions.count())
-      assert.ok(await captions.evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.parentElement.clientHeight+1)))
-    }
     await snap('aces')
-    await checkAceCaptions(p.locator('.album'))
+    const aces=p.locator('.album .feltAce')
+    assert.equal(await aces.count(),4)
+    assert.ok(await aces.evaluateAll(nodes=>nodes.every(n=>n.querySelectorAll('i').length===2&&
+      [...n.querySelectorAll('i')].every(i=>i.textContent==='A'+n.dataset.pip)&&n.querySelector('strong').textContent===n.dataset.pip)))
     await tap('examine ♦')
-    assert.equal(await p.locator('dialog h2').first().innerText(),'Ace of Diamonds')
-    assert.match(await p.locator('dialog').innerText(),/Attach this Ace/)
+    assert.equal(await p.locator('dialog').getAttribute('aria-label'),'Ace of Diamonds')
+    assert.equal(await p.locator('dialog .feltAce').count(),1)
+    assert.doesNotMatch(await p.locator('dialog').innerText(),/Attach this Ace/)
     await tap('close')
     await cardType.selectOption({label:'All types'})
-    await tap('rename')
+    await tap('deckTools');await tap('rename')
     await p.locator('.deckTitle').fill('The <strong>test</strong>')
     await tap('named')
     await p.locator('input[type=search]').fill('quartermaster')
@@ -140,16 +162,17 @@ async function run(){
     await p.locator('input[type=search]').fill('equipment manager')
     await tap('examine C1');await snap('item04');await p.locator('dialog [data-do="plus C1"]').tap();await tap('close')
     assert.equal(await p.locator('main').evaluate(e=>e.scrollWidth-e.clientWidth),0)
-    await tap('tab list')
+    await tap('deckTools')
     assert.equal(await by('fill').innerText(),'Suggest Aces')
     await tap('fill')
     assert.match(await p.locator('dialog').innerText(),/59 × Ace of Clubs/)
+    assert.equal(await p.locator('dialog .aceMix .feltAce[data-pip="♣"]').count(),1)
     await tap('acceptAces')
-    await tap('done');await load()
+    await tap('deckTools');await tap('done');await load()
     assert.ok((await p.locator('.lounge').innerText()).includes('The <strong>test</strong>'))
-    await tap('build');await tap('copyRival');await snap('rivalCopy')
+    await tap('chooseList');await tap('copyRival');await snap('rivalCopy')
     await size(1320,810);await snap('desktopBuild')
-    await tap('done');await snap('desktopLobby')
+    await tap('deckTools');await tap('done');await snap('desktopLobby')
     await tap('new');await tap('go 0')
     const match=await state()
     assert.ok(match.list==='M6B'&&match.playerDeck.M6C===3)
@@ -157,9 +180,9 @@ async function run(){
     assert.deepEqual(await state(),match)
     await tap('menu');await tap('abandon');await tap('leave')
     await size(390,710)
-    await tap('rival M1');await tap('shelf');await tap('use -1')
+    await tap('rival M1');await tap('shelf');await tap('preview -1');await tap('use -1')
     await tap('deck')
-    await p.locator('dialog .legendary .illustration').first().waitFor()
+    await p.locator('dialog .printFace:has(.print-legend) .printArt').first().waitFor()
     await snap('starter03')
     await tap('close')
     await tap('practice');await snap('practice03');await tap('relay')
@@ -566,7 +589,7 @@ async function run(){
     assert.equal((await state()).result.winner,0)
     await snap('win')
     await tap('quick')
-    await tap('chooseList');await tap('list B');await tap('shelf');await tap('edit -1');await tap('done')
+    await tap('chooseList');await tap('list B');await tap('shelf');await tap('preview -1');await tap('edit -1');await tap('deckTools');await tap('done')
     await tap('new')
     const rematch=await state()
     assert.ok(rematch.playerDeck.L1===3&&rematch.list==='M1B')
