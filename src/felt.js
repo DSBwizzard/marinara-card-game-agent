@@ -13,7 +13,7 @@ export const back='<div class="feltBack" aria-hidden="true">'+backEngraving()+'<
 export function ace(k){
   const pip=cards[k].suit
   const corner='<i>A<br>'+pip+'</i>'
-  return '<span class="feltAce" data-pip="'+pip+'">'+corner+'<strong>'+pip+'</strong>'+corner+'</span>'
+  return '<span class="feltAce" role="img" aria-label="'+cards[k].name+'" data-card="'+k+'" data-pip="'+pip+'">'+corner+'<strong>'+pip+'</strong>'+corner+'</span>'
 }
 
 // Read the finished print in SVG units so hit areas follow the actual wrapping

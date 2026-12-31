@@ -1,9 +1,11 @@
+import {deckEditor,deckTypes as types} from './deck-editor.js'
+import {matchesText} from './card-search.js'
 import {cards,retired,limit,countList,validDeck,suits as suitKeys,suitNames,foundation,expansion,setOf} from './cards.js'
 import {aceSplit,starter,rivals,opponents,knownOpponents,regulars,strategies,variants} from './decks.js'
-import {albumView} from './album.js'
+import {albumView,swipe,toolIcon} from './album.js'
 import {counterView} from './counter-view.js'
 import {discovered} from './discovery.js'
-import {completeDeck,cuts,exchange} from './workshop.js'
+import {completeDeck,exchange} from './workshop.js'
 import {prints} from './art.js'
 import {firstMessageGuests} from './visitors.js'
 import {available,canUse,missing,openRival,owned,protectedCopies,earned,canCraft,craft,dustOne,dustExtras,surplus,firstReward,rewardSet} from './collection.js'
@@ -19,11 +21,9 @@ export function introduction(plan,difficulty=seat(plan).difficulty){
   return '<div class="rivalQuote">'+(difficulty==='Standard'?'':'<strong>'+escape(difficulty)+'</strong>')+
     '<q>'+escape(plan.quote)+'</q></div>'
 }
-const types=['Character','Utility','Equipment','Ace']
 const sets={first:foundation,professor:expansion}
 const typeLabel=t=>t==='Ace'?'Aces':t
 const catalogue=[...Object.keys(cards),...retired].sort((a,b)=>types.indexOf(cards[a].type)-types.indexOf(cards[b].type)||Number(!!cards[b].legendary)-Number(!!cards[a].legendary)||cards[a].name.localeCompare(cards[b].name,'en'))
-const printable=Object.fromEntries(catalogue.map(k=>[k,[cards[k].name,cards[k].legendary?'legendary':'',limit(k)===1?'restricted one per deck':'',typeLabel(cards[k].type),cards[k].text,cards[k].passive,...cards[k].themes||[],...cards[k].moves?.map(m=>m.kind+' '+m.text)||[]].join(' ').toLowerCase()]))
 const counts=list=>{
   const c=countList(list)
   return `${c.Character} Characters · ${c.Utility} Utilities · ${c.Equipment} gear · ${c.Ace} ${c.Ace===1?'Ace':'Aces'}`
@@ -39,7 +39,7 @@ function restore(data){
   }
   return {decks,selected,rival}
 }
-function collectionUI(host,{button,card,face,suits,info,print}){
+function collectionUI(host,{button,face,suits,info,print}){
   const state=host.collection
   const counter=counterView(host,{button,print})
   const journal=albumView(host,{button,print,escape,matches})
@@ -90,7 +90,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     const strip=(keys,art)=>'<div class="pack">'+keys.map(k=>{
       const full=k===art
       const label=[cards[k].name,tier(k),edition(full)].join(' · ')
-      return '<div>'+button('reward '+k+(full?' full':''),card(k),'held',`aria-label="${label}"`)+badge(k,full)+'</div>'
+      return '<div>'+button('reward '+k+(full?' full':''),print(k,full),'held',`aria-label="${label}"`)+badge(k,full)+'</div>'
     }).join('')+'</div>'
     host.modal(`<div class="eyebrow">${rewardSet(id)} · ${t.wins} ${n}</div><h2>${t.earned}</h2>
       ${state.last.dust?'<p class="payout">+'+state.last.dust+' '+t.dust+'</p>':''}
@@ -110,7 +110,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     const pre=over?'Turn '+g.turn+' · '+(rulesFor(g,0).prizes-g.players[0].prizes.length)+' – '+(rulesFor(g,1).prizes-g.players[1].prizes.length)+' prizes':currentSet+'  /  '+host.copy.chooseRival
     const showcase=over?.golden
       ? `<div class="hero assembled" role="img" aria-label="The Golden One assembled"><div>${['RA','LA','RL','LL','M4'].map(k=>face(k)).join('')}</div></div>`
-      : `<div class="hero"><i class="back"></i><i class="back blue"></i><div>${card(plan.form)}</div></div>`
+      : `<div class="hero"><i class="back"></i><i class="back blue"></i><div>${print(plan.form)}</div></div>`
     return `<div class="lobby lounge">
       <div class="showcase">${showcase}
         <div class="lineup" style="max-width:100%">${roster.map(k=>button('rival '+k,face(k===m?display:k),'rival',`style="flex-shrink:1;min-width:0" aria-label="${cards[k===m?display:k].name}" title="${cards[k===m?display:k].name}"`+chosen(k===m))).join('')}</div>
@@ -138,7 +138,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
       const cover=keys.find(k=>cards[k].legendary)||keys.find(k=>cards[k].type==='Character')||keys[0]
       const palette=suitKeys.filter(k=>keys.some(id=>cards[id].type==='Character'&&cards[id].suit.includes(k)))
       const label=book.selected===i?t.selected:ready?t.ready:t.draft+' · '+countList(d.list).total+'/60'
-      return button('preview '+i,'<i>'+(cover?face(cover):'♠')+'</i><span><strong>'+escape(d.title)+'</strong><small>'+label+'</small></span><b class="onDark">'+suits(palette.join(''))+'</b>','deckBox',chosen(book.selected===i))
+      return button('preview '+i,'<div>'+(cover?print(cover):'♠')+'</div><span><strong>'+escape(d.title)+'</strong><small>'+label+'</small></span><b class="onDark">'+suits(palette.join(''))+'</b>','deckBox',chosen(book.selected===i))
     }
     host.modal('<h2>'+t.myDecks+'</h2><div class="deckShelf">'+box(starterDeck,-1)+book.decks.map(box).join('')+'</div>'+
       button('newDeck','+ '+t.addDeck,'gold')+button('catalogue',t.collection,'link'))
@@ -150,7 +150,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
       (missing(state,d.list)?'<p>'+shortage(d.list)+'</p>':'')+
       button('use '+i,host.book.selected===i?t.selected:t.useDeck,'gold',playable(d.list)&&host.book.selected!==i?'':'disabled')+
       button('edit '+i,i===-1?t.copy:t.edit,'row')+button('shelf','‹ '+t.myDecks,'link')+
-      '<div class="grid">'+Object.entries(d.list).map(([k,n])=>button('previewCard '+k+' '+i,card(k)+'<span class="count">×'+n+'</span>','held')).join('')+'</div>')
+      '<div class="grid">'+Object.entries(d.list).map(([k,n])=>button('previewCard '+k+' '+i,print(k)+'<span class="count">×'+n+'</span>','held')).join('')+'</div>')
   }
   function sources(){
     const t=host.copy
@@ -172,15 +172,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     const changes=Object.entries(list).filter(([id,n])=>n>(base[id]||0))
     host.modal('<h2>'+escape(e.suggestion.title)+'</h2><p>'+counts(list)+'</p>'+
       button('acceptDraft',t.edit,'gold')+button('suggestList'+(k?' '+k:''),t.another,'row')+
-      '<div class="grid">'+changes.map(([id,n])=>'<div class="held">'+card(id)+'<b>+'+(n-(base[id]||0))+'</b></div>').join('')+'</div>')
-  }
-  function swapOptions(k){
-    const t=host.copy,list=draft().list
-    if(!known(k)||(list[k]||0)>=available(state,k))return
-    const rows=cuts(list,k).map(({cut,reason})=>button('tradeSlot '+k+' '+cut,
-      '<b>'+cards[cut].name+' ×'+list[cut]+'</b><small>'+t[reason]+'</small>','move'))
-    host.modal('<h2>'+t.swapFor+' '+cards[k].name+'</h2>'+rows.slice(0,3).join('')+
-      (rows.length>3?'<details><summary>'+t.moreCuts+'</summary>'+rows.slice(3).join('')+'</details>':''))
+      '<div class="grid">'+changes.map(([id,n])=>'<div class="held">'+print(id)+'<b>+'+(n-(base[id]||0))+'</b></div>').join('')+'</div>')
   }
   function draftStatus(){
     const t=host.copy,cache=host.rivalCache
@@ -207,7 +199,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
         button('redraft',entry?t.another:t.retry,'row'))+
       button('new',t.official+' · '+level(),'row')+
       (entry&&!active?'<div class="grid">'+Object.entries(entry.list).map(([k,n])=>
-        '<div class="held">'+card(k)+'<b>× '+n+'</b></div>').join('')+'</div>':''))
+        '<div class="held">'+print(k)+'<b>× '+n+'</b></div>').join('')+'</div>':''))
   }
   function chooseList(){
     const r=rival()
@@ -234,7 +226,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     }
     host.modal(`<h2>${escape(d.title)}</h2><p>${counts(d.list)}</p>
       ${opponent?button('copyRival',host.copy.copyRival,'gold'):inGame?'':button('duplicate','Edit a copy','gold')}
-      <div class="grid">${catalogue.filter(k=>d.list[k]).map(k=>button('peek '+k+' '+Number(opponent),card(k)+`<span class="count">×${d.list[k]}</span>`,'held')).join('')}</div>`)
+      <div class="grid">${catalogue.filter(k=>d.list[k]).map(k=>button('peek '+k+' '+Number(opponent),print(k)+`<span class="count">×${d.list[k]}</span>`,'held')).join('')}</div>`)
   }
   const draft=()=>host.editing.browse?{list:{}}:host.book.decks[host.editing.index]
   function browse(browse){
@@ -247,7 +239,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
       host.book.decks.push({title:source.title.slice(0,36),list:{...source.list}})
       index=host.book.decks.length-1
     }
-    host.editing={index,query:'',suit:'',type:'',set:state.free?'all':'owned',tab:'pool'}
+    host.editing={index,query:'',suit:'',set:state.free?'all':'owned'}
     host.dialog.close()
     host.save()
     render()
@@ -269,6 +261,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     for(const button of grid.querySelectorAll('.sheetCard'))albumObserver.observe(button)
   }
   const fullArtSearch=term=>term===host.copy.fullArt.toLowerCase()||term==='full art'
+  const desk=deckEditor(host,{button,print,escape,draft,catalogue,known,matches,fullArtSearch,observeAlbum})
   function filter(){
     const {query,type,suit,set}=host.editing
     const list=draft().list
@@ -276,67 +269,48 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     const keys=catalogue.filter(k=>known(k)&&(!retired.has(k)||owned(state,k)||list[k])&&(set==='all'||(set==='owned'?owned(state,k)>0:setOf(k)===sets[set]))&&(!type||type===cards[k].type)&&
       (!suit||(suit==='neutral'?!cards[k].suit:cards[k].suit.includes(suit)))&&matches(k,term))
     const grid=host.main.querySelector('.album')
-    // Collection always uses the same prints as the binder. Free play
-    // keeps its compact mixed catalogue for unrestricted browsing.
-    const gallery=!state.free||keys.length>0&&keys.every(k=>prints[k])
+    host.editing.visibleKeys=keys
     const full=fullArtSearch(term)
-    grid.classList.toggle('printAlbum',gallery)
     grid.classList.toggle('fullArtAlbum',full)
     grid.innerHTML=keys.map(k=>`<div class="catalogueItem ${list[k]?'included':''}">
-      ${button('examine '+k,'<span hidden>'+(gallery?print(k,full||undefined):card(k))+'</span>','sheetCard',`aria-label="${host.copy.inspect} ${cards[k].name} ${tier(k)}"`)}
-      ${rarity(k)?badge(k,!state.free&&earned(state,k,true)>0):''}
-      <div class="inventoryCount">${list[k]?'×'+list[k]+' · ':''}${state.free?'':host.copy.owned+' ×'+(owned(state,k)===Infinity?'∞':owned(state,k))}</div></div>`).join('')||`<p class="noResult">${host.copy.noMatches}</p>`
+      ${button('examine '+k,'<span hidden>'+print(k,full||undefined)+'</span>','sheetCard',`aria-label="${host.copy.inspect} ${cards[k].name} ${tier(k)}"`)}
+      ${list[k]||!state.free&&owned(state,k)!==Infinity?'<div class="inventoryCount">'+(list[k]?'×'+list[k]:(owned(state,k)?'×'+owned(state,k):host.copy.seen))+'</div>':''}</div>`).join('')||`<p class="noResult">${host.copy.noMatches}</p>`
     observeAlbum(grid)
     host.main.querySelector('.found').textContent=keys.length+' '+(keys.length===1?host.copy.card:host.copy.cards)
   }
   function matches(k,term){
-    if(term==='pinstripe')return prints[k]
+    if(term==='pinstripe')return cards[k].type!=='Ace'
     if(fullArtSearch(term))return state.free?!!prints[k]&&!prints[k].standardOnly:discovered(state,k,true)
     if(['Common','Uncommon','Rare','Legendary'].some(r=>[r,host.copy[r]].some(t=>t.toLowerCase()===term))){
       return term===tier(k).toLowerCase()||term===rarity(k)?.toLowerCase()
     }
-    return printable[k].includes(term)
+    return matchesText(k,term)
   }
   function render(){
+    if(!host.editing.browse){albumObserver?.disconnect();return desk.render()}
     if(host.editing.browse==='catalogue')return journal.render()
     if(host.editing.browse==='shop')return counter.render()
-    const {tab,suit,type,query,set,browse}=host.editing,d=draft(),list=d.list,c=countList(list),ok=playable(list)
+    const {suit,type,query,set,browse}=host.editing
     const filtersBySet=state.free?{all:host.copy.bothSets,...sets}:{all:host.copy.all,owned:host.copy.owned,...sets}
     const albumY=host.main.querySelector('.album')?.scrollTop||0
-    const sideY=host.main.querySelector('.stackList')?.scrollTop||0
-    const tabs=['pool','list'].map((id,i)=>button('tab '+id,i?host.copy.deck+' · '+c.total+'/60':set==='owned'?host.copy.owned:host.copy.allCards,'',chosen(id===tab))).join('')
     const filters=['',...suitKeys,'neutral'].map(k=>button('suit '+(k||'all'),k==='neutral'?'☆':k?suits(k):host.copy.all,k===suit?'':'onDark',chosen(k===suit)+` aria-label="${suitNames[k]||k||host.copy.allSuits}"`)).join('')
-    const grouped=types.map(t=>{
-      const items=catalogue.filter(k=>cards[k].type===t&&list[k])
-      if(!items.length)return ''
-      return `<h3>${typeLabel(t)} · ${c[t]}</h3>`+items.map(k=>`<div class="stackItem">${button('examine '+k,`<span class="thumb">${face(k)}</span><span>${cards[k].name}</span>`,'inspectRow')}<b class="${list[k]>available(state,k)?'short':''}">×${list[k]}</b></div>`).join('')
-    }).join('')
-    const header=browse?button('exitBrowse','‹ '+host.copy.done,'link')+'<b>'+host.copy[browse]+'</b>'+
-      (state.free?host.copy.free:wallet()):button('backShelf','‹ '+host.copy.decks,'link')+button('rename',escape(d.title)+' ✎','draftName')+button('done',ok?host.copy.useDeck:host.copy.done,'gold')
-    host.main.innerHTML=`<section class="builder ${tab}${browse?' shopping':''}">
+    const header=button('exitBrowse','‹ '+host.copy.done,'link')+'<b>'+host.copy[browse]+'</b>'+(state.free?host.copy.free:wallet())
+    host.main.innerHTML=`<section class="builder pool shopping">
       <header>${header}${host.fullMarkup}</header>
-      <div class="totals">${browse==='trades'?button('extras',host.copy.extras+' · +'+surplus(state),'link',surplus(state)?'':'disabled')+
-        button('catalogue',host.copy.collection,'link'):browse?'':button('details',host.copy.analysis,'link')+
-        button('suggestList',host.copy.finishDeck,'link',c.total>=60||missing(state,list)?'disabled':'')}</div>
-      <div class="switchView">${tabs}</div>
+      ${browse?'<div class="totals">'+(browse==='trades'?button('extras',host.copy.extras+' · +'+surplus(state),'link',surplus(state)?'':'disabled')+
+        button('catalogue',host.copy.collection,'link'):'')+'</div>':''}
       <section class="poolPanel">
-      <div class="searchBar"><input type="search" placeholder="${host.copy.find}" aria-label="${host.copy.search}" maxlength="90" value="${escape(query)}">
-        ${button('refine',host.copy.filters,'refine',chosen(host.editing.refine))}</div>
+      <div class="searchBar"><input type="search" placeholder="${host.copy.find}" aria-label="${host.copy.search}" maxlength="512" value="${escape(query)}">
+        ${button('refine',toolIcon('filter'),'refine','aria-label="'+host.copy.filters+'"'+chosen(host.editing.refine))}</div>
       <section class="extraFilters" ${host.editing.refine?'':'hidden'}>
         <select aria-label="${host.copy.type}">${['',...types].map(t=>`<option value="${t}" ${type===t?'selected':''}>${typeLabel(t)||host.copy.allTypes}</option>`).join('')}</select>
       <div class="setFilter">${Object.entries(filtersBySet).map(([id,label])=>button('set '+id,label,'',chosen(set===id))).join('')}</div></section>
       <div class="filters">${filters}<span class="found"></span></div>
-      <div class="album"></div></section>
-      <section class="listPanel">
-        <div class="stackHead"><span>${c.total} / 60</span>${button('fill',host.copy.suggest,'lesson',!c.Character||!Object.keys(aceSplit(list,60-c.total+c.Ace)).length?'disabled':'')}</div>
-        <div class="stackList">${grouped||'<p>Pick cards to add them to your deck.</p>'}${button('removeDeck',host.copy.removeDeck,'link danger')}</div>
-      </section>
-      <footer>${browse?(browse==='lead'?host.copy.buildAround:''):host.volatile?host.copy[host.progress.problem]:(ok?host.copy.fullDeck:missing(state,list)?shortage(list):!c.Character?'Add at least one Character':c.total===60?'Add a non-piece Character':(60-c.total)+' cards to go')+'  ·  '+host.copy.saved}</footer>
+      <div class="album printAlbum"></div></section>
     </section>`
     filter()
     const get=s=>host.main.querySelector(s)
     get('.album').scrollTop=albumY
-    get('.stackList').scrollTop=sideY
     get('input').oninput=e=>{host.editing.query=e.target.value;filter();get('.album').scrollTop=0}
     get('select').onchange=e=>{host.editing.type=e.target.value;filter();get('.album').scrollTop=0}
   }
@@ -348,44 +322,102 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     host.clear()
     if(openShelf)shelf()
   }
-  function inspect(k){
-    if(!known(k))return
-    const copies=owned(state,k),locked=protectedCopies(state,k),t=host.copy,e=host.editing
-    const list=draft().list,n=list[k]||0,max=available(state,k)
-    const tradeRow=full=>{
-      const id=k+(full?' full':''),cost=price(k,full)
-      const quantity=earned(state,k,full)+(full?0:locked)
-      return '<section class="trade"><b>'+edition(full)+' × '+quantity+'</b>'+
-        (retired.has(k)?'':button('make '+id,t.craft+' · −'+cost.craft,'row',canCraft(state,k,full)?'':'disabled'))+
-        (earned(state,k,full)?button('dust '+id,t.dustOne+' · +'+cost.dust,'row'):'')+'</section>'
-    }
-    const trade=state.free||copies===Infinity?'':'<details class="fold" '+(e.browse==='trades'||n>max?'open':'')+'><summary>'+t.trades+' · '+wallet()+'</summary>'+
-      tradeRow(false)+(hasFullArt(k)?tradeRow(true):'')+(locked?'<small>'+t.protected+' · '+locked+'</small>':'')+'</details>'
-    const preview=e.section==='foils'||fullArtSearch(e.query.trim().toLowerCase())&&(state.free||discovered(state,k,true))
-    const controls=e.browse==='lead'?button('suggestList '+k,t.buildAround,'gold',copies||state.free?'':'disabled'):
-      e.browse?'':'<div class="inspectAdd"><span>'+(limit(k)===1?t.onePerDeck:t.inDeck)+'</span>'+buttonRow(k,list)+'</div>'+
-        (countList(list).total===60&&n<max?button('swapCard '+k,t.swapCard,'gold'):'')
-    const pin=state.free?'':button('pin '+k,state.pinned.includes(k)?'★':'☆','star','aria-label="'+t.pinned+'"'+chosen(state.pinned.includes(k)))
-    host.modal(info(k,preview||undefined)+controls+'<div class="cardMeta">'+pin+'<small>'+setOf(k)+' · '+(tier(k)||'Ace')+
-      (state.free?'':' · '+t.owned+' ×'+(copies===Infinity?'∞':copies))+'</small></div>'+trade)
+  const editionCount=(k,full)=>earned(state,k,full)+(full?0:protectedCopies(state,k))
+  function tradeLimit(k,make,full){
+    const cost=price(k,full)
+    if(state.free||!cost||!known(k))return 0
+    if(!make)return earned(state,k,full)
+    return canCraft(state,k,full)?Math.min(limit(k)-editionCount(k,full),Math.floor(state.dust/cost.craft)):0
   }
-  function confirm(k,make,full){
-    const t=host.copy,n=owned(state,k),cost=price(k,full)
-    const decks=host.book.decks.filter(d=>visible(d)&&d.list[k]===n).map(d=>escape(d.title))
-    const warning=make?'':(n===1?'<p class="short">'+t.lastCopy+'</p>':full&&earned(state,k,true)===1?'<p class="short">'+t.lastArt+'</p>':'')+
+  function tradeButton(k,make,full){
+    const cost=price(k,full),t=host.copy
+    if(!cost||state.free)return ''
+    if(make&&(retired.has(k)||editionCount(k,full)>=limit(k))||!make&&!earned(state,k,full))return ''
+    const label=make?t.craft+' <b>'+cost.craft+'</b>':t.dustOne+' <b>+'+cost.dust+'</b>'
+    return button((make?'make ':'dust ')+k+(full?' full':''),label,make?'makeCopy':'dustCopy',tradeLimit(k,make,full)?'':'disabled')
+  }
+  function options(k){
+    const t=host.copy,locked=protectedCopies(state,k)
+    const rows=(hasFullArt(k)?[false,true]:[false]).map(full=>
+      '<section class="editionRow"><b>'+edition(full)+' ×'+editionCount(k,full)+'</b><div class="cardActions">'+
+      tradeButton(k,true,full)+tradeButton(k,false,full)+'</div>'+
+      (!full&&locked?'<small>'+t.protected+' · '+locked+'</small>':'')+'</section>').join('')
+    host.modal('<h2>'+escape(cards[k].name)+'</h2><span class="balance">'+wallet()+'</span>'+rows+
+      button('resumeCard '+k,'‹ '+t.done,'link'))
+  }
+  function inspect(k,selected){
+    if(!known(k))return
+    const copies=owned(state,k),t=host.copy,e=host.editing
+    const list=draft().list,n=list[k]||0,max=available(state,k)
+    const preview=e.section==='foils'||fullArtSearch(e.query.trim().toLowerCase())&&(state.free||discovered(state,k,true))
+    const full=selected??(preview||!!host.fullPrint(k))
+    e.viewFull=full
+    const ace=copies===Infinity,trade=!state.free&&!ace
+    const pinned=state.pinned.includes(k)
+    const pin=state.free?'':button('pin '+k,pinned?'★':'☆','star','aria-label="'+t.pinned+'"'+chosen(pinned))
+    const count=state.free?setOf(k):ace?'∞':t.owned+' ×'+editionCount(k,full)
+    const meta='<div class="cardMeta">'+pin+'<span>'+count+'</span>'+(ace?'':badge(k,full))+
+      (trade?'<span class="balance">'+state.dust+' '+t.dust+'</span>':'')+'</div>'
+    const more=trade?button('cardOptions '+k,'•••','moreCard','aria-label="'+t.trades+'"'):''
+    const make=trade?tradeButton(k,true,full):''
+    let controls=''
+    if(e.browse==='lead')controls=button('suggestList '+k,t.buildAround,'makeCopy',copies||state.free?'':'disabled')
+    else if(!e.browse){
+      const fullDeck=countList(list).total===60
+      const swap=fullDeck&&(e.out?e.visibleKeys.includes(k):n>0||n<max)
+      const rule=limit(k)===1?'<small>'+t.onePerDeck+'</small>':''
+      controls='<div class="inspectAdd">'+buttonRow(k,list)+rule+'</div>'+
+        (swap?button((e.out?'insert ':n?'swapOut ':'swapCard ')+k,e.out?t.swapCard:t.otherCard,'makeCopy'):'')
+    }else if(trade){
+      const workbench=e.browse==='trades'
+      const dust=workbench?tradeButton(k,false,full):''
+      controls=make+dust+(!make&&!dust&&protectedCopies(state,k)?'<small>'+t.protected+'</small>':'')+
+        (!workbench||hasFullArt(k)||protectedCopies(state,k)?more:'')
+    }
+    host.modal('<div class="inspectCard'+(!e.browse?' deckReader':'')+'">'+info(k,full)+(e.browse?meta:'')+
+      (controls?'<div class="cardActions">'+controls+'</div>':'')+'</div>')
+    const reader=host.dialog.querySelector('.printReader')
+    swipe(reader,delta=>{
+      const keys=e.deckSource?desk.byType(list,e.deckSource):e.visibleKeys||[]
+      const i=keys.indexOf(k)
+      if(i>=0&&keys[i+delta])inspect(keys[i+delta])
+    })
+  }
+  function refreshEdition(k){
+    if(!host.dialog.querySelector('.inspectCard'))return
+    inspect(k,host.editions[k])
+    if(host.editing.browse==='catalogue'&&host.editing.section!=='foils')host.editing.turn()
+  }
+  function confirm(k,make,full,qty=1){
+    const max=tradeLimit(k,make,full)
+    if(!Number.isInteger(qty)||qty<1||qty>max)return
+    const t=host.copy,n=owned(state,k),count=editionCount(k,full),cost=price(k,full),delta=make?qty:-qty
+    const decks=host.book.decks.filter(d=>visible(d)&&d.list[k]<=n&&d.list[k]>n-qty).map(d=>escape(d.title))
+    const warning=make?'':(n===qty?'<p class="short">'+t.lastCopy+'</p>':'')+
+      (full&&earned(state,k,true)===qty?'<p class="short">'+t.lastArt+'</p>':'')+
       (decks.length?'<p>'+t.affected+' '+decks.join(' · ')+'</p>':'')
-    host.modal(`<h2>${cards[k].name}</h2><h3>${tier(k)} · ${edition(full)}</h3><p>${t.owned} · ${n} → ${n+(make?1:-1)}<br>${wallet()} → ${state.dust+(make?-cost.craft:cost.dust)}</p>${warning}`+
-      button((make?'craftOne ':'dustOne ')+k+(full?' full':''),make?(t.craft):t.dustOne,make?'gold':'row danger')+button('examine '+k,t.cancel,'row'))
+    const step=max===1?'':'<div class="adjust">'+button('quantity -1','−','','aria-label="'+t.remove+'" '+(qty===1?'disabled':''))+
+      '<strong>'+qty+'</strong>'+button('quantity 1','+','','aria-label="'+t.add+'" '+(qty===max?'disabled':''))+'</div>'
+    const verb=make?t.craft:t.dustOne
+    const change=qty*(make?-cost.craft:cost.dust)
+    const label=verb+' ×'+qty+' · '+(change>0?'+':'−')+Math.abs(change)
+    host.modal('<div class="tradeConfirm" data-qty="'+qty+'" data-key="'+k+'" data-make="'+Number(make)+'" data-full="'+Number(full)+'">'+
+      '<h2>'+escape(cards[k].name)+'</h2><small>'+tier(k)+' · '+edition(full)+'</small>'+step+
+      '<div class="ledger"><span>'+t.owned+'</span><b>'+count+' → '+(count+delta)+'</b><span>'+t.dust+
+      '</span><b>'+state.dust+' → '+(state.dust+change)+'</b></div>'+warning+
+      button((make?'craftOne ':'dustOne ')+k+(full?' full':''),label,make?'gold':'row danger')+
+      button('resumeCard '+k,t.cancel,'link')+'</div>')
   }
   function click(action,k,arg){
     const {book,editing}=host
     const t=host.copy
-    if(counter.click(action,k)!==false)return
+    if(counter.click(action,k)!==false||desk.click(action,k)!==false)return
     const index=Number(k),full=arg==='full'
     switch(action){
       case 'modes':return modes()
       case 'records':return records()
       case 'turn':return editing?.turn?.(index)
+      case 'albumSearch':return editing?.toggleSearch?.()
       case 'albumFilters':return journal.filters()
       case 'albumApply':case 'albumReset':
         for(const input of host.dialog.querySelectorAll('[data-field]'))editing[input.dataset.field]=action==='albumApply'?input.value:''
@@ -394,7 +426,7 @@ function collectionUI(host,{button,card,face,suits,info,print}){
       case 'pin':
         if(state.free||!known(k))return
         state.pinned=state.pinned.includes(k)?state.pinned.filter(id=>id!==k):[k,...state.pinned]
-        host.save();render();return inspect(k)
+        host.save();render();return inspect(k,editing.viewFull)
       case 'preview':return preview(index)
       case 'previewCard':if(known(k))return host.modal(info(k)+button('preview '+arg,'‹ '+t.myDecks,'row'));return
       case 'newDeck':return host.modal('<h2>'+t.addDeck+'</h2>'+button('lead',t.buildAround,'gold')+
@@ -466,6 +498,9 @@ function collectionUI(host,{button,card,face,suits,info,print}){
     }
     if(!editing)return false
     const d=draft(),list=d.list,c=countList(list)
+    const modifying=!editing.browse&&['plus','minus','insert','acceptDraft','tradeSlot','acceptAces'].includes(action)
+    const prior=modifying?{list:{...list},selected:book.selected}:null
+    if(!editing.browse)desk.remember(editing)
     const split=()=>aceSplit(list,60-c.total+c.Ace)
     switch(action){
       case 'details':return host.modal('<h2>'+escape(d.title)+'</h2><p>'+counts(list)+'</p><p>'+t.countInfo+'</p>')
@@ -476,25 +511,48 @@ function collectionUI(host,{button,card,face,suits,info,print}){
         if(editing.browse==='lead')return editor(null,editing.suggestion)
         d.list=editing.suggestion.list;delete editing.suggestion
         host.dialog.close();break
-      case 'swapCard':return swapOptions(k)
+      case 'copyDraft':return editor(null,{title:d.title+' copy',list})
+      case 'undoDeck':{
+        const step=editing.history.pop()
+        if(!step)return
+        d.list=step.list
+        if(step.selected===editing.index&&playable(d.list))book.selected=editing.index
+        editing.out=null
+        break
+      }
+      case 'insert':
+        if(!editing.drawer||!editing.visibleKeys.includes(k)||(list[k]||0)>=available(state,k))return
+        if(editing.out)return click('tradeSlot',k,editing.out)
+        if(c.total===60)return desk.swaps(k)
+        list[k]=(list[k]||0)+1
+        editing.group=cards[k].type;editing.reveal=k
+        break
       case 'tradeSlot':
         if(!known(k)||c.total!==60||(list[k]||0)>=available(state,k)||!list[arg]||arg===k)return
         if(!validDeck(exchange(list,k,arg)))return
-        d.list=exchange(list,k,arg);host.dialog.close();break
-      case 'tab':editing.tab=k;break
+        d.list=exchange(list,k,arg);editing.group=cards[k].type;editing.reveal=k;editing.out=null;host.dialog.close();break
       case 'set':editing.set=k;host.main.querySelector('.album').scrollTop=0;break
       case 'suit':editing.suit=k==='all'?'':k;host.main.querySelector('.album').scrollTop=0;break
-      case 'examine':return inspect(k)
-      case 'make':case 'dust':
-        if(state.free||(action==='make'?!canCraft(state,k,full):!earned(state,k,full)))return
-        return confirm(k,action==='make',full)
-      case 'craftOne':case 'dustOne':
-        if(state.free||(action==='craftOne'?!canCraft(state,k,full):!earned(state,k,full)))return
-        if(action==='craftOne')craft(state,k,full)
-        else dustOne(state,k,full)
+      case 'deckRead':
+        if(!list[k])return
+        editing.deckSource=cards[k].type
+        return inspect(k)
+      case 'examine':editing.deckSource=null;return inspect(k)
+      case 'cardOptions':if(!state.free&&known(k)&&price(k))return options(k);return
+      case 'resumeCard':return inspect(k,editing.viewFull)
+      case 'make':case 'dust':return confirm(k,action==='make',full)
+      case 'quantity':case 'craftOne':case 'dustOne':{
+        const pending=host.dialog.querySelector('.tradeConfirm')?.dataset
+        if(!pending)return
+        const qty=Number(pending.qty),make=pending.make==='1'
+        if(action==='quantity')return confirm(pending.key,make,pending.full==='1',qty+index)
+        if(k!==pending.key||make!==(action==='craftOne')||full!==(pending.full==='1')||
+          !Number.isInteger(qty)||qty<1||qty>tradeLimit(k,make,full))return
+        for(let i=0;i<qty;i++)(make?craft:dustOne)(state,k,full)
         if(!playable(deck().list))book.selected=-1
-        inspect(k)
+        inspect(k,full)
         break
+      }
       case 'rename':
         host.modal(`<h2>${host.copy.rename}</h2><input class="deckTitle" maxlength="36" aria-label="${host.copy.deckName}" value="${escape(d.title)}">${button('named',host.copy.saveName,'gold')}`)
         host.dialog.querySelector('input').select()
@@ -506,12 +564,14 @@ function collectionUI(host,{button,card,face,suits,info,print}){
         if(n<0||action==='plus'&&(n>available(state,k)||c.total>=60))return
         if(!n)delete list[k]
         else list[k]=n
-        if(host.dialog.open)inspect(k)
+        if(action==='plus'&&editing.drawer){editing.group=cards[k].type;editing.reveal=k}
+        if(editing.out&&c.total===60)editing.out=null
+        if(host.dialog.open)inspect(k,editing.viewFull)
         break
       }
       case 'fill':
         return host.modal(`<h2>Suggested Aces</h2><p>Fill the remaining slots with Aces based on your Characters’ move costs. This replaces your current Aces.</p>
-          <h3>${Object.entries(split()).map(([s,n])=>n+' × '+cards[s].name).join(' · ')}</h3>`+button('acceptAces','Apply mix','gold'))
+          <div class="aceMix">${Object.entries(split()).map(([s,n])=>'<div>'+print(s)+'<small>'+n+' × '+cards[s].name+'</small></div>').join('')}</div>`+button('acceptAces','Apply mix','gold'))
       case 'acceptAces':{
         const mix=split()
         for(const s of suitKeys)delete list[s]
@@ -527,14 +587,20 @@ function collectionUI(host,{button,card,face,suits,info,print}){
         return exit(true)
       case 'backShelf':return exit(true)
       case 'done':
+        host.dialog.close()
         if(playable(list))book.selected=editing.index
         return exit(!playable(list))
       default:return false
+    }
+    if(prior){
+      editing.out=null
+      editing.history.push(prior)
+      if(editing.history.length>60)editing.history.shift()
     }
     if(book.selected===editing.index&&!playable(d.list))book.selected=-1
     host.save()
     render()
   }
-  return {render,welcome,click,deck,victory,onDraft,level,levelsUI}
+  return {render,welcome,refreshEdition,click,deck,victory,onDraft,level,levelsUI}
 }
 export {restore,collectionUI}

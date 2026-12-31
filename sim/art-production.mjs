@@ -16,7 +16,6 @@ import reviews from '../production/reviews.json' with {type:'json'}
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const read=file=>readFileSync('src/'+file,'utf8').replace(/\r\n/g,'\n')
 const table=read('table.css')
-const client=read('client.js')
 const sources=Object.fromEntries(assets.map(file=>[file,hash(readFileSync('assets/'+file))]))
 const locked={
   frame:hash(read('pinstripe.js')),
@@ -67,7 +66,7 @@ export function production(){
   }
   for(const id of Object.keys(prints))assert.ok(Object.hasOwn(cards,id),'Unknown print '+id)
   const rows=new Map(list.map(r=>[r.id,r]))
-  const compact=hash(client.slice(client.indexOf('const glyph='),client.indexOf('const moveText='))+table+read('felt.js')+read('felt.css')+read('illustration-frames.css'))
+  const compact=hash(read('card-view.js')+table+read('felt.js')+read('felt.css')+read('illustration-frames.css'))
   return Object.entries(batches).flatMap(([batch,ids])=>ids.map(id=>{
     const {name,type,source,set,users}=rows.get(id)
     const file=source.split(' #')[0]

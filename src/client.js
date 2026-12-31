@@ -1,3 +1,4 @@
+import editorCSS from './deck-editor.css'
 import {cards,pays,statusText,negatives,aceStacks,golden} from './cards.js'
 import {createGame,damage,legal,perform,who,front,bench,moveFor,openingTeam,duelCard} from './duel.js'
 import {think} from './mari.js'
@@ -6,7 +7,7 @@ import {observeTable,discovered} from './discovery.js'
 import css from './table.css'
 import framingCSS from './illustration-frames.css'
 import feltCSS from './felt.css'
-import {ace,back,fan,printedRows} from './felt.js'
+import {back,fan,printedRows} from './felt.js'
 import {bindTableInput,paintAim} from './table-input.js'
 import {recordAction,TurnReplay} from './duel-events.js'
 import {TableMotion,showStill,opponentDelay} from './table-motion.js'
@@ -16,8 +17,8 @@ import {Opening} from './opening.js'
 import openingCSS from './opening.css'
 import cityCSS from './city.css'
 import {cityUI} from './city.js'
-import {assets,portraits,artwork,sprites,prints,printMaster,paintingRevision} from './art.js'
-import {printFace,printPaints,activePrint} from './pinstripe.js'
+import {assets,prints,printMaster,paintingRevision} from './art.js'
+import {printPaints,activePrint} from './pinstripe.js'
 import printCSS from './pinstripe.css'
 
 import {collectionUI,escape,specialRules} from './binder.js'
@@ -25,11 +26,9 @@ import {rulesFor} from './encounter.js'
 import {openProgress} from './progress.js'
 import {canUse,openRival,recordResult,winDust,lossDust} from './collection.js'
 import {messages} from './locale.js'
-import {sketches} from './sketches.js'
+import {symbol,face,cardPrint} from './card-view.js'
 import {knownOpponents as opponents} from './decks.js'
 import {rivalCache} from './rival-cache.js'
-const glyph={G3:'M50 5 Q56 46 91 49 Q56 54 50 94 Q44 54 9 49 Q44 46 50 5 M77 9 V32 M65 21 H89',G4:'M60 8 L21 59 H45 L38 92 L80 40 H55Z',G5:'M50 84 Q-6 41 24 20 Q40 11 50 30 Q60 11 76 20 Q106 41 50 84Z M49 36 V61 M37 49 H62',G6:'M34 83 L29 65 Q4 40 29 33 L31 22 Q40 12 48 20 Q57 11 65 21 Q80 18 81 34 L78 51 L69 67 L68 83Z M30 65 H69 M30 32 L44 44 L34 51 M48 20 V32 M65 21 V32',E4:'M12 36 H68 C88 36 88 9 66 17 M19 50 H78 C95 50 93 78 75 70 M12 64 H50 C66 64 64 91 44 82',E5:'M50 17 A33 33 0 1 1 49.99 17 M50 35 A15 15 0 1 1 49.99 35 M50 8 V25 M50 75 V92 M8 50 H25 M75 50 H92'} 
-const captions={F19:'Final Cut',F20:'Living Archive',F22:'On Call',F24:'Kindred Spirits',F26:'Fully Equipped',M1B:'Risk Taker',M1C:'Class Captain',M2B:'Archivist',M2C:'Shift Lead',M3:'Superfan',M3B:'Fan Club President',M3C:'Hype Squad',M4:'The Golden One',M4B:'Powerlifter',M4C:'Gym Leader',M5B:'Field Medic',M5C:'Guide',M6B:'Bin Raider',M6C:'Magpie',LA:'Left Arm',RA:'Right Arm',LL:'Left Leg',RL:'Right Leg'}
 const tags={Empowered:'+20',Protected:'−20',Regenerating:'↟10',Poisoned:'☠10',Confused:'?',Locked:'Lock',Vulnerable:'!+20',Weakened:'↓20'}
 const unique=values=>Array.from(new Set(values))
 const icon = {
@@ -48,37 +47,9 @@ const svg=id=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icon[id]}"
 const button=(action,label,cl='',attr='')=>`<button type="button" data-do="${action}" class="${cl}" ${attr}>${label}</button>`
 const command=(action,label,icon='play')=>button(action,svg(icon)+escape(label),'cardCommand')
 const ib=(action,label,id=action)=>button(action,svg(id),'icon',`aria-label="${label}" title="${label}"`)
-const symbol=s=>`<span class="symbol" data-pip="${s}">${s}</span>`
 const suitText=text=>escape(text).replace(/[♠♥♦♣☆]/gu,s=>`<span class="onDark">${symbol(s)}</span>`)
 const suits=str=>[...str].map(symbol).join('')
-const aceIcons=energy=>aceStacks(energy).map(([key,n])=>
-  `<span class="aceGroup">${symbol(cards[key].suit)}${n>1?'×'+n:''}</span>`).join('')
 const conditions=u=>u?.status.length?`<span class="boost">${u.status.map(s=>'<span class="'+(negatives.includes(s)?'bad':'good')+'">'+tags[s]+'</span>').join('')}</span>`:''
-const face=k=>{
-  k=cards[k].role||k
-  if(artwork[k])return `<span class="art illustration" style="--painting:var(--${artwork[k]});background-position:center ${prints[k]?.crop??50}%"></span>`
-  const portrait=cards[k].portrait||k
-  if(portraits[portrait])return `<span class="art mari ${portrait} form${cards[k].form}" style="--painting:var(--${portraits[portrait]})"></span>`
-  const c=cards[k],i=sprites[k]
-  if(sketches[k])return sketches[k]
-  if(glyph[k])return `<span class="seal ${k}"><svg aria-hidden="true" viewBox="0 0 100 100"><path d="${glyph[k]}"/></svg></span>`
-  if(i===undefined)return `<span class="pip">${symbol(k)}</span>`
-  return `<span class="art ${c.hp?'people':'objects'}" style="--col:${i%4};--row:${Math.floor(i/4)}"></span>`
-}
-function card(k,u=null){
-  const c=cards[k],hp=u?.hp??c.hp
-  const caption=captions[k]||c.name
-  return `<span class="paper${c.legendary?' legendary':''}">${c.legendary?'<span class="crown" aria-label="Legendary"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M4 15 1 3l9 6L15 1l5 8 9-6-3 12zM5 18h20v3H5z"/></svg></span>':''}<span class="portrait">${face(k)}</span>
-  ${c.hp||c.type==='Equipment'||c.type==='Utility'?`<span class="suit">${suits(c.suit)}</span>`:''}
-  ${u?.gear?`<span class="gear">${face(u.gear)}</span>`:''}
-  ${u?.energy.length?`<span class="energy">${aceIcons(u.energy)}</span>`:''}
-  ${conditions(u)}
-  <span class="caption"><em class="${caption.length>=10?'long':''} ${caption.length>12?'wrap':''}">${caption}</em>${hp?`<b class="${hp<=30?'low':''}">${hp}</b>`:''}</span></span>`
-}
-const moveText=m=>`<span class="moveTitle"><span class="cost">${suits(m.cost)||'Free'}</span> ${m.kind} <b>${m.amount?(m.amount+(m.hits?' ×'+m.hits:m.each?' each':'')):''}</b></span>${m.text?`<small>${m.text}</small>`:''}`
-const details=c=>c.moves?.map(m=>`<div class="move">${moveText(m)}</div>`).join('')??`<p>${suitText(c.text)}</p>`
-const summary=k=>`<div class="spec"><div class="sample">${card(k)}</div><div><div class="eyebrow">${cards[k].legendary?'Legendary · ':''}${cards[k].type}</div><h2>${cards[k].name}</h2>
-${cards[k].hp?`<p>${cards[k].hp} HP</p>`:''}</div></div>`
 const guide=(legacy,previousFinish)=>`<h2>How to play</h2>
 <p><b>Take four Prizes.</b> Each knockout lets you choose one of your own face-down Prizes. Clear the opposing field to win, or leave your opponent unable to draw on their turn.</p>
 <p><b>Play modes.</b> Tap the mode or Dust balance on the map. Free play opens every card and strategy. Choose a difficulty before the duel. Special Conditions apply at every difficulty. Choose Who’s playing? to find a rival. In Collection, each win gives ${winDust} Dust and two five-card boosters from the opponent’s set. A completed loss gives ${lossDust} Dust. Leaving, practice and Free play give no rewards. Win Deck A to earn the Standard leader once and open B. Golden A includes all four limbs. Prizes stay inside the duel.</p>
@@ -107,7 +78,7 @@ class CardsTable extends HTMLElement {
   constructor(){
     super()
     this.attachShadow({mode:'open'})
-    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${openingCSS}\n${journalCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
+    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${openingCSS}\n${journalCSS}\n${editorCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
     this.root=this.shadowRoot.querySelector('.table')
     this.main=this.root.querySelector('main')
     this.dialog=this.root.querySelector('dialog')
@@ -141,6 +112,8 @@ class CardsTable extends HTMLElement {
       }
       if(e.key==='Escape'&&(this.pick||this.dialog.open)){
         e.stopPropagation();e.preventDefault();this.clear()
+      }else if(e.key==='Escape'&&this.editing?.drawer){
+        e.stopPropagation();e.preventDefault();this.click('hideCards')
       }else if(e.key==='Escape'&&this.city.active&&!this.editing){
         e.stopPropagation();e.preventDefault()
         this.click(this.city.selected||this.g?.result?'dismiss':'visit city')
@@ -158,7 +131,7 @@ class CardsTable extends HTMLElement {
     this.copy=messages()
     this.editions={}
     this.rivalCache=rivalCache(id=>this.binder.onDraft(id))
-    this.binder=collectionUI(this,{button,card,face,suits,info:(k,full)=>this.cardInfo(k,full),print:(k,full)=>this.print(k,full)})
+    this.binder=collectionUI(this,{button,face,suits,info:(k,full)=>this.cardInfo(k,full),print:(k,full)=>this.print(k,full)})
     this.city=cityUI(this,{button,face,ib})
   }
   fullPrint(k){
@@ -166,19 +139,18 @@ class CardsTable extends HTMLElement {
     return !!this.collection.fullArt[k]&&(this.editions[k]??true)
   }
   print(k,full=this.fullPrint(k)){
-    return printFace(duelCard(this.g,k),full,prints[k]?'':face(k))
+    return cardPrint(duelCard(this.g,k),full)
   }
   // A preview can show either edition. Collection play uses an owned Full
   // Art only. Both editions still share one gameplay ID and deck limit.
   reader(k,full=this.fullPrint(k)){
-    if(!prints[k]||prints[k].standardOnly||!this.collection.free&&!discovered(this.collection,k,true))return `<div class="printReader"><div class="printEdition">${this.copy.standard}</div>${this.print(k)}</div>`
+    if(!prints[k]||prints[k].standardOnly||!this.collection.free&&!discovered(this.collection,k,true))return `<div class="printReader">${this.print(k)}</div>`
     const tabs=[this.copy.standard,this.copy.fullArt].map((label,i)=>
       button('edition '+k+' '+i,label,'',`aria-pressed="${full===!!i}"`)).join('')
     return `<div class="printReader"><div class="printTabs">${tabs}</div>${this.print(k,full)}</div>`
   }
   cardInfo(k,full){
-    if(prints[k])return `<h2 class="printHeading">${escape(cards[k].name)}</h2>${this.reader(k,full)}`
-    return summary(k)+details(duelCard(this.g,k))+(cards[k].passive?`<p>${duelCard(this.g,k).passive}</p>`:'')
+    return `<h2 class="printHeading">${escape(cards[k].name)}</h2>${this.reader(k,full)}`
   }
   connectedCallback(){
     this.hostProps()
@@ -206,7 +178,7 @@ class CardsTable extends HTMLElement {
     const previousButton=this.fullMarkup
     this.full=!!browserFullscreen?.active
     this.fullMarkup=this.fullButton()
-    const slot=this.main.querySelector('nav,.builder header')
+    const slot=this.main.querySelector('nav,.builder header')||this.dialog.querySelector('.deckMenu')
     if(slot&&previousButton!==this.fullMarkup){
       const old=slot.querySelector('[data-do=full]')
       const markup=this.fullMarkup
@@ -369,7 +341,7 @@ class CardsTable extends HTMLElement {
       }).join('')}</div>`
   }
   tableCard(k){
-    return cards[k].type==='Ace'?ace(k):this.print(k)
+    return this.print(k)
   }
   showPrint(k,actions='',back='close'){
     const dismiss=button(back,'','dismissPrint',`aria-label="${escape(this.copy.close)}"`)
@@ -531,15 +503,15 @@ class CardsTable extends HTMLElement {
       if(a.type==='bringIn'||a.type==='findAce'||a.type==='keep'||a.type==='arrange'){
         const incoming=a.type==='bringIn'?g.players[g.side].b[a.to]:null
         const detail=incoming?'<small>'+incoming.energy.length+' attached '+(incoming.energy.length===1?'Ace':'Aces')+(incoming.gear?' · '+this.cardName(incoming.gear):'')+'</small>':''
-        return button('go '+i,'<span class="mini">'+card(incoming?.key||a.pick,incoming)+'</span><span>'+title+detail+'</span>','row aimPick recoverPick')
+        return button('go '+i,'<span class="mini">'+this.print(incoming?.key||a.pick)+'</span><span>'+title+detail+'</span>','row aimPick recoverPick')
       }
       if(recover&&a.pick){
         const cardInfo=duelCard(g,a.pick)
         const count=c.slot==null?1:g.players[g.side].discard.filter(k=>k===a.pick).length
         const info=cardInfo.type==='Ace'?'':cardInfo.text||[cardInfo.passive,...cardInfo.moves.map(m=>m.kind+' '+(m.cost||'Free'))].filter(Boolean).join(' · ')
-        return button('go '+i,'<span class="mini">'+card(a.pick)+'</span><span>'+title+(count>1?'<small>'+count+' available</small>':'')+(info?'<small>'+suitText(info)+'</small>':'')+'</span>','row aimPick recoverPick')
+        return button('go '+i,'<span class="mini">'+this.print(a.pick)+'</span><span>'+title+(count>1?'<small>'+count+' available</small>':'')+(info?'<small>'+suitText(info)+'</small>':'')+'</span>','row aimPick recoverPick')
       }
-      return button('go '+i,prize?'<i class="back blue"></i><small>'+title+'</small>':aim?'<span class="mini">'+card(u.key,u)+'</span><span>'+title+'</span><b>'+(u.hp<=10?'KO':'−10')+'</b>':title,prize?'prizePick':aim?'row aimPick':a.type==='activate'?'gold':'row')
+      return button('go '+i,prize?'<i class="back blue"></i><small>'+title+'</small>':aim?'<span class="mini">'+this.print(u.key)+'</span><span>'+title+'</span><b>'+(u.hp<=10?'KO':'−10')+'</b>':title,prize?'prizePick':aim?'row aimPick':a.type==='activate'?'gold':'row')
     }).join('')
     const text=prize?'Take one face-down card into your hand.':c.text||'Choose the first ability to resolve. All targets lock in before damage.'
     const recent=g.log.at(-1)?.text
@@ -572,7 +544,7 @@ class CardsTable extends HTMLElement {
     }else if(k==='E4'){
       this.showPrint(k,unique(options.map(a=>a.tag)).map(tag=>command('mode '+tag,tag)).join(''))
     }else if(options[0].pick){
-      this.modal(`<h2>${c.name}</h2><p>${c.text}</p><div class="grid">${options.map(a=>button('go '+this.moves.indexOf(a),card(a.pick),'held')).join('')}</div>`)
+      this.modal(`<h2>${c.name}</h2><p>${c.text}</p><div class="grid">${options.map(a=>button('go '+this.moves.indexOf(a),this.print(a.pick),'held')).join('')}</div>`)
     }else if(options[0].to==null){
       this.showPrint(k,command('go '+this.moves.indexOf(options[0]),'Play'))
     }else if(['ED3','ED4','ES5'].includes(k)||c.play?.target==='foe'){
@@ -665,7 +637,7 @@ class CardsTable extends HTMLElement {
     if(!s&&!g.side){
       const chars=this.moves.filter(a=>a.key&&cards[a.key].hp&&a.to===i)
       const promote=this.moves.filter(a=>a.type==='promote'&&a.to===i)
-      this.modal(`<h2>${i<2?'Active':'Bench'}</h2>${promote.map(a=>button('go '+this.moves.indexOf(a),'Promote '+this.cardName(g.players[0].b[a.from].key)+' · Bench '+(a.from-1),'row')).join('')}${chars.length?`<div class="grid">${chars.map(a=>button('go '+this.moves.indexOf(a),card(a.key),'held')).join('')}</div>`:promote.length?'':'<p>No character can enter here right now.</p>'}`)
+      this.modal(`<h2>${i<2?'Active':'Bench'}</h2>${promote.map(a=>button('go '+this.moves.indexOf(a),'Promote '+this.cardName(g.players[0].b[a.from].key)+' · Bench '+(a.from-1),'row')).join('')}${chars.length?`<div class="grid">${chars.map(a=>button('go '+this.moves.indexOf(a),this.print(a.key),'held')).join('')}</div>`:promote.length?'':'<p>No character can enter here right now.</p>'}`)
     }
   }
   startDuel(generated,level=this.binder.level()){
@@ -686,7 +658,7 @@ class CardsTable extends HTMLElement {
     if(this.city.click(action,arg,arg2)!==false||this.binder.click(action,arg,arg2)!==false)return
     switch(action){
       case 'menu':return this.menu()
-      case 'full':return this.capabilityProps?.browserFullscreen?.setActive?.(!this.full)
+      case 'full':if(this.dialog.querySelector('.deckMenu'))this.dialog.close();return this.capabilityProps?.browserFullscreen?.setActive?.(!this.full)
       case 'guide':return this.modal(guide(this.g?.previousFieldRules,this.g?.previousFinish))
       case 'edition':{
         if(!prints[arg]||prints[arg].standardOnly||!this.collection.free&&!discovered(this.collection,arg,true))return
@@ -696,13 +668,14 @@ class CardsTable extends HTMLElement {
         reader.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.do===value)))
         const sheet=this.main.querySelector('.sheetCard .printFace[data-card="'+arg+'"]')
         if(sheet&&!sheet.closest('.fullArtAlbum'))sheet.outerHTML=this.print(arg)
-        for(const face of this.main.querySelectorAll(`.feltTable .printFace[data-card="${arg}"]`))face.outerHTML=this.print(arg)
+        for(const face of this.main.querySelectorAll(`:is(.feltTable,.deckFace) .printFace[data-card="${arg}"]`))face.outerHTML=this.print(arg)
+        this.binder.refreshEdition(arg)
         return
       }
       case 'close':return this.close()
       case 'cancel':return this.clear()
       case 'practice':{
-        const lesson=(keys,heading,text,action)=>'<h3>'+heading+'</h3><div class="lessonTeam">'+keys.map(k=>'<div class="mini">'+card(k)+'</div>').join('')+'</div><p>'+suitText(text)+'</p>'+button(action,'Try '+heading,'gold')
+        const lesson=(keys,heading,text,action)=>'<h3>'+heading+'</h3><div class="lessonTeam">'+keys.map(k=>'<div class="mini">'+this.print(k)+'</div>').join('')+'</div><p>'+suitText(text)+'</p>'+button(action,'Try '+heading,'gold')
         this.modal('<h2>Practice a combo</h2><p>Fixed openings. Practice leaves wins and unlocks alone.</p>'+
           lesson(['L1','S4'],'Call Your Shot','Attach ♠ to Heavy Hitter each turn. On turn 3, hit Runner for 40. On turn 5, mark Runner with The High Roller and discard a card. Finish Runner for 70 to draw two.','relay')+
           lesson(['M1','S4','S1'],'Professor’s Privilege','Attach ♠ and equip Surge to Heavy Hitter. End turn. On turn 3, attach ♥ to Heavy Hitter and play Refill. Borrow Runner’s Sweep to deal 40 to both opponents.','lesson'))
@@ -772,7 +745,7 @@ class CardsTable extends HTMLElement {
           const hits=front.filter(to=>g.players[1].b[to]).map(to=>({...a,to}))
           return this.aim(hits,m.kind,{attack:true,from:i,all:a,confirm:this.moves.indexOf(a)})
         }
-        if(a.pick)return this.modal('<h2>Recall</h2><div class="grid">'+unique(options.map(o=>o.pick)).map(k=>button('recall '+k+' '+i+(arg3?' '+arg3:''),card(k),'held')).join('')+'</div>')
+        if(a.pick)return this.modal('<h2>Recall</h2><div class="grid">'+unique(options.map(o=>o.pick)).map(k=>button('recall '+k+' '+i+(arg3?' '+arg3:''),this.print(k),'held')).join('')+'</div>')
         const attack=!!m.amount||!!m.enemy
         return this.aim(options,attack?'Target one opposing Active':({Protect:'Choose your partner',Triage:'Choose your injured partner',Charge:'Choose this Character'})[m.kind]||'Target one friendly Active',{attack,from:i})
       }
