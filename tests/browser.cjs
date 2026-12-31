@@ -111,7 +111,7 @@ async function run(){
       assert.equal(await by('examine '+id).count(),1,line)
     }
     await tap('cardSize')
-    await tap('insert EH5')
+    await tap('previewCopy EH5');await tap('insert EH5')
     assert.equal(await p.locator('.deckTotal').innerText(),'1/60')
     assert.equal(await by('deckRead EH5').count(),1)
     assert.equal(await drawer.locator('.largeCards').count(),1)

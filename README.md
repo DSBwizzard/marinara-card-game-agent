@@ -54,9 +54,11 @@ Follow the suit shapes and colors on cards, chips and filters. Clubs are blue, D
 
 1. Choose **Pickup game** at any location. Select a rival to see their strategy. Free play also shows their deck list. Each Mari offers two strategies. The High Roller stays at The Vesper for future challenges. Her card still leads your starter.
 2. Open **My decks** from your binder or Two of Hearts. Build around a card, start empty or copy a deck. A win unlocks a copy of the rival’s list using only the names you’ve discovered.
-3. **Add cards** slides your collection into view. **Search** matches printed text, including abilities, costs, rules, HP, damage, flavor and collector codes. Choose a type or suit to narrow the results. Tap a print to read it or **+** to add a copy. At 60 cards, tap the swap arrows to compare possible cuts. Undo reverses the last edit.
-4. Open **…** to rename the deck, change sets, review totals or choose **Finish deck** or **Suggest Aces**. The editor saves each change.
-5. **Use deck** becomes available with 60 cards, at least one Character and at most four copies of each Character, Utility or Equipment name. Restricted cards have a one-copy limit each. **Done** stores an unfinished draft. **Duel** starts the selected matchup. Close a duel from the menu before editing again.
+3. **By type** shows a print and quantity for each name. Choose **All copies** to lay out every non-Ace copy. Both views keep one basic Ace per suit with its count underneath. Larger drafts can scroll.
+4. Tap **Move costs** or a suit total. Choose a Character to see what its moves contribute per copy and across the deck. The totals count every printed symbol, including ☆ for any suit. **Suggest Aces** estimates a mix separately because a Character can reuse the same Ace across moves.
+5. **Add cards** opens your collection beside the draft. **Search** matches printed text, including moves, rules, HP, damage, flavor and collector codes. Filter by type or suit. Tap a print to read it, or tap **+** under a print to preview the change before choosing **Add copy**. At 60 cards, tap the swap arrows to compare possible cuts. Undo reverses the last edit.
+6. Open **…** to rename the deck, change sets, review totals or choose **Finish deck** or **Suggest Aces**. The editor saves each change.
+7. **Use deck** becomes available with 60 cards, at least one Character and at most four copies of each Character, Utility or Equipment name. Restricted cards have a one-copy limit each. **Done** stores an unfinished draft. **Duel** starts the selected matchup. Close a duel from the menu before editing again.
 
 ### How rival decks are built
 
@@ -137,7 +139,7 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/cards-0.6.8.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/cards-0.6.9.zip`. Run the build before the browser or Engine checks.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
 - To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Cards package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.

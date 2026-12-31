@@ -112,7 +112,7 @@ class CardsTable extends HTMLElement {
       }
       if(e.key==='Escape'&&(this.pick||this.dialog.open)){
         e.stopPropagation();e.preventDefault();this.clear()
-      }else if(e.key==='Escape'&&this.editing?.drawer){
+      }else if(e.key==='Escape'&&(this.editing?.drawer||this.editing?.costSuit)){
         e.stopPropagation();e.preventDefault();this.click('hideCards')
       }else if(e.key==='Escape'&&this.city.active&&!this.editing){
         e.stopPropagation();e.preventDefault()
