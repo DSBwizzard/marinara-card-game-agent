@@ -76,6 +76,12 @@ Spark and Surge are neutral Equipment. On an Active Character, Spark deals 10 wh
 
 **Choosing cards.** Volunteer Application gives a friendly Character Poisoned before you choose a basic Ace from your deck. Retcon and Change of Shift let the defender pick which Benched Character comes in if the target survives, including when Second Chance saves it. Office Mari’s Red Tape move lets her choose both Characters. Memory Nag can return another Character knocked out at the same time. Declining an optional once-per-turn trigger leaves it available for a later opportunity that turn.
 
+### Start fresh
+
+Cards opens on the city map. To replay the opening turns, visit **Mari’s Card Club → Classic Mari → Practice**. Professor Mari gives hints as you play.
+
+For a new collection, open the **Cards menu → Start fresh… → Erase my Cards save**. This permanently resets Cards in this browser for this Engine address. It clears earned cards, discoveries, Dust, shop history, custom decks, records, the current duel, settings and generated opponents. You return to the map with both starter decks. Reinstalling the package leaves your browser save in place.
+
 ### Classic Mari practice
 
 In **Practice** choose **Call Your Shot** or **House Edge**. Professor Mari pilots the other 60-card starter. Both remain available in My decks. The opening hands repeat so you can practice the first few turns.

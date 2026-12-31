@@ -126,16 +126,40 @@ class CardsTable extends HTMLElement {
     bindTableInput(this)
     this.toys=new TableToys(this)
     this.opening=new Opening(this,button)
+    this.copy=messages()
     this.progress=openProgress(undefined,this.replay)
+    this.bindProfile()
+  }
+  bindProfile(){
     this.collection=this.progress.collection
     this.stats=this.progress.stats
     this.g=this.progress.game
     this.book=this.progress.book
-    this.copy=messages()
     this.editions={}
     this.rivalCache=rivalCache(id=>this.binder.onDraft(id))
     this.binder=collectionUI(this,{button,face,suits,info:(k,full)=>this.cardInfo(k,full),print:(k,full)=>this.print(k,full)})
     this.city=cityUI(this,{button,face,ib})
+  }
+  startFresh(){
+    const t=this.copy
+    if(this.motion||!this.dialog.open||!this.dialog.querySelector('[data-do="eraseSave"]'))return
+    if(!this.progress.reset()){
+      this.storageNotice()
+      return this.modal('<h2>'+t.resetTitle+'</h2><p>'+(this.progress.problem==='stale'?t.stale:t.resetFailed)+'</p>'+button('close',t.close,'gold'),true)
+    }
+    this.rivalCache.stop()
+    this.binder.disconnect()
+    this.opening.stop()
+    this.toys.stop()
+    this.toys.muted=false
+    this.replay.reset(null)
+    this.editing=null
+    this.flash=''
+    this.resultDust=0
+    this.bindProfile()
+    this.root.querySelector('[role=status]').hidden=true
+    this.clear()
+    this.main.querySelector('[data-do="menu"]')?.focus({preventScroll:true})
   }
   fullPrint(k){
     if(this.collection.free)return this.editions[k]??prints[k]?.full
@@ -306,7 +330,8 @@ class CardsTable extends HTMLElement {
       ${button('speed',t.pace+' · '+(this.stats.fast?t.fast:t.normal),'row')}
       ${button('sounds',t.tableSounds+' · '+(this.toys.muted?t.off:t.on),'row')}
       ${this.g&&!this.g.result?button('abandon',t.leave,'row danger'):''}
-      <p class="hint">${this.volatile?t[this.progress.problem]:t.storage}</p>`)
+      <p class="hint">${this.volatile?t[this.progress.problem]:t.storage}</p>
+      ${button('startFresh',t.startFresh,'row danger')}`)
   }
   coin(){
     const g=this.g
@@ -673,6 +698,12 @@ class CardsTable extends HTMLElement {
     if(this.city.click(action,arg,arg2)!==false||this.binder.click(action,arg,arg2)!==false)return
     switch(action){
       case 'menu':return this.menu()
+      case 'startFresh':{
+        const t=this.copy
+        return this.modal('<h2>'+t.resetTitle+'</h2><p>'+t.resetScope+'</p><p><strong>'+t.resetWarning+'</strong></p>'+
+          button('eraseSave',t.eraseSave,'row danger')+button('close',t.cancel,'gold'))
+      }
+      case 'eraseSave':return this.startFresh()
       case 'full':if(this.dialog.querySelector('.deckMenu'))this.dialog.close();return this.capabilityProps?.browserFullscreen?.setActive?.(!this.full)
       case 'guide':return this.modal(guide(this.g?.previousFieldRules,this.g?.previousFinish))
       case 'edition':{

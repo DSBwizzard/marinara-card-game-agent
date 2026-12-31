@@ -209,6 +209,61 @@ test('Both lessons save a deal and reopen independently of the selected rival',(
   }
 })
 
+test('Start fresh replaces the entire current profile and prevents other tabs from restoring it',()=>{
+  const {storage,open}=profile()
+  const s=open()
+  s.stats.wins=8
+  s.stats.fast=true
+  s.city.room='club'
+  s.city.played=6
+  s.book.decks.push({title:'My draft',list:{S4:1}})
+  s.book.rival='M1B'
+  recordResult(s.collection,victory('M1A'),()=>.5)
+  s.collection.pinned=['S4']
+  s.collection.free=true
+  save(s,createGame('M1A',starter,21))
+  storage.value=JSON.stringify({...JSON.parse(storage.value),archivedGame:{plays:[]}})
+  const a=open(),b=open(),fresh=profile().open()
+  assert.equal(a.problem,undefined)
+  assert.equal(a.game.list,'M1A')
+  assert.ok(a.collection.last)
+  assert.equal(a.reset(),true)
+  for(const state of [a,open()]){
+    for(const field of ['game','book','stats','collection'])assert.deepEqual(state[field],fresh[field])
+    assert.deepEqual({...state.city,seed:0},{...fresh.city,seed:0})
+  }
+  assert.equal('archivedGame' in JSON.parse(storage.value),false)
+  assert.equal(b.reset(),false)
+  assert.equal(b.problem,'stale')
+  save(b,b.game)
+  assert.deepEqual(open().collection,fresh.collection)
+  a.city.room='hearts'
+  save(a)
+  assert.equal(open().city.room,'hearts')
+  assert.equal('archivedGame' in JSON.parse(storage.value),false)
+})
+
+test('Start fresh can replace an unreadable save but refuses changed or inaccessible storage',()=>{
+  const {storage,open}=profile()
+  storage.value='broken'
+  const a=open()
+  assert.equal(a.problem,'unreadable')
+  storage.value='another tab'
+  assert.equal(a.reset(),false)
+  assert.equal(storage.value,'another tab')
+  const b=open()
+  assert.equal(b.reset(),true)
+  assert.equal(b.problem,undefined)
+  b.stats.wins=5
+  save(b)
+  const before=storage.value
+  storage.setItem=()=>{throw Error('quota')}
+  assert.equal(b.reset(),false)
+  assert.equal(storage.value,before)
+  assert.equal(b.stats.wins,5)
+  assert.equal(openProgress(()=>{throw Error('denied')}).reset(),false)
+})
+
 test('A stale tab cannot overwrite progress from another tab',()=>{
   const {open}=profile()
   const a=open(),b=open()

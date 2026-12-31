@@ -2,12 +2,20 @@ import {validEntry} from './generated-list.js'
 import {opponents} from './decks.js'
 import {levels,seat} from './encounter.js'
 
+const prefix='marinara.cards.rival.'
+export function clearRivalCache(storage){
+  for(let i=storage.length-1;i>=0;i--){
+    const slot=storage.key(i)
+    if(slot?.startsWith(prefix))storage.removeItem(slot)
+  }
+}
+
 // One disposable job per table. Cache only confirmed lists, separately
 // from progress. The build derives the revision from the whole worker.
 export function rivalCache(notify,launch=createWorker,revision=__RIVAL_REVISION__){
   let job=null,problem=null
   const ready=new Map()
-  const key=(id,level)=>'marinara.cards.rival.'+id+'.'+level
+  const key=(id,level)=>prefix+id+'.'+level
   function read(id,difficulty=seat(opponents[id]).difficulty){
     const slot=key(id,difficulty)
     if(ready.has(slot))return ready.get(slot)

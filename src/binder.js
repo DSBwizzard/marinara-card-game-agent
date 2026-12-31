@@ -315,10 +315,14 @@ function collectionUI(host,{button,face,suits,info,print}){
     get('input').oninput=e=>{host.editing.query=e.target.value;filter();get('.album').scrollTop=0}
     get('select').onchange=e=>{host.editing.type=e.target.value;filter();get('.album').scrollTop=0}
   }
-  function exit(openShelf){
+  function disconnect(){
+    journal.disconnect()
     desk.disconnect()
     albumObserver?.disconnect()
     albumObserver=null
+  }
+  function exit(openShelf){
+    disconnect()
     host.editing=null
     host.save()
     host.clear()
@@ -603,6 +607,6 @@ function collectionUI(host,{button,face,suits,info,print}){
     host.save()
     render()
   }
-  return {render,welcome,refreshEdition,click,deck,victory,onDraft,level,levelsUI}
+  return {render,welcome,refreshEdition,click,deck,victory,onDraft,level,levelsUI,disconnect}
 }
 export {restore,collectionUI}
