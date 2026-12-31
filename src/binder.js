@@ -315,6 +315,7 @@ function collectionUI(host,{button,face,suits,info,print}){
     get('select').onchange=e=>{host.editing.type=e.target.value;filter();get('.album').scrollTop=0}
   }
   function exit(openShelf){
+    desk.disconnect()
     albumObserver?.disconnect()
     albumObserver=null
     host.editing=null
@@ -525,12 +526,12 @@ function collectionUI(host,{button,face,suits,info,print}){
         if(editing.out)return click('tradeSlot',k,editing.out)
         if(c.total===60)return desk.swaps(k)
         list[k]=(list[k]||0)+1
-        editing.group=cards[k].type;editing.reveal=k
+        editing.reveal=k
         break
       case 'tradeSlot':
         if(!known(k)||c.total!==60||(list[k]||0)>=available(state,k)||!list[arg]||arg===k)return
         if(!validDeck(exchange(list,k,arg)))return
-        d.list=exchange(list,k,arg);editing.group=cards[k].type;editing.reveal=k;editing.out=null;host.dialog.close();break
+        d.list=exchange(list,k,arg);editing.reveal=k;editing.out=null;host.dialog.close();break
       case 'set':editing.set=k;host.main.querySelector('.album').scrollTop=0;break
       case 'suit':editing.suit=k==='all'?'':k;host.main.querySelector('.album').scrollTop=0;break
       case 'deckRead':
@@ -564,7 +565,7 @@ function collectionUI(host,{button,face,suits,info,print}){
         if(n<0||action==='plus'&&(n>available(state,k)||c.total>=60))return
         if(!n)delete list[k]
         else list[k]=n
-        if(action==='plus'&&editing.drawer){editing.group=cards[k].type;editing.reveal=k}
+        if(action==='plus'&&editing.drawer)editing.reveal=k
         if(editing.out&&c.total===60)editing.out=null
         if(host.dialog.open)inspect(k,editing.viewFull)
         break

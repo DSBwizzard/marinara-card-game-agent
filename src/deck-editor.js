@@ -4,9 +4,14 @@ import {aceSplit} from './decks.js'
 import {cuts,exchange} from './workshop.js'
 import {swipe,toolIcon} from './album.js'
 
-export const deckTypes=['Character','Utility','Equipment','Ace']
+import {deckTypes,costSymbols,moveCosts,costChanges} from './deck-costs.js'
+import {deckOverview,fitSpread,pip} from './deck-overview.js'
+export {deckTypes}
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
 const glyph={
+  grid:icon('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'),
+  sort:icon('M3 6h12M3 11h9M3 16h5M18 7v13m-4-4 4 4 4-4'),
+  forward:icon('M3 12h17m-6-6 6 6-6 6'),back:toolIcon('back'),next:icon('M9 5l7 7-7 7'),down:icon('M6 9l6 6 6-6'),
   plus:icon('M5 12h14M12 5v14'),minus:icon('M5 12h14'),check:icon('M4 12l5 5L20 6'),
   swap:icon('M3 7h18m-5-5 5 5-5 5M21 17H3m5-5-5 5 5 5'),
   undo:icon('M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-3'),
@@ -24,32 +29,39 @@ export function deckEditor(host,{button,print,escape,draft,catalogue,known,match
   const label=s=>'aria-label="'+escape(s)+'"'
   const cap=k=>available(host.collection,k)
   const tool=(action,id,name)=>button(action,glyph[id]||toolIcon(id),'deckTool',label(name))
-  function begin(e){
-    Object.assign(e,{group:'Character',type:'',drawer:false,large:false,history:[],offsets:{},scroll:0})
-  }
+  const overview=deckOverview(host,{button,print,escape,label,amount,disabled,pressed,glyph})
+  const resize=new ResizeObserver(entries=>{
+    for(const {target} of entries)if(target.isConnected)fitSpread(target)
+  })
   function remember(e){
-    const rail=$('.deckRail')
-    if(rail)e.offsets[e.group]=rail.scrollLeft
     if(e.drawer&&$('.deckTray .album'))e.scroll=$('.deckTray .album').scrollTop
-    e.below=$('.deckLanes')?.scrollTop||0
-    for(const row of host.main.querySelectorAll('[data-lane]'))e.offsets[row.dataset.lane]=row.scrollLeft
-  }
-  function tabs(e,list){
-    const t=host.copy,c=countList(list)
-    return deckTypes.map(type=>button('deckGroup '+type,t['deck'+type]+'<strong>'+c[type]+'</strong>','',pressed(e.group===type))).join('')
+    const view=$('.spreadWindow')
+    if(view)e[e.drawer?'miniTop':'deckTop']=view.scrollTop
+    if(e.costSuit)e.detailTop=$('.costScroll')?.scrollTop||0
   }
   function byType(list,type){
-    return catalogue.filter(k=>list[k]&&cards[k].type===type)
+    return Object.keys(list).filter(k=>cards[k].type===type)
   }
   function amount(k,list){
     return '<b'+(list[k]>cap(k)?' class="short"':'')+'>×'+list[k]+'</b>'
   }
-  function slot(k,list,active){
-    const t=host.copy
-    const face=button('deckRead '+k,print(k)+(active?'':amount(k,list)),'deckFace',label(cards[k].name+' · '+t.inDeck+' '+list[k]))
-    if(!active)return face
-    return '<div class="deckSlot" data-id="'+k+'">'+face+
-      button('minus '+k,glyph.minus+amount(k,list),'takeCopy',label(t.remove+' '+cards[k].name))+'</div>'
+  function preview(e,k){
+    const t=host.copy,list=draft().list,bar=$('.projection')
+    for(const el of host.main.querySelectorAll('.previewed'))el.classList.remove('previewed')
+    const old=$('.previewCopy[aria-pressed=true]')
+    old?.setAttribute('aria-pressed','false')
+    e.preview=k
+    if(!k){bar.innerHTML='';return}
+    const item=$('[data-result="'+k+'"]')
+    item.classList.add('previewed')
+    item.querySelector('.previewCopy').setAttribute('aria-pressed','true')
+    $('.deckSpread [data-id="'+k+'"]')?.classList.add('previewed')
+    const changed=costChanges(list,k,e.out).map(({s,from,to})=>
+      '<span>'+pip(s)+from+glyph.forward+'<b>'+to+'</b></span>').join('')
+    const verb=e.out?t.otherCard:t.addCopy
+    bar.innerHTML='<div class="budget">'+(changed||escape(cards[k].name))+'</div>'+
+      button('insert '+k,(e.out?glyph.swap:glyph.plus)+verb,'commitCopy',label(verb+' '+cards[k].name))
+    item.scrollIntoView({block:'nearest',inline:'nearest'})
   }
   function trayTools(e){
     const t=host.copy
@@ -79,69 +91,62 @@ export function deckEditor(host,{button,print,escape,draft,catalogue,known,match
     e.visibleKeys=keys
     grid.classList.toggle('fullArtAlbum',full)
     grid.innerHTML=keys.map(k=>{
-      const maxed=(list[k]||0)>=cap(k)
+      const maxed=(list[k]||0)>=cap(k),cut=swap&&!e.out
       const action=maxed?'check':swap?'swap':'plus'
-      const title=maxed?(cap(k)?t.allInDeck:t.missing):swap?t.swapCard:t.add
+      const title=maxed?(cap(k)?t.allInDeck:t.missing):cut?t.swapCard:t.previewCopy
+      const qty=(list[k]||0)+' / '+(suits.includes(k)?'∞':state.free?cap(k):owned(state,k))
       return '<div class="catalogueItem" data-result="'+k+'">'+
         button('examine '+k,'<span hidden>'+print(k,full||undefined)+'</span>','sheetCard',label(t.inspect+' '+cards[k].name))+
-        button('insert '+k,glyph[action],'insert '+action,label(title+' '+cards[k].name)+disabled(maxed))+'</div>'
+        button((cut?'insert ':'previewCopy ')+k,glyph[action]+qty,'previewCopy '+action,
+          label(title+' '+cards[k].name+' · '+qty)+disabled(maxed)+(cut?'':' '+pressed(false)))+'</div>'
     }).join('')||'<div class="noResult">'+t.noMatches+button('clearQuery',t.resetFilters,'link')+'</div>'
     $('.deckTray .found').textContent=keys.length+' '+(keys.length===1?t.card:t.cards)
+    preview(e,null)
     observeAlbum(grid)
     grid.scrollTop=e.scroll
   }
   function show(e,open){
-    const tray=$('.deckTray')
-    if(!open){
-      remember(e)
-      if(e.out){e.out=null;tray.querySelector('.drawerTools>b')?.remove()}
-    }
-    e.drawer=open
-    tray.inert=!open
-    $('.deckRest').inert=open
-    $('.deckAdd').setAttribute('aria-expanded',String(open))
-    if(open)filter(e)
-    $('.deckDesk').classList.toggle('drawerOpen',open)
-    if(open)$('[data-do="hideCards"]').focus({preventScroll:true})
-    else $('.deckAdd').focus({preventScroll:true})
+    remember(e)
+    if(!open)e.out=null
+    e.drawer=open;e.costSuit=null
+    render()
+    $(open?'[data-do="hideCards"]':'.deckAdd').focus({preventScroll:true})
   }
   function render(){
     const e=host.editing,t=host.copy,d=draft(),list=d.list,c=countList(list)
-    if(!e.history)begin(e)
-    const other=deckTypes.filter(type=>type!==e.group).map(type=>{
-      const faces=byType(list,type).map(k=>slot(k,list,false)).join('')
-      return '<section class="quickLane">'+button('laneGroup '+type,t['deck'+type]+'<i></i>','laneLabel')+
-        '<div class="shortRail" data-lane="'+type+'">'+(faces||button('newGroup '+type,'+','emptySlot',label(t.add+' '+t['deck'+type])))+'</div></section>'
-    }).join('')
-    const active=byType(list,e.group).map(k=>slot(k,list,true)).join('')
-    const short=missing(host.collection,list)
-    const status=short?t.missing+' · '+short:c.total===60&&!playable(list)?t.noStarter:''
+    if(!e.history)Object.assign(e,{type:'',drawer:false,large:false,history:[],scroll:0})
+    resize.disconnect()
+    const body=overview(e,list)
+    const tray='<section class="deckTray" '+label(t.collection)+'>'+trayTools(e)+
+      '<div class="album printAlbum'+(e.large?' largeCards':'')+'"></div><div class="projection" aria-live="polite"></div></section>'
     host.main.innerHTML='<div class="wood"></div><div class="felt"></div><div class="inlay"></div>'+
       '<section class="deckDesk'+(e.drawer?' drawerOpen':'')+'">'+
-      '<header>'+tool('deckBack','back',t.myDecks)+'<h1>'+escape(d.title)+'</h1><strong class="deckTotal" aria-live="polite">'+c.total+'/60</strong>'+
+      '<header>'+tool('deckBack','back',e.drawer?t.close:e.costSuit?t.wholeDeck:t.myDecks)+'<h1>'+escape(d.title)+'</h1><strong class="deckTotal" aria-live="polite">'+c.total+'/60</strong>'+
       (e.history.length?tool('undoDeck','undo',t.undoDeck):'')+tool('deckTools','more',t.menu)+'</header>'+
-      '<div class="typeTabs">'+tabs(e,list)+'</div><div class="deckRail">'+(active||'<span class="emptySide">'+t.emptyType+'</span>')+'</div>'+
-      '<div class="bottomStage"><div class="deckRest" '+(e.drawer?'inert':'')+'><div class="deckLanes">'+other+'</div>'+
-      '<footer>'+(status?'<span class="short">'+status+'</span>':'')+button('showCards',glyph.plus+t.addCards,'deckAdd gold','aria-expanded="'+e.drawer+'"')+'</footer></div>'+
-      '<section class="deckTray" '+label(t.collection)+' '+(e.drawer?'':'inert')+'>'+trayTools(e)+
-      '<div class="album printAlbum'+(e.large?' largeCards':'')+'"></div></section></div></section>'
-    $('.deckRail').scrollLeft=e.offsets[e.group]||0
-    $('.deckLanes').scrollTop=e.below||0
-    for(const row of host.main.querySelectorAll('[data-lane]'))row.scrollLeft=e.offsets[row.dataset.lane]||0
-    if(e.drawer)filter(e)
-    const input=$('.deckTray input')
-    input.oninput=()=>{e.query=input.value;e.scroll=0;filter(e)}
-    input.onkeydown=event=>{if(event.key==='Enter')input.blur()}
-    $('.deckTray select').onchange=event=>choose(e,event.target.value)
-    swipe($('.deckTray .album'),step=>{if(step===-1&&e.drawer)show(e,false)})
-    for(const row of host.main.querySelectorAll('.deckRail,.shortRail')){
-      row.onwheel=event=>{
-        if(row.scrollWidth<=row.clientWidth||!event.deltaY||Math.abs(event.deltaX)>Math.abs(event.deltaY))return
-        row.scrollLeft+=event.deltaY;event.preventDefault()
-      }
+      body+(e.drawer?tray:'')+'</section>'
+    const view=$('.spreadWindow')
+    if(view){
+      fitSpread(view);resize.observe(view)
+      view.scrollTop=(e.drawer?e.miniTop:e.deckTop)||0
+    }
+    if(e.costSuit){
+      const row=$('.contributors'),selected=$('.contributor[aria-pressed=true]')
+      if(row&&selected)row.scrollLeft=selected.offsetLeft-(row.clientWidth-selected.offsetWidth)/2
+      $('.costScroll').scrollTop=e.detailTop||0
+    }
+    if(e.drawer){
+      filter(e)
+      const input=$('.deckTray input')
+      input.oninput=()=>{e.query=input.value;e.scroll=0;filter(e)}
+      input.onkeydown=event=>{if(event.key==='Enter')input.blur()}
+      $('.deckTray select').onchange=event=>choose(e,event.target.value)
+      swipe($('.deckTray .album'),step=>{if(step===-1&&e.drawer)show(e,false)})
+      if(e.entering&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        $('.deckTray').animate([{transform:'translateX(100%)'},{transform:'none'}],{duration:265,easing:'cubic-bezier(.24,.79,.18,1)'})
+      e.entering=false
     }
     if(e.reveal){
-      const target=$('.deckSlot[data-id="'+e.reveal+'"]')
+      const target=$('.deckFace[data-id="'+e.reveal+'"]')
       if(target){
         target.scrollIntoView({block:'nearest',inline:'nearest'})
         if(!matchMedia('(prefers-reduced-motion: reduce)').matches)target.animate([{filter:'brightness(1.55)'},{filter:'brightness(1)'}],{duration:310})
@@ -152,8 +157,8 @@ export function deckEditor(host,{button,print,escape,draft,catalogue,known,match
   function playable(list){return canUse(host.collection,list)}
   function choose(e,type){
     remember(e)
-    if(type)e.group=type
     e.type=type;e.scroll=0
+    if(!e.drawer){e.suit=e.query='';e.entering=true;e.drawer=true}
     render()
   }
   function menu(e){
@@ -181,12 +186,30 @@ export function deckEditor(host,{button,print,escape,draft,catalogue,known,match
     const e=host.editing
     if(!e||e.browse)return false
     switch(action){
-      case 'showCards':return show(e,true)
-      case 'hideCards':return show(e,false)
-      case 'deckBack':return e.drawer?show(e,false):host.click('backShelf')
+      case 'showCards':e.entering=true;return show(e,true)
+      case 'hideCards':case 'wholeDeck':return show(e,false)
+      case 'deckBack':return e.drawer||e.costSuit?show(e,false):host.click('backShelf')
       case 'deckTools':return menu(e)
-      case 'laneGroup':case 'deckGroup':return choose(e,k)
-      case 'newGroup':choose(e,k);return show(e,true)
+      case 'deckGroup':return choose(e,k)
+      case 'deckView':{
+        const t=host.copy
+        return host.modal('<h2>'+t.deckView+'</h2>'+[t.byType,t.allCopies].map((name,i)=>
+          button('setView '+i,name+(i===Number(!!e.expanded)?' ✓':''),'row',pressed(!!i===!!e.expanded))).join(''))
+      }
+      case 'setView':
+        host.dialog.close();e.expanded=k==='1';e.deckTop=0;return render()
+      case 'showCosts':case 'costSuit':{
+        remember(e)
+        const list=draft().list,counts=moveCosts(list)
+        e.costSuit=k||costSymbols.find(p=>counts[p])||costSymbols.find(p=>list[p])
+        e.source=null;e.detailTop=0;e.drawer=false;e.out=null;return render()
+      }
+      case 'costSource':
+        if(e.source===k)return host.click('deckRead '+k)
+        remember(e);e.source=k;return render()
+      case 'previewCopy':
+        if(!e.drawer||!e.visibleKeys.includes(k)||(draft().list[k]||0)>=cap(k))return
+        return preview(e,e.preview===k?null:k)
       case 'cardSize':{
         const grid=$('.deckTray .album'),top=grid.getBoundingClientRect().top
         const first=[...grid.children].find(n=>n.getBoundingClientRect().bottom>top+30)
@@ -201,15 +224,15 @@ export function deckEditor(host,{button,print,escape,draft,catalogue,known,match
       case 'suit':case 'set':
         remember(e)
         if(action==='suit')e.suit=k==='all'||k===e.suit?'':k
-        else{e.set=k;host.dialog.close();e.drawer=true}
+        else{e.set=k;host.dialog.close();e.drawer=true;e.costSuit=null}
         e.scroll=0;return render()
       case 'swapCard':case 'allCuts':return swaps(k,action==='allCuts')
       case 'swapOut':
         host.dialog.close();remember(e)
-        e.out=k;e.suit=e.query='';e.group=e.type=cards[k].type;e.drawer=true;e.scroll=0
+        e.out=k;e.suit=e.query='';e.costSuit=null;e.type=cards[k].type;e.drawer=true;e.scroll=0
         return render()
     }
     return false
   }
-  return {render,click,remember,swaps,byType}
+  return {render,click,remember,byType,swaps,disconnect:()=>resize.disconnect()}
 }

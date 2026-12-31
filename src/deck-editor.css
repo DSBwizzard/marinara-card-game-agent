@@ -1,17 +1,12 @@
-/* Keep the selected row on the table while the collection slides over the remaining rows. */
+/* The whole draft, its move costs and the collection share a single editing session. */
 main:has(.deckDesk){border:0;border-radius:0;overflow:hidden;box-shadow:none;isolation:isolate}
 main:has(.deckDesk):before,main:has(.deckDesk):after{display:none}
 main:has(.deckDesk)>.felt{inset:5px;border-radius:12px;background:radial-gradient(ellipse farthest-corner at 48% 39%,#0b5039,#073e2e 56%,#00251d);box-shadow:0 0 0 1px #e8c078a6,0 0 0 3px #100a07b5,inset 0 0 15px #0008,inset 0 0 70px #0a0a0444}
 main:has(.deckDesk)>.inlay{inset:9px;border-radius:9px;border:1px solid #dcb36840;box-shadow:none}
 .deckDesk{
- --top:clamp(52px,8.6cqh,65px);--bar:54px;--rim:clamp(15px,5cqw,26px);
- --size:min(17.6cqw,10.6cqh);--rail:calc(1.4 * var(--size) + 62px);
- --bottom:clamp(58px,9.6cqh,76px);
- --row:calc((100cqh - var(--top) - var(--bar) - var(--rail) - var(--bottom) - 7px)/3);
- --micro:clamp(39px,min(14.5cqw,calc((var(--row) - 43px)/1.4)),78px);
- --gap:clamp(9px,3cqw,16px);
+ --top:clamp(49px,7.2cqh,65px);--rim:clamp(12px,3.5cqw,26px);--mini:clamp(90px,38.6cqh,380px);
  isolation:isolate;display:grid;height:100%;min-width:0;grid-template-columns:minmax(0,1fr);
- grid-template-rows:var(--top) var(--bar) var(--rail) minmax(0,1fr);
+ grid-template-rows:var(--top) minmax(0,1fr);
  padding-bottom:7px;color:#fff0d1;font-variant-numeric:lining-nums tabular-nums
 }
 .deckDesk header{display:flex;min-width:0;align-items:center;padding:6px 3cqw 0;position:relative}
@@ -22,41 +17,56 @@ main:has(.deckDesk)>.inlay{inset:9px;border-radius:9px;border:1px solid #dcb3684
 .deckTotal{font:italic 700 clamp(16px,4.8cqw,22px) var(--serif);margin:0 2cqw;color:var(--gold)}
 .deckDesk header:has([data-do=undoDeck]) h1{font-size:clamp(14px,4.53cqw,24px)}
 .deckDesk header:has([data-do=undoDeck]) .deckTotal{margin:0 1cqw;font-size:clamp(14px,4.3cqw,21px)}
-.typeTabs{display:grid;grid-template-columns:1.25fr 1fr 1.25fr .8fr;margin:0 var(--rim)}
-.typeTabs button{flex-direction:column;gap:1px;color:#d6e5d7;font:550 clamp(11px,3.15cqw,15px)/1.15 system-ui;border-bottom:1px solid #efd5a838}
-.typeTabs strong{order:-1;font:bold clamp(17px,5cqw,22px)/1.1 var(--serif);color:#fff3d7}
-.typeTabs button[aria-pressed=true]{color:#ffdb97;background:linear-gradient(transparent,#f3cb7512)}
-.typeTabs button[aria-pressed=true] strong{color:inherit}
-.typeTabs button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 -1px;height:2px;background:#ffdb97}
-.deckRail,.shortRail{display:flex;gap:var(--gap);align-items:center;min-width:0;min-height:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;padding-inline:calc(var(--rim) - 7px);scroll-padding-inline:13px}
-.deckRail{margin:0 7px;padding-top:4px}
-.deckSlot{flex:none;width:var(--size)}
+.deckDesk.drawerOpen{grid-template-rows:var(--top) minmax(0,var(--mini)) minmax(0,1fr)}
+.wholeDeck,.costPage{margin-inline:var(--rim);min-height:0;min-width:0;display:flex;flex-direction:column}
+.typeTabs{display:flex;justify-content:space-around;min-height:clamp(37px,6cqh,52px);gap:2px}
+.typeTabs button{flex-wrap:wrap;column-gap:4px;font:500 clamp(11px,3.1cqw,15px)/1.1 system-ui}
+.typeTabs strong{font-size:1.1em;color:#ffdb97}
+.spreadWindow,.costScroll,.contributors{overflow:auto;scrollbar-width:thin;scrollbar-color:#dac69091 transparent;overscroll-behavior:contain;min-height:0;min-width:0;flex:1}
+.spreadWindow{display:flex;scrollbar-width:none}
+.deckSpread{margin:auto;padding:5px 0 12px;display:grid}
 .deckFace{display:block;min-width:0;width:100%;aspect-ratio:5/7;border-radius:5%/3.6%;box-shadow:0 2px 6px #00100c80}
-.takeCopy{width:100%;min-height:39px;gap:6px;font:600 14px system-ui}
-.takeCopy svg{width:21px;height:21px;border:1px solid #d7b77591;border-radius:50%;padding:2px;color:var(--gold)}
-.takeCopy:hover svg{background:#ffebbc25}
+.deckFace{position:relative;scroll-margin:10px}
+.deckFace>.printFace,.deckFace>.feltAce{box-shadow:0 1px 0 #1a150cb0,0 2px 5px #001a1570,0 0 0 .5px #0c2014cc}
 .emptySide{margin:auto;font:italic 19px var(--serif);color:#e4d9bf}
-.bottomStage{position:relative;min-width:0;min-height:0;overflow:hidden;margin:0 7px;isolation:isolate;border-radius:0 0 8px 8px}
-.deckRest{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) var(--bottom)}
-.deckLanes{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
-.quickLane{flex:1 0 auto;min-width:0}
-.laneLabel{font:italic bold clamp(15px,4.25cqw,20px)/1.15 var(--serif);width:100%;gap:11px;padding-inline:calc(var(--rim) - 7px);min-height:clamp(26px,4cqh,33px)}
-.laneLabel i{height:1px;flex:1;background:linear-gradient(to right,#dbb3686b,#efc7770d)}
-.shortRail{padding-block:2px 13px}
-.shortRail .deckFace,.emptySlot{width:var(--micro);aspect-ratio:5/7}
-.emptySlot{border:1px dashed #fcd59866;border-radius:5px;color:var(--gold);font-size:20px}
 .deckFace b{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#062a20;color:#ffebbc;border:1px solid #c8a46d;border-radius:20px;font:650 11px/16px system-ui;padding:0 5px;box-shadow:0 2px 3px #0006}
 .deckDesk .short{color:#ffbda8}
-.deckRest footer{display:flex;align-items:center;justify-content:center;gap:10px;padding:5px 4cqw 10px;font-size:13px}
-.deckAdd{min-width:52%;gap:8px;min-height:43px;font-size:18px}
+.deckFace b{font-size:12px;line-height:17px;bottom:-8px}
+.drawerOpen .deckFace b{font-size:10px;line-height:14px;padding-inline:4px;bottom:-6px}
+.deckDesk footer{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:clamp(59px,8.5cqh,78px);padding:4px 1.8cqw 10px}
+.viewSelect{gap:8px;font-size:clamp(13px,3.7cqw,16px);font-weight:600;color:#f7ddaa;min-height:44px;flex:1}
+.viewSelect svg{width:18px;height:18px}
+.viewSelect svg:last-child{width:14px}
+.deckAdd{gap:8px;min-height:43px;min-width:min(48%,224px);font-size:clamp(15px,4.3cqw,19px);padding-inline:12px}
 .deckAdd svg{width:18px;height:18px}
-.deckTray{
- position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);z-index:3;
+.deckStatus{text-align:center;font-size:13px}
+.aceBand{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3.6cqw,24px);border-block:1px solid #d7ba7a55;padding:clamp(6px,1.1cqh,13px) 1.5cqw;flex:none;margin-top:6px}
+.acePair{display:flex;gap:clamp(7px,2.5cqw,14px);padding-bottom:20px;flex:none}
+.acePair .deckFace{width:clamp(36px,min(13cqw,6cqh),62px)}
+.acePair .deckFace b{bottom:-21px;line-height:17px}
+.acePair:has(> :nth-child(3)) .deckFace{width:clamp(29px,min(9cqw,5.9cqh),53px)}
+.costField{display:flex;flex-direction:column;justify-content:center;max-width:360px;flex:1;min-height:44px;align-items:center}
+.acePair+.costField{padding-left:clamp(7px,4cqw,20px);border-left:1px solid #f5dc9d50}
+.costLink{width:100%;min-height:29px;justify-content:space-between;font:italic bold clamp(14px,4.1cqw,18px) var(--serif);color:#efce8e;text-align:left}
+.costLink svg{width:17px;height:17px;color:var(--gold)}
+.costNumbers button{min-height:34px;flex:1}
+.costNumbers{width:100%;display:flex;align-items:center;gap:2px 7px;justify-content:space-between;flex-wrap:wrap}
+.suitCount{display:inline-flex;align-items:center;gap:4px;font:700 clamp(15px,4.7cqw,21px)/1.1 system-ui;white-space:nowrap;font-variant-numeric:tabular-nums}
+.deckPip{font:normal 1.3em/1 Georgia,serif}
+.deckPip[data-pip="☆"]{font:600 1.1em/1 "Segoe UI Symbol",sans-serif;--pip-ink:#7f5c20;--pip-light:#f0d497}
+.costField.multi .suitCount{font-size:clamp(13px,3.65cqw,18px)}
+.costField.multi .costNumbers{gap:0 6px}
+.costField.multi .costNumbers button{min-height:25px}
+.drawerOpen .aceBand{border-bottom:0;padding-block:1px 4px}
+.drawerOpen .costField{flex-direction:row;max-width:none;justify-content:space-between;gap:4px}
+.drawerOpen .costNumbers{justify-content:space-evenly;flex:1}
+.drawerOpen .costLink{width:auto;gap:4px}
+.drawerOpen .costField.multi .costLink{position:absolute;width:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.drawerOpen .spreadWindow:has(.emptySide){display:none}
+.drawerOpen:has(.emptySide){--mini:53px}
+.deckTray{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);margin:0 7px;isolation:isolate;
  overflow:hidden;border-radius:9px 0 6px 6px;background:#fff4dc;box-shadow:-5px 0 14px #090f075e;
- transform:translateX(calc(100% + 22px));visibility:hidden;
- transition:transform .29s cubic-bezier(.22,.75,.22,1),visibility 0s .29s
 }
-.drawerOpen .deckTray{visibility:visible;transform:none;transition:transform .32s cubic-bezier(.24,.79,.18,1),visibility 0s}
 .drawerTools{background:linear-gradient(#fae9c5,#fff5df);border-top:2px solid #dfb873;box-shadow:inset 0 1px #fffeeb;border-bottom:1px solid #a5763b66;color:#113a2d}
 .drawerTools>b{display:block;padding:6px 12px 0;font:italic bold 17px var(--serif)}
 .findLine,.filterLine{display:flex;align-items:center}
@@ -65,7 +75,7 @@ main:has(.deckDesk)>.inlay{inset:9px;border-radius:9px;border:1px solid #dcb3684
 .findLine .deckTool[data-do=cardSize] svg{stroke-width:1.5}
 .findLine label{background:#fffaf0;display:flex;align-items:center;flex:1;min-width:0;border:1px solid #8a6d3d6b;border-radius:12px;min-height:40px;padding:0 9px 0 11px;gap:8px;box-shadow:inset 0 1px 2px #714e2611;margin-right:4px}
 .findLine label svg{width:18px;height:18px}
-.findLine input{font:450 16px system-ui;padding:6px 0;border:none;color:#152f25;background:transparent;outline:none;color-scheme:light}
+.findLine input{min-width:0;flex:1;font:450 16px system-ui;padding:6px 0;border:none;color:#152f25;background:transparent;outline:none;color-scheme:light}
 .findLine label:focus-within{outline:1px solid #175949}
 .findLine input::placeholder{color:#73715f;opacity:1}
 .filterLine{gap:3cqw;padding:1px 2.5cqw 5px 3.6cqw}
@@ -80,7 +90,7 @@ main:has(.deckDesk)>.inlay{inset:9px;border-radius:9px;border:1px solid #dcb3684
 .drawerTools .found{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
 .deckTray .album{
  --space:clamp(9px,2.9cqw,15px);--padX:clamp(10px,3.6cqw,18px);
- --overhead:calc(var(--top) + var(--bar) + var(--rail) + 173px);
+ --overhead:calc(var(--top) + var(--mini) + 170px);
  --big:min(calc((100cqw - 14px - 2 * var(--padX) - 4cqw)/2),max(30cqw,calc((100cqh - var(--overhead))/1.4)));
  background:repeating-linear-gradient(125deg,transparent 0 3px,#64450a05 3px 4px),linear-gradient(102deg,#a4732a0c,#fff8e340 55%,#a4732a0d),#f3e3c3;
  box-shadow:inset 0 3px 8px #70460d12;overflow-anchor:none;scrollbar-width:none;
@@ -90,12 +100,19 @@ main:has(.deckDesk)>.inlay{inset:9px;border-radius:9px;border:1px solid #dcb3684
 .deckTray .album.largeCards{grid-template-columns:repeat(2,var(--big));column-gap:4cqw}
 .deckTray .catalogueItem{display:grid;grid-template-rows:auto 44px;gap:4px;min-width:0;width:100%;padding:0;border:none;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
 .deckTray .sheetCard>.printFace,.deckTray .sheetCard>.feltAce{box-shadow:0 .5px 0 1px #724c275c,0 2px 2px #4d311e55,0 4px 8px #45240024}
-.deckTray .insert{height:44px;isolation:isolate;color:#ffedc6}
-.deckTray .insert:before{content:'';position:absolute;width:44px;height:32px;box-sizing:border-box;border-radius:18px;background:linear-gradient(#16614a,#073728);border:1px solid #063729;box-shadow:inset 0 0 0 1px #ffd87954,0 2px 3px #542e1342;z-index:-1}
-.deckTray .insert svg{width:20px;height:20px;stroke-width:2.2}
-.deckTray .insert.check{color:#285640}
-.deckTray .insert.check:before{border-color:#29644e50;background:#09432a0c;box-shadow:none}
-.deckTray .insert:hover:not(:disabled):before{background:#1c664a}
+.deckTray .previewCopy{height:44px;gap:5px;color:#174734;font-weight:650;font-size:14px}
+.previewCopy svg,.commitCopy svg,.budget svg{width:17px;height:17px}
+.deckTray .previewCopy:disabled{color:#64573e;opacity:.85}
+.previewCopy:not(:disabled) svg{padding:2px;width:21px;height:21px;border-radius:50%;background:#0c4836;color:#ffedc6}
+.previewed .sheetCard,.deckFace.previewed{outline:2px solid #0a543c;border-radius:5%/3.6%;outline-offset:2px}
+.deckFace.previewed{outline-color:#ffda8d}
+.deckFace.previewed b{background:#ffdfaa;color:#073e2d}
+.projection{color:#123a2d;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 3cqw 10px;background:#f3e3c3;border-top:1px solid #8763365e}
+.projection:empty{display:none}
+.budget{font:600 15px system-ui;display:flex;gap:1px 14px;align-items:center;flex-wrap:wrap;justify-content:space-evenly;flex:1;min-width:0}
+.budget span{display:inline-flex;gap:4px;align-items:center}
+.budget svg{color:#786443}
+.commitCopy,.tradeSource{color:#ffefd0;padding:0 14px;min-height:44px;border-radius:25px;font:bold 16px var(--serif);background:linear-gradient(#11513b,#053a2d);border:1px solid #032c20;box-shadow:inset 0 0 0 1.5px #fbd4885e,0 2px 3px #1b210638;gap:6px}
 .deckTray .noResult{grid-column:1/-1;color:#19382e;text-align:center}
 .deckTray .noResult .link{display:block;margin:auto;color:#763e1f}
 .deckTray button:focus-visible{outline-color:#785327}
@@ -117,30 +134,74 @@ main:has(.deckDesk)>.inlay{inset:9px;border-radius:9px;border:1px solid #dcb3684
 .deckReader .printReader{width:min(94%,max(132px,calc((min(100dvh,100cqh) - 146px)*5/7)))}
 .cutThree>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px;padding:10px 0 16px}
 .cutThree .link{display:flex;margin:auto}
+
+.costPage{width:min(calc(100% - 2 * var(--rim)),780px);justify-self:center}
+.costScroll{display:flex;flex-direction:column;justify-content:space-evenly;justify-content:safe space-evenly;gap:14px;padding:12px 3px}
+.costBalance{display:flex;align-items:stretch;min-height:80px;border-bottom:1px solid #dfb77570;padding-bottom:8px}
+.costBalance>div,.costTab{display:flex;flex-direction:column;justify-content:space-around;gap:5px}
+.costBalance>div{font:italic 700 clamp(13px,3.8cqw,17px) var(--serif);color:#fee0a5;width:32%}
+.costTab{flex:1;min-width:0}
+.costTab b{font-size:16px;font-weight:600}
+.costTab:last-child b{font-size:13px}
+.costTab[aria-pressed=true]{background:linear-gradient(160deg,#fff3d8,#f4d9a6);border-radius:10px;color:#112c24;box-shadow:0 2px 6px #00180855,inset 0 0 0 1px #e8bd75,inset 0 0 0 3px #fff0c2}
+.costBalance:has(:nth-child(5)) .suitCount{font-size:clamp(12px,3.25cqw,16px);gap:2px}
+.contributors{display:flex;align-items:center;flex:none;position:relative;gap:12px;padding:6px;scrollbar-width:none}
+.contributor{flex-direction:column;width:calc((100% - 36px)/4);max-width:130px;gap:15px}
+.contributor .suitCount{font-size:16px}
+.contributor[aria-pressed=true] .deckFace{outline:2px solid #ffd982;outline-offset:2px}
+.contributor[aria-pressed=true] b{background:#f9e3ad;color:#173528}
+.calcs{width:min(100%,440px);align-self:center;background:linear-gradient(109deg,#f8eacc,#fffaec 50%,#faebcf);border-radius:13px;color:#183a31;border:1px solid #c19353;box-shadow:inset 0 0 0 3px #fff1d7,inset 0 0 0 4px #bc996aa1,0 5px 15px #020e0c55;padding:8px 16px 16px;flex:none}
+.calcTitle,.costMove,.equation,.change,.change>div{display:flex;justify-content:space-between;align-items:center}
+.calcTitle{min-height:48px;border-bottom:1px solid #bf9c6e7d;margin-bottom:5px}
+.calcTitle .deckTool{color:#805e28}
+.sourceName{font:italic bold clamp(17px,5.25cqw,21px) var(--serif);flex:1}
+.costMove,.equation{padding:2px 6px;gap:3px;min-height:36px;font:bold 16px var(--serif)}
+.costMove span+span{white-space:nowrap}
+.costMove .deckPip{margin-left:3px}
+.equation{font:500 14px system-ui;min-height:40px}
+.costMove+.equation{border-top:1px solid #c19c6496;margin-top:6px}
+.equation+.equation{background:#f5dfb5;border-radius:6px;font-weight:700}
+.equation .suitCount{min-width:44px;font-size:16px;margin-left:10px}
+.change{margin-top:14px;gap:10px;justify-content:center}
+.change>div{flex:1;border:1px solid #947749ab;background:#fff9e7c9;border-radius:25px;min-width:120px;max-width:210px}
+.change>div button{min-height:44px;flex:1}
+.change svg{width:18px;height:18px}
+.tradeSource{flex:1}
 @container (min-width:760px){
- .deckDesk{--size:min(11cqw,13cqh);--micro:min(10cqw,max(45px,calc((var(--row) - 45px)/1.4)))}
- .deckDesk.drawerOpen{grid-template-columns:minmax(0,1fr) minmax(380px,46%);grid-template-rows:var(--top) var(--bar) minmax(0,1fr)}
+ .deckDesk.drawerOpen{grid-template-columns:minmax(0,1fr) minmax(380px,46%);grid-template-rows:var(--top) minmax(0,1fr)}
  .drawerOpen header{grid-column:1/-1}
- .drawerOpen .bottomStage{grid-column:2;grid-row:2/4}
- .drawerOpen .deckRest{visibility:hidden}
- .drawerOpen .deckRail{flex-wrap:wrap;align-content:start;align-items:start;padding-block:18px;scrollbar-width:thin}
- .deckTray .album{--big:min(19cqw,32cqh);grid-template-columns:repeat(3,minmax(0,min(13cqw,24cqh)))}
+ .drawerOpen .wholeDeck{margin-inline:14px}
+ .drawerOpen .deckTray{margin-top:4px}
+  .deckTray .album{--big:min(19cqw,32cqh);grid-template-columns:repeat(3,minmax(0,min(13cqw,24cqh)))}
  .deckTray .album.largeCards{column-gap:2cqw}
- .deckAdd{min-width:250px}
- .findLine,.filterLine{padding-inline:14px;gap:10px}
+ .deckDesk footer{gap:24px;justify-content:center}
+ .viewSelect{flex:0 0 200px}
+  .findLine,.filterLine{padding-inline:14px;gap:10px}
  .suitRow:before{display:none}
 }
-@container (max-height:600px){
- .deckDesk{--size:min(15.4cqw,10.7cqh);--rail:calc(1.4 * var(--size) + 45px);--bar:45px;--micro:clamp(34px,min(13.8cqw,calc((var(--row) - 36px)/1.4)),60px)}
- .laneLabel{min-height:21px}
+@container (max-width:759px) and (max-height:675px){
+ .deckDesk{--mini:31cqh}
+ .drawerOpen:has(.projection:not(:empty)){--mini:26cqh}
+ .drawerOpen:has(.emptySide){--mini:41px}
+ .aceBand{margin-top:0}
+ .drawerOpen .costField{min-height:32px}
  .findLine{padding-top:3px}
- .deckRail{padding-top:2px}
+ .projection{padding-block:4px}
+ .deckTray .album{padding-top:8px}
 }
-@container (max-width:759px) and (max-height:450px){
- .drawerOpen{--rail:0px}
- .drawerOpen .deckRail{visibility:hidden}
+@container (max-width:759px) and (max-height:500px){
+ .drawerOpen:has(.wholeDeck){--mini:0px}
+ .drawerOpen .wholeDeck{display:none}
+ .drawerOpen .deckTray{grid-row:3}
  .deckTray .album{--big:min(37cqw,35cqh);grid-template-columns:repeat(3,minmax(0,min(25cqw,28cqh)))}
 }
-@media(prefers-reduced-motion:reduce){
- .deckTray,.drawerOpen .deckTray{transition:none}
+@container (max-width:360px){
+ .viewSelect{font-size:12px;gap:4px}
+ .deckDesk footer{padding-inline:0}
+ .costBalance:has(:nth-child(5))>div{width:25%}
+ .findLine label{min-width:0}
+ .filterLine select{font-size:11px}
+ .budget{font-size:13px;gap:3px 7px}
+ .budget span{gap:2px}
+ .commitCopy{font-size:14px;padding-inline:9px}
 }
