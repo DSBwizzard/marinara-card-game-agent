@@ -40,6 +40,10 @@ const main=async()=>{
           }
           setHost({})
         },{tag,version})
+        if(await p.locator('.firstDeal').count()){
+          await tap('pickStarter roller')
+          await tap('keepStarter roller city')
+        }
         if(await p.locator('.town').count()){
           await tap('menu')
           await tap('quick')
@@ -112,18 +116,18 @@ const main=async()=>{
       await tap('menu');await tap('startFresh')
       await snap('start-fresh')
       await tap('eraseSave')
-      assert.ok(await p.locator('[data-room="city"]').isVisible())
+      assert.ok(await p.locator('.firstDeal').isVisible())
       assert.equal(await p.locator(tag).evaluate(e=>!!e.rivalCache.read('M3')||!!e.g||e.collection.free),false)
       assert.deepEqual(await p.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('marinara.cards.rival.'))),[])
       assert.equal(await p.evaluate(()=>localStorage.getItem('other.engine.data')),'keep')
       const reset=JSON.parse(await raw())
       assert.equal(reset.game,null)
       assert.equal(reset.collection.dust,0)
-      assert.equal(reset.book.selected,-1)
+      assert.equal(reset.collection.starter,'pending')
       assert.equal(reset.city.room,'city')
-      await tap('visit club');await tap('desk')
-      await p.locator('dialog [data-do="practice"]').tap()
-      await tap('house')
+      await tap('pickStarter house');await tap('keepStarter house play')
+      assert.equal(JSON.parse(await raw()).book.selected,-2)
+      assert.equal(JSON.parse(await raw()).collection.starter,'house')
       assert.equal(JSON.parse(await raw()).game.practice,'house')
       await load()
       assert.equal(await p.locator(tag).evaluate(e=>e.g.practice),'house')
@@ -627,7 +631,7 @@ const main=async()=>{
       assert.ok(await p.locator('[role=status]').first().isVisible())
       await tap('menu');await tap('startFresh');await tap('eraseSave')
       assert.equal(await p.locator('[role=status]').first().isVisible(),false)
-      assert.equal(JSON.parse(await raw()).city.room,'city')
+      assert.equal(JSON.parse(await raw()).collection.starter,'pending')
       assert.equal(await p.evaluate(()=>localStorage.getItem('marinara.cards.first-message')),'playtest sentinel')
       assert.deepEqual(errors,[])
     }finally{await browser.close()}

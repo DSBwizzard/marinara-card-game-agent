@@ -54,6 +54,7 @@ test('City metadata survives save and replay and safely defaults for previous sa
   let snapshot
   const storage={getItem:()=>snapshot??null,setItem:(_,data)=>{snapshot=data}}
   const original=openProgress(()=>storage)
+  original.chooseStarter('roller')
   Object.assign(original.city,{played:2,match:'pickup',room:'vesper'})
   original.write({...original,g:createGame('M1A',undefined,13)})
   const reopened=openProgress(()=>storage)

@@ -1,5 +1,5 @@
 import {cards,setOf,retired,limit,validDeck,golden,foundation,expansion} from './cards.js'
-import {starterCards,strategies,knownOpponents,regulars} from './decks.js'
+import {starterGrant,strategies,knownOpponents,regulars} from './decks.js'
 import {hasFullArt,price} from './rarity.js'
 import {booster,pools} from './booster.js'
 
@@ -15,7 +15,10 @@ export const firstReward=id=>id==='M4A'?golden:strategies[id]?.variant==='A'?[st
 
 // The starter belongs to the player. Keep the victory record by list so
 // replaying a saved result never awards another copy.
-export function collection(data={free:false,wins:{}}){
+export function collection(data={free:false,wins:{},starter:'roller'}){
+  // Saves from before the choice keep both protected lists.
+  const {starter='both'}=data
+  if(!['roller','house','both','pending'].includes(starter))throw Error('Invalid starter')
   // copies counts every earned copy, including those in fullArt. Older
   // collections have only standard copies. Keep their balance and receipts.
   const {free,wins,copies={},fullArt={},last=null,dust=0,legacySpark=false}=data
@@ -37,14 +40,14 @@ export function collection(data={free:false,wins:{}}){
     !last.fullArt.every((k,i)=>k===null||hasFullArt(k)&&last.packs[i].includes(k))))throw Error('Invalid pack editions')
   if(last?.originalGift!==undefined&&(last.originalGift!==knownOpponents[last.id].form||!knownOpponents[last.id].mari||knownOpponents[last.id].variant==='A'||wins[last.id]!==1))throw Error('Invalid previous gift')
   if(last?.dust!==undefined&&!nonnegative(last.dust))throw Error('Invalid pack reward')
-  return {free,wins,copies,fullArt,last,dust,legacySpark,...journal(data),shop:readShop(data.shop)}
+  return {free,wins,copies,fullArt,last,dust,legacySpark,starter,...journal({...data,starter}),shop:readShop(data.shop)}
 }
 export function openRival(state,id){
   if(Object.hasOwn(regulars,id))return true
   return Object.hasOwn(strategies,id)&&(state.free||strategies[id].variant==='A'||!!state.wins[strategies[id].mari+'A'])
 }
-// Shared cards keep the larger starter count. Earned cards stay in the Dust ledger.
-export const protectedCopies=(state,key)=>(starterCards[key]||0)+(state.legacySpark&&key==='G3'?2:0)
+// Only the chosen starter stays protected. Extra copies enter the Dust ledger.
+export const protectedCopies=(state,key)=>(starterGrant(state.starter)[key]||0)+(state.legacySpark&&key==='G3'?2:0)
 export function owned(state,key){
   if(cards[key].type==='Ace')return Infinity
   return protectedCopies(state,key)+(state.copies[key]||0)

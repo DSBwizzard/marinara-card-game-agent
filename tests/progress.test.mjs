@@ -10,14 +10,18 @@ import {think} from '../src/mari.js'
 import {price,rarity} from '../src/rarity.js'
 import {change} from '../src/deck-swap.js'
 
-function profile(){
+function profile(choice='roller'){
   const calls=[]
   const storage={
     value:null,
     getItem(key){calls.push(key);return this.value},
     setItem(key,value){calls.push(key);this.value=value}
   }
-  const open=()=>openProgress(()=>storage)
+  const open=()=>{
+    const s=openProgress(()=>storage)
+    if(storage.value===null&&choice)s.chooseStarter(choice)
+    return s
+  }
   return {storage,calls,open}
 }
 function save(state,g=null){
@@ -223,7 +227,7 @@ test('Start fresh replaces the entire current profile and prevents other tabs fr
   s.collection.free=true
   save(s,createGame('M1A',starter,21))
   storage.value=JSON.stringify({...JSON.parse(storage.value),archivedGame:{plays:[]}})
-  const a=open(),b=open(),fresh=profile().open()
+  const a=open(),b=open(),fresh=profile(null).open()
   assert.equal(a.problem,undefined)
   assert.equal(a.game.list,'M1A')
   assert.ok(a.collection.last)
@@ -237,6 +241,7 @@ test('Start fresh replaces the entire current profile and prevents other tabs fr
   assert.equal(b.problem,'stale')
   save(b,b.game)
   assert.deepEqual(open().collection,fresh.collection)
+  assert.ok(a.chooseStarter('house'))
   a.city.room='hearts'
   save(a)
   assert.equal(open().city.room,'hearts')
@@ -254,6 +259,7 @@ test('Start fresh can replace an unreadable save but refuses changed or inaccess
   const b=open()
   assert.equal(b.reset(),true)
   assert.equal(b.problem,undefined)
+  assert.ok(b.chooseStarter('roller'))
   b.stats.wins=5
   save(b)
   const before=storage.value

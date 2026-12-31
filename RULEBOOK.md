@@ -720,7 +720,7 @@ Players can discover the combinations for themselves. A different version should
 
 ### Opening the game
 
-Collection begins with two 60-card starters, Call Your Shot and House Edge, plus unlimited basic Aces. Both starters share copies of the same card. If both need three Refill, you own three protected copies. You can practice with a loaner, choose one of six First Message opponents or challenge the seven Maris. Free play makes every card and list available for testing.
+Choose one 60-card starter, Call Your Shot or House Edge. You keep its copies and have unlimited basic Aces of all four suits. You can collect the other deck’s cards in First Message packs, buy them at the counter or craft them after discovery. You can practice with a loaner, choose one of six First Message opponents or challenge the seven Maris. Free play makes every card and list available for testing.
 
 ### Building a rival
 

@@ -28,7 +28,7 @@ import {openProgress} from './progress.js'
 import {canUse,openRival,recordResult,winDust,lossDust} from './collection.js'
 import {messages} from './locale.js'
 import {symbol,face,cardPrint} from './card-view.js'
-import {knownOpponents as opponents} from './decks.js'
+import {starters,knownOpponents as opponents} from './decks.js'
 import {rivalCache} from './rival-cache.js'
 const tags={Empowered:'+20',Protected:'−20',Regenerating:'↟10',Poisoned:'☠10',Confused:'?',Locked:'Lock',Vulnerable:'!+20',Weakened:'↓20'}
 const unique=values=>Array.from(new Set(values))
@@ -159,7 +159,35 @@ class CardsTable extends HTMLElement {
     this.bindProfile()
     this.root.querySelector('[role=status]').hidden=true
     this.clear()
-    this.main.querySelector('[data-do="menu"]')?.focus({preventScroll:true})
+    this.main.querySelector('.firstDeal h1')?.focus({preventScroll:true})
+  }
+  firstDeal(){
+    const t=this.copy
+    const decks=Object.entries(starters).map(([id,d])=>'<div>'+
+      button('readStarter '+id,this.print(d.leader,false),'sheetCard','aria-label="'+escape(cards[d.leader].name)+'"')+
+      button('pickStarter '+id,d.title,'gold')+'</div>').join('')
+    return '<div class="town"><section class="district firstDeal" data-room="club">'+
+      '<div class="venue"><div class="scenery"></div></div><nav>'+this.fullMarkup+'</nav>'+
+      '<div class="firstTable"><header><h1 tabindex="-1">'+t.starterTitle+'</h1><p>'+t.starterWelcome+'</p></header>'+
+      '<div class="starterChoice">'+decks+'</div></div></section></div>'
+  }
+  starterAction(action,id,next){
+    const t=this.copy
+    if(!Object.hasOwn(starters,id))return
+    const {leader,title}=starters[id]
+    if(action==='readStarter')return this.showPrint(leader,command('pickStarter '+id,title))
+    if(action==='pickStarter')return this.modal('<h2>'+t.keepDeck.replace('{deck}',title)+'</h2><p>'+t.starterHint+'</p>'+
+      button('keepStarter '+id+' play',t.playStarter,'gold')+button('keepStarter '+id+' city',t.skipStarter,'row'))
+    if(action!=='keepStarter'||!['play','city'].includes(next)||!this.progress.chooseStarter(id))return
+    this.binder.disconnect()
+    this.rivalCache.stop()
+    this.bindProfile()
+    if(next==='play'){
+      this.progress.city.room='club'
+      return this.click(id)
+    }
+    this.save()
+    this.clear()
   }
   fullPrint(k){
     if(this.collection.free)return this.editions[k]??prints[k]?.full
@@ -492,6 +520,10 @@ class CardsTable extends HTMLElement {
     if(this.editing)return this.binder.render()
     const g=this.g,scroll=this.main.querySelector('.hand')?.scrollLeft||0
     this.moves=g?legal(g):[]
+    if(this.collection.starter==='pending'){
+      this.main.innerHTML=this.firstDeal()
+      return
+    }
     if(this.city.active){
       this.main.innerHTML=this.city.render()
       return
@@ -695,6 +727,7 @@ class CardsTable extends HTMLElement {
     if(value.startsWith('loot '))return this.opening.act(value.slice(5))
     const [action,arg,arg2,arg3]=value.split(' '),g=this.g,s=this.stats,i=Number(arg)
     const p=g?.players[0]
+    if(this.collection.starter==='pending'&&!['full','close'].includes(action))return this.starterAction(action,arg,arg2)
     if(this.city.click(action,arg,arg2)!==false||this.binder.click(action,arg,arg2)!==false)return
     switch(action){
       case 'menu':return this.menu()

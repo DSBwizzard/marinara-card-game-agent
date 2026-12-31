@@ -2,7 +2,7 @@
 // Engine chat storage or a shared package directory.
 import {fitsOpponent} from './generated-list.js'
 import { validDeck } from './cards.js'
-import { opponents, knownOpponents, currentId, previousRoster, previousLists, preReviewLists, lastOriginalRules } from './decks.js'
+import { starters, opponents, knownOpponents, currentId, previousRoster, previousLists, preReviewLists, lastOriginalRules } from './decks.js'
 import { earlierPrints } from './sets.js'
 import { createGame, perform } from './duel.js'
 import { recordAction } from './duel-events.js'
@@ -86,12 +86,12 @@ function migrateRoster(data){
 }
 function newProfile(){
   const stats = { wins: 0, losses: 0, draws: 0, fast: false }
-  return { stats, game:null, book:restore(), collection:collection(), city:cityState() }
+  return { stats, game:null, book:restore(), collection:collection({free:false,wins:{},starter:'pending'}), city:cityState() }
 }
 
 export function openProgress(getStorage = () => globalThis.localStorage,tape) {
   let storage, snapshot, problem, archivedGame
-  const state = { ...newProfile(), write, reset, get problem() { return problem } }
+  const state = { ...newProfile(), write, reset, chooseStarter, get problem() { return problem } }
   try {
     storage = getStorage()
     snapshot = storage.getItem(progressKey)
@@ -111,8 +111,10 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
     const restored = restore(book)
     const duel = game === null ? null : replay(game,data.rules,tape)
     const gate=duel?.previousRoster&&knownOpponents[duel.list]?.mari?knownOpponents[duel.list].mari+'A':duel?.list
+    const choice=current.starter==='pending'
+    const selected=restored.selected<0?Object.values(starters).find(d=>d.index===restored.selected):restored.decks[restored.selected]
     if (!openRival(current, restored.rival) ||
-        (restored.selected >= 0 && !canUse(current, restored.decks[restored.selected].list)) ||
+        (choice ? game!==null||current.free||restored.decks.length : !canUse(current,selected.list)) ||
         (duel && !duel.result && !duel.practice &&
           ((duel.generated&&!current.free)||!openRival(current, gate) || !canUse(current, duel.playerDeck)))) throw Error('Invalid collection progress')
     state.book = restored
@@ -128,8 +130,17 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
     Object.assign(state.stats, saved)
   } catch {
     problem = snapshot == null ? 'unavailable' : 'unreadable'
+    // Keep the menu available to replace a damaged save explicitly.
+    if(problem==='unreadable')state.chooseStarter('roller')
   }
   return state
+
+  function chooseStarter(id){
+    if(state.collection.starter!=='pending'||!Object.hasOwn(starters,id))return false
+    state.collection=collection({free:false,wins:{},starter:id})
+    state.book.selected=starters[id].index
+    return true
+  }
 
   function current(){
     if(storage.getItem(progressKey)!==snapshot)problem='stale'

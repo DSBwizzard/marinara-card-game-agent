@@ -10,7 +10,9 @@ The first win against each Mari’s A deck grants its Standard Legendary and ope
 
 New profiles start in Collection. Choose Free play to see every card in a sandbox. In Collection the city map opens a binder. Look through recent acquisitions, both sets, favorites or Full Arts. A numbered sleeve hides a card until you see it in play, at the counter or in your own collection. The binder dims cards you lack and remembers names after you trade away your last copy. Each set tracks 125 names. The four unlimited Aces count toward First Message.
 
-New players have both starters and all four basic Aces. Together they reveal 30 First Message names. Each shared card counts once at the larger of the two starter quantities. Starter copies stay safe when you dust extra cards.
+Choose one starter at Mari’s Card Club. Call Your Shot starts you with 20 First Message names and House Edge with 19, including all four unlimited basic Aces. You can dust earned copies, but you always keep your starting copies. Practice loans you either deck for the duel.
+
+Both lists use 13 of the same non-Ace copies. Collect the other 25 through First Message packs, the counter or crafting to see the other full list in My decks. You can use individual cards as soon as you get them. If you dust a copy that the list needs, your original starter stays playable. Players who already had both starters keep them unless they choose Start fresh.
 
 ## Visit Two of Hearts
 

@@ -7,6 +7,13 @@ export const starter={"L1":3,"S1":3,"S2":3,"S4":2,"H1":2,"H3":3,"H4":2,"E1":3,"E
 export const houseEdge={DL:3,F10:3,F12:2,D4:3,F13:2,F15:3,C5:2,E1:3,E2:3,E3:3,E6:2,FU6:2,G2:2,GC3:3,GC1:2,'♣':10,'♦':12}
 export const starterCards={...starter,...houseEdge}
 for(const k of Object.keys(starter))starterCards[k]=Math.max(starter[k],houseEdge[k]||0)
+// Negative shelf positions identify the two built-in lists. The protected
+// grant stays with the original choice even when another deck is active.
+export const starters={
+  roller:{index:-1,title:'Call Your Shot',list:starter,leader:'L1'},
+  house:{index:-2,title:'House Edge',list:houseEdge,leader:'DL'}
+}
+export const starterGrant=choice=>choice==='both'?starterCards:starters[choice]?.list||{}
 export const practice={"M1":4,"S1":3,"S5":3,"S4":3,"H1":2,"H2":2,"S2":2,"H4":1,"E1":4,"E2":2,"E3":2,"ES1":1,"EH1":1,"E4":1,"E5":1,"G3":3,"G4":1,"GS1":2,"G6":1,"G5":1,"♠":12,"♥":8}
 export const relay={"L1":3,"S1":3,"S2":3,"S4":3,"H1":3,"H3":3,"H4":2,"E1":3,"E2":3,"EH1":2,"E3":3,"E4":1,"G2":2,"GS2":1,"GH1":2,"G3":2,"G6":1,"♠":11,"♥":9}
 const instructor={"M1":4,"S1":4,"S2":3,"H1":3,"H3":2,"S3":2,"H5":2,"E1":4,"E2":3,"ES1":2,"EH2":1,"E4":2,"G1":2,"GS2":1,"GH1":2,"G4":2,"G6":1,"♠":11,"♥":9}

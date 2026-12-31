@@ -18,7 +18,7 @@ const low=()=>0
 test('A fresh journal hides off-list prints and Free play never scouts for Collection',()=>{
   const c=collection()
   assert.equal(c.free,false)
-  assert.equal(progress(c,foundation),30)
+  assert.equal(progress(c,foundation),20)
   assert.equal(progress(c,expansion),0)
   const absent=stock.filter(k=>!starterCards[k]&&!Object.entries(opponents).some(([id,d])=>id!=='L1'&&d.list[k]))
   assert.equal(absent.length,26)

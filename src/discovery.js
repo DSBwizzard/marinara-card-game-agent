@@ -1,5 +1,5 @@
 import {cards,setOf,golden} from './cards.js'
-import {starterCards} from './decks.js'
+import {starterGrant} from './decks.js'
 import {hasFullArt} from './rarity.js'
 
 export const pages=Object.keys(cards)
@@ -12,7 +12,7 @@ export function notice(state,k,full=false){
   if(full&&hasFullArt(k)&&!state.foils.includes(k))state.foils.push(k)
 }
 export function journal(data){
-  const initial=[...new Set([...Object.keys(starterCards),...pages.filter(k=>cards[k].type==='Ace'),...(data.legacySpark?['G3']:[]),...Object.keys(data.copies||{})])]
+  const initial=[...new Set([...Object.keys(starterGrant(data.starter)),...pages.filter(k=>cards[k].type==='Ace'),...(data.legacySpark?['G3']:[]),...Object.keys(data.copies||{})])]
   const {seen=initial,foils=Object.keys(data.fullArt||{}),recent=initial.slice().sort((a,b)=>Number(cards[a].type==='Ace')-Number(cards[b].type==='Ace')),pinned=[]}=data
   for(const list of [seen,foils,recent,pinned]){
     if(!Array.isArray(list)||new Set(list).size!==list.length||list.some(k=>typeof k!=='string'||!Object.hasOwn(cards,k)||!seen.includes(k)))throw Error('Invalid collection journal')
