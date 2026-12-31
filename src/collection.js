@@ -1,5 +1,5 @@
-import {cards,retired,limit,validDeck,golden,foundation,expansion} from './cards.js'
-import {starter,strategies,knownOpponents,regulars} from './decks.js'
+import {cards,setOf,retired,limit,validDeck,golden,foundation,expansion} from './cards.js'
+import {starterCards,strategies,knownOpponents,regulars} from './decks.js'
 import {hasFullArt,price} from './rarity.js'
 import {booster,pools} from './booster.js'
 
@@ -32,7 +32,7 @@ export function collection(data={free:false,wins:{}}){
   }
   if(last!==null&&(!record(last)||!Object.hasOwn(wins,last.id)||!Array.isArray(last.packs)||last.packs.length!==2||
     !last.packs.every(pack=>Array.isArray(pack)&&pack.length===5&&new Set(pack).size===5&&
-      pack.every(k=>typeof k==='string'&&(pools[rewardSet(last.id)].includes(k)||rewardSet(last.id)===expansion&&retired.has(k))))))throw Error('Invalid packs')
+      pack.every(k=>typeof k==='string'&&(pools[rewardSet(last.id)].includes(k)||setOf(k)===rewardSet(last.id)&&retired.has(k))))))throw Error('Invalid packs')
   if(last?.fullArt!==undefined&&(!Array.isArray(last.fullArt)||last.fullArt.length!==2||
     !last.fullArt.every((k,i)=>k===null||hasFullArt(k)&&last.packs[i].includes(k))))throw Error('Invalid pack editions')
   if(last?.originalGift!==undefined&&(last.originalGift!==knownOpponents[last.id].form||!knownOpponents[last.id].mari||knownOpponents[last.id].variant==='A'||wins[last.id]!==1))throw Error('Invalid previous gift')
@@ -43,8 +43,8 @@ export function openRival(state,id){
   if(Object.hasOwn(regulars,id))return true
   return Object.hasOwn(strategies,id)&&(state.free||strategies[id].variant==='A'||!!state.wins[strategies[id].mari+'A'])
 }
-// Preserve the first starter's protected copies outside the Dust ledger.
-export const protectedCopies=(state,key)=>(starter[key]||0)+(state.legacySpark&&key==='G3'?2:0)
+// Shared cards keep the larger starter count. Earned cards stay in the Dust ledger.
+export const protectedCopies=(state,key)=>(starterCards[key]||0)+(state.legacySpark&&key==='G3'?2:0)
 export function owned(state,key){
   if(cards[key].type==='Ace')return Infinity
   return protectedCopies(state,key)+(state.copies[key]||0)

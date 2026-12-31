@@ -153,14 +153,13 @@
     },
     "RQ": {
       "crop": 50,
-      "standardCrop": 14,
+      "standardCrop": 0,
       "full": false,
       "fullWindow": {
-        "y": 28
+        "y": 0
       },
-      "previewOnly": true,
       "file": "fm-rq.webp",
-      "sha256": "b06c641136d4819a67a9fa6de2d43af10a4b855a08927f38a28305b97c763739"
+      "sha256": "375476188f3be405e36ef257b40cddffa71934db4de2ad222a72f0669c624b37"
     }
   }
 }

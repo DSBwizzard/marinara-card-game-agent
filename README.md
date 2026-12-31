@@ -2,7 +2,7 @@
 
 This project builds a Marinara Engine Agent App for Home → Cards. Open it on a phone or desktop, or use the expand button inside Cards to enter Marinara’s fullscreen view. The Agent has a client entry point and UI permission only. It never joins a chat or calls a model.
 
-The two sets contain 250 distinct cards. Play a rival with the starter deck, open boosters and build a deck from your collection, or use Free play to try any list. Read the [rulebook](RULEBOOK.md) or see [development and the game data](DEVELOPMENT.md).
+The two sets contain 250 distinct cards. Play a rival with either starter deck, open boosters and build a deck from your collection, or use Free play to try any list. Read the [rulebook](RULEBOOK.md) or see [development and the game data](DEVELOPMENT.md).
 
 ## Agent Organizer
 
@@ -34,8 +34,8 @@ In Free play, choose an opponent and strategy. Open the opponent deck selector a
 
 Visit a building or tap **Who’s playing?** on the map. Each location has three pickup opponents. The lineup changes every three completed pickup games and on a new local day. Tap **Free play** or the Dust balance to change modes or see your last boosters. Visit Classic Mari’s desk for your win record. **Menu → Quick duel** keeps the direct set and deck selector.
 
-- **Free play** starts with every card and matchup available. Try the whole expansion here, including the five-piece deck and Dynamic Duo. Practice and free play leave collection wins and ownership unchanged.
-- **Collection** starts with Call Your Shot and unlimited basic Aces. Each win gives 150 Dust and two five-card boosters from the opponent’s set. A completed loss gives 25 Dust. Leaving a duel gives nothing. The first win against each Mari’s A list grants its Standard form and opens B. Golden A includes all four limbs. B wins pay normal rewards.
+- **Free play** starts with every card and matchup available. Try the whole expansion here, including the five-piece deck and Discarded Research. Practice and free play leave collection wins and ownership unchanged.
+- **Collection** starts with Call Your Shot, House Edge and unlimited basic Aces. Each win gives 150 Dust and two five-card boosters from the opponent’s set. A completed loss gives 25 Dust. Leaving a duel gives nothing. The first win against each Mari’s A list grants its Standard form and opens B. Golden A includes all four limbs. B wins pay normal rewards.
 - **Collection** on the city map opens your binder. Browse recent pulls, either set, your favorites or the Full Arts you’ve seen. Face-up play and shop offers reveal cards. The binder keeps your discoveries when you dust your last copy. New profiles start in Collection. Existing profiles keep their mode.
 - **Two of Hearts** sells single boosters for 200 Dust and individual cards at 25% off the crafting price. Hold one offer while you save. The counter changes each local day or after three Collection wins or losses. See [booster odds, daily orders and pricing](COLLECTION.md).
 - **My decks** shows drafts you can browse in the current mode. Free play lists with unknown cards stay in storage until you discover those cards or return to Free play. If your current deck lacks copies when you switch, Call Your Shot takes its place.
@@ -50,9 +50,9 @@ After a Collection win, choose **Collect boosters**. Drag either pack, swipe acr
 
 Follow the suit shapes and colors on cards, chips and filters. Clubs are blue, Diamonds orange, Hearts red and Spades black. On dark backgrounds, Spades reverse to white and the other three suits use lighter shades.
 
-[First Message](FIRST_MESSAGE.md) and [Professor Mari](PROFESSOR_MARI_CARDS.md) each have 125 cards. Together they include 129 Characters, 65 Utilities, 52 Equipment and four shared basic Aces. Each Ace powers one matching suit symbol or one ☆. The High Roller leads the starter. The starter and six First Message opponents work entirely from the base set. All 14 Mari decks mix the two sets.
+[First Message](FIRST_MESSAGE.md) and [Professor Mari](PROFESSOR_MARI_CARDS.md) each have 125 cards. Together they include 129 Characters, 65 Utilities, 52 Equipment and four shared basic Aces. Each Ace powers one matching suit symbol or one ☆. The High Roller leads Call Your Shot (♠♥). The Dealer leads House Edge (♦♣). Both starters and all six First Message opponents use only the base set. All 14 Mari decks mix the two sets.
 
-1. Choose **Pickup game** at any location. Select a rival to see their strategy. Free play also shows their deck list. Each Mari offers two strategies. The High Roller stays at The Vesper for future challenges. Her card still leads your starter.
+1. Choose **Pickup game** at any location. Select a rival to see their strategy. Free play also shows their deck list. Each Mari offers two strategies. The High Roller stays at The Vesper for future challenges. Her card still leads Call Your Shot.
 2. Open **My decks** from your binder or Two of Hearts. Build around a card, start empty or copy a deck. A win unlocks a copy of the rival’s list using only the names you’ve discovered.
 3. **By type** shows a print and quantity for each name. Choose **All copies** to lay out every non-Ace copy. Both views keep one basic Ace per suit with its count underneath. Larger drafts can scroll.
 4. Tap **Move costs** or a suit total. Choose a Character to see what its moves contribute per copy and across the deck. The totals count every printed symbol, including ☆ for any suit. **Suggest Aces** estimates a mix separately because a Character can reuse the same Ace across moves.
@@ -66,7 +66,7 @@ The city offers 19 of the 20 official lists. The original High Roller deck stays
 
 [The deck builder](src/decks.js) uses a fixed draft pool from the original playtest. It trades selected duplicate slots for [new support](src/sets.js) before calculating Aces. Each strategy has three ranked themes. Most start with three copies of the featured Mari, two Recruit and two Context Window. It scores eligible cards by theme, suit match and early attacks, then fills in the roles the strategy needs. The plans reserve picks for specific synergies, including forced swaps and Equipment recovery. The usual mix has 23 Aces. Move costs and copy counts drive automatic suit splits, with explicit mixes for strategies that need them.
 
-[The card definitions](src/printings.js) give each strategy a distinct Mari. Dottore and Golden use complete recipes for both strategies. Dynamic Duo pairs Superfan with Dr. Quill. Golden A keeps all five Restricted pieces in hand and uses search, recovery and Storyboard to complete the set. A deck containing all five must include another Character for setup. Golden B pairs Powerlifter with Pool Shark for Spotter and Personal Best.
+[The card registry](src/cards.js) give each strategy a distinct Mari. Dottore and Golden use complete recipes for both strategies. Discarded Research lets Superfan rescue a card that her partner discards from the deck. Official Fan Club rewards spare copies of the attacker. See the [starter and research matchup study](output/battles/starter-study/REPORT.md). Golden A keeps all five Restricted pieces in hand and uses search, recovery and Storyboard to complete the set. A deck containing all five must include another Character for setup. Golden B pairs Powerlifter with Pool Shark for Spotter and Personal Best.
 
 Official decks keep a stable list across loads. Generated rivals are optional in Free play and can be redrafted. The game shuffles them per duel. [The bot](src/mari.js) plays the selected list using its hand, the public board and legal actions. The opponent’s hidden hand, order and Prize faces are absent from its action simulations.
 
@@ -78,7 +78,9 @@ Spark and Surge are neutral Equipment. On an Active Character, Spark deals 10 wh
 
 ### Classic Mari practice
 
-**Practice → Call Your Shot** uses a fixed loaner deck based on the starter. Attach ♠ to Heavy Hitter every turn. Hit Runner for 40 on turn 3. On turn 5 use The High Roller to mark Runner, discard a card and finish with the 70 attack. Taking a Prize and drawing two cards are separate rewards.
+In **Practice** choose **Call Your Shot** or **House Edge**. Professor Mari pilots the other 60-card starter. Both remain available in My decks. The opening hands repeat so you can practice the first few turns.
+
+**Practice a combo → Try Call Your Shot** uses a fixed loaner deck based on the starter. Attach ♠ to Heavy Hitter every turn. Hit Runner for 40 on turn 3. On turn 5 use The High Roller to mark Runner, discard a card and finish with the 70 attack. Taking a Prize and drawing two cards are separate rewards.
 
 **Practice a combo → Try Professor’s Privilege** starts a complete practice duel with a loaner deck and a repeatable opening. Attach ♠ and equip Surge to Heavy Hitter, then end the turn. On turn three attach ♥ to Heavy Hitter and play Refill. Its two-card draw gives Heavy Hitter Empowered. Tap Heavy Hitter to borrow Runner’s Sweep and hit both opponents for 40 each. Practice has no effect on wins or unlocks.
 
@@ -96,7 +98,7 @@ Spark and Surge are neutral Equipment. On an Active Character, Spark deals 10 wh
 
 **Finish.** Resolve end effects, then choose cards to discard until you have seven or fewer. Holding all five Golden pieces now reveals them to your opponent. Keep them through the opposing turn to win before your next Promotion or Draw. Golden A defaults to Hard. At every difficulty she starts with zero Prizes and cannot claim Prizes or win through them. You still get four. Golden B defaults to Standard and both players get four. Copying a rival’s list never changes your rules. Older saved duels retain their original rules and opponent list.
 
-Ordinary duplicates can fight side by side and share trigger events. Each player can field one of each Legendary name, marked with a gold crown. Each Mari deck features its own Legendary form. The starter includes The High Roller.
+Ordinary duplicates can fight side by side and share trigger events. Each player can field one of each Legendary name, marked with a gold crown. Each Mari deck features its own Legendary form. Both starters contain three copies of their leader.
 
 Choose a face-down Prize after a KO. A single remaining Prize is automatic. When several different abilities trigger together, choose their order and targets before any hits resolve. The history shows how they resolved.
 
@@ -124,7 +126,7 @@ The two editions share [one master illustration](assets/ART.md) and a deck limit
 
 - The downloadable Agent owns the rules, opponents and table. The Engine host owns package validation, Home navigation, fullscreen and serving the declared artwork. A Home update can change the available controls without resetting a pending choice or a search. The main controls follow the host locale in English or Spanish. The authored cards, move descriptions and detailed rules are in English.
 - [Progress](src/progress.js) stores a deck and action log. A reload replays legal moves from the deal seed. Stale tabs and unreadable data disable writes and show a warning. A storage failure still allows in-memory play.
-- The package includes 252 card artwork files and four city files. The game has no server entrypoint, provider integration, chat data, account data or shared package save directory. The test harness alone imports staging's schema and phone core.
+- The package includes 251 card artwork files and four city files. The game has no server entrypoint, provider integration, chat data, account data or shared package save directory. The test harness alone imports staging's schema and phone core.
 - This build targets Engine 2.5.4 staging at `e32cae975be3434abd780ccdb7746ea4b658db1c`. The package keeps its Engine 2.5.3 minimum and Capability API 1.837. The host implements API 1.878. Staging's official-catalog policy applies to standalone iPhone packages.
 
 ## Build and test
@@ -139,7 +141,7 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/cards-0.6.9.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/cards-0.6.10.zip`. Run the build before the browser or Engine checks.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
 - To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Cards package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.

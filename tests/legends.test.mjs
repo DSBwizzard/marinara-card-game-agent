@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {legacyPrints} from './prior-starters.mjs'
 import assert from 'node:assert/strict'
 import {cards,golden,validDeck,limit} from '../src/cards.js'
 import {aceSplit,strategies} from '../src/decks.js'
@@ -39,6 +40,18 @@ test('Fourteen different centerpieces. Distinct forms coexist and identical Lege
   assert.equal(canField(p,'M1C'),true)
   assert.equal(canField(p,'M1B'),false)
 })
+test('Il Dottore forms use their entire printed name for the Legendary rule',()=>{
+  const p=table('M3','RQ').players[0]
+  assert.equal(canField(p,'RQ'),false)
+  const key='testOtherResearcher'
+  assert.equal(cards[key],undefined)
+  try{
+    cards[key]={...cards.RQ,key}
+    assert.equal(canField(p,key),false)
+    cards[key].name='Il Dottore, Another Form'
+    assert.equal(canField(p,key),true)
+  }finally{delete cards[key]}
+})
 // The official lists use only part of the First Message pool. These are
 // legal combinations a player can build outside those lists.
 test('Stunt Double powers Risk Taker and Cutting Room Editor sets up Archivist',()=>{
@@ -55,7 +68,7 @@ test('Stunt Double powers Risk Taker and Cutting Room Editor sets up Archivist',
   assert.equal(damage(h,0,1,1),50)
 })
 test('Second Take triggers Superfan. Arcade Keeper can supply Spotter without Pool Shark',()=>{
-  const g=table('M3','RQ')
+  const g=legacyPrints(table('M3','RQ'))
   g.players[0].hand=['FU1']
   play(g,'play',{key:'FU1',to:0})
   assert.equal(g.players[0].hand.length,1)
@@ -97,8 +110,8 @@ test('Professor Mari support also works on First Message teams with no Mari',()=
   assert.equal(damage(g,0,0,0),40)
   assert.equal(p.hand.length,1)
 })
-test('Dynamic Duo can lead in either order. The single draw can empower either ally and Quill copies a chosen condition',()=>{
-  const g=table('M3','RQ'),[p,q]=g.players
+test('Dynamic Duo can lead in either order. The single draw can empower either ally and the researcher copies a chosen condition',()=>{
+  const g=legacyPrints(table('M3','RQ')),[p,q]=g.players
   move(g,0,0,0)
   assert.equal(p.hand.length,1)
   assert.equal(g.choice.title,'He Noticed Me!!')
@@ -109,7 +122,7 @@ test('Dynamic Duo can lead in either order. The single draw can empower either a
   move(g,1,1,0,{tag:'Locked'})
   assert.deepEqual(q.b[1].status,['Locked'])
   assert.equal(p.hand.length,1)
-  const h=table('M3','RQ')
+  const h=legacyPrints(table('M3','RQ'))
   move(h,1,0,0)
   play(h,'cheer',{to:0})
   assert.equal(damage(h,0,1,1),50)
@@ -118,17 +131,17 @@ test('Dynamic Duo can lead in either order. The single draw can empower either a
   assert.equal(h.choice,null)
 })
 test('Both halves have independent lines. Refreshing an existing condition and the turn draw grant nothing',()=>{
-  const g=table('M3','H3')
+  const g=legacyPrints(table('M3','H3'))
   move(g,0,1,0)
   play(g,'decline')
   assert.equal(g.players[0].hand.length,1)
-  const h=table('RQ','D8')
+  const h=legacyPrints(table('RQ','D8'))
   h.players[1].b[0].status=['Locked']
   move(h,1,0,0)
   assert.deepEqual(h.players[0].hand,[])
   move(h,0,0,1)
   assert.equal(h.players[0].hand.length,1)
-  const v=table('H9','H1','M3','RQ')
+  const v=legacyPrints(table('H9','H1','M3','RQ'))
   play(v,'end')
   assert.equal(v.choice,null)
   assert.ok(!v.players[1].b[0].cheered)
@@ -406,7 +419,7 @@ test('Risk, shields, big draws, archived records and Bench gear pay off for thei
 })
 
 test('Volunteer Application commits the target and Utility before revealing Ace choices. The search is not a draw',()=>{
-  const g=table('D7','M3C'),p=g.players[0]
+  const g=legacyPrints(table('D7','M3C')),p=g.players[0]
   p.hand=['ED5']
   p.deck=['H7','♣','♥','♣','♦','S1']
   p.b[0].gear='G3'
@@ -521,7 +534,7 @@ test('Memory Nag can choose its fellow casualty or an earlier copy of itself, bu
   assert.deepEqual(other.hand,['H6','H6'])
 })
 test('Declining He Noticed Me!! keeps it ready. Acceptance spends it',()=>{
-  const g=table('M3','S9'),p=g.players[0]
+  const g=legacyPrints(table('M3','S9')),p=g.players[0]
   p.b[2]=unit('C1')
   p.hand=['GC3']
   play(g,'play',{key:'GC3',to:2})
@@ -564,7 +577,7 @@ test('Avenger remembers last turn’s attack damage even if healed, ignores earl
 })
 test('Hot Streak draws one batch, and text describes cooldown, targeting, recoil, and recovery choices',()=>{
   for(const hurt of [true,false]){
-    const g=table('M3','S1'),p=g.players[0]
+    const g=legacyPrints(table('M3','S1')),p=g.players[0]
     p.hand=['ES4'];p.b[0].gear='G3';p.b[1].gear='G4'
     if(hurt)p.b[2]={...unit('S1'),hp:20}
     play(g,'play',{key:'ES4'})

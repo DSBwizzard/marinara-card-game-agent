@@ -720,11 +720,11 @@ Players can discover the combinations for themselves. A different version should
 
 ### Opening the game
 
-Collection begins with the 60-card Call Your Shot starter and unlimited basic Aces. You can practice with a loaner, choose one of six First Message opponents or challenge the seven Maris. Free play makes every card and list available for testing.
+Collection begins with two 60-card starters, Call Your Shot and House Edge, plus unlimited basic Aces. Both starters share copies of the same card. If both need three Refill, you own three protected copies. You can practice with a loaner, choose one of six First Message opponents or challenge the seven Maris. Free play makes every card and list available for testing.
 
 ### Building a rival
 
-Each rival deck features a Legendary Character as its centerpiece. Each Mari has two forms, one per list. Classic A lends moves. The starter features The High Roller and Call Your Shot. Both follow normal draw and play rules.
+Each rival deck features a Legendary Character as its centerpiece. Each Mari has two forms, one per list. Classic A lends moves. Call Your Shot features The High Roller. House Edge features The Dealer. In Practice at the Club, Professor Mari plays the other starter. All follow normal draw and play rules.
 
 First Message contains 125 distinct cards, including the four shared basic Aces. Its six opponents use only that set. The seven Maris share one 125-card Professor Mari expansion. Each has two 60-card decks that mix the two sets. In Collection, face each rival’s A list first. A victory opens B for that Mari. Free play allows every matchup and card. Safari A’s The Whole Expedition counts different full Character names on the friendly Bench. Two copies of the same name give a single +10 bonus. Three different names give +30. Cartographer and Scenery Giant still count every occupied Bench slot.
 

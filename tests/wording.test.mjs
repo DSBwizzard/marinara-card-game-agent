@@ -1,9 +1,10 @@
 // The eight rulings apply to new games. Saved games keep their previous rules.
 // Play through legal() and perform() so prompts, payments and KO timing count.
 import test from 'node:test'
+import {legacyPrints} from './prior-starters.mjs'
 import assert from 'node:assert/strict'
 import {cards} from '../src/cards.js'
-import {createGame,legal,perform,unit,damage} from '../src/duel.js'
+import {duelCard,createGame,legal,perform,unit,damage} from '../src/duel.js'
 
 function table(key,partner='H1',reserve='S2'){
   const g=createGame('M1A',undefined,237)
@@ -165,13 +166,13 @@ test('Check Out permits keeping the Equipment in hand',()=>{
   assert.deepEqual(p.hand,['G1'])
 })
 test('Four shared triggers display the printed ability and wearer in the battle log',()=>{
-  const log=(g,key,name)=>assert.ok(g.log.some(e=>e.text===name+' · '+cards[key].name),name)
+  const log=(g,key,name)=>assert.ok(g.log.some(e=>e.text===name+' · '+duelCard(g,key).name),name)
   const archive=table('S1')
   archive.players[1].b[0]=unit('M2B')
   archive.players[1].b[1].status=['Protected']
   use(archive,'move',{from:0,n:0,to:1})
   log(archive,'M2B','Paper Shredder')
-  const hype=table('M3C')
+  const hype=legacyPrints(table('M3C'))
   hype.players[0].hand=['P3CU']
   use(hype,'play',{key:'P3CU',to:0})
   log(hype,'M3C','It’s Catching!')
@@ -286,12 +287,12 @@ test('Trash Panda skips a poison knockout in neutral Midturn',()=>{
   assert.deepEqual(p.hand,[])
 })
 test('Midturn Mute Button allows Hype Squad but skips Research Notes and He Noticed Me!!',()=>{
-  const g=table('RQ'),[p]=g.players
+  const g=legacyPrints(table('RQ')),[p]=g.players
   Object.assign(p.b[1],{gear:'GD2',hp:10,status:['Poisoned']})
   use(g,'end')
   use(g,'claim')
   assert.deepEqual(p.hand,[])
-  const h=table('M3','M3C'),[allies,enemies]=h.players
+  const h=legacyPrints(table('M3','M3C')),[allies,enemies]=h.players
   Object.assign(enemies.b[0],{gear:'GD2',hp:10,status:['Poisoned']})
   use(h,'end')
   use(h,'claim',{index:0})

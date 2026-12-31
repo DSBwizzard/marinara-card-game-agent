@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {cards,foundation,expansion} from '../src/cards.js'
-import {starter,opponents} from '../src/decks.js'
+import {starter,starterCards,opponents} from '../src/decks.js'
 import {collection,canUse,craft,owned,recordResult,dustOne,canCraft} from '../src/collection.js'
 import {discovered,progress,notice,observeTable,pageKeys} from '../src/discovery.js'
 import {visit,buy,buyPack,reserve,order} from '../src/counter.js'
@@ -18,9 +18,9 @@ const low=()=>0
 test('A fresh journal hides off-list prints and Free play never scouts for Collection',()=>{
   const c=collection()
   assert.equal(c.free,false)
-  assert.equal(progress(c,foundation),20)
+  assert.equal(progress(c,foundation),30)
   assert.equal(progress(c,expansion),0)
-  const absent=stock.filter(k=>!starter[k]&&!Object.entries(opponents).some(([id,d])=>id!=='L1'&&d.list[k]))
+  const absent=stock.filter(k=>!starterCards[k]&&!Object.entries(opponents).some(([id,d])=>id!=='L1'&&d.list[k]))
   assert.equal(absent.length,26)
   assert.ok(absent.every(k=>pools[foundation].includes(k)))
   c.dust=5000

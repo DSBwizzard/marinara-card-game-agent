@@ -1,14 +1,14 @@
 {
   "M3": {
-    "revision": "b8037e50884c4727828a294a9d33d13b19c8664055a23773835807e0b7c34ac5",
-    "stage": "Verified",
-    "notes": "fm-m3.webp · standardCrop 56% · fullWindow y 14%\nKeep the camera lens above the rules. Owner accepted Royal 01 in this thread. Both crops registered. Original approval covered the preview. WebKit and Chromium packaged checks passed. Local evidence in .playtest/proofs/webkit-UPXE5c and .playtest/proofs/chromium-v2vw5q.\nFull Art became collectible in the 60-edition pass. The owner-approved illustration, two crops, frames, and rendered output match the prior playtest in Chromium and WebKit.",
-    "previousRevision": "5ee1e141fa053ca2fad2be353674162a90cf8ec6f7ca22981e8a140830edaa3c"
+    "revision": "59eb26fca4c26c0f5e1c30e08c0adbcf53081f95313cf55a5a2267a1f162b505",
+    "stage": "Ready",
+    "notes": "Superfan keeps her camera and original portrait. The current printing adds Can I Keep That?! and two revised attacks.",
+    "previousRevision": "b8037e50884c4727828a294a9d33d13b19c8664055a23773835807e0b7c34ac5"
   },
   "RQ": {
-    "revision": "058374adca319b7801d1c3326b858cbb3c74d57febfcb414b941faa74ae24ee7",
-    "stage": "Verified",
-    "notes": "fm-rq.webp · standardCrop 14% · fullWindow y 28%\nKeep the flower, glass and face together. Owner accepted Royal 01 in this thread. Both crops registered. Original approval covered the preview. WebKit and Chromium packaged checks passed. Local evidence in .playtest/proofs/webkit-UPXE5c and .playtest/proofs/chromium-v2vw5q.\nFull Art became collectible in the 60-edition pass. The owner-approved illustration, two crops, frames, and rendered output match the prior playtest in Chromium and WebKit.",
-    "previousRevision": "a7f34f381fdf92e97af6c6cf0c60c348365c9733f50145a62e230a7f1eba649e"
+    "revision": "fad383e60d49d4a78932268e22d55b024e54ba3f7f3ca591cfed96de4bf0c218",
+    "stage": "Ready",
+    "notes": "The owner supplied the portrait for Il Dottore, Meticulous. Both editions use one lossless 914 × 1280 WebP. Standard begins at the top of the picture. Full Art places the portrait below the title and keeps the fade behind Peer Review.",
+    "previousRevision": "058374adca319b7801d1c3326b858cbb3c74d57febfcb414b941faa74ae24ee7"
   }
 }

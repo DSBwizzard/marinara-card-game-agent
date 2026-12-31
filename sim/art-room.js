@@ -153,7 +153,7 @@ $('file').onchange=async()=>{
 function brief(){
   if(row.reference)return 'Compare with the approved print. Flag any difference before continuing.'
   if(row.type==='Basic Ace')return 'Compare all four suits on light and dark surfaces.'
-  if(row.id==='M3'||row.id==='RQ')return 'Review the pair together. Keep Superfan sweet and Dr. Quill the original researcher.'
+  if(row.id==='M3'||row.id==='RQ')return 'Review the pair together. Keep Superfan’s camera and Il Dottore’s mask in view.'
   if(row.type==='Golden portrait')return 'Keep the shared Golden portrait. Check recognition beside the other two forms.'
   if(row.type==='Shared role')return 'Compare the ordinary role. Decide whether the Legendary reads distinctly at hand size.'
   return row.source.endsWith('.webp')?'Check the existing illustration in both crops before requesting a new master.':

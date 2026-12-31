@@ -54,7 +54,7 @@ test('Conditional chains distinguish hitting, finishing a mark and a switch that
 })
 test('Effect-based pilot choices include all legacy Utilities and a renamed status payoff',()=>{
   for(const c of Object.values(cards))if(c.type==='Utility'&&!c.play)assert.ok(utilityRole(c.key),c.key)
-  const c={...cards.M3C,key:'guest-copy',name:'Alternate'}
+  const c={...cards.P3C1,key:'guest-copy',name:'Alternate'}
   withGuest(c,()=>assert.ok(benefitsFromStatus({key:c.key})))
   withGuest({...c,trigger:'research',moves:[{kind:'Hit',amount:20,cost:'♠'}]},()=>{
     assert.equal(benefitsFromStatus({key:c.key}),false)

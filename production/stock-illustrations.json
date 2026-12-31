@@ -120,10 +120,10 @@
   },
   {
     "id": "F10",
-    "name": "Hall Monitor",
+    "name": "Bouncer",
     "set": "First Message",
-    "medium": "hand painted gouache, soft matte color blocks, atmospheric depth, rich sunlit apricot and cool violet shadows",
-    "prompt": "Paint a final text-free portrait illustration for an original collectible game, in a 5:7 aspect ratio, full bleed. Art direction: hand painted gouache, soft matte color blocks, atmospheric depth, rich sunlit apricot and cool violet shadows. Subject: A tall stern heron with a tiny patrol hat guards a school hallway, one wing extended to block passage, strong vanishing point. Give the protagonist an exceptionally expressive face or silhouette and clear action. Favor a medium close view. Put the most important identifying details in one horizontal band spanning from 17 to 59 percent down the composition, with the main visual focus at 38 percent down. Give the lower half interesting continuous supporting shapes and the top a quieter edge. Compose boldly from edge to edge, impeccably drawn, with an intentional handmade quality. No borders, typography, lettering, words, signatures, game elements, playing cards, frames, white borders, split panels, or watermarks. One complete artwork. Keep poses simple and natural. Trace every arm to its correct shoulder. If a hand shows, check for four fingers and one thumb with anatomically correct joints. Avoid complex hand gestures and exaggerated foreshortening."
+    "medium": "Black ink, warm parchment, hatched shadows, flat painted color",
+    "prompt": "Black ink, warm parchment, hatched shadows, flat painted color. Bouncer. A hulking Black man with a bald head, imposing square chin, trimmed black beard, gold stud earring, strong neck, in a very smart black suit with subtle gold piping and ochre tie. Stern expression. Looking down to the left in near profile."
   },
   {
     "id": "F11",
@@ -134,17 +134,17 @@
   },
   {
     "id": "F12",
-    "name": "Thread Puller",
+    "name": "Lookout",
     "set": "First Message",
-    "medium": "woodcut print, carved ivory line work and indigo shadows, richly hatched contours",
-    "prompt": "Paint a final text-free portrait illustration for an original collectible game, in a 5:7 aspect ratio, full bleed. Art direction: woodcut print, carved ivory line work and indigo shadows, richly hatched contours. Subject: A mischievous cat puppeteer in a tiny green cape tugs a single taut red string to topple a tower of wooden blocks. Give the protagonist an exceptionally expressive face or silhouette and clear action. Favor a medium close view. Put the most important identifying details in one horizontal band spanning from 17 to 59 percent down the composition, with the main visual focus at 38 percent down. Give the lower half interesting continuous supporting shapes and the top a quieter edge. Compose boldly from edge to edge, impeccably drawn, with an intentional handmade quality. No borders, typography, lettering, words, signatures, game elements, playing cards, frames, white borders, split panels, or watermarks. One complete artwork."
+    "medium": "Black ink, warm parchment, hatched shadows, flat painted color",
+    "prompt": "Black ink, warm parchment, hatched shadows, flat painted color. Lookout. Handsome lean adult man, freckled cheeks, sandy auburn curls beneath a forest green newsboy cap, raised green wool coat collar and red scarf. Piercing eyes, scanning the horizon toward left."
   },
   {
     "id": "F13",
-    "name": "Prop Builder",
+    "name": "Mechanic",
     "set": "First Message",
-    "medium": "ink wash painting, expressive dry brush marks, muted grey mist with vivid saffron and green accents",
-    "prompt": "Paint a final text-free portrait illustration for an original collectible game, in a 5:7 aspect ratio, full bleed. Art direction: ink wash painting, expressive dry brush marks, muted grey mist with vivid saffron and green accents. Subject: A muscular craftswoman in leather goggles raises an oversized foam hammer beside a half built theatrical dragon. Give the protagonist an exceptionally expressive face or silhouette and clear action. Favor a medium close view. Put the most important identifying details in one horizontal band spanning from 17 to 59 percent down the composition, with the main visual focus at 38 percent down. Give the lower half interesting continuous supporting shapes and the top a quieter edge. Compose boldly from edge to edge, impeccably drawn, with an intentional handmade quality. No borders, typography, lettering, words, signatures, game elements, playing cards, frames, white borders, split panels, or watermarks. One complete artwork."
+    "medium": "Black ink, warm parchment, hatched shadows, flat painted color",
+    "prompt": "Black ink, warm parchment, hatched shadows, flat painted color. Mechanic. A confident, strong Latina woman in her early thirties in dark blue industrial overalls with brass buckles, white tank. Wavy dark brown hair in a messy high bun. Classic brass workshop goggles pushed up on forehead, small charcoal streak on one cheek, looking intently to the right."
   },
   {
     "id": "F14",
@@ -155,10 +155,10 @@
   },
   {
     "id": "F15",
-    "name": "Arcade Keeper",
+    "name": "Hustler",
     "set": "First Message",
-    "medium": "storybook illustration, soft colored pencil and chalk, subtle grain, dusty rose and warm sage",
-    "prompt": "Paint a final text-free portrait illustration for an original collectible game, in a 5:7 aspect ratio, full bleed. Art direction: storybook illustration, soft colored pencil and chalk, subtle grain, dusty rose and warm sage. Subject: An elderly raccoon wearing a visor repairs a glowing claw machine filled with stuffed stars in a neon arcade. Give the protagonist an exceptionally expressive face or silhouette and clear action. Favor a medium close view. Put the most important identifying details in one horizontal band spanning from 17 to 59 percent down the composition, with the main visual focus at 38 percent down. Give the lower half interesting continuous supporting shapes and the top a quieter edge. Compose boldly from edge to edge, impeccably drawn, with an intentional handmade quality. No borders, typography, lettering, words, signatures, game elements, playing cards, frames, white borders, split panels, or watermarks. One complete artwork. Keep poses simple and natural. Trace every arm to its correct shoulder. If a hand shows, check for four fingers and one thumb with anatomically correct joints. Avoid complex hand gestures and exaggerated foreshortening."
+    "medium": "Black ink, warm parchment, hatched shadows, flat painted color",
+    "prompt": "Black ink, warm parchment, hatched shadows, flat painted color. Hustler. A very stylish rakish adult man with slicked back dark hair with two silver streaks, neat pencil moustache and stubble, flamboyant crimson velvet lapel with gold piping and a black shirt. Peering sideways to left, wry grin, one brow raised."
   },
   {
     "id": "F16",
@@ -1145,5 +1145,26 @@
     "set": "Professor Mari",
     "medium": "storybook illustration, soft colored pencil and chalk, subtle grain, dusty rose and warm sage",
     "prompt": "Paint a final text-free portrait illustration for an original collectible game, in a 5:7 aspect ratio, full bleed. Art direction: storybook illustration, soft colored pencil and chalk, subtle grain, dusty rose and warm sage. Subject: A wilderness nurse in a russet jacket and broad brimmed hat kneels beside a resting hiker to offer a canteen, alpine meadow. Give the protagonist an exceptionally expressive face or silhouette and clear action. Favor a medium close view. Put the most important identifying details in one horizontal band spanning from 17 to 59 percent down the composition, with the main visual focus at 38 percent down. Give the lower half interesting continuous supporting shapes and the top a quieter edge. Compose boldly from edge to edge, impeccably drawn, with an intentional handmade quality. No borders, typography, lettering, words, signatures, game elements, playing cards, frames, white borders, split panels, or watermarks. One complete artwork. Keep poses simple and natural. Trace every arm to its correct shoulder. If a hand shows, check for four fingers and one thumb with anatomically correct joints. Avoid complex hand gestures and exaggerated foreshortening."
+  },
+  {
+    "id": "DL",
+    "set": "First Message",
+    "name": "The Dealer",
+    "medium": "Art Deco casino poster, deep green and brass",
+    "prompt": "Art Deco casino poster, deep green and brass. Full bleed 5:7 original illustration of The Dealer, a charismatic East Asian male croupier around 39 with slicked-back black hair, a stray curl, a chiseled jaw and a knowing crooked smile. He wears a midnight waistcoat with gold piping, emerald cravat, ivory rolled sleeves and a gold diamond lapel pin. He slides one face-down gold-backed card toward the viewer with two fingertips. Keep his face centered in the upper quarter. Rich engraved ink shadows, hot amber lighting, carved brass panels, stacked casino chips and patrons in silhouette. Emerald felt and fine gold betting lines below. No text or borders."
+  },
+  {
+    "id": "D4",
+    "set": "First Message",
+    "name": "Trickster",
+    "medium": "Black ink, warm parchment, hatched shadows, flat painted color",
+    "prompt": "Black ink, warm parchment, hatched shadows, flat painted color. Trickster. A sly adult woman in three quarter profile looking over her shoulder towards us to the right. Stylish close cropped short asymmetrical auburn hair. One arched eyebrow, a mischievous closed-mouth smile, striking purple and orange harlequin neck scarf. Tiny orange diamond painted below eye."
+  },
+  {
+    "id": "C5",
+    "set": "First Message",
+    "name": "Scout",
+    "medium": "Black ink, warm parchment, hatched shadows, flat painted color",
+    "prompt": "Black ink, warm parchment, hatched shadows, flat painted color. Scout. Athletic adult woman archer in a hooded forest green cloak with a golden leaf brooch, auburn braid and a few fletched arrows peeping up behind one shoulder. Well-defined freckled face in profile alertly gazing up and to the left."
   }
 ]

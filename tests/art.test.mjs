@@ -17,8 +17,9 @@ test('each printed passive has its own heading and keeps the complete descriptio
     }
     assert.equal(c.rules.map(r=>r.kind+' · '+r.text).join(' '),c.passive,c.key)
   }
-  assert.equal(cards.M3.rules[0].kind,'He Noticed Me!!')
-  assert.equal(cards.RQ.rules[0].kind,'Research Notes')
+  assert.equal(cards.M3.rules[0].kind,'Can I Keep That?!')
+  assert.equal(cards.RQ.name,'Il Dottore, Meticulous')
+  assert.equal(cards.RQ.rules[0].kind,'Peer Review')
   assert.match(duelCard({previousTraining:true},'M4C').rules[0].text,/at least three Aces/)
 })
 
@@ -29,7 +30,7 @@ test('one production slot per gameplay ID and both sets covered',()=>{
   assert.equal(rows.filter(r=>r.reference).length,20)
   assert.equal(rows.filter(r=>r.full).length,60)
   assert.deepEqual(rows.filter(r=>r.full&&!r.collectible).map(r=>r.id),[])
-  assert.equal(rows.filter(r=>r.tier==='Legendary').length,21)
+  assert.equal(rows.filter(r=>r.tier==='Legendary').length,22)
   const duplicate=structuredClone(batches)
   const ids=Object.values(duplicate)[0]
   ids[1]=ids[0]

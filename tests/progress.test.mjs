@@ -356,7 +356,7 @@ test('Rules 4 keeps its combat rules through multiple saves without falling back
   perform(g,{type:'deal',first:0})
   save(state,g)
   const old=JSON.parse(storage.value)
-  assert.equal(old.rules,13)
+  assert.equal(old.rules,14)
   old.rules=4
   storage.value=JSON.stringify(old)
   const resumed=open()

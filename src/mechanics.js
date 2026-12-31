@@ -1,6 +1,7 @@
 // Read-only descriptions for planning. The duel engine remains authoritative.
 // A line describes one action or trigger. Offers are possible outcomes, not
 // promises. Needs include conditions which improve a card as well as costs.
+import {clubDamage} from './starter-printings.js'
 import {cards,negatives,limit,setOf,golden} from './cards.js'
 
 const words=s=>s?s.split(' '):[]
@@ -11,6 +12,10 @@ const checked=(table,key)=>{
 }
 const draw=n=>n===1?'singleDraw':'multiDraw'
 const ability={
+  dealIn:['partner attachedAce','singleDraw',{event:'aceFromHandToPartner',draw:1}],
+  souvenir:['partnerMill','recoverCard',{event:'partnerDiscardedFromDeck',target:'oneOfThoseCards'}],
+  review:['','partnerMill selfMill arrange discardThisTurn stockDiscard',{phase:'prep1',look:3,discard:1,rest:'orderOnTop'}],
+  membership:['partner duplicate','attackBonus',{event:'beforePartnerAttack',cost:'revealAndBottomCopy',bonus:clubDamage}],
   countdown:['partner','empower',{event:'thirdFriendlyAttack',target:'attackersPartner'}],
   quiet:['partner injury','heal',{event:'endTurn',if:'oneActiveAttacked',target:'restingPartner',heal:20}],
   bet:['handCard knockout','multiDraw',{phase:'prep1',cost:'discardOne',target:'enemyActive',if:'markedTargetKOThisTurn',draw:2}],
@@ -46,16 +51,18 @@ const ability={
   taunt: ['','redirect',{if:'active',target:'enemySingleTargetAttacks'}],
   golden:['searchCharacter prizeExchange recoverCharacter select singleDraw multiDraw','win',{zone:'hand',allDifferent:golden,reveal:'afterCleanup',holdUntil:'nextTurnStart'}]
 }
-const onceOwn=words('bet archive checkout lend closeUp research photo encore lift notes shiny salvage forward shared')
+const onceOwn=words('review membership souvenir dealIn bet archive checkout lend closeUp research photo encore lift notes shiny salvage forward shared')
 function passive(c){
   const id=c.golden?'golden':c.lend?'lend':c.taunt?'taunt':c.trigger
   const [w,o,data]=checked(ability,id)
   return line('ability',w,o,{id,zone:'active',phase:'ongoing',text:c.passive,
     ...(onceOwn.includes(id)?{limit:'ownTurn'}:words('fan onHeal relay').includes(id)?{limit:'eachTurn'}:{}),
-    optional:words('bet archive checkout lend closeUp recoilDraw onHeal photo lift relay salvage forward').includes(id),...data})
+    optional:words('review souvenir membership bet archive checkout lend closeUp recoilDraw onHeal photo lift relay salvage forward').includes(id),...data})
 }
 
 const bonus={
+  memorabilia:['discardThisTurn','ownDiscardThisTurn'],
+  breakthrough:['stockDiscard','ownDiscardAtLeastEight'],
   sleepy:['partner','partnerHasNotAttacked'],
   full:['heal','selfFull'],finish:['damage','targetAtMost50'],answer:['partner','partnerHitLastTurn'],
   relayBonus:['swap','swappedThisTurn'],second:['partner','otherSlotSpent'],afflicted:['friendlyNegative','selfNegative'],
@@ -66,6 +73,7 @@ const bonus={
   expedition:['distinctBench','distinctReserveNames',10,30],equip:['gear','equippedAllies',10,40]
 }
 const effects={
+  cycle:['','singleDraw discardThisTurn stockDiscard',{draw:1,discard:1}],
   coffee:['friendlyNegative','cleanse',{target:'self',which:'choice'}],
   fireworks:['empower','wideAttack',{if:'selfEmpowered',splash:10}],
   '':['',''],empower:['partner','empower',{recipient:'partner'}],protect:['partner','protect',{recipient:'partner'}],
@@ -73,7 +81,7 @@ const effects={
   recoil:['','recoil injury',{selfDamage:10}],restore:['partner injury','heal',{heal:10,recipient:'partner'}],
   bond:['injury','heal healBoth',{heal:10,recipient:'bothActives'}],
   trail:['benchPlay','bounce benchSpace',{return:'optionalReserve',discard:'attachments'}],
-  dig:['','selfMill',{selfMill:2}],yeet:['gear','throwGear discardGear',{if:'targetHasPartner',optionalCost:'discardOwnGear',splash:20}],
+  dig:['','partnerMill selfMill',{selfMill:2}],yeet:['gear','throwGear discardGear',{if:'targetHasPartner',optionalCost:'discardOwnGear',splash:20}],
   draw:['','singleDraw',{draw:1}],remember:['discardCharacter','recoverCharacter'],
   retcon:['enemyBench','forceSwap',{if:'targetSurvives',choice:'opponentPicksReserve'}],
   mill:['','mill'],strip:['enemyGear','removeGear'],experiment:['','negative Poisoned friendlyNegative',{also:'poisonPartner'}],
@@ -93,6 +101,7 @@ function move(m,n,replacement){
   const {kind:label,...params}=m
   const a=line(replacement?'replacement':'move',w,o,{id:id||'damage',index:n,phase:'action',actor:replacement?'wearer':'active',
     payer:'actor',target:m.each?'enemyActives':'enemyActive',label,...params,...extra})
+  if(a.offers.includes('selfMill'))a.offers.push('discardThisTurn','stockDiscard')
   if(m.amount){
     a.offers.push('attack','damage')
     if(m.each)a.offers.push('wideAttack')

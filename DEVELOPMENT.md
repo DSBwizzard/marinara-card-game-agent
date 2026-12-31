@@ -29,7 +29,7 @@ Keep stable card IDs when updating a card. A saved deck and a replay both depend
 
 The browser stores each player's collection, settings, decks and active duel under `marinara.cards.professor-mari` for the current Engine origin. Publishing source or installing a package does not transfer that browser data. Use synthetic profiles for tests. Keep personal characters, connection settings, deployment scripts, generated ZIPs and local captures out of commits.
 
-The Engine package uses all 256 asset slots. The client embeds the two wrappers from `assets/boosters.webp` at build time. Table physics runs in memory. The opening reads the existing collection receipt, so it can replay the presentation after a reload without granting a second reward.
+The Engine package uses 255 of the 256 asset slots. The client embeds the two wrappers from `assets/boosters.webp` at build time. Table physics runs in memory. The opening reads the existing collection receipt, so it can replay the presentation after a reload without granting a second reward.
 
 ## Changes
 

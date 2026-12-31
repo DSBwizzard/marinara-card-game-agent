@@ -4,7 +4,7 @@
 
 Mix both sets in a 60-card deck. ☆ accepts any Ace. You may field one copy of each Legendary by full name. Basic Aces are unlimited. Each Golden piece is limited to one copy per deck. Other cards have a four-copy limit.
 
-[Starter deck and six First Message opponents](#decks)
+[Two starters and six First Message opponents](#decks)
 
 ## Legendary
 
@@ -43,6 +43,13 @@ Call Forwarding · Once on your turn, when this Character swaps into an Active s
 - **Hold Music** · ♥ · 20 · Give your partner Protected.
 - **Busy Signal** · ♥♦ · 40 · +20 if the target has a negative condition.
 
+### The Dealer · ♦♣ · 120 HP
+
+One for You · Once on your turn while Active, when you attach an Ace from your hand to your partner, draw a card.
+
+- **Cut** · ♦ · 10 · Give the target Vulnerable.
+- **Double Down** · ♦♣ · 30 · +20 if your other Active slot has spent its action this turn.
+
 ### The High Roller · ♠♥ · 110 HP
 
 Call Your Shot · Once in Prep 1 while Active, you may discard a card to mark target opposing Active. If that Character is knocked out this turn, draw two cards.
@@ -62,11 +69,6 @@ Call Your Shot · Once in Prep 1 while Active, you may discard a card to mark ta
 - **Overdrive** · ♠ · 30 · This Character takes 10 recoil damage.
 - **Aftershock** · ♠♠ · 20 each · Hit each opposing Active Character.
 
-### Arcade Keeper · ♣ · 100 HP
-
-- **Coin return** · ♣ · 20 · Choose an Ace in your discard pile and return it to your hand.
-- **High score** · ♣♣☆ · 70 · To attack, discard one Ace from this Character.
-
 ### Arena Cook · ♠ · 120 HP
 
 - **Taste test** · ♠ · 10 · Heal your partner for 10 HP.
@@ -78,10 +80,10 @@ Call Your Shot · Once in Prep 1 while Active, you may discard a card to mark ta
 - **Strike** · ♥☆ · 30 · +20 if your partner took damage from an attack during your opponent’s last turn.
 - **Recall** · ♥ · Once per duel, put one Character from your discard pile into an empty slot on your Bench.
 
-### Beholder · ♦ · 100 HP
+### Bouncer · ♦ · 120 HP
 
-- **Unblinking** · ♦ · 10 · Give the target Vulnerable.
-- **Open wound** · ♦☆ · 30 · +20 if the target has a negative condition.
+- **No Entry** · ♦ · 20 · Give the target Locked.
+- **Show the Door** · ♦☆ · 30 · +20 if the target has a negative condition.
 
 ### Buried Archivist · ♣ · 100 HP
 
@@ -92,11 +94,6 @@ Call Your Shot · Once in Prep 1 while Active, you may discard a card to mark ta
 
 - **Confiscate** · ♦ · 20 · Discard the target’s Equipment.
 - **Under review** · ♦♦ · 30 · Give the target Locked.
-
-### Cartographer · ♣ · 110 HP
-
-- **Survey** · ♣ · 10 · Draw a card.
-- **New horizons** · ♣☆ · 30 · +10 per Character on your Bench, up to +30.
 
 ### Combo Breaker · ♠ · 120 HP
 
@@ -158,16 +155,16 @@ Taunt · While this Character is Active, opposing single-target attacks must tar
 - **Protect** · ♥ · Give your partner Protected.
 - **Strike** · ♥♥ · 40
 
-### Hall Monitor · ♦ · 120 HP
-
-- **Detention** · ♦ · 20 · Give the target Locked.
-- **Demerit** · ♦☆ · 30 · +20 if the target has a negative condition.
-
 ### Heavy Hitter · ♠ · 130 HP
 
 - **Strike** · ♠♠ · 40
 - **Strike** · ♠♠☆ · 70 · To attack, discard one Ace from this Character.
 - **One-two** · ♠ · 10 ×2 · Hit the same target twice.
+
+### Hustler · ♣ · 100 HP
+
+- **Coin Return** · ♣ · 20 · Choose an Ace in your discard pile and return it to your hand.
+- **High Stakes** · ♣♣☆ · 70 · To attack, discard one Ace from this Character.
 
 ### Illustrator · ♣ · 110 HP
 
@@ -194,10 +191,20 @@ Taunt · While this Character is Active, opposing single-target attacks must tar
 - **Dead link** · ♦ · 10 · Discard the top two cards of your opponent’s deck.
 - **Detour** · ♦♦ · 40 · Draw a card.
 
+### Lookout · ♦ · 100 HP
+
+- **Signal** · ☆ · 10 · Give the target Vulnerable.
+- **Disarm** · ♦☆ · 30 · Discard the target’s Equipment.
+
 ### Lorebook Keeper · ♣ · 110 HP
 
 - **Charge** · Free · Attach one Ace of your choice from your discard pile to this Character.
 - **Deep lore** · ♣☆ · 20 · +10 per Ace attached to this Character, up to +30.
+
+### Mechanic · ♣ · 120 HP
+
+- **Spare Parts** · ♣ · 20 · Choose an Equipment card in your discard pile and return it to your hand.
+- **Tuned Up** · ♣♣ · 40 · +20 if this Character has Equipment.
 
 ### Medic · ♥ · 100 HP
 
@@ -232,11 +239,6 @@ You forgot someone · When this Character is knocked out, return another Charact
 - **Safe passage** · ♥ · 20
 - **Stand together** · ♥♥ · 30 · Heal each friendly Active Character for 10 HP.
 
-### Prop Builder · ♣ · 120 HP
-
-- **Spare parts** · ♣ · 20 · Choose an Equipment card in your discard pile and return it to your hand.
-- **Dress rehearsal** · ♣♣ · 40 · +20 if this Character has Equipment.
-
 ### Prose Guardian · ♦ · 120 HP
 
 - **Copy edit** · ♦ · 10 · Give the target Weakened.
@@ -268,10 +270,10 @@ You forgot someone · When this Character is knocked out, return another Charact
 - **Strike** · ♠☆ · 40
 - **Sweep** · ♠☆ · 20 each · Hit each opposing Active Character.
 
-### Scrapyard Lookout · ♦♣ · 110 HP
+### Scout · ♣ · 110 HP
 
-- **Stockpile** · ♣ · 10 · Choose an Equipment card in your discard pile and return it to your hand.
-- **Rust** · ♦♣ · 30 · Discard the top two cards of your opponent’s deck.
+- **Survey** · ♣ · 10 · Draw a card.
+- **New Horizons** · ♣☆ · 30 · +10 per Character on your Bench, up to +30.
 
 ### Sparring Dummy · ♠♣ · 130 HP
 
@@ -323,15 +325,15 @@ You forgot someone · When this Character is knocked out, return another Charact
 - **Tally** · ☆ · 20
 - **Count down** · ♦☆ · 30 · +20 if your opponent’s discard pile has at least six cards.
 
-### Thread Puller · ♦ · 100 HP
-
-- **Loose end** · ☆ · 10 · Give the target Vulnerable.
-- **Unravel** · ♦☆ · 30 · Discard the target’s Equipment.
-
 ### Trail Cook · ♣ · 110 HP
 
 - **Hot lunch** · ♣ · 20 · Heal your partner for 10 HP.
 - **Potluck** · ♣☆ · 30 · +10 per Character on your Bench, up to +30.
+
+### Trickster · ♦ · 100 HP
+
+- **Strike** · ♦ · 20
+- **Sleight of Hand** · ♦♦ · 40 · Draw a card.
 
 ### Warden · ♥ · 100 HP
 
@@ -608,12 +610,19 @@ Attach this Ace to target friendly Active or Benched Character. It pays for one 
 
 ## Decks
 
-### Starter · Call Your Shot · The High Roller
+### Starter 1 · Call Your Shot · The High Roller
 
 - **18 Characters** · 3 × The High Roller, 3 × Runner, 3 × Finisher, 2 × Heavy Hitter, 2 × Escort, 3 × Guard, 2 × Avenger
 - **13 Utilities** · 3 × Refill, 3 × Recruit, 2 × Patch up, 3 × Rotate, 2 × Context Window
 - **7 Equipment** · 2 × Padding, 1 × Spikes, 2 × Bandage, 2 × Surge
 - **22 Aces** · 12 × Ace of Spades, 10 × Ace of Hearts
+
+### Starter 2 · House Edge · The Dealer
+
+- **18 Characters** · 3 × The Dealer, 3 × Bouncer, 2 × Lookout, 3 × Trickster, 2 × Mechanic, 3 × Hustler, 2 × Scout
+- **13 Utilities** · 3 × Refill, 3 × Recruit, 3 × Rotate, 2 × Context Window, 2 × Small Print
+- **7 Equipment** · 2 × Padding, 3 × Offline Cache, 2 × Power Supply
+- **22 Aces** · 10 × Ace of Clubs, 12 × Ace of Diamonds
 
 ### L1 · Double or nothing · The High Roller
 
@@ -637,7 +646,7 @@ Hit both foes with a partner, then mark a survivor and finish the scene.
 
 Open with Runner. Trade two discarded Ace suits for a lost Character.
 
-- **19 Characters** · 3 × Lorebook Keeper, Living Archive, 2 × Stunt Double, 2 × Redline Courier, 1 × Arena Cook, 2 × Sparring Dummy, 1 × Arcade Keeper, 1 × Buried Archivist, 2 × Heavy Hitter, 1 × Lorebook Keeper, 1 × Index Diver, 3 × Runner
+- **19 Characters** · 3 × Lorebook Keeper, Living Archive, 2 × Stunt Double, 2 × Redline Courier, 1 × Arena Cook, 2 × Sparring Dummy, 1 × Hustler, 1 × Buried Archivist, 2 × Heavy Hitter, 1 × Lorebook Keeper, 1 × Index Diver, 3 × Runner
 - **14 Utilities** · 3 × Refill, 3 × Recruit, 2 × Context Window, 2 × Restore Backup, 2 × Hot Streak, 2 × Second Take
 - **7 Equipment** · 3 × Bracer, 2 × Gloves, 2 × Spark
 - **20 Aces** · 10 × Ace of Spades, 10 × Ace of Clubs
@@ -646,7 +655,7 @@ Open with Runner. Trade two discarded Ace suits for a lost Character.
 
 Rotate the Siren into play. Force a swap and punish negative conditions.
 
-- **18 Characters** · 3 × Switchboard Siren, On Call, 3 × Advice Columnist, 2 × Cutting Room Editor, 2 × Hall Monitor, 3 × Switchboard Siren, 2 × Warden, 1 × The Tallyman, 2 × Prose Guardian
+- **18 Characters** · 3 × Switchboard Siren, On Call, 3 × Advice Columnist, 2 × Cutting Room Editor, 2 × Bouncer, 3 × Switchboard Siren, 2 × Warden, 1 × The Tallyman, 2 × Prose Guardian
 - **15 Utilities** · 3 × Recruit, 2 × Context Window, 3 × Refill, 3 × Rotate, 2 × Small Print, 2 × Cover
 - **7 Equipment** · 3 × Reserve pack, 2 × Bandage, 2 × Red Pen
 - **20 Aces** · 10 × Ace of Hearts, 10 × Ace of Diamonds
@@ -655,7 +664,7 @@ Rotate the Siren into play. Force a swap and punish negative conditions.
 
 Rotate a wounded ally in. Heal both Actives together to draw two cards.
 
-- **19 Characters** · 3 × Relationship Tracker, Kindred Spirits, 2 × Supply Runner, 2 × Trail Cook, 1 × Switch Engineer, 3 × Relationship Tracker, 2 × Cartographer, 4 × The Mimic, 2 × Switchboard Siren
+- **19 Characters** · 3 × Relationship Tracker, Kindred Spirits, 2 × Supply Runner, 2 × Trail Cook, 1 × Switch Engineer, 3 × Relationship Tracker, 2 × Scout, 4 × The Mimic, 2 × Switchboard Siren
 - **13 Utilities** · 3 × Recruit, 2 × Refill, 2 × Context Window, 3 × Comfort Chat, 1 × Adventure Log, 2 × Rotate
 - **8 Equipment** · 2 × Surge, 2 × Second Chance, 2 × Gloves, 2 × Spark
 - **20 Aces** · 12 × Ace of Hearts, 8 × Ace of Clubs
@@ -664,7 +673,7 @@ Rotate a wounded ally in. Heal both Actives together to draw two cards.
 
 Return gear from the Bench. Replay Offline Cache or equip your attacker.
 
-- **18 Characters** · 3 × Quartermaster, Fully Equipped, 2 × Scrapyard Lookout, 2 × Thread Puller, 3 × Prop Builder, 1 × Buried Archivist, 3 × Inventory Tracker, 2 × Equipment Manager, 2 × Card Evolution Auditor
+- **18 Characters** · 3 × Quartermaster, Fully Equipped, 2 × Hustler, 2 × Lookout, 3 × Mechanic, 1 × Buried Archivist, 3 × Inventory Tracker, 2 × Equipment Manager, 2 × Card Evolution Auditor
 - **14 Utilities** · 3 × Refill, 3 × Recruit, 2 × Context Window, 1 × Open the Vault, 2 × Rotate, 1 × Uninstall, 2 × Regenerate
 - **8 Equipment** · 1 × Supply Apron, 4 × Offline Cache, 3 × Tool Belt
 - **20 Aces** · 9 × Ace of Diamonds, 11 × Ace of Clubs

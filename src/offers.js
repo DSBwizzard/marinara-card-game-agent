@@ -1,4 +1,4 @@
-import {foundation,expansion} from './cards.js'
+import {foundation,expansion,retired,setOf} from './cards.js'
 import {pools} from './booster.js'
 import {hasFullArt,rarity,price} from './rarity.js'
 
@@ -35,12 +35,12 @@ export const packCost=200
 export function readShop(shop={}){
   if(!shop||typeof shop!=='object'||Array.isArray(shop))throw Error('Invalid counter')
   const {day=0,played=0,stock=[],held=null,desk=[],asked=0,receipt=null}=shop
-  const item=o=>o&&typeof o.k==='string'&&Object.values(pools).some(keys=>keys.includes(o.k))&&typeof o.full==='boolean'&&(!o.full||hasFullArt(o.k))&&(o.sold===undefined||o.sold===true)
+  const item=o=>o&&typeof o.k==='string'&&(retired.has(o.k)||Object.values(pools).some(keys=>keys.includes(o.k)))&&typeof o.full==='boolean'&&(!o.full||hasFullArt(o.k))&&(o.sold===undefined||o.sold===true)
   const valid=(items,n)=>Array.isArray(items)&&items.length<=n&&items.every(item)&&new Set(items.map(o=>o.k)).size===items.length
   if(![day,played,asked].every(n=>Number.isSafeInteger(n)&&n>=0)||asked>day||
     !valid(stock,4)||!valid(desk,3)||desk.some(o=>o.full)||held!==null&&(!item(held)||held.sold)||
     receipt!==null&&(!sets.includes(receipt.set)||!Array.isArray(receipt.pack)||receipt.pack.length!==5||
-      new Set(receipt.pack).size!==5||!receipt.pack.every(k=>pools[receipt.set].includes(k))||
+      new Set(receipt.pack).size!==5||!receipt.pack.every(k=>pools[receipt.set].includes(k)||retired.has(k)&&setOf(k)===receipt.set)||
       receipt.full!==null&&(!receipt.pack.includes(receipt.full)||!hasFullArt(receipt.full))))throw Error('Invalid counter')
   return {day,played,stock,held,desk,asked,receipt}
 }

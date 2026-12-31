@@ -50,7 +50,7 @@ The 246 non-Ace cards have illustrations. The four basic Aces retain their suit 
 
 - [x] Establish the 50-batch queue, locked references, crop proofs and revision checks for all 250 IDs.
 - [x] Replace temporary artwork with 69 First Message and 90 Professor Mari illustrations. Preserve all earlier approved assets. Load album images as cards approach the viewport.
-- [x] Enable [30 Full Arts per set](FULL_ART.html), including all 21 current Legendaries. Keep both Golden forms on the same master. Review all Full Art cuts in the renderer, preserve previous approvals and keep the existing Dust prices and pack odds.
+- [x] Enable [30 Full Arts per set](FULL_ART.html), including all 22 current Legendaries. Keep both Golden forms on the same master. Review all Full Art cuts in the renderer, preserve previous approvals and keep the existing Dust prices and pack odds.
 - [x] Test the 60 editions through packs, receipt reload, duplicate copies, crafting and manual Dust. Check that the search and set filters show Full Art previews without granting ownership.
 - [x] Check all packaged images in Chromium and WebKit, plus offline launch of the local preview.
 - [ ] Finish the remaining 61 Standard reader registrations. Review any small generated marks on props, including Return Ticket and Rubber Stamp. Record owner approval separately from automated checks.

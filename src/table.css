@@ -180,6 +180,9 @@ article .gold,.row,.move{width:100%;margin-top:9px}
 }
 
 .lesson{color:#ffdfa0;border:1px solid #d9b67288;background:#102a20aa;border-radius:30px;padding:9px 19px;min-height:40px;font-weight:600;margin:11px 0 3px}
+.starterChoice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px auto 28px;max-width:440px}
+.starterChoice .sheetCard{border:0;padding:0;background:none;box-shadow:none;margin:0 0 10px}
+.starterChoice .gold{font-size:clamp(13px,3.6vw,16px);width:100%;padding-inline:4px}
 .lessonTeam,.prizeRow,.aimPick{display:flex;align-items:center;gap:10px;justify-content:center;margin:16px auto}
 .mini{position:relative;container-type:inline-size;display:block;width:27%;aspect-ratio:5/7;flex:none}
 .aimPick{justify-content:start;margin:10px auto}

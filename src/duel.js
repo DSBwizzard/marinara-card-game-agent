@@ -1,4 +1,5 @@
-import {starter, practice, relay, deckFor, opponentDeck, regulars, opponents} from './decks.js'
+import {clubDamage} from './starter-printings.js'
+import {starter, houseEdge, practice, relay, deckFor, opponentDeck, regulars, opponents} from './decks.js'
 import {cards, golden, name, pays, negatives, validDeck} from './cards.js'
 import {earlierPrints,preRosterPrints} from './sets.js'
 import {namedRules} from './printings.js'
@@ -48,7 +49,7 @@ function deal(g,deck) {
   g.players.push(p)
 }
 export function createGame(list='M1A', playerDeck=starter, seed=crypto.getRandomValues(new Uint32Array(1))[0], lesson=false){
-  if(lesson)playerDeck=lesson==='relay'?relay:practice
+  if(lesson)playerDeck=lesson==='house'?houseEdge:lesson==='roller'?starter:lesson==='relay'?relay:practice
   if(!validDeck(playerDeck))throw Error('Invalid player deck')
   const g={seed,initialSeed:seed,practice:lesson,serial:0,players:[],list,playerDeck,turn:0,side:0,phase:'coin',log:[],spent:[false,false],result:null,plays:[]}
   g.wonFlip=!!(seed&1)
@@ -80,13 +81,13 @@ function give(g,u,tag){
   if(!refresh)u.status.push(tag)
   if(!refresh&&negatives.includes(tag)&&g.turn&&g.phase!=='midturn'&&g.players[1-g.turnSide].b.includes(u)){
     for(const ally of actives(g.players[g.turnSide])){
-      if(cards[ally.key].trigger==='research'&&ally.studied!==g.turn){
+      if(duelCard(g,ally.key).trigger==='research'&&ally.studied!==g.turn){
         ally.studied=g.turn
         enqueue(g,g.turnSide,ally,ally.key,'research')
       }
     }
   }
-  if(!refresh&&negatives.includes(tag)&&cards[u.key].trigger==='fan'&&u.fanUsed!==g.turn){
+  if(!refresh&&negatives.includes(tag)&&duelCard(g,u.key).trigger==='fan'&&u.fanUsed!==g.turn){
     const side=g.players.findIndex(p=>actives(p).includes(u))
     if(side>=0){
       u.fanUsed=g.turn
@@ -196,12 +197,15 @@ function hitValue(g,from,m,t,first){
     if(has(a,'Weakened'))d-=20
   }
   if(first){
+    if(a.clubBonus===g.turn)d+=clubDamage
     if(m.effect==='relayBonus'&&p.swapped===g.turn)d+=20
     if(m.effect==='finish' && t.hp<=50)d+=20
     if(m.effect==='full' && a.hp===cards[a.key].hp)d+=20
     if(m.effect==='answer' && partner?.hit===g.turn-1)d+=20
     const acted=g.spent[1-from]
     switch(m.effect){
+      case 'memorabilia':if(p.lastDiscard===g.turn)d+=20;break
+      case 'breakthrough':if(p.discard.length>=8)d+=20;break
       case 'sleepy':if(partner&&partner.lastAttack!==g.turn)d+=20;break
       case 'second':if(acted)d+=20;break
       case 'afflicted':if(afflicted(a))d+=20;break
@@ -255,6 +259,11 @@ function archivePairs(p){
 // Transfers in Trail Guide move existing Aces and never count as attachments.
 function attachAce(g,p,u,key,fromHand=false){
   u.energy.push(key)
+  const mate=p.b[1-p.b.indexOf(u)]
+  if(fromHand&&p===g.players[g.turnSide]&&mate&&cards[mate.key].trigger==='dealIn'&&mate.dealt!==g.turn){
+    mate.dealt=g.turn
+    enqueue(g,g.turnSide,mate,mate.key,'dealIn')
+  }
   effect(g,'ace',{side:g.players.indexOf(p),unit:u,key,fromHand})
   if((fromHand||!g.previousRulings)&&key==='♥'&&cards[u.key].trigger==='regen'&&
     actives(p).includes(u)&&u.energy.filter(k=>k==='♥').length===2)
@@ -295,9 +304,26 @@ function finishRecovery(g,task,answer){
   if(task.draw)drawCards(g,task.side,task.draw)
   settle(g)
 }
+function discard(g,p,...keys){
+  if(!keys.length)return
+  p.lastDiscard=g.turn
+  p.discard.push(...keys)
+}
+// A partner can keep one of this specific batch. The offer expires with the
+// decision, so another copy already in the pile cannot expand the selection.
+function researchDiscard(g,p,from,keys){
+  discard(g,p,...keys)
+  if(!keys.length)return
+  const side=g.players.indexOf(p)
+  effect(g,'mill',{side,keys})
+  log(g,who(side,g)+' discarded '+keys.map(name).join(', ')+'.')
+  const mate=p.b[1-from]
+  if(side===g.turnSide&&mate&&duelCard(g,mate.key).trigger==='souvenir'&&mate.kept!==g.turn)
+    g.queue.push({type:'decision',kind:'souvenir',side,from:1-from,keys:unique(keys)})
+}
 function mill(g,p,n){
   const lost=p.deck.splice(0,n)
-  p.discard.push(...lost)
+  discard(g,p,...lost)
   if(lost.length)effect(g,'mill',{side:g.players.indexOf(p),keys:lost})
   if(lost.length)log(g,who(g.players.indexOf(p),g)+' milled '+lost.map(key=>name(key)).join(', ')+'.')
 }
@@ -436,6 +462,7 @@ function normalPlays(g) {
       if(kind==='bet'&&p.betTurn!==g.turn&&p.hand.length){
         for(const to of front)if(g.players[1-g.side].b[to])out.push({type:'bet',from,to})
       }
+      if(kind==='review'&&u.reviewed!==g.turn&&p.deck.length)out.push({type:'review',from})
       if(kind==='archive'&&u.archiveTurn!==g.turn&&archivePairs(p).length)out.push({type:'archive',from})
       if(kind==='checkout'&&u.checkoutTurn!==g.turn){
         for(const to of bench)if(p.b[to]?.gear)out.push({type:'checkout',from,to})
@@ -478,7 +505,7 @@ function drawCards(g,side,n,source='effect'){
   effect(g,'draw',{side,count:drawn.length,opening:source==='turn'})
   mark(g,side,side?who(side,g)+' drew '+drawn.length+' card'+(drawn.length===1?'':'s')+'.':'You drew '+drawn.map(key=>name(key)).join(', ')+'.')
   for(const u of actives(p)){
-    const t=cards[u.gear]?.trigger,ability=cards[u.key].trigger
+    const t=cards[u.gear]?.trigger,ability=duelCard(g,u.key).trigger
     if(source==='effect'&&g.phase!=='midturn'&&side===g.turnSide&&u.cheered!==g.turn){
       if(ability==='photo'&&drawn.length===1){
         enqueue(g,side,u,u.key,'photo')
@@ -532,7 +559,7 @@ function healTogether(g,targets,n){
 function discardGear(g,p,u){
   if(!u.gear)return
   const gear=u.gear
-  p.discard.push(gear)
+  discard(g,p,gear)
   u.gear=null
   if(u.hp>0)effect(g,'discardGear',{side:g.players.indexOf(p),unit:u,key:gear})
   if(g.phase!=='midturn'&&g.players[g.turnSide]===p)for(const v of actives(p)){
@@ -608,7 +635,7 @@ function settle(g){
     if(cards[u.key].trigger==='memory'){
       memories.push({side,u,index:p.discard.length})
     }
-    p.discard.push(u.key,...u.energy)
+    discard(g,p,u.key,...u.energy)
     discardGear(g,p,u)
     p.b[i]=null
     if(g.bet&&g.bet.target===u.id&&g.bet.side===1-side){
@@ -682,7 +709,7 @@ function finishHand(g,a){
   if(a){
     // Keep the rest of the fan in place when two copies share a name.
     p.hand.splice(a.index,1)
-    p.discard.push(a.pick)
+    discard(g,p,a.pick)
     mark(g,side,who(side,g)+' discarded '+name(a.pick)+'.')
     effect(g,'discard',{side,key:a.pick,...(side?{}:{index:a.index})})
   }
@@ -699,7 +726,7 @@ function finishHand(g,a){
 }
 const sourceOf=(g,t)=>g.players[t.side].b.find(u=>u?.id===t.source)
 const namedTriggers={M3C:'It’s Catching!',M5C:'Trail Guide',M5B:'First Response',TN:'First Response',M2B:'Paper Shredder'}
-const triggerLabels={countdown:'Countdown to Midnight',quiet:'Keep It Down',closeUp:'Close-Up',endScene:'End Scene',forward:'Call Forwarding',shared:'Shared Moment',photo:'He Noticed Me!!',research:'Research Notes',file:'Paper Trail',salvage:'Trash Panda',lift:'Spotter',bet:'Call Your Shot',learn:'Live and Learn',shiny:'Finders Keepers',encore:'Encore!',fan:'HE PICKED ME!!!',leave:'Paid leave',notes:'Field notes',crowd:'The crowd goes wild',memory:'You forgot someone',plot:'Plot hole',issue:'Standard issue',relay:'Relay',recoilDraw:'Lucky break',onHeal:'Second wind',regen:'Regenerating'}
+const triggerLabels={dealIn:'One for You',countdown:'Countdown to Midnight',quiet:'Keep It Down',closeUp:'Close-Up',endScene:'End Scene',forward:'Call Forwarding',shared:'Shared Moment',photo:'He Noticed Me!!',research:'Research Notes',file:'Paper Trail',salvage:'Trash Panda',lift:'Spotter',bet:'Call Your Shot',learn:'Live and Learn',shiny:'Finders Keepers',encore:'Encore!',fan:'HE PICKED ME!!!',leave:'Paid leave',notes:'Field notes',crowd:'The crowd goes wild',memory:'You forgot someone',plot:'Plot hole',issue:'Standard issue',relay:'Relay',recoilDraw:'Lucky break',onHeal:'Second wind',regen:'Regenerating'}
 export const triggerName=t=>namedTriggers[t.key]||triggerLabels[t.kind]||name(t.key)
 function ask(g,side,title,actions,extra={}){
   g.side=side
@@ -710,7 +737,7 @@ function sourceLabel(g,t){
   const row=g.players[t.side].b
   const i=row.indexOf(sourceOf(g,t))
   const suffix=i>=0&&row.filter(u=>u?.key===t.wearer).length>1?' · '+(i<2?'Active '+(i+1):'Bench '+(i-1)):''
-  return triggerName(t)+' · '+name(t.wearer)+suffix
+  return triggerName(t)+' · '+duelCard(g,t.wearer).name+suffix
 }
 // Optional limits are committed on acceptance, before resolving any of the
 // group.
@@ -890,6 +917,7 @@ function trigger(g,t){
     case 'lastDraw':drawCards(g,t.side,2);break
     case 'recoilDraw':drawCards(g,t.side,1);break
     case 'onHeal':give(g,p.b.find(v=>v?.id===t.target),'Empowered');break
+    case 'dealIn':drawCards(g,t.side,1);break
     case 'regen':give(g,u,'Regenerating');break
     case 'bandage':heal(g,u,10);break
   }
@@ -946,7 +974,50 @@ function decision(g,t,a){
     optional?[...choices,{type:'decline'}]:choices,{text,labels:optional?[...labels,'Decline']:labels})
   const hand=(title,text,type)=>{
     const keys=unique(p.hand)
-    return choose(title,text,keys.map(pick=>({type,pick})),keys.map(key=>name(key)),type!=='put')
+    return choose(title,text,keys.map(pick=>({type,pick})),keys.map(key=>name(key)),type!=='put'&&type!=='cycle')
+  }
+  if(t.kind==='review'){
+    const keys=unique(p.deck.slice(0,3))
+    if(!a)return choose('Peer Review','Discard one card. You’ll put the rest back in any order.',keys.map(pick=>({type:'study',pick})),keys.map(name),false)
+    remove(p.deck,a.pick)
+    if(p.deck.length>1&&p.deck[0]!==p.deck[1])g.queue.push({type:'decision',kind:'reviewOrder',side:t.side})
+    researchDiscard(g,p,t.from,[a.pick])
+  }
+  if(t.kind==='reviewOrder'){
+    const keys=p.deck.slice(0,2)
+    if(!a)return choose('Peer Review','Choose which card goes on top.',keys.map(pick=>({type:'arrange',pick})),keys.map(name),false)
+    if(a.pick!==keys[0])p.deck.splice(0,2,keys[1],keys[0])
+  }
+  if(t.kind==='souvenir'){
+    if(!a)return choose('Can I Keep That?!','Take one of the discarded cards?',t.keys.map(pick=>({type:'souvenir',pick})),t.keys.map(name))
+    if(a.pick){
+      row[t.from].kept=g.turn
+      takeBack(g,p,a.pick)
+    }
+  }
+  if(t.kind==='cycle'&&p.hand.length){
+    if(!a)return hand('Autograph Please!','Discard one card.','cycle')
+    const index=p.hand.indexOf(a.pick)
+    remove(p.hand,a.pick)
+    discard(g,p,a.pick)
+    effect(g,'discard',{side:t.side,key:a.pick,...t.side?{}:{index}})
+    log(g,who(t.side,g)+' discarded '+name(a.pick)+'.')
+  }
+  if(t.kind==='membership'){
+    const attacker=row[t.move.from],fan=row[1-t.move.from]
+    if(!a)return choose('Official Fan Club','Reveal a copy and put it on the bottom of your deck for +'+clubDamage+' damage?',
+      t.keys.map(pick=>({type:'member',pick})),t.keys.map(name))
+    if(a.pick){
+      remove(p.hand,a.pick)
+      p.deck.push(a.pick)
+      fan.clubTurn=g.turn
+      attacker.clubBonus=g.turn
+      effect(g,'club',{side:t.side,key:a.pick,unit:attacker})
+      log(g,'Official Fan Club · '+who(t.side,g)+' revealed '+name(a.pick)+' for +'+clubDamage+' damage.')
+    }
+    g.queue.shift()
+    commitMove(g,t.move)
+    return
   }
   if(t.kind==='arrange'){
     const top=p.deck.slice(0,2),picks=unique(top)
@@ -1016,7 +1087,7 @@ function decision(g,t,a){
     if(!a)return hand('Call Your Shot','Discard one card to mark '+slotLabel(g,q.b,t.to)+'.','stake')
     if(a.pick){
       remove(p.hand,a.pick)
-      p.discard.push(a.pick)
+      discard(g,p,a.pick)
       p.betTurn=g.turn
       g.bet={source:idFor(g,row[t.from]),target:idFor(g,q.b[t.to]),side:t.side}
       effect(g,'stake',{side:t.side,unit:row[t.from],to:t.to,key:a.pick})
@@ -1058,7 +1129,7 @@ function decision(g,t,a){
     if(a?.type==='return'){
       const u=row[a.to]
       p.hand.push(u.key)
-      p.discard.push(...u.energy)
+      discard(g,p,...u.energy)
       discardGear(g,p,u)
       row[a.to]=null
       effect(g,'return',{side:t.side,from:a.to,key:u.key})
@@ -1152,7 +1223,7 @@ function resolveMove(g,action) {
   if(m.once)(p.once??=[]).push(id)
   if(pay){
     remove(a.energy,pay)
-    p.discard.push(pay)
+    discard(g,p,pay)
     effect(g,'pay',{unit:a,side:g.side,key:pay})
     log(g,name(a.key)+' discarded '+name(pay)+'.')
     if(cards[partner?.key]?.trigger==='lift'&&partner.lifted!==g.turn){
@@ -1242,7 +1313,8 @@ function resolveMove(g,action) {
   if(damaged===2&&m.drawOnBoth)drawCards(g,g.side,1)
   if(damaged===2&&['crowd','closeUp'].includes(followUp))enqueue(g,g.side,partner,partner.key,followUp)
   switch(m.effect){
-    case 'dig':mill(g,p,2);break
+    case 'dig':researchDiscard(g,p,from,p.deck.splice(0,2));break
+    case 'cycle':drawCards(g,g.side,1);g.queue.push({type:'decision',kind:'cycle',side:g.side});break
     case 'trail':case 'yeet':g.queue.push({type:'decision',kind:m.effect,side:g.side,to:1-to});break
     case 'bond':healTogether(g,[a,partner],10);break
     case 'draw':drawCards(g,g.side,1);break
@@ -1344,7 +1416,7 @@ function play(g,{key,from,to,pick,tag,clear}){
       case 'EH5':give(g,u,'Regenerating');break
       case 'ED1':{
         const [lost]=foe.hand.splice(randomIndex(g,foe.hand.length),1)
-        foe.discard.push(lost)
+        discard(g,foe,lost)
         effect(g,'discard',{side:1-g.side,key:lost})
         log(g,name(lost)+' was discarded.')
         break
@@ -1375,14 +1447,33 @@ function play(g,{key,from,to,pick,tag,clear}){
       harm(g,c.name,eligible[randomIndex(g,eligible.length)],20)
       if(p.deck.length){
         const top=p.deck.shift()
-        p.discard.push(top)
+        discard(g,p,top)
         effect(g,'mill',{side:g.side,keys:[top]})
         log(g,actor+' milled '+name(top)+'.')
       }
     }
-    p.discard.push(key)
+    discard(g,p,key)
     effect(g,'spentUtility',{side:g.side,key})
   }
+}
+function commitMove(g,a){
+  const p=g.players[g.side]
+  g.phase='action'
+  g.spent[a.from]=true
+  if(a.type==='swap')swap(g,a.from,a.to)
+  else{
+    resolveMove(g,a)
+    delete p.b[a.from].clubBonus
+  }
+  if(!g.queue.length)settle(g)
+  if(a.borrow!=null&&p.b[a.from]&&p.b[a.borrow]){
+    g.queue.push({type:'decision',kind:'borrow',side:g.side,from:a.from,to:a.borrow,actor:idFor(g,p.b[a.from]),teacher:idFor(g,p.b[a.borrow])})
+  }
+}
+export function clubCopies(g,p,from){
+  const fan=p.b[1-from]
+  if(!fan||duelCard(g,fan.key).trigger!=='membership'||fan.clubTurn===g.turn)return []
+  return unique(p.hand.filter(k=>name(k)===name(p.b[from].key)))
 }
 export function perform(g,proposal) {
   const a=legal(g).find(m=>identical(m,proposal))
@@ -1393,7 +1484,7 @@ export function perform(g,proposal) {
     return g
   }
   const p=g.players[g.side]
-  const backup=g.plays&&['play','swap','move','bet','archive','checkout'].includes(a.type)&&g.turn?structuredClone({...g,log:[],plays:[],fault:undefined}):null
+  const backup=g.plays&&['play','swap','move','bet','archive','checkout','review'].includes(a.type)&&g.turn?structuredClone({...g,log:[],plays:[],fault:undefined}):null
   g.turnSide=g.side
   g.chainCount=0
   g.origin={before:backup,play:a,logStart:g.log.length}
@@ -1407,7 +1498,8 @@ export function perform(g,proposal) {
       const plan=g.previousFinish||g.previousEncounter?undefined:opponents[g.list]
       g.seats??=[normal,seat(plan,g.difficulty)]
       deal(g,deckFor(g.playerDeck))
-      deal(g,deckFor(g.generated??opponentDeck(g.list,g.previousList,g.preReview,g.previousRoster,g.previousFinish,g.previousEncounter)))
+      const teaching=g.practice==='house'?starter:g.practice==='roller'?houseEdge:null
+      deal(g,deckFor(teaching??g.generated??opponentDeck(g.list,g.previousList,g.preReview,g.previousRoster,g.previousFinish,g.previousEncounter)))
       const diff=g.players[1].miss-g.players[0].miss
       // The bonus is optional. Mari stops once she has a second hand’s worth.
       // Reserve the agreed Prizes even in an extreme redraw run.
@@ -1433,6 +1525,10 @@ export function perform(g,proposal) {
       // Fill every available vacancy before taking the single opening draw.
       if(g.phase==='promote'&&(g.previousFieldRules||!hasRoom(p)))startDraw(g)
       break
+    case 'review':
+      p.b[a.from].reviewed=g.turn
+      g.queue.push({type:'decision',kind:'review',side:g.side,from:a.from})
+      break
     case 'archive':case 'bet':g.queue.push({type:'decision',side:g.side,kind:a.type,from:a.from,to:a.to});break
     case 'checkout':{
       const wearer=p.b[a.to]
@@ -1446,16 +1542,12 @@ export function perform(g,proposal) {
     }
     case 'play':play(g,a);if(g.turn&&!g.queue.length)settle(g);break
     case 'move':
-    case 'swap':
-      g.phase='action'
-      g.spent[a.from]=true
-      if(a.type==='swap')swap(g,a.from,a.to)
-      else resolveMove(g,a)
-      if(!g.queue.length)settle(g)
-      if(a.borrow!=null&&p.b[a.from]&&p.b[a.borrow]){
-        g.queue.push({type:'decision',kind:'borrow',side:g.side,from:a.from,to:a.borrow,actor:idFor(g,p.b[a.from]),teacher:idFor(g,p.b[a.borrow])})
-      }
+    case 'swap':{
+      const keys=a.type==='move'&&moveFor(g,a).move.amount&&clubCopies(g,p,a.from)
+      if(keys?.length)g.queue.push({type:'decision',side:g.side,kind:'membership',keys,move:a})
+      else commitMove(g,a)
       break
+    }
     case 'prep2':g.phase='prep2';break
     case 'end':{
       const host=actives(p).find(v=>cards[v.key].trigger==='quiet')

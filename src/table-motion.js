@@ -326,6 +326,10 @@ export class TableMotion{
         break
       }
       case 'spentUtility':this.utility=null;return
+      case 'club':{
+        this.flight(e.key,origin(),deck(),560,{side:s,reveal:true})
+        return this.wait(640)
+      }
       case 'mill':case 'archive':{
         for(const [i,k] of e.keys.entries())this.flight(k,kind==='mill'?deck():grave(),kind==='mill'?grave():deck(),380,
           {side:s,delay:76*i,flip:kind==='mill',tilt:-5})

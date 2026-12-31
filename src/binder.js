@@ -1,7 +1,7 @@
 import {deckEditor,deckTypes as types} from './deck-editor.js'
 import {matchesText} from './card-search.js'
 import {cards,retired,limit,countList,validDeck,suits as suitKeys,suitNames,foundation,expansion,setOf} from './cards.js'
-import {aceSplit,starter,rivals,opponents,knownOpponents,regulars,strategies,variants} from './decks.js'
+import {aceSplit,starter,houseEdge,rivals,opponents,knownOpponents,regulars,strategies,variants} from './decks.js'
 import {albumView,swipe,toolIcon} from './album.js'
 import {counterView} from './counter-view.js'
 import {discovered} from './discovery.js'
@@ -29,12 +29,13 @@ const counts=list=>{
   return `${c.Character} Characters · ${c.Utility} Utilities · ${c.Equipment} gear · ${c.Ace} ${c.Ace===1?'Ace':'Aces'}`
 }
 const starterDeck={title:'Call Your Shot',list:starter}
+const secondStarter={title:'House Edge',list:houseEdge}
 function restore(data){
   if(data===undefined)return {decks:[],selected:-1,rival:'M1A'}
   const {decks,selected,rival}=data
   const valid=d=>typeof d?.title==='string'&&d.title.length<=36&&countList(d.list)?.total<=60
   if(!Array.isArray(decks)||!decks.every(valid)||!Number.isInteger(selected)||
-    (selected!==-1&&!validDeck(decks[selected]?.list))||typeof rival!=='string'||!Object.hasOwn(opponents,rival)){
+    (selected!==-1&&selected!==-2&&!validDeck(decks[selected]?.list))||typeof rival!=='string'||!Object.hasOwn(opponents,rival)){
     throw Error('Invalid deck collection')
   }
   return {decks,selected,rival}
@@ -52,7 +53,7 @@ function collectionUI(host,{button,face,suits,info,print}){
       :max===1?`<strong title="${host.copy.onePerDeck}">${n}/${max}</strong>`:`<strong>${n}</strong>`
     return `<span class="adjust">${button('minus '+k,'−','',`aria-label="${host.copy.remove} ${c.name}" ${n?'':'disabled'}`)}${quantity}${button('plus '+k,'+','',`aria-label="${host.copy.add} ${c.name}" ${n>=max||total>=60?'disabled':''}`)}</span>`
   }
-  const deck=()=>host.book.decks[host.book.selected]||starterDeck
+  const deck=()=>entry(host.book.selected)||starterDeck
   const rival=()=>opponents[host.book.rival]
   const chosen=on=>on?' aria-pressed="true"':' aria-pressed="false"'
   const preference=new Map()
@@ -129,7 +130,7 @@ function collectionUI(host,{button,face,suits,info,print}){
   const known=k=>state.free||discovered(state,k)
   const visible=d=>Object.keys(d.list).every(known)
   const unlocked=id=>id!=='L1'&&openRival(state,id)&&(state.free||state.wins[id])
-  const entry=i=>i===-1?starterDeck:host.book.decks[i]
+  function entry(i){return i===-1?starterDeck:i===-2?secondStarter:host.book.decks[i]}
   function shelf(){
     const {book,copy:t}=host
     const box=(d,i)=>{
@@ -140,7 +141,7 @@ function collectionUI(host,{button,face,suits,info,print}){
       const label=book.selected===i?t.selected:ready?t.ready:t.draft+' · '+countList(d.list).total+'/60'
       return button('preview '+i,'<div>'+(cover?print(cover):'♠')+'</div><span><strong>'+escape(d.title)+'</strong><small>'+label+'</small></span><b class="onDark">'+suits(palette.join(''))+'</b>','deckBox',chosen(book.selected===i))
     }
-    host.modal('<h2>'+t.myDecks+'</h2><div class="deckShelf">'+box(starterDeck,-1)+book.decks.map(box).join('')+'</div>'+
+    host.modal('<h2>'+t.myDecks+'</h2><div class="deckShelf">'+box(starterDeck,-1)+box(secondStarter,-2)+book.decks.map(box).join('')+'</div>'+
       button('newDeck','+ '+t.addDeck,'gold')+button('catalogue',t.collection,'link'))
   }
   function preview(i){
@@ -149,12 +150,12 @@ function collectionUI(host,{button,face,suits,info,print}){
     host.modal('<h2>'+escape(d.title)+'</h2><p>'+counts(d.list)+'</p>'+
       (missing(state,d.list)?'<p>'+shortage(d.list)+'</p>':'')+
       button('use '+i,host.book.selected===i?t.selected:t.useDeck,'gold',playable(d.list)&&host.book.selected!==i?'':'disabled')+
-      button('edit '+i,i===-1?t.copy:t.edit,'row')+button('shelf','‹ '+t.myDecks,'link')+
+      button('edit '+i,i<0?t.copy:t.edit,'row')+button('shelf','‹ '+t.myDecks,'link')+
       '<div class="grid">'+Object.entries(d.list).map(([k,n])=>button('previewCard '+k+' '+i,print(k)+'<span class="count">×'+n+'</span>','held')).join('')+'</div>')
   }
   function sources(){
     const t=host.copy
-    host.modal('<h2>'+t.copy+'</h2>'+button('edit -1',starterDeck.title,'row')+
+    host.modal('<h2>'+t.copy+'</h2>'+button('edit -1',starterDeck.title,'row')+button('edit -2',secondStarter.title,'row')+
       host.book.decks.map((d,i)=>visible(d)?button('copyDeck '+i,escape(d.title),'row'):'').join('')+
       Object.entries(opponents).filter(([id])=>unlocked(id)).map(([id,d])=>button('inspire '+id,escape(d.title)+(visible(d)?'':' · '+t.knownOnly),'row')).join(''))
   }
@@ -490,11 +491,11 @@ function collectionUI(host,{button,face,suits,info,print}){
         return host.modal(info(k)+button(back,'Back to list','row'))
       }
       case 'blank':return editor(null,{title:'Deck '+(book.decks.length+1),list:{}})
-      case 'edit':if(entry(index)&&visible(entry(index)))return editor(index,index===-1?starterDeck:null);return
+      case 'edit':if(entry(index)&&visible(entry(index)))return editor(index,index<0?entry(index):null);return
       case 'duplicate':return editor(null,{title:deck().title+' copy',list:deck().list})
       case 'copyRival':return inspire(book.rival)
       case 'use':
-        if(index!==-1&&!playable(book.decks[index]?.list))return
+        if(!entry(index)||!playable(entry(index).list))return
         book.selected=index;return exit(false)
     }
     if(!editing)return false

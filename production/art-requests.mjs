@@ -58,6 +58,7 @@ const avoid={
 export function requests(){
   const jobs=[]
   for(const [i,[id,scene]] of Object.entries(scenes).entries()){
+    if(!Object.keys(cards).includes(id))continue
     const card=cards[id]
     assert.ok(card&&scene.length>40,id)
     const direction=selected[id]??(i*7+Math.floor(i/16)*3)%directions.length
@@ -72,7 +73,7 @@ export function requests(){
     const focus=card.type==='Equipment'?'single object in crisp focus, close view, expressive lighting, colorful surroundings, no people':
       card.type==='Character'?'expressive medium close-up, focal point slightly above center, rich atmospheric depth, distinct silhouette':
       'one clear action, dynamic close view, main subject slightly above center, strong silhouette, detailed surroundings'
-    const portrait=portraitSamples[id]??{
+    const portrait=['DL','F10','F12','F13','F15','D4','C5'].includes(id)?{prompt:scene,negativePrompt}:portraitSamples[id]??{
       prompt:[media[direction],style,scene,focus,'single continuous scene filling the canvas, foreground details, immersive background'].join(', '),
       negativePrompt:negativePrompt+', flat empty background, multi-panel, blank paper, text boxes, cropped face, tiny distant subject'+
         (card.type==='Equipment'?', character portrait, human face, fashion model':'')+

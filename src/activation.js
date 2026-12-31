@@ -5,6 +5,7 @@ import {mechanics} from './mechanics.js'
 // manual swaps, discards and attaching one Ace per turn need no special card.
 // A search, a Prize and the turn draw never supply an effect draw.
 const events={
+  partnerDiscardedFromDeck:'partnerMill',beforePartnerAttack:'duplicate',
   activeEffectDrawExactlyOne:'singleDraw',effectDrawExactlyOne:'singleDraw',
   activeEffectDrawAtLeastTwo:'multiDraw',effectDrawAtLeastTwo:'multiDraw',
   partnerDamagedBoth:'wideAttack',activeTookRecoil:'recoil',wearerRecoil:'recoil',
@@ -41,6 +42,8 @@ const canWear=(c,item)=>c.suit.includes(item.suit)&&(!item.lines[0].needsFirstMo
 function compatible(source,target,allies,list){
   const {card:c,line:a}=source,{card:d,line:b}=target
   const other=u=>u!==d||(!u.legendary&&list[u.key]>1)
+  if(b.event==='beforePartnerAttack')return c!==d&&c.type==='Character'&&list[c.key]>=2&&a.amount>0
+  if(b.event==='partnerDiscardedFromDeck'&&(!other(c)||c.type!=='Character'))return false
   if(b.event==='partnerDamagedBoth'||b.event==='partnerDiscardedAceToAttack'){
     if(b.event==='partnerDamagedBoth'&&!(a.amount&&a.each))return false
     if(c.type==='Character'&&!other(c))return false
@@ -78,7 +81,8 @@ export function auditDeck(list,book=mechanics){
       const job=blocked||dependency(line)
       const row={card,line,i,job,ready:!job,blocked}
       rows.push(row)
-      for(const token of line.offers){
+      const tokens=line.amount&&list[card.key]>=2?[...line.offers,'duplicate']:line.offers
+      for(const token of tokens){
         if(!offers.has(token))offers.set(token,[])
         offers.get(token).push(row)
       }
