@@ -76,7 +76,9 @@ export class TableMotion{
   async play(actions){
     const {table,replay}=this,t=table.copy
     const menu=table.main.querySelector('nav [data-do=menu]')?.outerHTML||''
-    table.main.innerHTML=`<nav>${menu}${table.fullMarkup}</nav><div class="feltTable motion">
+    // Keep the current instruction until the action finishes on screen.
+    const coaching=table.main.querySelector('.lessonBar')?.outerHTML||''
+    table.main.innerHTML=coaching+`<nav>${menu}${table.fullMarkup}</nav><div class="feltTable motion">
       <div class="wood"></div><div class="welt"></div><div class="felt"><div class="marking"></div></div><div class="inlay"></div>
       <div class="positions"></div>
       <div class="dealer"><button class="go advance" aria-label="${replay?t.stopReplay:t.skipAction}">${replay?'×':'»'}</button></div>

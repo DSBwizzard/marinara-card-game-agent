@@ -1,3 +1,4 @@
+import {lessonFor,lessonMoves,orderLesson} from './lessons.js'
 import {clubDamage} from './starter-printings.js'
 import {starter, houseEdge, practice, relay, deckFor, opponentDeck, regulars, opponents} from './decks.js'
 import {cards, golden, name, pays, negatives, validDeck} from './cards.js'
@@ -39,7 +40,9 @@ function deal(g,deck) {
   if(g.previousText)p.previousText=true
   if(g.previousRoster)p.previousRoster=true
   if(golden.every(k=>deck.includes(k)))p.assembly=true
-  while(true){
+  const script=lessonFor(g)
+  if(script)orderLesson(deck,script.order[g.players.length])
+  else while(true){
     shuffle(g,deck)
     if(deck.slice(0,7).some(k=>cards[k].hp&&!(p.assembly&&cards[k].golden)))break
     log(g,(who(g.players.length,g))+' · Redraw with '+deck.slice(0,7).map(key=>name(key)).join(', ')+'.')
@@ -49,7 +52,9 @@ function deal(g,deck) {
   g.players.push(p)
 }
 export function createGame(list='M1A', playerDeck=starter, seed=crypto.getRandomValues(new Uint32Array(1))[0], lesson=false){
-  if(lesson)playerDeck=lesson==='house'?houseEdge:lesson==='roller'?starter:lesson==='relay'?relay:practice
+  const script=lessonFor({practice:lesson})
+  if(script)playerDeck=script.decks[0]
+  else if(lesson)playerDeck=lesson==='house'?houseEdge:lesson==='roller'?starter:lesson==='relay'?relay:practice
   if(!validDeck(playerDeck))throw Error('Invalid player deck')
   const g={seed,initialSeed:seed,practice:lesson,serial:0,players:[],list,playerDeck,turn:0,side:0,phase:'coin',log:[],spent:[false,false],result:null,plays:[]}
   g.wonFlip=!!(seed&1)
@@ -122,7 +127,8 @@ export function mariOpening(p){
 }
 function setupMari(g){
   const p=g.players[1]
-  mariOpening(p).forEach((k,i)=>place(g,p,k,i))
+  const team=lessonFor(g)?p.hand.slice(0,3):mariOpening(p)
+  team.forEach((k,i)=>place(g,p,k,i))
 }
 export function optionsFor(p,from,turn){
   const actor=p.b[from]
@@ -484,9 +490,9 @@ function endGame(g,winner,reason){
 const identical=(a,b)=>Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>a[k]===b[k])
 export function legal(g){
   if(g.result)return []
-  if(g.choice)return g.choice.actions
-  const out=normalPlays(g)
-  return !g.blocked?out:out.filter(a=>!g.blocked.some(b=>identical(a,b)))
+  const out=g.choice?.actions??normalPlays(g)
+  const moves=g.choice||!g.blocked?out:out.filter(a=>!g.blocked.some(b=>identical(a,b)))
+  return lessonFor(g)?lessonMoves(g,moves):moves
 }
 const mark=(g,side,text)=>g.log.push({turn:g.turn,side,text})
 function enqueue(g,side,u,key,kind,props={}){
@@ -1496,9 +1502,10 @@ export function perform(g,proposal) {
     case 'deal': {
       g.first=a.first
       const plan=g.previousFinish||g.previousEncounter?undefined:opponents[g.list]
-      g.seats??=[normal,seat(plan,g.difficulty)]
+      const script=lessonFor(g)
+      g.seats??=script?[0,1].map(()=>seat({conditions:{prizes:2}})):[normal,seat(plan,g.difficulty)]
       deal(g,deckFor(g.playerDeck))
-      const teaching=g.practice==='house'?starter:g.practice==='roller'?houseEdge:null
+      const teaching=script?.decks[1]??(g.practice==='house'?starter:g.practice==='roller'?houseEdge:null)
       deal(g,deckFor(teaching??g.generated??opponentDeck(g.list,g.previousList,g.preReview,g.previousRoster,g.previousFinish,g.previousEncounter)))
       const diff=g.players[1].miss-g.players[0].miss
       // The bonus is optional. Mari stops once she has a second hand’s worth.
