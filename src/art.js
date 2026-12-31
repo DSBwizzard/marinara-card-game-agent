@@ -37,9 +37,9 @@ export const prints={
   M1C:{crop:50,standardCrop:28,full:false,fullWindow:{y:32,width:105}},
   M2:{crop:50,standardCrop:24,full:false,fullWindow:{y:5,underlay:280}},
   M5:{crop:50,standardCrop:25,full:false,fullWindow:{y:29}},
-  // Superfan and Dr. Quill retain the exact framing of the approved pair.
+  // The Standard window keeps Il Dottore’s mask in view.
   M3:{crop:50,standardCrop:56,full:false,fullWindow:{y:14}},
-  RQ:{crop:50,standardCrop:14,full:false,fullWindow:{y:28}},
+  RQ:{crop:50,standardCrop:0,full:false,fullWindow:{y:0}},
   ...Object.fromEntries(Object.entries(standardCrops).map(([key,standardCrop])=>
     [key,{crop:50,standardCrop,full:false,standardOnly:true}]))
 }
@@ -51,8 +51,6 @@ for(const id of Object.keys(illustrations)){
   const crop=framing[id]??50
   prints[id]={crop,standardCrop:crop,full:false,standardOnly:true}
 }
-// Keep existing Standard and hand positions. The square masters need headroom
-// above the rules in the Royal edition. Only the Full Art uses these offsets.
 const royalCrops={M2B:23,M3C:26,M4B:3,M5C:14,M6:27,M6C:29}
 const royalWindows={
   M6:{y:19},M2B:{y:17},M3C:{y:33},M5C:{y:32},M6C:{y:31}
@@ -69,5 +67,9 @@ export const printMaster=key=>artwork[key]??portraits[key]
 // A private playtest may replace art without changing the package version.
 export const paintingRevision=Object.fromEntries(Object.entries(illustrations).map(([id,item])=>
   [artwork[id]+'.webp',item.sha256.slice(0,12)]))
+paintingRevision['fm-rq.webp']='375476188f3b'
 const cityArt=['portrait','wide'].flatMap(view=>['map','rooms'].map(page=>'city-'+page+'-'+view+'.webp'))
-export const assets=['people.png','objects.png','mari-golden.webp',...Object.values(artwork).map(id=>id+'.webp'),...cityArt]
+// Every original sprite has its own master. Only ship a fallback sheet if
+// a card still needs it, keeping saved prints within the Engine asset budget.
+const sheets=[...new Set(Object.keys(sprites).filter(k=>!artwork[k]).map(k=>/^[SH]/.test(k)?'people.png':'objects.png'))]
+export const assets=[...sheets,'mari-golden.webp',...Object.values(artwork).map(id=>id+'.webp'),...cityArt]

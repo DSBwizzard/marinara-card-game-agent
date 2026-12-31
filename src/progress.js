@@ -14,14 +14,14 @@ import {cityState} from './visitors.js'
 // The original playtest has different decks and legal actions. Never replay
 // or overwrite its saves with this build.
 export const progressKey = 'marinara.cards.professor-mari'
-const currentRules=13
+const currentRules=14
 
 function replay(game,rules,tape) {
   const { list, playerDeck, initialSeed, plays, practice } = game
   const old=game.previousRoster
   if(old!=null&&(typeof old!=='string'||currentId(old)!==list||!Object.hasOwn(previousRoster,old)&&!Object.hasOwn(opponents,old)))throw Error('Invalid original opponent')
   const source=old||list
-  const lesson = practice === true || practice === 'relay'
+  const lesson = practice === true || ['relay','house','roller'].includes(practice)
   if (!Number.isInteger(initialSeed) || initialSeed < 0 || initialSeed > 0xffffffff ||
       !Array.isArray(plays) || typeof list !== 'string' ||
       (lesson ? list !== 'instructor'

@@ -4,7 +4,7 @@ import {levels,rulesFor} from './encounter.js'
 import {replyRisk} from './decision.js'
 import {partnership} from './generator.js'
 import {cards,pays,negatives} from './cards.js'
-import {legal,perform,actives,front,damage,moveFor,canField,attackTargets,duelCard,utilityDraw} from './duel.js'
+import {legal,clubCopies,perform,actives,front,damage,moveFor,canField,attackTargets,duelCard,utilityDraw} from './duel.js'
 
 // Compare the two action orders against a public-board projection.
 // No hand, deck order, hidden prize identity or RNG state enters the search.
@@ -13,7 +13,7 @@ function projection(g) {
     phase:'action',seats:g.seats,seed:0,serial:g.serial,side:g.side,turn:g.turn,spent:[...g.spent],log:[],result:null,
     bet:g.bet,previousRoster:g.previousRoster,previousRulings:g.previousRulings,previousTraining:g.previousTraining,previousFieldRules:g.previousFieldRules,previousFinish:g.previousFinish,
     players:g.players.map(p=>({
-      b:structuredClone(p.b),attackTurn:p.attackTurn,attackCount:p.attackCount,previousRoster:p.previousRoster,previousText:p.previousText,assembly:p.assembly,swapped:p.swapped,drawn:p.drawn,healed:p.healed,once:[...(p.once||[])],
+      b:structuredClone(p.b),lastDiscard:p.lastDiscard,attackTurn:p.attackTurn,attackCount:p.attackCount,previousRoster:p.previousRoster,previousText:p.previousText,assembly:p.assembly,swapped:p.swapped,drawn:p.drawn,healed:p.healed,once:[...(p.once||[])],
       hand:[],deck:Array(Math.min(5,p.deck.length)).fill('♠'),discard:[...p.discard],prizes:Array(p.prizes.length).fill('♠')
     }))
   }
@@ -77,7 +77,7 @@ function plan(g,skill,depth=skill.actions) {
       const m=moveFor(g,a).move
       if(m.amount){
         for(const to of m.each?front.filter(i=>q.b[i]):[a.to]){
-          const target=q.b[to],d=damage(g,a.from,a.n,to,a.borrow)
+          const target=q.b[to],d=damage(g,a.from,a.n,to,a.borrow)+(clubCopies(g,p,a.from).length?20:0)
           score+=Math.min(target.hp,d)+(d>=target.hp&&!cards[target.gear]?.survive?70+rank(target)/2:0)+
             (cards[target.key].hp-target.hp)*.09+rank(target)*.11
           if(m.effect==='Poisoned'&&!target.status.includes('Poisoned'))score+=23
@@ -151,6 +151,14 @@ function decide(g,moves){
   const p=g.players[g.side]
   const keep=k=>p.assembly&&cards[k]?.golden
   switch(moves[0].type){
+    case 'study':{
+      const partner=p.b[1-g.queue[0].from]
+      const saving=partner&&cards[partner.key].trigger==='souvenir'&&partner.kept!==g.turn
+      return best(moves,a=>(saving?1:-1)*(keep(a.pick)?500:keepValue(p,a.pick)))
+    }
+    case 'member':return moves.find(a=>a.pick&&!keep(a.pick))||moves.at(-1)
+    case 'souvenir':return best(moves,a=>a.pick?keep(a.pick)?500:keepValue(p,a.pick):-1)
+    case 'cycle':
     case 'trim':return best(moves,({pick})=>{
       // Discard the least useful extra copy. Never break a five-piece plan.
       if(keep(pick))return -1000
@@ -259,6 +267,8 @@ export function choose(g) {
   const promotions=moves.filter(a=>a.type==='promote')
   if(promotions.length)return best(promotions,a=>worth(p.b[a.from])+duoBonus(p.b[a.from].key))
   if(g.phase==='prep'||g.phase==='prep2'){
+    const review=moves.find(a=>a.type==='review')
+    if(review&&p.deck.length>4&&!p.assembly)return review
     const archive=moves.find(a=>a.type==='archive')
     if(archive)return archive
     const checkout=moves.find(a=>a.type==='checkout'&&wear(p.b[a.to].gear)?.event==='onEquip'&&p.deck.length>3)
@@ -272,7 +282,9 @@ export function choose(g) {
       const interrupt=play.find(a=>utilityRole(a.key)==='disrupt')
       if(interrupt)return interrupt
     }
-    const chars=play.filter(a=>cards[a.key].hp&&!(p.assembly&&cards[a.key].golden))
+    const reserveCopy=key=>p.hand.filter(k=>k===key).length===1&&front.some(i=>
+      p.b[i]?.key===key&&!g.spent[i]&&clubCopies(g,p,i).length)
+    const chars=play.filter(a=>cards[a.key].hp&&!(p.assembly&&cards[a.key].golden)&&!reserveCopy(a.key))
     if(p.assembly){
       const recruit=play.find(a=>utilityRole(a.key)==='findCharacter'&&cards[a.pick]?.golden)
       const retrieve=play.find(a=>utilityRole(a.key)==='recoverCharacter'&&p.discard.some(k=>cards[k].golden))
@@ -299,6 +311,7 @@ export function choose(g) {
         const ready=rank(u)
         const need=cards[u.key].moves.some(m=>m.cost.split(a.key).length-1>u.energy.filter(k=>k===a.key).length)
         return ((increase>0?increase+(!ready?18:0):0)+(need?12:0)+
+          (a.to<2&&cards[p.b[1-a.to]?.key]?.trigger==='dealIn'&&p.deck.length>4?7:0)+
           (cards[u.key].lend&&need&&!u.energy.includes(a.key)?12:0)+
           (cards[u.key].moves.some(m=>m.effect==='finish'&&pays(energy,m.cost)&&!pays(u.energy,m.cost))?14:0)+
           (cards[u.key].trigger==='regen'&&a.key==='♥'&&u.energy.filter(s=>s===a.key).length===1?14:0)+
@@ -354,7 +367,9 @@ export function choose(g) {
         case 'recoverAce':return !handAces.length&&p.deck.length>8?13:0
         case 'recoverEquipment':return 14
         case 'draw':return p.assembly?36:handAces.length?14:32
-        case 'findCharacter':return !a.pick||!canField(p,a.pick)?-1:(p.b.filter(Boolean).length<2?55:4)+duoBonus(a.pick)+fit(a.pick)/3+(cards[a.pick].legendary&&p.b.includes(null)?50:0)
+        case 'findCharacter':
+          if(a.pick&&front.some(i=>p.b[i]?.key===a.pick&&cards[p.b[1-i]?.key]?.trigger==='membership'&&!p.hand.includes(a.pick)))return 90
+          return !a.pick||!canField(p,a.pick)?-1:(p.b.filter(Boolean).length<2?55:4)+duoBonus(a.pick)+fit(a.pick)/3+(cards[a.pick].legendary&&p.b.includes(null)?50:0)
         case 'enemyStatus':return q.b[a.to].status.includes(a.tag)?0:rank(q.b[a.to])*.5+(a.tag==='Confused'?12:5)
         case 'randomDamage':return actives(q).some(u=>u.hp<=20)?60:21
         case 'swap':{

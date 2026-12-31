@@ -10,9 +10,9 @@ See the [discussion draft for automatic art requests, variety and Full Art count
 
 - Use the game's [Pinstripe renderer](src/pinstripe.js) and [styles](src/pinstripe.css). Keep the ordinary green bar, Royal straight black nameplate, silver-gray Spades on black and charcoal Spades on light Full Art headers, gold crown and rounded piping. Use regular-weight rules in both editions. Keep the wide Royal Standard border and the two slim Full Art lines. Preserve Utility perforations, Equipment stripes, blue Clubs and orange Diamonds.
 - Keep a single text-free master across editions. Leave titles, epithets, costs, targets, HP, rules, flavor, labels and collector codes to the renderer. Changing the composition or cropping the master is the first remedy for a conflict. Escalate a frame or wording problem for a separate decision.
-- The [reference record](production/reference.json) fixes 20 registrations, their crop settings, master files and SHA-256 hashes, plus the renderer, print CSS and pip palette. Fourteen now have collectible Full Art. The historical preview flags for Superfan and Dr. Quill record their initial availability. Six references remain Standard only. Never refresh this record to clear a failing check. Compare the affected proof with its approved version and investigate.
+- The [reference record](production/reference.json) fixes 20 registrations, their crop settings, master files and SHA-256 hashes, plus the renderer, print CSS and pip palette. Fourteen now have collectible Full Art. The historical preview flag for Superfan records her initial availability. Six references remain Standard only. Never refresh this record to clear a failing check. Compare the affected proof with its approved version and investigate.
 - A crop study is a proposal. Enabling a collectible edition affects packs, crafting and ownership. The [official list](src/full-art.json) contains 30 IDs per set, including every Legendary. In [art.js](src/art.js), **standardOnly** excludes the edition and **full** selects an initial view. Check both crops in the [comparison gallery](FULL_ART.html) with `npm run art:gallery`.
-- Keep Golden Mari’s approved portrait across M4, M4B and M4C. Inspect LA, RA, LL and RL separately and together around that portrait. Preserve Dr. Quill as the original researcher and Superfan’s affectionate enthusiasm.
+- Keep Golden Mari’s approved portrait across M4, M4B and M4C. Inspect LA, RA, LL and RL separately and together around that portrait. Use the supplied portrait of Il Dottore and keep Superfan’s affectionate enthusiasm.
 
 ## Original order of work
 
@@ -53,12 +53,12 @@ Use short entries that another artist can act on.
 
 ### Accepted batch · Royal 01
 
-The room opens on [Superfan](ART_REVIEW.html#M3). Move one card forward for [Dr. Quill](ART_REVIEW.html#RQ). Both use existing illustrations. Their approved crops are registered in [art.js](src/art.js). The [study file](production/studies.json) holds proposals for future batches.
+The room opens on [Superfan](ART_REVIEW.html#M3). Move one card forward for [Il Dottore, Meticulous](ART_REVIEW.html#RQ). Both editions of Il Dottore use the same supplied portrait. [Art settings](src/art.js) and [framing](src/illustration-frames.css) position the portrait in each edition. The [study file](production/studies.json) holds proposals for future batches.
 
 | Card | Standard crop | Full Art wide position | Detail to preserve |
 | --- | ---: | ---: | --- |
 | M3 · Dottore Mari, Superfan | 56% | 14% | Delighted expression and camera above the rules. |
-| RQ · Dr. Quill | 14% | 28% | The flower in the flask and the researcher’s face together. |
+| RQ · Il Dottore, Meticulous | 0% | 0% with a 14% top inset | Keep the mask and blue earring clear of the title. |
 
 ## Save the handoff
 

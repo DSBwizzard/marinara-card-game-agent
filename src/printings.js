@@ -291,7 +291,7 @@ export const cards = {
     { cost: "♥", amount: 20, text: "Give your partner Protected.", effect: "protect", kind: "Clock In"},
     { cost: "♥♦", amount: 40, text: "If the target survives, your opponent swaps it with a Benched Character of their choice if able.", effect: "retcon", kind: "Shift Change"},
   ] },
-  "RQ": { key: "RQ", name: "Dr. Quill", suit: "♦♠", hp: 120, ...namedRules({kind:"Research Notes",text:"Once on your turn while Active, when you give an opposing Active a new negative condition, draw a card."}), type: "Character", legendary: true, trigger: "research", themes: ["control","draw"], moves: [
+  "RQ": { key: "RQ", name: "Il Dottore, Meticulous", suit: "♦♠", hp: 120, ...namedRules({kind:"Research Notes",text:"Once on your turn while Active, when you give an opposing Active a new negative condition, draw a card."}), type: "Character", legendary: true, trigger: "research", themes: ["control","draw"], moves: [
     { cost: "♦", amount: 10, text: "Give the target Weakened.", effect: "Weakened", kind: "Controlled Trial"},
     { cost: "♠♦", amount: 30, text: "Copy one negative condition of your choice from the target to their partner if able.", effect: "repeat", kind: "Repeat Experiment"},
   ] },

@@ -1,3 +1,4 @@
+import {clubDamage} from './starter-printings.js'
 import editorCSS from './deck-editor.css'
 import {cards,pays,statusText,negatives,aceStacks,golden} from './cards.js'
 import {createGame,damage,legal,perform,who,front,bench,moveFor,openingTeam,duelCard} from './duel.js'
@@ -69,7 +70,9 @@ ${previousFinish?'':'<p><b>Finish.</b> Resolve end-of-turn effects. If you hold 
 <p><b>Call Your Shot.</b> In Prep 1, tap The High Roller. Target an opposing Active and discard one card to mark them. Knock out that Character this turn to draw two.</p>
 <p><b>The Golden One.</b> ${previousFinish?'Hold all five pieces at once to win immediately.':'End your turn with Mari and all four different limbs in hand to reveal them. Keep all five until your next turn starts to win, before Promotion or Draw.'} Recruit finds pieces in your deck. Prize Exchange can recover one from your Prizes.</p>
 <p><b>Backspin.</b> Use Pool Shark’s Break shot beside Golden Mari, Powerlifter. Catch the discarded Ace with Spotter and spend an attached Ace on Personal Best.</p>
-<p><b>Dynamic Duo.</b> With Superfan and Dr. Quill Active, use Controlled Trial to give a foe Weakened. Research Notes draws one card and Superfan can cheer herself on for a stronger Signed Copy.</p>
+<p><b>House Edge.</b> Attach an Ace from hand to The Dealer’s partner to draw a card. Attack with the partner first to power up Double Down.</p>
+<p><b>Discarded Research.</b> In Prep 1, tap Peer Review to discard one of the top three cards and order the rest. Superfan can take that discard or wait for her partner to discard more. Either way, Priceless Memorabilia hits for 50 this turn.</p>
+<p><b>Official Fan Club.</b> When the President’s partner attacks, reveal a spare copy of the attacker and put it on the bottom of your deck for ${clubDamage} extra damage. Follow with Standing Ovation.</p>
 <p><b>Professor’s Privilege.</b> With Classic Mari Active, tap her partner, tap Borrow, then pick a teacher and tap their move. The partner uses its own Aces, action and cooldown. The Benched teacher stays safe.</p>
 <p><b>Spark and Surge.</b> On an Active Character, Spark deals 10 when an effect draws exactly one card. Refill draws two at once, so Surge gives its wearer Empowered instead. Your normal turn draw triggers neither.</p>
 <p>Tap a Character to read the print. Tap a lit move to use it. Tap a condition badge or an Equipment stripe on the table to inspect it. Tap outside a card to close it.</p>`
@@ -370,6 +373,18 @@ class CardsTable extends HTMLElement {
     const g=this.g
     if(g.choice)return g.side?who(1,g)+' · '+g.choice.title:g.choice.title
     if(this.pick)return this.pick.text
+    if(!g.side&&g.phase==='prep'&&['house','roller'].includes(g.practice)){
+      const house=g.practice==='house',team=g.players[0].b
+      if(g.turn===1&&!g.attached)return house?'Attach ♦ to Trickster. Watch your hand.':'Attach ♠ to Heavy Hitter.'
+      if(g.turn===1)return 'End your turn. I’ll take mine!'
+      if(g.turn===3&&house&&team[0]?.key==='DL'&&team[1]?.key==='D4')
+        return g.attached?'Try Cut before Trickster attacks.':'Attach ♦ to The Dealer.'
+      if(g.turn===3&&!house&&team[0]?.key==='S4')
+        return g.attached?'Try Heavy Hitter’s first Strike.':'Attach another ♠ to Heavy Hitter.'
+      if(g.turn===5&&house&&team[0]?.key==='DL')
+        return g.attached?'Attack with your partner before Double Down.':'Attach ♣ to The Dealer.'
+      if(g.turn===5&&!house&&team[1]?.key==='L1'&&!g.bet)return 'Mark a foe you can knock out this turn.'
+    }
     if(g.practice==='relay'&&!g.side&&g.phase==='prep'&&g.players[0].b[0]?.key==='S4'&&g.players[0].b[1]?.key==='L1'){
       if(g.turn===1)return g.attached?'End turn and let Mari act':'Attach ♠ to Heavy Hitter'
       if(g.turn===3)return g.attached?'Hit Runner for 40, then end turn':'Attach a second ♠ to Heavy Hitter'
@@ -500,7 +515,7 @@ class CardsTable extends HTMLElement {
     const options=moves.map((a,i)=>{
       const u=aim?g.players[1].b[a.to]:null
       const title=prize?'Prize '+(i+1):aim?this.cardName(u.key)+' · '+u.hp+' HP':c.labels?.[i]||label[a.type]
-      if(a.type==='bringIn'||a.type==='findAce'||a.type==='keep'||a.type==='arrange'){
+      if(a.type==='bringIn'||a.type==='findAce'||a.type==='keep'||['arrange','study','cycle','member','souvenir'].includes(a.type)){
         const incoming=a.type==='bringIn'?g.players[g.side].b[a.to]:null
         const detail=incoming?'<small>'+incoming.energy.length+' attached '+(incoming.energy.length===1?'Ace':'Aces')+(incoming.gear?' · '+this.cardName(incoming.gear):'')+'</small>':''
         return button('go '+i,'<span class="mini">'+this.print(incoming?.key||a.pick)+'</span><span>'+title+detail+'</span>','row aimPick recoverPick')
@@ -560,7 +575,7 @@ class CardsTable extends HTMLElement {
     const actor=borrower??i
     const moves=s||g.side?[]:this.moves.filter(a=>a.from===actor&&(borrower==null||a.borrow===i))
     if(!moves.length)return this.showPrint(u.key)
-    const trigger=moves.find(a=>['bet','archive','checkout'].includes(a.type))
+    const trigger=moves.find(a=>['bet','archive','checkout','review'].includes(a.type))
     const replacement=cards[u.gear]?.replace
     const canMove=n=>moves.some(a=>a.type==='move'&&a.n===n&&(borrower!=null||a.borrow==null))
     const move=n=>'move '+actor+' '+n+(borrower==null?'':' '+i)
@@ -676,15 +691,29 @@ class CardsTable extends HTMLElement {
       case 'cancel':return this.clear()
       case 'practice':{
         const lesson=(keys,heading,text,action)=>'<h3>'+heading+'</h3><div class="lessonTeam">'+keys.map(k=>'<div class="mini">'+this.print(k)+'</div>').join('')+'</div><p>'+suitText(text)+'</p>'+button(action,'Try '+heading,'gold')
-        this.modal('<h2>Practice a combo</h2><p>Fixed openings. Practice leaves wins and unlocks alone.</p>'+
+        const choose=(key,title,mode)=>'<div>'+button(mode,this.print(key),'sheetCard','aria-label="'+title+'"')+button(mode,title,'gold')+'</div>'
+        this.modal('<h2>Professor Mari</h2><p>“Pick one. I’ll play the other!”</p><div class="starterChoice">'+
+          choose('L1','Call Your Shot','roller')+choose('DL','House Edge','house')+
+          '</div><h2>Practice a combo</h2><p>Fixed openings. Practice leaves wins and unlocks alone.</p>'+
           lesson(['L1','S4'],'Call Your Shot','Attach ♠ to Heavy Hitter each turn. On turn 3, hit Runner for 40. On turn 5, mark Runner with The High Roller and discard a card. Finish Runner for 70 to draw two.','relay')+
           lesson(['M1','S4','S1'],'Professor’s Privilege','Attach ♠ and equip Surge to Heavy Hitter. End turn. On turn 3, attach ♥ to Heavy Hitter and play Refill. Borrow Runner’s Sweep to deal 40 to both opponents.','lesson'))
         return
       }
+      case 'house':
+      case 'roller':
       case 'relay':
       case 'lesson':{
         if(g&&!g.result)return
         this.city.start(true)
+        const openings={house:[83,'DL','D4'],roller:[387,'S4','L1']}
+        if(openings[action]){
+          const [seed,...team]=openings[action]
+          const game=createGame('instructor',null,seed,action)
+          perform(game,{type:'deal',first:0})
+          team.forEach((key,to)=>perform(game,{type:'play',key,to}))
+          perform(game,{type:'ready'})
+          this.g=game;this.flash='';this.save();return this.clear()
+        }
         const relay=action==='relay'
         const game=createGame('instructor',null,relay?4733:207081,relay?'relay':true)
         perform(game,{type:'deal',first:0})

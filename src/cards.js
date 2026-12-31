@@ -1,11 +1,15 @@
 import {cards as originals} from './printings.js'
 import {firstMessage,professorMari,rematchSupport} from './sets.js'
+import {dealer,revisedPrints} from './starter-printings.js'
 import {holiday} from './holiday.js'
 
 // Retired cards remain addressable by saved matches and owned deck lists.
 // Enumeration is the live catalog used for packs, generation and print batches.
-export const cards={...originals,...firstMessage,...professorMari,...rematchSupport,...holiday}
-export const retired=new Set(['M1B','M2C','M3B','M4C','M5B','M6B'])
+const base={...originals,...firstMessage,...professorMari,...rematchSupport,...holiday}
+const updates=revisedPrints(base)
+for(const set of [firstMessage,professorMari])for(const key of Object.keys(updates))if(set[key])set[key]=updates[key]
+export const cards={...base,...updates,DL:dealer}
+export const retired=new Set(['M1B','M2C','M3B','M4C','M5B','M6B','F27'])
 for(const key of retired)Object.defineProperty(cards,key,{enumerable:false})
 for(const key of ['M1C','M3C','M5C','M6C'])cards[key]={...cards[key],form:'B'}
 export const golden=['M4','LA','RA','LL','RL']

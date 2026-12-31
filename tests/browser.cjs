@@ -71,7 +71,7 @@ async function run(){
         image.src=url
         await image.decode()
         return [image.naturalWidth,image.naturalHeight]
-      },url),label==='mari-golden'?[1254,1254]:label==='pinstripe-m1'?[1042,1510]:label.startsWith('pinstripe-')?[1060,1484]:label.startsWith('art-')?newSizes[label]:[720,720])
+      },url),label==='fm-rq'?[914,1280]:label==='mari-golden'?[1254,1254]:label==='pinstripe-m1'?[1042,1510]:label.startsWith('pinstripe-')?[1060,1484]:label.startsWith('art-')?newSizes[label]:[720,720])
     }
     const painting=key=>prints[key]?'.printArt':'.printArt .art'
     for(const [i,label] of portraits.entries()){
@@ -448,13 +448,24 @@ async function run(){
     const duo=structuredClone(g)
     duo.players[0].b=[u('M3',110,['♦']),u('RQ',120,['♦','♠']),null,null,null]
     duo.players[1].b=[u('H9',120),u('C8',130),null,null,null]
-    await stage(duo)
+    const research=structuredClone(duo)
+    research.players[0].deck=['S4','♦','S1','G2']
+    research.players[0].hand=['E2']
+    await stage(research)
+    await tap('slot 0 1')
+    await dialog.locator('[aria-label="Peer Review"]').tap({timeout:2200})
+    assert.equal((await state()).choice.title,'Peer Review')
+    await tap('go 0');await tap('go 1')
+    assert.equal((await state()).choice.title,'Can I Keep That?!')
+    await tap('go 0')
+    assert.deepEqual((await state()).players[0].hand,['E2','S4'])
+    assert.deepEqual((await state()).players[0].deck,['S1','♦','G2'])
     await tap('slot 0 0');await tap('move 0 0');await tap('slot 1 0')
-    assert.equal((await state()).choice.title,'He Noticed Me!!')
-    await tap('go 1')
+    assert.equal((await state()).choice.title,'Autograph Please!')
+    await tap('go 0')
+    assert.deepEqual((await state()).players[0].hand,['S4','S1'])
     await tap('slot 0 1');await tap('move 1 1');await tap('slot 1 0')
-    assert.equal((await state()).players[1].b[0].hp,50)
-    assert.deepEqual((await state()).players[1].b[1].status,['Locked'])
+    assert.equal((await state()).players[1].b[0].hp,70)
     const office=structuredClone(duo)
     office.players[0].b[0]={...u('M2',120,['♦']),files:1}
     office.players[1].b[2]=u('S1',90)
@@ -716,7 +727,7 @@ async function run(){
         assert.equal((await state()).players[0].deck[0],action.pick)
       }
     }
-    for(const [want,seed,opponent] of [['findAce',15,'M2B'],['bringIn',43,'M2A']]){
+    for(const [want,seed,opponent] of [['findAce',41,'M2B'],['bringIn',43,'M2A']]){
       const match=createGame(opponent,strategies.M3B.list,seed)
       perform(match,{type:'deal',first:1})
       if(match.phase==='bonus')perform(match,{type:'bonus',count:match.bonus})

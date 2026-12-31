@@ -110,6 +110,17 @@ async function run(engine){
     await section.selectOption('pinned')
     assert.equal(await app.locator('.journal [data-card]').count(),1)
     await act('shelf');await shot('deck-boxes')
+    await act('preview -2');await act('use -2')
+    await load()
+    assert.equal(await app.evaluate(e=>e.book.selected),-2)
+    await act('catalogue');await act('shelf');await act('preview -2');await act('edit -2')
+    const copy=(await read()).book.decks[0]
+    assert.equal(copy.title,'House Edge')
+    assert.equal(copy.list.DL,3)
+    assert.equal(copy.list['♦'],12)
+    await act('deckTools');await act('removeDeck');await act('confirmRemove')
+    await act('preview -1');await act('use -1')
+    await act('catalogue');await act('shelf')
     // Work with a fresh copy of Call Your Shot. Changing views and previewing
     // additions should leave the collection and the draft untouched.
     await act('preview -1');await act('edit -1')
@@ -244,6 +255,17 @@ async function run(engine){
     assert.equal((await read()).game.list,'M1A')
     assert.equal((await read()).city.match,'desk')
     await act('menu');await act('abandon');await act('leave')
+    for(const lesson of ['house','roller']){
+      await act('practice')
+      assert.equal(await app.locator('dialog[open] .starterChoice .printFace').count(),2)
+      if(lesson==='house')await shot('starters')
+      await act(lesson)
+      assert.equal((await read()).game.practice,lesson)
+      assert.deepEqual(await app.evaluate(el=>el.g.players[0].b.slice(0,2).map(u=>u.key)),
+        lesson==='house'?['DL','D4']:['S4','L1'])
+      await shot(lesson)
+      await act('menu');await act('abandon');await act('leave')
+    }
     await act('practice');await act('lesson')
     await act('menu');await act('abandon');await act('leave')
     await act('visit city');await act('visit vesper');await act('highroller')

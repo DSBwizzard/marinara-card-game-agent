@@ -312,6 +312,7 @@ const main=async()=>{
       assert.equal(await p.locator('.catalogueItem').count(),125)
       await tap('examine RQ')
       assert.match(await p.locator('dialog .print-collector').textContent(),/PM · RQ/)
+      assert.equal(await p.locator('dialog .print-name').textContent(),'Il Dottore, Meticulous')
       await tap('close')
       await tap('deckTools');await tap('set first')
       assert.equal(await p.locator('.catalogueItem').count(),125)
@@ -365,8 +366,12 @@ const main=async()=>{
       assert.equal(await p.locator('.printAlbum .printFace').count(),246)
       await snap('pinstripe')
       const record=await p.evaluate(key=>localStorage.getItem(key),key)
-      for(const [id,print] of Object.entries(prints)){
-        const card=cards[id],face=p.locator('dialog .printFace')
+      // The art archive can include retired prints. Check every live non-Ace.
+      const live=Object.keys(cards).filter(id=>cards[id].type!=='Ace')
+      assert.equal(live.length,246)
+      for(const id of live){
+        const print=prints[id]??{standardOnly:true,full:false},card=cards[id],face=p.locator('dialog .printFace')
+        assert.ok(printMaster(id),id+' has a print')
         await tap('examine '+id)
         assert.ok((await face.getAttribute('aria-label')).startsWith(card.name+' · '))
         assert.equal(await p.locator('dialog .print-collector').textContent(),(setOf(id)===expansion?'PM':'FMS')+' · '+id)
@@ -392,8 +397,8 @@ const main=async()=>{
           })
           const expected=full?[0,0,1]:[57/1060,57/1060,.4]
           assert.ok(box.every((v,i)=>Math.abs(v-expected[i])<.001),id+' print window '+box)
-          const path=await face.evaluate(n=>getComputedStyle(n).getPropertyValue('--painting'))
-          assert.ok(path.includes('/assets/'+printMaster(id)+'.webp?v='+version))
+          const path=await face.evaluate(n=>getComputedStyle(n.querySelector('.printArt .art')||n).getPropertyValue('--painting'))
+          assert.ok(path.includes('/assets/'+printMaster(id)+'.webp?v='+version),id+' print artwork')
           assert.equal(await face.locator('g.print-legend').count(),Number(!!card.legendary))
           assert.equal(await face.locator('.print-royal').count(),Number(!!card.legendary&&!full))
           assert.equal(await face.locator('.print-royal-full').count(),Number(!!card.legendary&&full))

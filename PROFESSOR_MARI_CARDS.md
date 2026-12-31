@@ -1,6 +1,6 @@
 # Professor Mari
 
-125 distinct cards · Shared expansion · [First Message and the starter](FIRST_MESSAGE.md) · [Design notes](PROFESSOR_MARI.md)
+125 distinct cards · Shared expansion · [First Message and both starters](FIRST_MESSAGE.md) · [Design notes](PROFESSOR_MARI.md)
 
 Mix both sets in a 60-card deck. ☆ accepts any Ace. You may field one copy of each Legendary by full name. Basic Aces are unlimited. Each Golden piece is limited to one copy per deck. Other cards have a four-copy limit.
 
@@ -29,26 +29,19 @@ Team Spirit · While Active, your partner deals 20 more attack damage if they ha
 - **Cover Me** · ♥ · 20 · Give your partner Protected.
 - **Final Exam** · ♠♥ · 30 · +20 if your other Active slot has spent its action this turn.
 
-### Dottore Mari, Hype Squad · ♠♦ · 110 HP
+### Dottore Mari, Fan Club President · ♠♦ · 110 HP
 
-It’s Catching! · Once per turn while Active, when this Character gains a new negative condition, draw a card.
+Official Fan Club · Once on your turn while Active, before your partner attacks, you may reveal a copy of them from your hand and put it on the bottom of your deck. If you do, that attack deals 10 more damage.
 
-- **Caught the Bug** · ♠ · 20 · +20 if this Character has a negative condition.
-- **Everyone Needs to Know** · ♠♦ · 40 · If this Character has a negative condition, move one of your choice from them to the target.
+- **Sign Up** · ♦ · 10 · Draw a card.
+- **Standing Ovation** · ♠☆ · 30 · +20 if your other Active slot has spent its action this turn.
 
 ### Dottore Mari, Superfan · ♠♦ · 110 HP
 
-He Noticed Me!! · Once on your turn while Active, when you draw exactly one card from an effect, you may give target friendly Active Character Empowered.
+Can I Keep That?! · Once on your turn while Active, when your partner discards cards from your deck, you may put one of them into your hand.
 
-- **Wait, One More Photo!** · ♦ · 20 · Give the target Locked.
-- **Signed Copy** · ♠☆ · 30 · Draw a card.
-
-### Dr. Quill · ♦♠ · 120 HP
-
-Research Notes · Once on your turn while Active, when you give an opposing Active a new negative condition, draw a card.
-
-- **Controlled Trial** · ♦ · 10 · Give the target Weakened.
-- **Repeat Experiment** · ♠♦ · 30 · Copy one negative condition of your choice from the target to their partner if able.
+- **Autograph Please!** · ♦ · 20 · Draw a card, then discard a card.
+- **Priceless Memorabilia** · ♠☆ · 30 · +20 if a card entered your discard pile this turn.
 
 ### Feral Mari, Magpie · ♦♣ · 110 HP
 
@@ -71,9 +64,16 @@ Spotter · Once on your turn while Active, when your partner discards an Ace to 
 - **Warm-up** · ☆ · 20
 - **Personal Best** · ♠♣☆ · 70 · To attack, discard one Ace from this Character.
 
+### Il Dottore, Meticulous · ♦♠ · 120 HP
+
+Peer Review · Once in Prep 1 while Active, you may look at the top three cards of your deck. Discard one. Return the rest in any order.
+
+- **Failed Experiment** · ♦ · 20 · Discard the top two cards of your deck.
+- **Breakthrough** · ♠♦ · 30 · +20 if your discard pile has at least eight cards.
+
 ### Mari, the Golden One · ♠♣ · 130 HP
 
-The Golden One · You win when you have this card and all four different Golden limbs in hand at the same time.
+The Golden One · At the end of your turn, reveal Mari, the Golden One and all four limbs from your hand. Keep all five until your next turn starts to win.
 
 ### Office Mari · ♥♦ · 130 HP
 
@@ -150,7 +150,7 @@ Trail Guide · Once per turn, even from the Bench, when your team swaps, you may
 ### Club Correspondent · ♦ · 100 HP
 
 - **Catch on** · ♦ · 10 · Give the target Poisoned.
-- **Pass it on** · ♦☆ · 30 · If this Character has a negative condition, move one of your choice from them to the target.
+- **Roll Call** · ♦☆ · 30 · Choose a Character in your discard pile and return it to your hand.
 
 ### Continuity Checker · ♦ · 110 HP
 
@@ -173,7 +173,7 @@ Plot hole · While Active, whenever an opposing Character swaps into an Active s
 
 The crowd goes wild · When your partner deals damage to both opposing Actives with one attack, draw a card.
 
-- **Live commentary** · ♠ · 20
+- **Live commentary** · ♠ · 20 · Discard the top two cards of your deck.
 - **Encore** · ♠♠ · 30 · +10 per card you drew this turn, up to +30.
 
 ### Enthusiastic Extra · ♠ · 110 HP
@@ -225,18 +225,18 @@ Live and Learn · While Active, when a friendly Active takes recoil damage, give
 
 ### Lab Photographer · ♦ · 100 HP
 
-- **Soft focus** · ♦ · 10 · Give the target Weakened.
+- **Outtakes** · ♦ · 20 · Discard the top two cards of your deck.
 - **Develop** · ♦☆ · 30 · Draw a card.
 
 ### Left Arm of the Golden One · ♠ · 60 HP
 
-The Golden One · You win when you have Mari, the Golden One and all four different Golden limbs in hand at the same time.
+The Golden One · At the end of your turn, reveal Mari, the Golden One and all four limbs from your hand. Keep all five until your next turn starts to win.
 
 - **Nudge** · ☆ · 10
 
 ### Left Leg of the Golden One · ♣ · 60 HP
 
-The Golden One · You win when you have Mari, the Golden One and all four different Golden limbs in hand at the same time.
+The Golden One · At the end of your turn, reveal Mari, the Golden One and all four limbs from your hand. Keep all five until your next turn starts to win.
 
 - **Nudge** · ☆ · 10
 
@@ -299,13 +299,13 @@ Training Partner · While this Character is Active, your partner deals 10 more a
 
 ### Right Arm of the Golden One · ♠ · 60 HP
 
-The Golden One · You win when you have Mari, the Golden One and all four different Golden limbs in hand at the same time.
+The Golden One · At the end of your turn, reveal Mari, the Golden One and all four limbs from your hand. Keep all five until your next turn starts to win.
 
 - **Nudge** · ☆ · 10
 
 ### Right Leg of the Golden One · ♣ · 60 HP
 
-The Golden One · You win when you have Mari, the Golden One and all four different Golden limbs in hand at the same time.
+The Golden One · At the end of your turn, reveal Mari, the Golden One and all four limbs from your hand. Keep all five until your next turn starts to win.
 
 - **Nudge** · ☆ · 10
 
@@ -674,47 +674,47 @@ Turn Protected into mill and finish with Audit.
 - **7 Equipment** · 1 × Shredder, 1 × Swivel Chair, 1 × Surge, 2 × Mute Button, 1 × Hole Punch, 1 × Rubber Stamp
 - **23 Aces** · 11 × Ace of Hearts, 12 × Ace of Diamonds
 
-### M3A · Dynamic Duo · Dottore Mari, Superfan
+### M3A · Discarded Research · Dottore Mari, Superfan
 
-Lock a foe with Mari or weaken one with Dr. Quill. His notes draw a card and she cheers on the next attacker.
+Sort the next three cards, save a discarded card with Superfan and build toward Breakthrough.
 
-40 First Message · 20 Professor Mari · Dottore Mari, Superfan / Dr. Quill / Character Tracker / Echo Announcer / Ticket Collector / Meet and Greet / Concert Mic / Fan Artist / Lab Photographer / Signed Photograph / Souvenir Pen / Thank You Note
+36 First Message · 24 Professor Mari · Dottore Mari, Superfan / Il Dottore, Meticulous / Lab Photographer / Fan Artist / Echo Announcer / Ticket Collector / Character Tracker / Signed Photograph / Thank You Note / Meet and Greet / Concert Mic / Souvenir Pen
 
-- **19 Characters** · 3 × Dottore Mari, Superfan, 3 × Dr. Quill, 3 × Character Tracker, 2 × Narrative Director, 1 × The Tallyman, 3 × Echo Announcer, 1 × Knowledge Router, 1 × Ticket Collector, 1 × Fan Artist, 1 × Lab Photographer
-- **11 Utilities** · 3 × Recruit, 2 × Context Window, 1 × Rotate, 1 × Meet and Greet, 1 × Refill, 1 × Uninstall, 1 × Signed Photograph, 1 × Thank You Note
-- **7 Equipment** · 3 × Reserve pack, 1 × Bookmark, 1 × Concert Mic, 1 × Typing Indicator, 1 × Souvenir Pen
-- **23 Aces** · 11 × Ace of Spades, 12 × Ace of Diamonds
+- **18 Characters** · 3 × Dottore Mari, Superfan, 3 × Il Dottore, Meticulous, 2 × Lab Photographer, 2 × Fan Artist, 2 × Narrative Director, 2 × Echo Announcer, 2 × Ticket Collector, 2 × Character Tracker
+- **14 Utilities** · 3 × Recruit, 2 × Context Window, 2 × Rotate, 2 × Signed Photograph, 2 × Thank You Note, 1 × Meet and Greet, 2 × Refill
+- **6 Equipment** · 2 × Reserve pack, 2 × Concert Mic, 1 × Souvenir Pen, 1 × Padding
+- **22 Aces** · 10 × Ace of Spades, 12 × Ace of Diamonds
 
-### M3B · Going viral · Dottore Mari, Hype Squad
+### M3B · Official Fan Club · Dottore Mari, Fan Club President
 
-Give your own team a condition, spread it, then pass it on.
+Recruit an extra copy of your attacker. Reveal it for a stronger attack, then follow with Standing Ovation.
 
-48 First Message · 12 Professor Mari · Dottore Mari, Hype Squad / Lab Acrobat / Volunteer Application / Spring Shoes / Enthusiastic Extra / Club Correspondent / Butterflies / Heart Sticker
+38 First Message · 22 Professor Mari · Dottore Mari, Fan Club President / Club Correspondent / Lab Acrobat / Fan Artist / Character Tracker / Volunteer Application / Butterflies / Spring Shoes / Heart Sticker
 
-- **19 Characters** · 3 × Dottore Mari, Hype Squad, 3 × Daredevil, 4 × Test Subject Zero, 3 × Noodle, 1 × Aftershock, 1 × Lab Acrobat, 1 × Finisher, 1 × Beholder, 1 × Enthusiastic Extra, 1 × Club Correspondent
-- **11 Utilities** · 2 × Recruit, 2 × Context Window, 3 × Volunteer Application, 2 × Hot Streak, 1 × Wild shot, 1 × Butterflies
-- **7 Equipment** · 2 × Bracer, 1 × Spring Shoes, 1 × Second Chance, 2 × Crit Die, 1 × Heart Sticker
-- **23 Aces** · 13 × Ace of Spades, 10 × Ace of Diamonds
+- **20 Characters** · 3 × Dottore Mari, Fan Club President, 4 × Club Correspondent, 4 × Lab Acrobat, 3 × Fan Artist, 3 × Aftershock, 3 × Character Tracker
+- **11 Utilities** · 4 × Recruit, 3 × Refill, 2 × Volunteer Application, 1 × Butterflies, 1 × Rotate
+- **6 Equipment** · 1 × Spring Shoes, 1 × Heart Sticker, 1 × Bracer, 1 × Crit Die, 2 × Second Chance
+- **23 Aces** · 12 × Ace of Spades, 11 × Ace of Diamonds
 
 ### M4A · The Golden One · Mari, the Golden One
 
-Hold all five different pieces together. Use Recruit, Storyboard and Prize Exchange to find the missing ones.
+When I reveal all five pieces, you have one turn to stop me.
 
-45 First Message · 15 Professor Mari · Mari, the Golden One / Left Arm of the Golden One / Right Arm of the Golden One / Left Leg of the Golden One / Right Leg of the Golden One / Prize Exchange / Storyboard / Museum Docent / Relic Diver / Museum Pass / Reading Glasses / Exhibit Guide
+40 First Message · 20 Professor Mari · Mari, the Golden One / Left Arm of the Golden One / Right Arm of the Golden One / Left Leg of the Golden One / Right Leg of the Golden One / Museum Docent / Relic Diver / Choose Your Path / Reading Glasses / Museum Pass / Exhibit Guide / Storyboard
 
-- **19 Characters** · 1 × Mari, the Golden One, 1 × Left Arm of the Golden One, 1 × Right Arm of the Golden One, 1 × Left Leg of the Golden One, 1 × Right Leg of the Golden One, 3 × Keepsake Curator, 3 × Memory Nag, 1 × Guard, 3 × Cartographer, 1 × Medic, 2 × Museum Docent, 1 × Relic Diver
-- **16 Utilities** · 4 × Recruit, 3 × Prize Exchange, 4 × Refill, 1 × Long-Term Memory, 1 × New Chat, 1 × Storyboard, 1 × Museum Pass, 1 × Exhibit Guide
-- **6 Equipment** · 3 × Offline Cache, 2 × Reserve pack, 1 × Reading Glasses
-- **19 Aces** · 11 × Ace of Hearts, 8 × Ace of Clubs
+- **19 Characters** · 1 × Mari, the Golden One, 1 × Left Arm of the Golden One, 1 × Right Arm of the Golden One, 1 × Left Leg of the Golden One, 1 × Right Leg of the Golden One, 4 × Museum Docent, 4 × Scout, 1 × Memory Nag, 1 × Relic Diver, 4 × Switchboard Siren
+- **18 Utilities** · 4 × Refill, 4 × Recruit, 3 × Choose Your Path, 1 × Adventure Log, 1 × Museum Pass, 1 × Exhibit Guide, 4 × Storyboard
+- **8 Equipment** · 4 × Offline Cache, 3 × Reserve pack, 1 × Reading Glasses
+- **15 Aces** · 9 × Ace of Hearts, 6 × Ace of Clubs
 
 ### M4B · Backspin · Golden Mari, Powerlifter
 
 Break shot discards an Ace. Spotter catches it to power Personal Best.
 
-45 First Message · 15 Professor Mari · Golden Mari, Powerlifter / Pool Shark / Iron Coach / Rack Attendant / Personal Trainer / One More Rep / Lifting Straps / Break Artist / Cue Maker / Chalk Dust / Trick Cue
+44 First Message · 16 Professor Mari · Golden Mari, Powerlifter / Pool Shark / Iron Coach / Rack Attendant / Personal Trainer / Prize Exchange / One More Rep / Lifting Straps / Break Artist / Cue Maker / Chalk Dust / Trick Cue
 
 - **19 Characters** · 3 × Golden Mari, Powerlifter, 3 × Pool Shark, 4 × Heavy Hitter, 1 × Iron Coach, 1 × Combo Breaker, 2 × Index Diver, 1 × Rack Attendant, 1 × Personal Trainer, 1 × Equipment Manager, 1 × Break Artist, 1 × Cue Maker
-- **11 Utilities** · 3 × Recruit, 2 × Context Window, 1 × Knowledge Retrieval, 3 × Refill, 1 × One More Rep, 1 × Chalk Dust
+- **11 Utilities** · 3 × Recruit, 1 × Context Window, 1 × Prize Exchange, 1 × Knowledge Retrieval, 3 × Refill, 1 × One More Rep, 1 × Chalk Dust
 - **7 Equipment** · 3 × Power Supply, 1 × Reserve pack, 1 × Lifting Straps, 1 × Bookmark, 1 × Trick Cue
 - **23 Aces** · 11 × Ace of Spades, 12 × Ace of Clubs
 
@@ -724,7 +724,7 @@ Bring a scout back to hand, then play a different name. Three different Benched 
 
 43 First Message · 17 Professor Mari · Safari Mari / Trail Nurse / Trail Veterinarian / Choose Your Path / Scenery Giant / First Aid Pouch / Route Scout / Birdwatcher / Campsite Stories / Field Binoculars / Trail Snacks
 
-- **19 Characters** · 3 × Safari Mari, 1 × Avenger, 1 × Trail Nurse, 1 × Trail Veterinarian, 3 × Cartographer, 3 × Scenery Giant, 1 × Illustrator, 1 × The Mimic, 3 × Inventory Tracker, 1 × Route Scout, 1 × Birdwatcher
+- **19 Characters** · 3 × Safari Mari, 1 × Avenger, 1 × Trail Nurse, 1 × Trail Veterinarian, 3 × Scout, 3 × Scenery Giant, 1 × Illustrator, 1 × The Mimic, 3 × Inventory Tracker, 1 × Route Scout, 1 × Birdwatcher
 - **11 Utilities** · 2 × Recruit, 2 × Context Window, 3 × Choose Your Path, 1 × Adventure Log, 1 × Comfort Chat, 1 × Campsite Stories, 1 × Trail Snacks
 - **7 Equipment** · 2 × Offline Cache, 1 × First Aid Pouch, 2 × Tool Belt, 1 × Reserve pack, 1 × Field Binoculars
 - **23 Aces** · 8 × Ace of Hearts, 15 × Ace of Clubs
@@ -757,7 +757,7 @@ Load the Bench with items to boost your Active Characters.
 
 41 First Message · 19 Professor Mari · Feral Mari, Magpie / Capsule Smith / Scrap Dealer / Plug-in Poltergeist / Asset Library / Spoiler / Button Collector / Window Shopper / Antique Fair / Silver Spoon / Price Tag
 
-- **19 Characters** · 3 × Feral Mari, Magpie, 1 × Knowledge Router, 2 × Capsule Smith, 2 × Inventory Tracker, 1 × Cartographer, 2 × Scrap Dealer, 3 × Equipment Manager, 2 × Plug-in Poltergeist, 1 × Card Evolution Auditor, 1 × Button Collector, 1 × Window Shopper
+- **19 Characters** · 3 × Feral Mari, Magpie, 1 × Knowledge Router, 2 × Capsule Smith, 2 × Inventory Tracker, 1 × Scout, 2 × Scrap Dealer, 3 × Equipment Manager, 2 × Plug-in Poltergeist, 1 × Card Evolution Auditor, 1 × Button Collector, 1 × Window Shopper
 - **11 Utilities** · 2 × Recruit, 2 × Context Window, 3 × Asset Library, 1 × Spoiler, 1 × Adventure Log, 2 × Antique Fair
 - **7 Equipment** · 2 × Padding, 2 × Offline Cache, 1 × Tool Belt, 1 × Silver Spoon, 1 × Price Tag
 - **23 Aces** · 10 × Ace of Diamonds, 13 × Ace of Clubs

@@ -125,7 +125,8 @@ test('The seven approvals keep every other card and the original Ace counts',()=
     const list={...preReviewLists[id]}
     if(!(list[from]-=n))delete list[from]
     list[to]=(list[to]||0)+n
-    assert.deepEqual((previousRoster[id]||opponents[id]).list,list)
+    if(id==='F26'){list.F15=list.F27;delete list.F27}
+    assert.deepEqual(previousRoster[id]?.list??opponents[id].list,list)
   }
 })
 test('Both pilots prefer to equip Office Mari with Desk Calendar when legal, even on the Bench',()=>{

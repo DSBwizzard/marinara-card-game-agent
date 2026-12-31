@@ -10,7 +10,7 @@ The first win against each Mari’s A deck grants its Standard Legendary and ope
 
 New profiles start in Collection. Choose Free play to see every card in a sandbox. In Collection the city map opens a binder. Look through recent acquisitions, both sets, favorites or Full Arts. A numbered sleeve hides a card until you see it in play, at the counter or in your own collection. The binder dims cards you lack and remembers names after you trade away your last copy. Each set tracks 125 names. The four unlimited Aces count toward First Message.
 
-Older profiles keep their current mode, decks, Dust, editions and saved duel. Cards can infer discoveries from starter cards and the existing inventory ledger, including zero counts. Earlier versions kept no record of cards you only saw in a duel.
+New players have both starters and all four basic Aces. Together they reveal 30 First Message names. Each shared card counts once at the larger of the two starter quantities. Starter copies stay safe when you dust extra cards.
 
 ## Visit Two of Hearts
 
@@ -18,7 +18,7 @@ Older profiles keep their current mode, decks, Dust, editions and saved duel. Ca
 * **Special order** becomes available once you discover 100 names in a set. Ask for up to three unseen names from one eligible set each day. Pick one at the same discount. All the names stay available to craft. You can still buy one of those offers until tomorrow even if the ordinary shelf changes.
 * Open a **booster** from either set for **200 Dust**. Paid and earned packs have identical odds. Drag, tear or shake a purchased booster on the table. Reopen your last purchase at the counter. Its receipt stays separate from your last win.
 * **Craft & dust** handles known names at regular prices. You can craft Full Art after discovering the base card. The binder reveals a Full Art print only after you acquire it or see that premium offer. Dust extra copies preserves starter copies, a playable set and all Full Arts.
-* **My decks** lists the starter and your drafts. Choose New deck to copy a deck, build around a card or start empty. Collection only offers copies of rivals you beat, and only includes the names you discovered. No opponent list changes for discovery. The 26 First Message names outside normal opposing decks and the starter can appear in packs, at the counter and in special orders.
+* **My decks** lists both starters and your drafts. Choose New deck to copy a deck, build around a card or start empty. Collection only offers copies of rivals you beat, and only includes the names you discovered. No opponent list changes for discovery. The 26 First Message names outside normal opposing decks and the starter can appear in packs, at the counter and in special orders.
 
 ## Price study
 
@@ -78,7 +78,7 @@ Open **Build decks**, open a draft and inspect a card to see its editions, price
 
 - **Dust extra copies** previews the total from surplus Standard copies. It keeps four playable copies per name, or one for each Restricted Golden piece. Every Full Art is kept, even above the limit. If you have two Heavy Hitters in the starter plus three earned copies, this button converts one for 10 Dust.
 - **Dust one copy** lets you deliberately trade a useful copy, including a Full Art. Check the edition, balance change, last-copy warning and affected decks. Affected lists stay editable. If the selected deck becomes unplayable, Call Your Shot takes its place. Starter copies and basic Aces are permanent.
-- **Craft one copy** can fill gaps in either set. Four spare Standard Rares pay for a Standard Rare. Four spare Standard Legendaries pay for Dr. Quill. You can craft a Full Art even if you already own four Standard copies. Crafting stops at the playable count for each edition. The two editions share the same deck limit and illustration.
+- **Craft one copy** can fill gaps in either set. Four spare Standard Rares pay for a Standard Rare. Four spare Standard Legendaries pay for Il Dottore. You can craft a Full Art even if you already own four Standard copies. Crafting stops at the playable count for each edition. The two editions share the same deck limit and illustration.
 - A previous collection loads with its existing numeric Dust balance and all existing copies classified as Standard. Free play and practice leave inventory alone. Free play allows both editions. In Collection, owning a Full Art lets you show it for that name in play.
 
 Reopen the mode menu to review the last two packs. The game saves them with the final action. Resuming a completed game never rolls more cards. The four face-down Prizes in the duel remain separate.
@@ -104,7 +104,7 @@ A rarity label can mean different things in different games. Compare the tiers f
 
 ## Seven-rival pacing test
 
-Run `node sim/collection.mjs`. For each set, 500 simulated players start with the starter, cycle through its opponents in list order, dust only surplus Standard copies and never craft. The test uses the actual pack and inventory functions with seeded draws. The 100,000 packs contained 79,782 Uncommon, 15,302 Rare and 4,916 Legendary fifth cards. Of 5,012 Full Arts, 259 were Legendary. Bonus cards are excluded from these counts.
+Run `node sim/collection.mjs`. For each set, 500 simulated players in the original study started with Call Your Shot, cycle through its opponents in list order, dust only surplus Standard copies and never craft. The test uses the actual pack and inventory functions with seeded draws. The 100,000 packs contained 79,782 Uncommon, 15,302 Rare and 4,916 Legendary fifth cards. Of 5,012 Full Arts, 259 were Legendary. Bonus cards are excluded from these counts.
 
 The first test counts wins only. Dust includes the 150 for each win and surplus Standard copies. No losses are included in this table.
 
@@ -132,4 +132,4 @@ Another 500 simulated players had a 50% chance of winning each game. They starte
 | Backspin | 63 | 54–73 |
 | Full party | 71 | 59–82 |
 
-Exact multi-copy lists can take much longer than trying a combo. A first victory over Golden A gives the five pieces immediately. Dr. Quill has no guaranteed award. You can craft him, trade away useful copies to speed that up or try the full pairing immediately in Free play.
+Exact multi-copy lists can take much longer than trying a combo. A first victory over Golden A gives the five pieces immediately. Il Dottore has no guaranteed award. You can craft him, trade away useful copies to speed that up or try the full pairing immediately in Free play.

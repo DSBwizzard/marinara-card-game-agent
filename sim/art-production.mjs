@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {inventory} from './art-inventory.mjs'
 import {assets,prints,printMaster} from '../src/art.js'
 import {cards,foundation,expansion} from '../src/cards.js'
-import {starter} from '../src/decks.js'
+import {starterCards as starter} from '../src/decks.js'
 import {hasFullArt,rarity} from '../src/rarity.js'
 import {sketches} from '../src/sketches.js'
 import editions from '../src/full-art.json' with {type:'json'}
@@ -27,7 +27,7 @@ export function verifyReferences(baseline=reference){
   assert.equal(Object.keys(baseline.prints).length,20)
   for(const [id,expected] of Object.entries(baseline.prints)){
     const file=printMaster(id)+'.webp'
-    // The original Superfan and Dr. Quill proofs predate pack eligibility.
+    // The original Superfan proof predates pack eligibility.
     // Keep every visual field and the master locked independently of ownership.
     const {previewOnly,...visual}=expected
     assert.deepEqual({...prints[id],file,sha256:sources[file]},visual,'Reference changed for '+id)

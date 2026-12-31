@@ -66,7 +66,7 @@ export function partnership(lead,mate){
   for(const a of mate.lines)for(const token of a.offers){
     if(!supplies(a,trigger,token,mate)||!back.some(t=>t!==token))continue
     const responds=mate.lines.some(l=>l.kind==='ability'&&l.needs.some(n=>back.includes(n)))
-    if(mate.legendary&&(!responds||a.kind!=='ability'))continue
+    if(mate.legendary&&(!responds&&!mate.lines.some(l=>l.kind==='move'&&l.needs.some(n=>back.includes(n)))||a.kind!=='ability'))continue
     best=Math.max(best,access(a)+(responds?2:0)+
       ([...lead.suit].every(s=>mate.suit.includes(s))?2:0))
   }

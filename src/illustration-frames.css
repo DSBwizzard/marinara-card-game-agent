@@ -1,2 +1,4 @@
 .bleed[data-card="M7"] .printArt{top:4%}
 .bleed[data-card="M7B"] .printArt{background-position:50% 100%}
+/* Start the portrait below the title without moving the rules gradient. */
+.bleed[data-card="RQ"] .printArt{box-sizing:border-box;background-origin:content-box;padding-top:14%}

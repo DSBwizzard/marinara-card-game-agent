@@ -4,6 +4,9 @@ import {cards, suits, validDeck} from './cards.js'
 import {cards as originals} from './printings.js'
 
 export const starter={"L1":3,"S1":3,"S2":3,"S4":2,"H1":2,"H3":3,"H4":2,"E1":3,"E2":3,"EH1":2,"E3":3,"G2":2,"GS2":1,"GH1":2,"G4":2,"♠":12,"♥":10,"E6":2}
+export const houseEdge={DL:3,F10:3,F12:2,D4:3,F13:2,F15:3,C5:2,E1:3,E2:3,E3:3,E6:2,FU6:2,G2:2,GC3:3,GC1:2,'♣':10,'♦':12}
+export const starterCards={...starter,...houseEdge}
+for(const k of Object.keys(starter))starterCards[k]=Math.max(starter[k],houseEdge[k]||0)
 export const practice={"M1":4,"S1":3,"S5":3,"S4":3,"H1":2,"H2":2,"S2":2,"H4":1,"E1":4,"E2":2,"E3":2,"ES1":1,"EH1":1,"E4":1,"E5":1,"G3":3,"G4":1,"GS1":2,"G6":1,"G5":1,"♠":12,"♥":8}
 export const relay={"L1":3,"S1":3,"S2":3,"S4":3,"H1":3,"H3":3,"H4":2,"E1":3,"E2":3,"EH1":2,"E3":3,"E4":1,"G2":2,"GS2":1,"GH1":2,"G3":2,"G6":1,"♠":11,"♥":9}
 const instructor={"M1":4,"S1":4,"S2":3,"H1":3,"H3":2,"S3":2,"H5":2,"E1":4,"E2":3,"ES1":2,"EH2":1,"E4":2,"G1":2,"GS2":1,"GH1":2,"G4":2,"G6":1,"♠":11,"♥":9}
@@ -59,7 +62,7 @@ const plans={
     description:"Protect your partner for Paid Leave, then force a swap into Continuity Checker’s trap.",
     picks:{"ally0":"D9","ally1":"B2","ally2":"D6","ally3":"H3","play0":"D10","play1":"ED3","play2":"EH2","item1":"G1","item2":"G7"}},
   M3A: {title:"Dynamic Duo", tags:["control","draw","focus"],
-    description:"Lock a foe with Mari or weaken one with Dr. Quill. His notes draw a card and she cheers on the next attacker.",
+    description:"Lock a foe with Mari or weaken one with Il Dottore. His notes draw a card and she cheers on the next attacker.",
     deck:{"M3":3,"RQ":3,"D8":3,"S10":3,"D9":2,"S6":3,"D3":2,"E2":3,"E6":2,"E3":2,"E1":2,"ED3":2,"G1":3,"G7":2,"G8":2}},
   M3B: {title:"Fan club", tags:["draw","focus","sweep"],
     description:"Draw in pairs to cheer on a partner. Save Standing Ovation for a big draw.",
@@ -113,7 +116,7 @@ function draft(form,tags,picks={}){
   function add(slot,type,n,filter=()=>true){
     // Reserved picks may change the type mix, e.g. a Utility in an ally slot.
     const key=picks[slot]||pool.find(c=>!list[c.key]&&!reserved.has(c.key)&&c.type===type&&filter(c))?.key
-    if(!key||list[key]||!pool.includes(cards[key]))throw Error('Invalid '+form+' '+slot)
+    if(!key||list[key]||!pool.includes(originals[key]))throw Error('Invalid '+form+' '+slot)
     list[key]=n
   }
   for(const s of pair)add(s,'Character',3,c=>c.suit===s&&quick(c))
@@ -220,7 +223,7 @@ const encounters={
   M1B:{quote:'I’ll take the hit. You take the next one.'},
   M2A:{quote:'Oh, you’re on the Bench? I have your transfer right here.'},
   M2B:{quote:'I’ll need a copy of that. Actually, the whole deck.'},
-  M3A:{quote:'Dr. Quill saved me a seat! Right next to him!'},
+  M3A:{quote:'Il Dottore saved me a seat! Right next to him!'},
   M3B:{quote:'I got a little carried away. It’s catching!'},
   M4A:{
     difficulty:'Hard',conditions:{prizes:0},swap:['PX','C10',3],
@@ -236,6 +239,18 @@ const encounters={
   M7A:{quote:'One, two… wait, wait! Let me do the countdown!'},
   M7B:{quote:'One attack. Then we’re going back to bed.'}
 }
+const researchPlans={
+  M3A:{title:'Discarded Research',quote:'You’re throwing those notes out? Can I keep them?!',
+    description:'Sort the next three cards, save a discarded card with Superfan and build toward Breakthrough.',
+    tags:['draw','recycle','focus'],
+    list:{M3:3,RQ:3,P3A2:2,P3A1:2,S10:2,S6:2,P3B2:2,D8:2,
+      E2:3,E6:2,E3:2,P3AU:2,P3AX:2,P3BU:1,E1:2,G1:2,P3BG:2,P3AG:1,G2:1,'♠':10,'♦':12}},
+  M3B:{title:'Official Fan Club',quote:'One copy for the table, one for the scrapbook!',
+    description:'Recruit an extra copy of your attacker. Reveal it for a stronger attack, then follow with Standing Ovation.',
+    tags:['draw','focus','power'],
+    list:{M3C:3,P3C2:4,P1B1:4,P3A1:3,S8:3,D8:3,
+      E2:4,E1:3,ED5:2,P3CU:1,E3:1,P1BG:1,P3CG:1,GS1:1,GS3:1,G5:2,'♠':12,'♦':11}}
+}
 export function buildRival(mari,variant){
   const id=mari+variant
   const d=holidayRivals[id]||previousRoster[variant==='B'?rematches[mari]:id]
@@ -250,6 +265,7 @@ export function buildRival(mari,variant){
     rival.prior=rival.recipe??list
     rival.list=change(rival.prior,...rival.swap)
   }
+  if(researchPlans[id])Object.assign(rival,researchPlans[id])
   if(!validDeck(rival.list)||!rival.list[d.form])throw Error('Invalid deck '+id)
   return rival
 }
@@ -270,6 +286,9 @@ export const previousLists={
 function regular(form,title,description,list){
   list=revisedList(form,list)
   if(!validDeck(list)||!list[form])throw Error('Invalid deck '+title)
+  if(form==='F26'){
+    list=change(list,'F27','F15',2)
+  }
   return {form,title,description,list,...encounters[form]}
 }
 export const regulars={

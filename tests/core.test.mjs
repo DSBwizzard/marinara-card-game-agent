@@ -1,5 +1,6 @@
 import {previousRoster} from '../src/decks.js'
 import test from 'node:test'
+import {legacyPrints} from './prior-starters.mjs'
 import assert from 'node:assert/strict'
 import {cards,countList,validDeck} from '../src/cards.js'
 import {strategies,starter,aceSplit} from '../src/decks.js'
@@ -151,7 +152,7 @@ test('A friendly dual-suit reserve supplies either Utility suit. Equipment still
   }
 })
 test('Dottore Mari shares poison, Office protects, Safari draws, Chad boosts and Raccoon salvages',()=>{
-  const g=board('M3C','D7')
+  const g=legacyPrints(board('M3C','D7'))
   perform(g,{type:'move',from:1,n:0,to:1})
   assert.equal(g.players[0].hand.length,1)
   perform(g,{type:'move',from:0,n:1,to:0})

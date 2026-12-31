@@ -8,7 +8,7 @@ import editions from '../src/full-art.json' with {type:'json'}
 import {starter} from '../src/decks.js'
 
 test('Both sets use four collecting tiers. All and only the crowned cards are Legendary',()=>{
-  for(const [set,counts] of [[foundation,[54,36,25,6]],[expansion,[51,35,24,15]]]){
+  for(const [set,counts] of [[foundation,[55,35,24,7]],[expansion,[51,35,24,15]]]){
     assert.deepEqual(['Common','Uncommon','Rare','Legendary'].map(tier=>
       pools[set].filter(k=>rarity(k)===tier).length),counts)
   }
@@ -105,8 +105,8 @@ test('Old receipts, copies and balances load intact. Inconsistent editions are r
   for(const fullArt of [['M1'],['M1','L1'],['P1AG',null]])assert.throws(()=>collection({...old,last:{...old.last,fullArt}}))
 })
 
-test('Thirty per set, all 21 Legends, with the correct tier, set and craft price',()=>{
-  for(const [set,counts] of [[foundation,[6,8,8,8]],[expansion,[15,5,5,5]]]){
+test('Thirty per set, all 22 Legends, with the correct tier, set and craft price',()=>{
+  for(const [set,counts] of [[foundation,[7,7,8,8]],[expansion,[15,5,5,5]]]){
     const eligible=Object.values(editions[set]).flat()
     assert.equal(new Set(eligible).size,30)
     assert.deepEqual(eligible.slice().sort(),pools[set].filter(hasFullArt).sort())

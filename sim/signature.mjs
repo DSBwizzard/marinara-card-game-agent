@@ -8,7 +8,7 @@ export const metrics={
   F26:['Check out Equipment','Check Out ·'],
   M1A:['Borrow a wide attack'],M1B:['Trigger Live and Learn','Live and Learn ·'],M1C:['Attack beside Captain while Protected'],
   M2A:['Spend a File on Red Tape'],M2B:['Trigger Paper Shredder','Paper Shredder ·'],M2C:['Trigger Paid Leave','Paid leave ·'],
-  M3A:['Cheer with Dr. Quill Active'],M3B:['Trigger Encore!','Encore! ·'],M3C:['Trigger It’s Catching!','It’s Catching! ·'],
+  M3A:['Keep a discard from Il Dottore'],M3B:['Reveal a spare attacker'],M3C:['Reveal a spare attacker'],
   M4A:['Win with all five pieces'],M4B:['Use Personal Best after Spotter that turn'],M4C:['Attack beside a fully trained Gym Leader'],
   M5A:['Use The Whole Expedition with three distinct reserves'],M5B:['Use First Response','First Response ·'],
   M5C:['Resolve Trail Guide','Trail Guide ·'],M6A:['Resolve Trash Panda','Trash Panda ·'],
@@ -19,7 +19,8 @@ export function signaturePlay(id,seat,threshold=3){
   let special=false,spot=-1
   function watch(g,a){
     const p=g.players[seat]
-    if(id==='M3A'&&a.type==='cheer'&&p.b.slice(0,2).some(u=>u?.key==='RQ'))special=true
+    if(id==='M3A'&&a.type==='souvenir'&&p.b.slice(0,2).some(u=>u?.key==='RQ'))special=true
+    if((id==='M3B'||id==='M3C')&&a.type==='member'&&a.pick)special=true
     if(id==='M4B'&&a.type==='activate'&&g.choice?.title==='Spotter')spot=g.turn
     if(a.type!=='move')return
     const actor=p.b[a.from],partner=p.b[1-a.from],m=moveFor(g,a).move
@@ -36,7 +37,7 @@ export function signaturePlay(id,seat,threshold=3){
   function result(r){
     // Require the printed ability plus its wearer for shared trigger kinds.
 
-    const prefix=['M2B','M3C','M5B','M5C'].includes(id)
+    const prefix=['M2B','M5B','M5C'].includes(id)
       ?triggerName({key:id,kind:cards[id].trigger})+' · '+cards[id].name:metrics[id][1]
     if(prefix)special=r.log.some(l=>l.side===seat&&l.text.replace(/^↳ /,'').startsWith(prefix))
     if(id==='M4A')special=r.end==='golden'&&r.winner===seat

@@ -19,13 +19,13 @@ The local playtest has 250 distinct cards. [First Message](FIRST_MESSAGE.md) wor
 
 First Message offers six opponents from the start. The High Roller bets on a knockout. Narrative Director marks a survivor after a sweep. Lorebook Keeper trades spent Aces for a lost Character. Switchboard Siren forces a swap. Relationship Tracker draws for healing both allies together. Quartermaster returns gear from the Bench to hand. See the [current lineup and results](OFFICIAL_SETS.md).
 
-The set contains 14 Mari forms and Dr. Quill as its 15 Legendaries. Each deck mixes both sets. All 125 Professor Mari cards appear in the [14 official lists](PROFESSOR_MARI_CARDS.md#decks). See the [paired results](output/battles/seven-maris/REPORT.md) and [card coverage](output/battles/seven-maris/coverage.csv).
+The set contains 14 Legendary Mari forms and **Il Dottore, Meticulous**. Superfan adores him and treasures his discarded research. Both of his editions use the same portrait. Each deck mixes both sets. All 125 Professor Mari cards appear in the [14 official lists](PROFESSOR_MARI_CARDS.md#decks). See the [current starter and research study](output/battles/starter-study/REPORT.md), the original [paired results](output/battles/seven-maris/REPORT.md) and [card coverage](output/battles/seven-maris/coverage.csv).
 
 | Rival | A | B |
 |---|---|---|
 | Classic | **Borrowed thunder** lets an ally borrow a move from the Bench. | **Cover the class** pairs Class Captain with a full-health attacker and protects it. |
 | Office | **Paper trail** turns blocked damage into Files that pull opponents off the Bench. | **Records department** uses Archivist to discard cards from the opposing deck when protection works. |
-| Dottore | **Dynamic Duo** pairs Superfan and Dr. Quill for conditions, draws and Empowered attacks. | **Going viral** gives Hype Squad a negative condition with Volunteer Application, then passes it to a foe. |
+| Dottore | **Discarded Research** lets Superfan rescue a discard and turn a sorting effect into a draw. | **Official Fan Club** lets a spare copy power up the attacker, then the President follows with Standing Ovation. |
 | Golden | **The Golden One** finds all five pieces and holds them in hand. | **Backspin** lets Powerlifter catch the Ace Pool Shark spends and use it for Personal Best. |
 | Safari | **Full party** rewards different Character names on the Bench. | **The long way home** uses Guide to pass an Ace to an incoming attacker. |
 | Feral | **Trash to treasure** throws and recovers Equipment. | **Shiny things** equips the Bench to power Magpie’s draw and Hoard. |
@@ -44,9 +44,11 @@ The set contains 14 Mari forms and Dr. Quill as its 15 Legendaries. Each deck mi
 
 Four new Rare Characters fill the open slots. Lab Acrobat and Light Stick use existing slots. Owned copies of the six former Legendaries remain playable in saved decks and may be dusted. They are outside the new pack, crafting and draft pools. Earlier wins follow the actual opponent. For instance, Class Captain victories now count toward Classic B, and Risk Taker victories have a separate history. A saved match retains its original deal and effects.
 
-## Dynamic Duo
+## Discarded Research and Official Fan Club
 
-Superfan can use Signed Copy to draw and cheer even without Dr. Quill. Dr. Quill can use Controlled Trial to weaken a foe and draw on his own. With both Active, lead with her photo to apply Locked. His Research Notes draw one card, she gives him Empowered, and he can use Repeat Experiment for 50 and copy Locked to the other foe. Reverse the order to power up her attack instead. Refreshing an existing condition gives no extra research draw.
+In Prep 1, Peer Review lets you discard one of the top three cards and arrange the rest. Superfan can take that card, or wait for Failed Experiment to discard two more. When she takes a discard, Priceless Memorabilia still gets its bonus. Breakthrough counts only cards still in the pile. Lab Photographer and Echo Announcer can also supply discards for ♦ and ♠ respectively. Superfan can draw and discard on her own with Autograph Please!
+
+In the other list, Club Correspondent retrieves a Character from the discard pile. When the President’s partner attacks, reveal a matching copy and put it on the bottom of the deck to add 10 damage to that attack. Follow with Standing Ovation.
 
 ## Golden Mari
 
@@ -59,7 +61,7 @@ M4 has no printed attack. Recovering a piece during the opponent’s turn still 
 
 ## Collecting both sets
 
-Start with Call Your Shot and unlimited basic Aces. Each Collection win gives 150 Dust and two five-card packs from the opponent’s set. A completed loss gives 25 Dust. Concessions and practice give nothing. The first win over each A list gives its Standard Legendary form and opens B. Golden A grants all four limbs as well. Win against B for regular rewards.
+Start with Call Your Shot, House Edge and unlimited basic Aces. Each Collection win gives 150 Dust and two five-card packs from the opponent’s set. A completed loss gives 25 Dust. Concessions and practice give nothing. The first win over each A list gives its Standard Legendary form and opens B. Golden A grants all four limbs as well. Win against B for regular rewards.
 
 Packs can repeat any card. Three Commons and one Uncommon are followed by an Uncommon (80%), Rare (15%) or Legendary (5%). A separate 5% roll gives a Full Art in place of a Standard copy. Dust prices depend on rarity and edition. The starter always stays playable. Free play opens every matchup and every card. [Research, prices and 500 simulated collections per set](COLLECTION.md)
 

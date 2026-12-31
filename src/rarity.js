@@ -11,7 +11,7 @@ const rare=new Set([
   'P1BX','P2AX','P3BU','P4BU','P5CX','P6CX'
 ])
 const uncommon=new Set([
-  'S5','S7','S8','H5','H7','H8','H9','D4','D5','D9','C2','C6','C7',
+  'S5','S7','S8','H5','H7','H8','H9','D5','D9','C2','C6','C7',
   'F02','F08','F12','F16','D6','E7','ES3','EH5','ED1','ED2','EC3','EC6',
   'FU2','FU5','FU7','G4','G7','GD1','GS3','GC2','FG2','FG4','FG7',
   'B4','D1','D8','C3','ED4','EC2','PX',

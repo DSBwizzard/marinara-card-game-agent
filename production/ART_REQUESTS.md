@@ -63,7 +63,7 @@ The renderer adds all rules, symbols and frames. Check the landscape cut, portra
 
 ## Full Art selection
 
-The [official list](../src/full-art.json) includes all 21 current Legendaries, including Dr. Quill and the seven Mari pairs. All 60 alternate editions share their gameplay ID, master illustration and deck limit with the Standard print. Both active Golden forms keep their original portrait. Smaller player sets can select their own featured cards.
+The [official list](../src/full-art.json) includes all 22 current Legendaries, including The Dealer, Il Dottore and the seven Mari pairs. All 60 alternate editions share their gameplay ID, master illustration and deck limit with the Standard print. Both active Golden forms keep their original portrait. Smaller player sets can select their own featured cards.
 
 | Set | Legendary | Rare | Uncommon | Common | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |

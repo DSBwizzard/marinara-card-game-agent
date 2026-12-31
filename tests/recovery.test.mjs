@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {legacyPrints} from './prior-starters.mjs'
 import assert from 'node:assert/strict'
 import {cards} from '../src/cards.js'
 import {createGame,perform,legal,unit} from '../src/duel.js'
@@ -139,14 +140,14 @@ test('Memory Nag excludes itself and Bookmark only offers the knocked-out wearer
   assert.equal(g.choice,null)
 })
 test('Multiple negative conditions give a choice, and one transfers automatically',()=>{
-  const g=board('M3C'),[p,q]=g.players
+  const g=legacyPrints(board('M3C')),[p,q]=g.players
   p.b[0].status=['Weakened','Poisoned','Protected']
   attack(g,1)
   assert.deepEqual(legal(g).map(a=>a.tag),['Poisoned','Weakened'])
   perform(g,{type:'share',tag:'Poisoned'})
   assert.deepEqual(p.b[0].status,['Weakened','Protected'])
   assert.deepEqual(q.b[0].status,['Poisoned'])
-  const h=board('M3C')
+  const h=legacyPrints(board('M3C'))
   h.players[0].b[0].status=['Poisoned']
   attack(h,1)
   assert.equal(h.choice,null)
