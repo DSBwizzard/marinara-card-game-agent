@@ -16,6 +16,9 @@ import motionCSS from './motion.css'
 import {TableToys} from './table-toys.js'
 import {Opening} from './opening.js'
 import openingCSS from './opening.css'
+import {lessonFor,lessonStep} from './lessons.js'
+import {dialogue,sprite} from './scenes.js'
+import scenesCSS from './scenes.css'
 import cityCSS from './city.css'
 import {cityUI} from './city.js'
 import {assets,prints,printMaster,paintingRevision} from './art.js'
@@ -81,7 +84,7 @@ class CardsTable extends HTMLElement {
   constructor(){
     super()
     this.attachShadow({mode:'open'})
-    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${openingCSS}\n${journalCSS}\n${editorCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
+    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${openingCSS}\n${journalCSS}\n${editorCSS}\n${scenesCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
     this.root=this.shadowRoot.querySelector('.table')
     this.main=this.root.querySelector('main')
     this.dialog=this.root.querySelector('dialog')
@@ -131,6 +134,7 @@ class CardsTable extends HTMLElement {
     this.bindProfile()
   }
   bindProfile(){
+    this.intro='welcome'
     this.collection=this.progress.collection
     this.stats=this.progress.stats
     this.g=this.progress.game
@@ -159,35 +163,67 @@ class CardsTable extends HTMLElement {
     this.bindProfile()
     this.root.querySelector('[role=status]').hidden=true
     this.clear()
-    this.main.querySelector('.firstDeal h1')?.focus({preventScroll:true})
+    this.main.querySelector('.firstDeal .encounter')?.focus({preventScroll:true})
   }
   firstDeal(){
     const t=this.copy
-    const decks=Object.entries(starters).map(([id,d])=>'<div>'+
-      button('readStarter '+id,this.print(d.leader,false),'sheetCard','aria-label="'+escape(cards[d.leader].name)+'"')+
-      button('pickStarter '+id,d.title,'gold')+'</div>').join('')
-    return '<div class="town"><section class="district firstDeal" data-room="club">'+
-      '<div class="venue"><div class="scenery"></div></div><nav>'+this.fullMarkup+'</nav>'+
-      '<div class="firstTable"><header><h1 tabindex="-1">'+t.starterTitle+'</h1><p>'+t.starterWelcome+'</p></header>'+
-      '<div class="starterChoice">'+decks+'</div></div></section></div>'
+    let body
+    if(this.intro==='welcome')body=dialogue('M1',t.welcomeLine,'welcome')
+    else {
+      const invitation=this.intro==='invite'
+      const choices=invitation?button('learn play',t.teachMe,'gold')+button('learn city',t.knowGame,'link'):
+        '<div class="starterChoice">'+Object.entries(starters).map(([id,d])=>'<div>'+
+          button('readStarter '+id,this.print(d.leader,false),'sheetCard','aria-label="'+escape(cards[d.leader].name)+'"')+
+          button('pickStarter '+id,d.title,'gold')+'</div>').join('')+'</div>'
+      body='<section class="firstTable">'+sprite('M1')+'<div class="dealBody"><header><h1 tabindex="-1">Professor Mari</h1><p>'+
+        (invitation?t.inviteLine:this.intro==='play'?t.pickLine:t.skipLine)+'</p></header>'+choices+'</div></section>'
+    }
+    return '<div class="town firstDeal"><nav>'+this.fullMarkup+'</nav>'+body+'</div>'
   }
   starterAction(action,id,next){
     const t=this.copy
-    if(!Object.hasOwn(starters,id))return
+    if(action==='welcome'||action==='learn'&&['play','city'].includes(id)){
+      this.intro=action==='welcome'?'invite':id
+      this.draw()
+      return this.main.querySelector('.firstDeal h1')?.focus({preventScroll:true})
+    }
+    if(!Object.hasOwn(starters,id)||!['play','city'].includes(this.intro))return
     const {leader,title}=starters[id]
     if(action==='readStarter')return this.showPrint(leader,command('pickStarter '+id,title))
     if(action==='pickStarter')return this.modal('<h2>'+t.keepDeck.replace('{deck}',title)+'</h2><p>'+t.starterHint+'</p>'+
-      button('keepStarter '+id+' play',t.playStarter,'gold')+button('keepStarter '+id+' city',t.skipStarter,'row'))
-    if(action!=='keepStarter'||!['play','city'].includes(next)||!this.progress.chooseStarter(id))return
+      button('keepStarter '+id+' '+this.intro,this.intro==='play'?t.playStarter:t.skipStarter,'gold')+button('close',t.cancel,'link'))
+    if(action!=='keepStarter'||next!==this.intro||!this.progress.chooseStarter(id))return
     this.binder.disconnect()
     this.rivalCache.stop()
     this.bindProfile()
     if(next==='play'){
       this.progress.city.room='club'
-      return this.click(id)
+      return this.startLesson(id)
     }
     this.save()
     this.clear()
+  }
+  startLesson(id){
+    if(this.g&&!this.g.result||!Object.hasOwn(starters,id))return
+    this.city.start(true)
+    const g=createGame('instructor',null,1,'teach-'+id)
+    perform(g,{type:'deal',first:0})
+    this.g=g
+    this.flash=''
+    this.save()
+    this.clear()
+  }
+  teach(step){
+    if(!step||step.side||this.pick||this.g.choice)return
+    const a=step.action
+    const source=a.key?'.hand [data-key="'+a.key+'"]':a.from!=null?'[data-slot="0-'+a.from+'"]':'.dealer .go'
+    this.main.querySelector(source)?.classList.add('guided')
+  }
+  lessonBar(){
+    const step=lessonStep(this.g)
+    if(!step)return ''
+    const line=step.side?this.flash:step.line||step.cue
+    return '<div class="lessonBar" role="status"><b>Professor Mari</b><span>'+escape(line||'My turn.')+'</span></div>'
   }
   fullPrint(k){
     if(this.collection.free)return this.editions[k]??prints[k]?.full
@@ -223,8 +259,17 @@ class CardsTable extends HTMLElement {
       this.artVersion=version
       for(const asset of assets){
         const name='--'+asset.split('.')[0]
-        if(version)this.root.style.setProperty(name,'url("/api/capability-packages/cards/assets/'+asset+'?v='+encodeURIComponent(version)+(paintingRevision[asset]?'&art='+paintingRevision[asset]:'')+'")')
-        else this.root.style.removeProperty(name)
+        if(!version){this.root.style.removeProperty(name);continue}
+        const src='/api/capability-packages/cards/assets/'+asset+'?v='+encodeURIComponent(version)+(paintingRevision[asset]?'&art='+paintingRevision[asset]:'')
+        this.root.style.setProperty(name,'url("'+src+'")')
+        if(asset==='hosts.webp'&&!this.g){
+          // Start the entrance when the atlas can paint, even on a cold Home tab.
+          const cast=new Image()
+          this.root.classList.add('loadingCast')
+          cast.src=src
+          const ready=()=>{if(this.artVersion===version)this.root.classList.remove('loadingCast')}
+          cast.decode().then(ready,ready)
+        }
       }
     }
     const before=this.copy
@@ -283,7 +328,7 @@ class CardsTable extends HTMLElement {
     clearTimeout(this.timer)
     if(this.g?.side===1&&!this.g.result&&!this.dialog.open&&this.isConnected&&!this.motion){
       const delay=opponentDelay(this.stats.fast,this.reduced)
-      this.timer=setTimeout(()=>this.apply(think(this.g)),delay)
+      this.timer=setTimeout(()=>this.apply(lessonFor(this.g)?legal(this.g)[0]:think(this.g)),delay)
     }
   }
   animate(actions,replaying,done){
@@ -357,7 +402,7 @@ class CardsTable extends HTMLElement {
       ${button('guide',t.guide,'row')+button('deck',t.yourDeck,'row')+button('history',t.history,'row',this.g?.log?.length?'':'disabled')}
       ${button('speed',t.pace+' · '+(this.stats.fast?t.fast:t.normal),'row')}
       ${button('sounds',t.tableSounds+' · '+(this.toys.muted?t.off:t.on),'row')}
-      ${this.g&&!this.g.result?button('abandon',t.leave,'row danger'):''}
+      ${this.g&&!this.g.result?button('abandon',lessonFor(this.g)?t.leaveLesson:t.leave,'row danger'):''}
       <p class="hint">${this.volatile?t[this.progress.problem]:t.storage}</p>
       ${button('startFresh',t.startFresh,'row danger')}`)
   }
@@ -537,15 +582,20 @@ class CardsTable extends HTMLElement {
       this.main.innerHTML=tools+`<div class="lobby"><div class="toss"><h2>Extra draw</h2><p>${who(1,g)} needed ${g.bonus} more redraws than you.</p>${this.moves.map((a,i)=>button('go '+i,'Draw '+a.count,'gold')).join('')}</div></div>`
       return
     }
+    const lesson=lessonFor(g),step=lessonStep(g)
+    if(lesson&&g.result){
+      this.main.innerHTML='<div class="town firstDeal">'+dialogue('M1',this.copy.lessonWin,'finishLesson')+'</div>'
+      return
+    }
     const setup=g.phase==='setup',promote=g.phase==='promote',bot=g.side===1
     const cmd=g.choice?'waiting':this.pick?'cancel':bot?'waiting':setup?'ready':promote?'waiting':g.phase==='action'?'prep2':'end'
     const label=cmd==='waiting'?(g.side?who(1,g):this.copy.choose):cmd==='prep2'?'Prep 2':this.copy[cmd]
     const sub=g.choice?'Resolving':setup?(g.first?who(1,g)+' goes first':'You go first'):promote?'Promote':(bot?who(1,g)+' · ':'')+({prep:'Prep 1',action:'Act',prep2:'Prep 2'}[g.phase]||'')
     const valid=this.moves.some(m=>m.type===cmd)||cmd==='cancel'
-    const cue=bot&&!g.practice?'':this.pick||g.practice||g.choice||promote?this.prompt():setup?sub:''
-    const extra=this.pick?.all?button('cancel',this.copy.cancel,'alternate'):this.pick?'':setup?button('auto',this.copy.auto,'alternate'):cmd==='prep2'?button('end',this.copy.end,'alternate'):''
+    const cue=step?(this.pick||!step.line?'':step.cue):bot&&!g.practice?'':this.pick||g.practice||g.choice||promote?this.prompt():setup?sub:''
+    const extra=this.pick?.all?button('cancel',this.copy.cancel,'alternate'):this.pick||lesson?'':setup?button('auto',this.copy.auto,'alternate'):cmd==='prep2'?button('end',this.copy.end,'alternate'):''
     const main=this.pick?.all?button('go '+this.pick.confirm,'Attack','go'):button(cmd,cmd==='waiting'?'···':label,'go',`title="${escape(sub)}" ${valid?'':'disabled'}`)
-    this.main.innerHTML=tools+`<div class="feltTable ${setup?'setting':''} ${this.pick?'aiming':''}">
+    this.main.innerHTML=this.lessonBar()+tools+`<div class="feltTable ${setup?'setting':''} ${this.pick?'aiming':''}">
       <div class="wood"></div><div class="welt"></div><div class="felt"><div class="marking"></div></div><div class="inlay"></div>
       ${this.layout(g)}
       <div class="dealer">${main+extra}</div>
@@ -554,6 +604,7 @@ class CardsTable extends HTMLElement {
       </div>`
     const row=this.main.querySelector('.hand')
     if(row)row.scrollLeft=scroll
+    this.teach(step)
     this.toys.sync()
     if(g.result)return this.opening.start()
     if(this.pick){
@@ -571,7 +622,7 @@ class CardsTable extends HTMLElement {
     const prize=type==='claim',aim=type==='aim',recover=type==='recover'
     const options=moves.map((a,i)=>{
       const u=aim?g.players[1].b[a.to]:null
-      const title=prize?'Prize '+(i+1):aim?this.cardName(u.key)+' · '+u.hp+' HP':c.labels?.[i]||label[a.type]
+      const title=prize?'Prize '+(i+1):aim?this.cardName(u.key)+' · '+u.hp+' HP':c.labels?.[c.actions.indexOf(a)]||label[a.type]
       if(a.type==='bringIn'||a.type==='findAce'||a.type==='keep'||['arrange','study','cycle','member','souvenir'].includes(a.type)){
         const incoming=a.type==='bringIn'?g.players[g.side].b[a.to]:null
         const detail=incoming?'<small>'+incoming.energy.length+' attached '+(incoming.energy.length===1?'Ace':'Aces')+(incoming.gear?' · '+this.cardName(incoming.gear):'')+'</small>':''
@@ -585,7 +636,7 @@ class CardsTable extends HTMLElement {
       }
       return button('go '+i,prize?'<i class="back blue"></i><small>'+title+'</small>':aim?'<span class="mini">'+this.print(u.key)+'</span><span>'+title+'</span><b>'+(u.hp<=10?'KO':'−10')+'</b>':title,prize?'prizePick':aim?'row aimPick':a.type==='activate'?'gold':'row')
     }).join('')
-    const text=prize?'Take one face-down card into your hand.':c.text||'Choose the first ability to resolve. All targets lock in before damage.'
+    const text=lessonStep(g)?.line||(prize?'Take one face-down card into your hand.':c.text||'Choose the first ability to resolve. All targets lock in before damage.')
     const recent=g.log.at(-1)?.text
     this.modal(`<div class="eyebrow">${g.practice?'Practice':'Turn '+g.turn} / ${prize?'Knockout':'Ability'}</div><h2>${c.title}</h2><p>${text}</p><div class="${prize?'prizeRow':''}">${options}</div>${recent?'<p class="hint">'+suitText(recent)+'</p>':''}`,true)
   }
@@ -703,6 +754,7 @@ class CardsTable extends HTMLElement {
     if(!s&&!g.side&&g.phase==='promote'&&u&&i>1){
       const options=this.moves.filter(a=>a.type==='promote'&&a.from===i)
       if(options.length===1)return this.apply(options[0])
+      if(!options.length)return this.unitInfo(s,i)
       return this.aim(options,'Choose an Active slot',{from:i})
     }
     if(u)return this.unitInfo(s,i)
@@ -753,6 +805,14 @@ class CardsTable extends HTMLElement {
       }
       case 'close':return this.close()
       case 'cancel':return this.clear()
+      case 'teach':{
+        const choices=Object.entries(starters).map(([id,d])=>'<div>'+button('guided '+id,this.print(d.leader,false),'sheetCard','aria-label="'+d.title+'"')+button('guided '+id,d.title,'gold')+'</div>').join('')
+        return this.modal('<h2>'+this.copy.tutorial+'</h2><p>'+this.copy.tutorialChoice+'</p><div class="starterChoice">'+choices+'</div>')
+      }
+      case 'guided':return this.startLesson(arg)
+      case 'finishLesson':
+        if(lessonFor(g)&&g.result)return this.click('visit city')
+        return
       case 'practice':{
         const lesson=(keys,heading,text,action)=>'<h3>'+heading+'</h3><div class="lessonTeam">'+keys.map(k=>'<div class="mini">'+this.print(k)+'</div>').join('')+'</div><p>'+suitText(text)+'</p>'+button(action,'Try '+heading,'gold')
         const choose=(key,title,mode)=>'<div>'+button(mode,this.print(key),'sheetCard','aria-label="'+title+'"')+button(mode,title,'gold')+'</div>'
@@ -795,11 +855,13 @@ class CardsTable extends HTMLElement {
         if(generated&&!entry)return
         return this.startDuel(entry?.list,entry?.difficulty)
       }
-      case 'abandon':return this.modal(`<h2>${this.copy.leave}?</h2><p>${this.copy.leaveHelp}</p>${button('leave',this.copy.confirmLeave,'row danger')+button('close',this.copy.keep,'gold')}`)
+      case 'abandon':
+        if(lessonFor(g))return this.modal('<h2>'+this.copy.leaveLesson+'?</h2><p>'+this.copy.returnLesson+'</p>'+button('leave',this.copy.leaveLesson,'row')+button('close',this.copy.keep,'gold'))
+        return this.modal(`<h2>${this.copy.leave}?</h2><p>${this.copy.leaveHelp}</p>${button('leave',this.copy.confirmLeave,'row danger')+button('close',this.copy.keep,'gold')}`)
       case 'leave':this.city.leave();this.g=null;this.save();return this.clear()
       case 'speed':s.fast=!s.fast;this.save();return this.menu()
       case 'sounds':this.toys.muted=!this.toys.muted;return this.menu()
-      case 'prizes':return this.modal('<h2>Prizes</h2><p>Each knockout lets you take one of your Prizes into your hand. Claim all four to win.</p>'+specialRules(rulesFor(g,1)))
+      case 'prizes':return this.modal('<h2>Prizes</h2><p>Each knockout lets you take one of your Prizes into your hand. Claim all of them to win.</p>'+specialRules(rulesFor(g,1)))
       case 'stock':{
         if(!i)return this.click('deck')
         const player=g.players[i]
@@ -819,6 +881,7 @@ class CardsTable extends HTMLElement {
       case 'history':return this.modal(`<h2>${this.copy.history}</h2>${this.canReplay&&!this.motion?button('replay',this.copy.replay,'row'):''}<p>${who(1,g)} plays ${g.generated?this.copy.generatedTitle:opponents[g.list]?.title||'Practice'}.</p>`+[...g.log].reverse().map(l=>`<div class="entry"><b>${l.turn||'–'} · ${who(l.side,g)}</b><span>${suitText(l.text)}</span></div>`).join(''))
       case 'go':return this.apply(this.moves[i])
       case 'auto':{
+        if(lessonFor(g))return
         const energy=p.hand.filter(k=>cards[k].type==='Ace')
         const score=k=>Math.max(0,...cards[k].moves.map(m=>pays(energy,m.cost)?m.amount||15:0))+cards[k].hp/20
         for(const a of this.moves.filter(a=>a.type==='undo'))perform(g,a)

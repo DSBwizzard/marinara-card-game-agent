@@ -78,7 +78,7 @@ Spark and Surge are neutral Equipment. On an Active Character, Spark deals 10 wh
 
 ### Start fresh
 
-Professor Mari offers **Call Your Shot** (♠♥) and **House Edge** (♦♣). Tap a leader to inspect the print. Choose one deck to keep, then play Mari with the opposite starter or head straight to the city. To replay the opening turns, visit **Mari’s Card Club → Classic Mari → Practice**. Professor Mari gives hints as you play.
+Professor Mari greets you and offers a guided game. Whether you play or skip the lesson, choose one starter to keep. Tap The High Roller or The Dealer to inspect the printed card before choosing **Call Your Shot** (♠♥) or **House Edge** (♦♣). In the lesson, Mari plays the other starter and guides each move until you take two Prizes. Visit **Mari’s Card Club → Classic Mari → Guided game** to replay either lesson with a loaner deck.
 
 For a new collection, open the **Cards menu → Start fresh… → Erase my Cards save**. This permanently resets Cards in this browser for this Engine address. It clears earned cards, discoveries, Dust, shop history, custom decks, records, the current duel, settings and generated opponents. Mari offers a new starter choice. Existing profiles keep both decks until you reset. Reinstalling the package leaves your browser save in place.
 
@@ -147,7 +147,7 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/cards-0.6.11.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/cards-0.6.12.zip`. Run the build before the browser or Engine checks.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
 - To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Cards package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.

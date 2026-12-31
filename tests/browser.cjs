@@ -37,6 +37,8 @@ async function run(){
       // This suite covers the quick duel controls. The city has its own
       // end-to-end suite, including the first screen of a fresh install.
       if(await p.locator('.firstDeal').count()){
+        await p.locator('[data-do="welcome"]').tap()
+        await p.locator('[data-do="learn city"]').tap()
         await p.locator('[data-do="pickStarter roller"]').tap()
         await p.locator('[data-do="keepStarter roller city"]').tap()
       }

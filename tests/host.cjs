@@ -41,6 +41,7 @@ const main=async()=>{
           setHost({})
         },{tag,version})
         if(await p.locator('.firstDeal').count()){
+          await tap('welcome');await tap('learn city')
           await tap('pickStarter roller')
           await tap('keepStarter roller city')
         }
@@ -125,12 +126,13 @@ const main=async()=>{
       assert.equal(reset.collection.dust,0)
       assert.equal(reset.collection.starter,'pending')
       assert.equal(reset.city.room,'city')
+      await tap('welcome');await tap('learn play')
       await tap('pickStarter house');await tap('keepStarter house play')
       assert.equal(JSON.parse(await raw()).book.selected,-2)
       assert.equal(JSON.parse(await raw()).collection.starter,'house')
-      assert.equal(JSON.parse(await raw()).game.practice,'house')
+      assert.equal(JSON.parse(await raw()).game.practice,'teach-house')
       await load()
-      assert.equal(await p.locator(tag).evaluate(e=>e.g.practice),'house')
+      assert.equal(await p.locator(tag).evaluate(e=>e.g.practice),'teach-house')
       await tap('menu');await tap('startFresh');await tap('eraseSave')
       await load()
       await free()

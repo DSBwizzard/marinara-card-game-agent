@@ -72,4 +72,4 @@ const cityArt=['portrait','wide'].flatMap(view=>['map','rooms'].map(page=>'city-
 // Every original sprite has its own master. Only ship a fallback sheet if
 // a card still needs it, keeping saved prints within the Engine asset budget.
 const sheets=[...new Set(Object.keys(sprites).filter(k=>!artwork[k]).map(k=>/^[SH]/.test(k)?'people.png':'objects.png'))]
-export const assets=[...sheets,'mari-golden.webp',...Object.values(artwork).map(id=>id+'.webp'),...cityArt]
+export const assets=[...sheets,'mari-golden.webp',...Object.values(artwork).map(id=>id+'.webp'),...cityArt,'hosts.webp']

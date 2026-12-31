@@ -1,5 +1,6 @@
 // Cards belongs to this browser profile. Never copy a player's decks into
 // Engine chat storage or a shared package directory.
+import {lessonFor} from './lessons.js'
 import {fitsOpponent} from './generated-list.js'
 import { validDeck } from './cards.js'
 import { starters, opponents, knownOpponents, currentId, previousRoster, previousLists, preReviewLists, lastOriginalRules } from './decks.js'
@@ -22,7 +23,7 @@ function replay(game,rules,tape) {
   const old=game.previousRoster
   if(old!=null&&(typeof old!=='string'||currentId(old)!==list||!Object.hasOwn(previousRoster,old)&&!Object.hasOwn(opponents,old)))throw Error('Invalid original opponent')
   const source=old||list
-  const lesson = practice === true || ['relay','house','roller'].includes(practice)
+  const lesson = !!lessonFor(game) || practice === true || ['relay','house','roller'].includes(practice)
   if (!Number.isInteger(initialSeed) || initialSeed < 0 || initialSeed > 0xffffffff ||
       !Array.isArray(plays) || typeof list !== 'string' ||
       (lesson ? list !== 'instructor'
