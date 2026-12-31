@@ -2,7 +2,7 @@
 // Engine chat storage or a shared package directory.
 import {fitsOpponent} from './generated-list.js'
 import { validDeck } from './cards.js'
-import { opponents, knownOpponents, currentId, previousRoster, previousLists, preReviewLists, lastOriginalRules } from './decks.js'
+import { starters, opponents, knownOpponents, currentId, previousRoster, previousLists, preReviewLists, lastOriginalRules } from './decks.js'
 import { earlierPrints } from './sets.js'
 import { createGame, perform } from './duel.js'
 import { recordAction } from './duel-events.js'
@@ -10,6 +10,7 @@ import { restore } from './binder.js'
 import { collection,canUse,openRival } from './collection.js'
 import {levels} from './encounter.js'
 import {cityState} from './visitors.js'
+import {clearRivalCache} from './rival-cache.js'
 
 // The original playtest has different decks and legal actions. Never replay
 // or overwrite its saves with this build.
@@ -83,10 +84,14 @@ function migrateRoster(data){
     data.game.list=currentId(data.game.list)
   }
 }
-export function openProgress(getStorage = () => globalThis.localStorage,tape) {
+function newProfile(){
   const stats = { wins: 0, losses: 0, draws: 0, fast: false }
+  return { stats, game:null, book:restore(), collection:collection({free:false,wins:{},starter:'pending'}), city:cityState() }
+}
+
+export function openProgress(getStorage = () => globalThis.localStorage,tape) {
   let storage, snapshot, problem, archivedGame
-  const state = { stats, book: restore(), collection: collection(), city:cityState(), game: null, write, get problem() { return problem } }
+  const state = { ...newProfile(), write, reset, chooseStarter, get problem() { return problem } }
   try {
     storage = getStorage()
     snapshot = storage.getItem(progressKey)
@@ -106,8 +111,10 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
     const restored = restore(book)
     const duel = game === null ? null : replay(game,data.rules,tape)
     const gate=duel?.previousRoster&&knownOpponents[duel.list]?.mari?knownOpponents[duel.list].mari+'A':duel?.list
+    const choice=current.starter==='pending'
+    const selected=restored.selected<0?Object.values(starters).find(d=>d.index===restored.selected):restored.decks[restored.selected]
     if (!openRival(current, restored.rival) ||
-        (restored.selected >= 0 && !canUse(current, restored.decks[restored.selected].list)) ||
+        (choice ? game!==null||current.free||restored.decks.length : !canUse(current,selected.list)) ||
         (duel && !duel.result && !duel.practice &&
           ((duel.generated&&!current.free)||!openRival(current, gate) || !canUse(current, duel.playerDeck)))) throw Error('Invalid collection progress')
     state.book = restored
@@ -120,20 +127,49 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
     state.city = cityState(data.city)
     if(!duel)state.city.match=null
     state.game = duel
-    Object.assign(stats, saved)
+    Object.assign(state.stats, saved)
   } catch {
     problem = snapshot == null ? 'unavailable' : 'unreadable'
+    // Keep the menu available to replace a damaged save explicitly.
+    if(problem==='unreadable')state.chooseStarter('roller')
   }
   return state
+
+  function chooseStarter(id){
+    if(state.collection.starter!=='pending'||!Object.hasOwn(starters,id))return false
+    state.collection=collection({free:false,wins:{},starter:id})
+    state.book.selected=starters[id].index
+    return true
+  }
+
+  function current(){
+    if(storage.getItem(progressKey)!==snapshot)problem='stale'
+    return problem!=='stale'
+  }
+
+  // Replace the entire save in one write, including a new city seed. Older
+  // tabs keep their old snapshots and cannot put the erased profile back.
+  function reset(){
+    try{
+      if(snapshot===undefined||!current())return false
+      const fresh=newProfile()
+      const next=JSON.stringify({rules:currentRules,...fresh})
+      clearRivalCache(storage)
+      storage.setItem(progressKey,next)
+      snapshot=next
+      problem=archivedGame=undefined
+      delete state.archived
+      Object.assign(state,fresh)
+      return true
+    }catch{
+      return false
+    }
+  }
 
   function write({ g, stats, book }) {
     if (problem) return
     try {
-      // A stale Home tab must not roll back another tab's more recent move.
-      if (storage.getItem(progressKey) !== snapshot) {
-        problem = 'stale'
-        return
-      }
+      if(!current())return
       const game = g && {
         practice: g.practice, list: g.list,
         ...(g.generated?{generated:g.generated}:{}),

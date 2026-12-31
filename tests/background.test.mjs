@@ -68,6 +68,7 @@ test('Generated Free play retains exact deck order after cache eviction, cannot 
   const store={value:null,getItem(){return this.value},setItem(k,v){this.value=v}}
   const open=()=>openProgress(()=>store)
   const state=open(),g=createGame('M3A',starter,5)
+  state.chooseStarter('roller')
   state.collection.free=true
   g.generated=generate({lead:'M3',seed:123}).list
   perform(g,{type:'deal',first:1})

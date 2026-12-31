@@ -35,7 +35,7 @@ In Free play, choose an opponent and strategy. Open the opponent deck selector a
 Visit a building or tap **Who’s playing?** on the map. Each location has three pickup opponents. The lineup changes every three completed pickup games and on a new local day. Tap **Free play** or the Dust balance to change modes or see your last boosters. Visit Classic Mari’s desk for your win record. **Menu → Quick duel** keeps the direct set and deck selector.
 
 - **Free play** starts with every card and matchup available. Try the whole expansion here, including the five-piece deck and Discarded Research. Practice and free play leave collection wins and ownership unchanged.
-- **Collection** starts with Call Your Shot, House Edge and unlimited basic Aces. Each win gives 150 Dust and two five-card boosters from the opponent’s set. A completed loss gives 25 Dust. Leaving a duel gives nothing. The first win against each Mari’s A list grants its Standard form and opens B. Golden A includes all four limbs. B wins pay normal rewards.
+- **Collection** starts with your choice of Call Your Shot or House Edge and unlimited basic Aces. Each win gives 150 Dust and two five-card boosters from the opponent’s set. A completed loss gives 25 Dust. Leaving a duel gives nothing. The first win against each Mari’s A list grants its Standard form and opens B. Golden A includes all four limbs. B wins pay normal rewards.
 - **Collection** on the city map opens your binder. Browse recent pulls, either set, your favorites or the Full Arts you’ve seen. Face-up play and shop offers reveal cards. The binder keeps your discoveries when you dust your last copy. New profiles start in Collection. Existing profiles keep their mode.
 - **Two of Hearts** sells single boosters for 200 Dust and individual cards at 25% off the crafting price. Hold one offer while you save. The counter changes each local day or after three Collection wins or losses. See [booster odds, daily orders and pricing](COLLECTION.md).
 - **My decks** shows drafts you can browse in the current mode. Free play lists with unknown cards stay in storage until you discover those cards or return to Free play. If your current deck lacks copies when you switch, Call Your Shot takes its place.
@@ -76,9 +76,15 @@ Spark and Surge are neutral Equipment. On an Active Character, Spark deals 10 wh
 
 **Choosing cards.** Volunteer Application gives a friendly Character Poisoned before you choose a basic Ace from your deck. Retcon and Change of Shift let the defender pick which Benched Character comes in if the target survives, including when Second Chance saves it. Office Mari’s Red Tape move lets her choose both Characters. Memory Nag can return another Character knocked out at the same time. Declining an optional once-per-turn trigger leaves it available for a later opportunity that turn.
 
+### Start fresh
+
+Professor Mari offers **Call Your Shot** (♠♥) and **House Edge** (♦♣). Tap a leader to inspect the print. Choose one deck to keep, then play Mari with the opposite starter or head straight to the city. To replay the opening turns, visit **Mari’s Card Club → Classic Mari → Practice**. Professor Mari gives hints as you play.
+
+For a new collection, open the **Cards menu → Start fresh… → Erase my Cards save**. This permanently resets Cards in this browser for this Engine address. It clears earned cards, discoveries, Dust, shop history, custom decks, records, the current duel, settings and generated opponents. Mari offers a new starter choice. Existing profiles keep both decks until you reset. Reinstalling the package leaves your browser save in place.
+
 ### Classic Mari practice
 
-In **Practice** choose **Call Your Shot** or **House Edge**. Professor Mari pilots the other 60-card starter. Both remain available in My decks. The opening hands repeat so you can practice the first few turns.
+In **Practice** choose **Call Your Shot** or **House Edge**. Professor Mari pilots the other 60-card starter. Practice loans you the cards for that match. In Collection, the other deck joins My decks when you have enough copies of every card in its list. The opening hands repeat so you can practice the first few turns.
 
 **Practice a combo → Try Call Your Shot** uses a fixed loaner deck based on the starter. Attach ♠ to Heavy Hitter every turn. Hit Runner for 40 on turn 3. On turn 5 use The High Roller to mark Runner, discard a card and finish with the 70 attack. Taking a Prize and drawing two cards are separate rewards.
 
@@ -141,7 +147,7 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/cards-0.6.10.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/cards-0.6.11.zip`. Run the build before the browser or Engine checks.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
 - To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Cards package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.

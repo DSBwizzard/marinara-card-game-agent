@@ -105,5 +105,5 @@ export function albumView(host,{button,print,escape,matches}){
       '<label>'+t.owned+'<input type="checkbox" '+(e.onlyOwned?'checked':'')+'></label></div>'+
       button('albumApply',t.done,'gold')+button('albumReset',t.resetFilters,'row'))
   }
-  return {filters,render}
+  return {filters,render,disconnect:()=>observer.disconnect()}
 }

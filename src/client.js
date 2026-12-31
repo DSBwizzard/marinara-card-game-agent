@@ -28,7 +28,7 @@ import {openProgress} from './progress.js'
 import {canUse,openRival,recordResult,winDust,lossDust} from './collection.js'
 import {messages} from './locale.js'
 import {symbol,face,cardPrint} from './card-view.js'
-import {knownOpponents as opponents} from './decks.js'
+import {starters,knownOpponents as opponents} from './decks.js'
 import {rivalCache} from './rival-cache.js'
 const tags={Empowered:'+20',Protected:'−20',Regenerating:'↟10',Poisoned:'☠10',Confused:'?',Locked:'Lock',Vulnerable:'!+20',Weakened:'↓20'}
 const unique=values=>Array.from(new Set(values))
@@ -126,16 +126,68 @@ class CardsTable extends HTMLElement {
     bindTableInput(this)
     this.toys=new TableToys(this)
     this.opening=new Opening(this,button)
+    this.copy=messages()
     this.progress=openProgress(undefined,this.replay)
+    this.bindProfile()
+  }
+  bindProfile(){
     this.collection=this.progress.collection
     this.stats=this.progress.stats
     this.g=this.progress.game
     this.book=this.progress.book
-    this.copy=messages()
     this.editions={}
     this.rivalCache=rivalCache(id=>this.binder.onDraft(id))
     this.binder=collectionUI(this,{button,face,suits,info:(k,full)=>this.cardInfo(k,full),print:(k,full)=>this.print(k,full)})
     this.city=cityUI(this,{button,face,ib})
+  }
+  startFresh(){
+    const t=this.copy
+    if(this.motion||!this.dialog.open||!this.dialog.querySelector('[data-do="eraseSave"]'))return
+    if(!this.progress.reset()){
+      this.storageNotice()
+      return this.modal('<h2>'+t.resetTitle+'</h2><p>'+(this.progress.problem==='stale'?t.stale:t.resetFailed)+'</p>'+button('close',t.close,'gold'),true)
+    }
+    this.rivalCache.stop()
+    this.binder.disconnect()
+    this.opening.stop()
+    this.toys.stop()
+    this.toys.muted=false
+    this.replay.reset(null)
+    this.editing=null
+    this.flash=''
+    this.resultDust=0
+    this.bindProfile()
+    this.root.querySelector('[role=status]').hidden=true
+    this.clear()
+    this.main.querySelector('.firstDeal h1')?.focus({preventScroll:true})
+  }
+  firstDeal(){
+    const t=this.copy
+    const decks=Object.entries(starters).map(([id,d])=>'<div>'+
+      button('readStarter '+id,this.print(d.leader,false),'sheetCard','aria-label="'+escape(cards[d.leader].name)+'"')+
+      button('pickStarter '+id,d.title,'gold')+'</div>').join('')
+    return '<div class="town"><section class="district firstDeal" data-room="club">'+
+      '<div class="venue"><div class="scenery"></div></div><nav>'+this.fullMarkup+'</nav>'+
+      '<div class="firstTable"><header><h1 tabindex="-1">'+t.starterTitle+'</h1><p>'+t.starterWelcome+'</p></header>'+
+      '<div class="starterChoice">'+decks+'</div></div></section></div>'
+  }
+  starterAction(action,id,next){
+    const t=this.copy
+    if(!Object.hasOwn(starters,id))return
+    const {leader,title}=starters[id]
+    if(action==='readStarter')return this.showPrint(leader,command('pickStarter '+id,title))
+    if(action==='pickStarter')return this.modal('<h2>'+t.keepDeck.replace('{deck}',title)+'</h2><p>'+t.starterHint+'</p>'+
+      button('keepStarter '+id+' play',t.playStarter,'gold')+button('keepStarter '+id+' city',t.skipStarter,'row'))
+    if(action!=='keepStarter'||!['play','city'].includes(next)||!this.progress.chooseStarter(id))return
+    this.binder.disconnect()
+    this.rivalCache.stop()
+    this.bindProfile()
+    if(next==='play'){
+      this.progress.city.room='club'
+      return this.click(id)
+    }
+    this.save()
+    this.clear()
   }
   fullPrint(k){
     if(this.collection.free)return this.editions[k]??prints[k]?.full
@@ -306,7 +358,8 @@ class CardsTable extends HTMLElement {
       ${button('speed',t.pace+' · '+(this.stats.fast?t.fast:t.normal),'row')}
       ${button('sounds',t.tableSounds+' · '+(this.toys.muted?t.off:t.on),'row')}
       ${this.g&&!this.g.result?button('abandon',t.leave,'row danger'):''}
-      <p class="hint">${this.volatile?t[this.progress.problem]:t.storage}</p>`)
+      <p class="hint">${this.volatile?t[this.progress.problem]:t.storage}</p>
+      ${button('startFresh',t.startFresh,'row danger')}`)
   }
   coin(){
     const g=this.g
@@ -467,6 +520,10 @@ class CardsTable extends HTMLElement {
     if(this.editing)return this.binder.render()
     const g=this.g,scroll=this.main.querySelector('.hand')?.scrollLeft||0
     this.moves=g?legal(g):[]
+    if(this.collection.starter==='pending'){
+      this.main.innerHTML=this.firstDeal()
+      return
+    }
     if(this.city.active){
       this.main.innerHTML=this.city.render()
       return
@@ -670,9 +727,16 @@ class CardsTable extends HTMLElement {
     if(value.startsWith('loot '))return this.opening.act(value.slice(5))
     const [action,arg,arg2,arg3]=value.split(' '),g=this.g,s=this.stats,i=Number(arg)
     const p=g?.players[0]
+    if(this.collection.starter==='pending'&&!['full','close'].includes(action))return this.starterAction(action,arg,arg2)
     if(this.city.click(action,arg,arg2)!==false||this.binder.click(action,arg,arg2)!==false)return
     switch(action){
       case 'menu':return this.menu()
+      case 'startFresh':{
+        const t=this.copy
+        return this.modal('<h2>'+t.resetTitle+'</h2><p>'+t.resetScope+'</p><p><strong>'+t.resetWarning+'</strong></p>'+
+          button('eraseSave',t.eraseSave,'row danger')+button('close',t.cancel,'gold'))
+      }
+      case 'eraseSave':return this.startFresh()
       case 'full':if(this.dialog.querySelector('.deckMenu'))this.dialog.close();return this.capabilityProps?.browserFullscreen?.setActive?.(!this.full)
       case 'guide':return this.modal(guide(this.g?.previousFieldRules,this.g?.previousFinish))
       case 'edition':{

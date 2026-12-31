@@ -139,8 +139,8 @@ test('One for You cares only about a manual attachment to the other Active',()=>
     assert.equal(damage(g,0,1,0),50)
   }
 })
-test('Both starters remain playable and protect one shared allocation, with matching rarity counts',()=>{
-  const c=collection()
+test('Existing collections retain both protected lists and their shared allocation',()=>{
+  const c=collection({free:false,wins:{}})
   assert.equal(protectedCopies(c,'E2'),3)
   for(const deck of [starter,houseEdge]){
     assert.ok(validDeck(deck)&&canUse(c,deck))
@@ -156,6 +156,44 @@ test('Both starters remain playable and protect one shared allocation, with matc
   assert.ok(!pools[foundation].includes('F27')&&pools[foundation].includes('DL'))
   assert.ok(cards.F27)
 })
+test('Choose once, collect the other deck, then reset to a new choice',()=>{
+  for(const [id,deck,other,leader] of [['roller',starter,houseEdge,'DL'],['house',houseEdge,starter,'L1']]){
+    const store={getItem(){return this.s??null},setItem(k,v){this.s=v}}
+    const open=()=>openProgress(()=>store)
+    const s=open()
+    assert.equal(s.collection.starter,'pending')
+    assert.equal(s.chooseStarter('both'),false)
+    assert.ok(s.chooseStarter(id))
+    assert.equal(s.chooseStarter(id==='roller'?'house':'roller'),false)
+    const c=s.collection
+    assert.ok(canUse(c,deck)&&!canUse(c,other))
+    assert.ok(!c.seen.includes(leader))
+    assert.equal(c.seen.length,id==='roller'?20:19)
+    assert.equal(protectedCopies(c,leader),0)
+    assert.equal(protectedCopies(c,'E2'),3)
+    assert.throws(()=>dustOne(c,id==='roller'?'L1':'DL'))
+    s.write({...s,g:null})
+    assert.deepEqual(open().collection,c)
+    let needed=0
+    for(const [k,n] of Object.entries(other)){
+      if(cards[k].type==='Ace')continue
+      assert.ok(pools[foundation].includes(k))
+      for(let i=protectedCopies(c,k);i<n;i++){
+        grant(c,k)
+        needed++
+      }
+    }
+    assert.equal(needed,25)
+    assert.ok(canUse(c,other))
+    dustOne(c,leader)
+    assert.ok(!canUse(c,other)&&canUse(c,deck))
+    assert.ok(s.reset())
+    const fresh=open()
+    assert.equal(fresh.collection.starter,'pending')
+    assert.ok(fresh.chooseStarter(id==='roller'?'house':'roller'))
+    assert.ok(canUse(fresh.collection,other)&&!canUse(fresh.collection,deck))
+  }
+})
 test('Both tutorial directions use the opposite full deck, resume and award nothing',()=>{
   for(const [lesson,seed,opponent,team] of [['house',83,starter,['DL','D4']],['roller',387,houseEdge,['S4','L1']]]){
     const store={getItem(){return this.s??null},setItem(k,v){this.s=v}},s=openProgress(()=>store)
@@ -164,17 +202,18 @@ test('Both tutorial directions use the opposite full deck, resume and award noth
     assert.deepEqual([...g.players[1].deck,...g.players[1].hand].sort(),deckFor(opponent).sort())
     team.forEach((key,to)=>perform(g,{type:'play',key,to}))
     perform(g,{type:'ready'})
-    s.book.selected=-2
+    assert.ok(s.chooseStarter(lesson))
     s.write({...s,g})
     const resumed=openProgress(()=>store)
     assert.deepEqual(resumed.game,g)
-    assert.equal(resumed.book.selected,-2)
+    assert.equal(resumed.book.selected,lesson==='house'?-2:-1)
     assert.equal(recordResult(s.collection,{...g,result:{winner:0}}),0)
   }
 })
 test('Current builds replay Research, Fan Club and Quartermaster with the live recipes',()=>{
   for(const id of ['M3A','M3B','F26']){
     const store={getItem(){return this.s??null},setItem(k,v){this.s=v}},s=openProgress(()=>store)
+    s.chooseStarter('roller')
     s.collection.free=true
     grant(s.collection,'DL',true)
     const g=createGame(id,starter,51)

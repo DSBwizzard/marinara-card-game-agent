@@ -78,6 +78,7 @@ test('Reload pins the pilot, while older four-Prize Golden saves survive another
     const store={getItem(){return this.data??null},setItem(k,v){this.data=v}}
     const open=()=>openProgress(()=>store)
     const state=open()
+    state.chooseStarter('roller')
     state.collection.free=true
     state.book.rival='M4A'
     const g=begin('M4A',previousEncounter?{previousEncounter:true,generated:opponents.M4A.prior}:{difficulty:'Expert'})

@@ -100,7 +100,7 @@ test('Old receipts, copies and balances load intact. Inconsistent editions are r
     last:{id:'M1A',packs:[['M1','M2','M3','M4','M5'],['M1','M2','M3','M4','M5']]}}
   const {recent,seen,pinned,foils,shop,...ledger}=collection(old)
   assert.ok(seen.includes('M1'))
-  assert.deepEqual(ledger,{...old,fullArt:{},legacySpark:false})
+  assert.deepEqual(ledger,{...old,fullArt:{},legacySpark:false,starter:'both'})
   for(const fullArt of [{M1:3},{M1:-1},{M3:0},{bad:1},[]])assert.throws(()=>collection({...old,fullArt}))
   for(const fullArt of [['M1'],['M1','L1'],['P1AG',null]])assert.throws(()=>collection({...old,last:{...old.last,fullArt}}))
 })
