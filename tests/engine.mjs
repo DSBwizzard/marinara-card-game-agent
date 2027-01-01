@@ -1,4 +1,4 @@
-// Integration boundary only. No Engine checkout or Node modules ship with Cards.
+// Integration boundary only. No Engine checkout or Node modules ship with Aces High.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs'
@@ -14,14 +14,14 @@ const {capabilityPackageManifestSchema}=await engine('packages/shared/dist/schem
 const {buildWebCore,SHIPPED_FOLDER,writeShippedFiles}=await engine('scripts/build-web-core.mjs')
 const {loadPhoneBundle}=await engine('scripts/regressions/fixtures/phone-bundle.ts')
 const {MemoryBackend}=await engine('scripts/regressions/fixtures/device-files-backend.ts')
-const bytes=readFileSync((process.env.CARDS_ARTIFACTS||'artifacts')+'/cards-'+pkg.version+'.zip')
+const bytes=readFileSync((process.env.CARDS_ARTIFACTS||'artifacts')+'/aces-high-'+pkg.version+'.zip')
 const manifest=JSON.parse(new AdmZip(bytes).readAsText('manifest.json'))
 capabilityPackageManifestSchema.parse(manifest)
 assert.deepEqual(manifest.permissions,['ui'])
 assert.deepEqual(manifest.entrypoints,{agents:'agents.json',client:'client.js'})
 assert.equal(manifest.restartRequired,false)
 const hash=data=>createHash('sha256').update(data).digest('hex')
-const artifact={url:'https://packages.example/cards.zip',bytes:bytes.length,sha256:hash(bytes)}
+const artifact={url:'https://packages.example/aces-high.zip',bytes:bytes.length,sha256:hash(bytes)}
 const responses=new Map()
 function offer(zip,manifest,artifact){
   const catalog={schemaVersion:1,generatedAt:'2026-12-26T00:00:00.000Z',packages:[{manifest,category:'misc',artifact}]}

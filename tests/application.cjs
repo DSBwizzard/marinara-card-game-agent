@@ -2,7 +2,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'@playwright/test')
 const assert=require('node:assert/strict')
 const {createHash}=require('node:crypto')
 const fs=require('node:fs')
-const archive=(process.env.CARDS_ARTIFACTS||'artifacts')+'/cards-'+require('../package.json').version+'.zip'
+const archive=(process.env.CARDS_ARTIFACTS||'artifacts')+'/aces-high-'+require('../package.json').version+'.zip'
 const zip=new (require('adm-zip'))(archive)
 const manifest=JSON.parse(zip.readAsText('manifest.json'))
 const base=process.env.CARDS_LOOPBACK
@@ -30,7 +30,7 @@ async function main(){
     console.log(manifest.version,'live bundle and all artwork verified')
     p.setDefaultTimeout(30000)
     const cache=new Map()
-    p.on('response',r=>{if(r.status()>=400&&r.url().includes('/cards/')) console.log('Cards HTTP error',r.status())})
+    p.on('response',r=>{if(r.status()>=400&&r.url().includes('/cards/')) console.log('Aces High HTTP error',r.status())})
     await p.route('**/*',async r=>{
       const req=r.request()
       if(new URL(req.url()).origin!==base||!['GET','HEAD','OPTIONS'].includes(req.method()))return r.abort()
@@ -71,7 +71,7 @@ async function main(){
       }
       else{
         await click(p.locator('[aria-controls="marinara-home-browser-tab-menu"]'))
-        await click(p.locator('#marinara-home-browser-tab-menu').getByText('Cards',{exact:true}))
+        await click(p.locator('#marinara-home-browser-tab-menu').getByText('Aces High',{exact:true}))
       }
       try{await agent.waitFor({timeout:9000})}
       catch(e){

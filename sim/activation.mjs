@@ -72,7 +72,7 @@ function concerns(list){
 }
 export function report(games){
   const ids=Object.keys(opponents)
-  const lines=['# Cards | Starter and opponent activation audit','']
+  const lines=['# Aces High | Starter and opponent activation audit','']
   const add=(...s)=>lines.push(...s,'')
   const table=(labels,rows)=>add('| '+labels.join(' | ')+' |','|'+labels.map(()=>'---').join('|')+'|',...rows.map(r=>'| '+r.join(' | ')+' |'))
   const total=ids.reduce((n,id)=>n+games[id].games,0)/2+games.original.games+games.starter.games+
@@ -130,7 +130,7 @@ export function report(games){
     const detail=type=>rows.filter(([k])=>cards[k].type===type).map(([k,r])=>fmt(k,r)).join(' · ')||'—'
     return [id,detail('Character'),detail('Equipment')]
   }))
-  add('Reproduce with `node sim/activation.mjs` from the Cards checkout.')
+  add('Reproduce with `node sim/activation.mjs` from the Aces High checkout.')
   const dir='output/battles/activation'
   mkdirSync(dir,{recursive:true})
   writeFileSync(dir+'/REPORT.md',lines.join('\n'))

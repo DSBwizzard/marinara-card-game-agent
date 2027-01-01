@@ -6,7 +6,7 @@ const styles=readFileSync('src/pinstripe.css','utf8')+'\n'+readFileSync('src/ill
 const script=await build({entryPoints:['sim/full-art-gallery.js'],bundle:true,write:false,minify:true})
 writeFileSync('FULL_ART.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><title>Cards · Full Art collection</title>
+<meta name="color-scheme" content="dark"><title>Aces High · Full Art collection</title>
 <style>
 ${palette}
 ${styles}

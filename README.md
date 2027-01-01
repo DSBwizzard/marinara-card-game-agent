@@ -1,12 +1,12 @@
-# Marinara Cards
+# Aces High
 
-This project builds a Marinara Engine Agent App for Home → Cards. Open it on a phone or desktop, or use the expand button inside Cards to enter Marinara’s fullscreen view. The Agent has a client entry point and UI permission only. Optional conversations use a saved Marinara chat model when you join a table, start a chat or send a response.
+This project builds a Marinara Engine Agent App for Home → Aces High. Open it on a phone or desktop, or use the expand button inside Aces High to enter Marinara’s fullscreen view. The Agent has a client entry point and UI permission only. Optional conversations use a saved Marinara chat model when you join a table, start a chat or send a response.
 
 The two sets contain 250 distinct cards. Play a rival with either starter deck, open boosters and build a deck from your collection, or use Free play to try any list. Read the [rulebook](RULEBOOK.md) or see [development and the game data](DEVELOPMENT.md).
 
 ## Agent Organizer
 
-Cards and Villages share a [custom Agent Organizer catalog](https://raw.githubusercontent.com/DSBwizzard/marinara-villages-agent/agent-catalog/catalog.json). If your Engine already uses this catalog, open Agent Organizer, check for updates and choose **Update** on Cards. Choose **Install** on a new Engine. Open Home → Cards again after the update. The Engine keeps one previous version for rollback. Your browser keeps your game progress separately.
+Aces High and Villages share a [custom Agent Organizer catalog](https://raw.githubusercontent.com/DSBwizzard/marinara-villages-agent/agent-catalog/catalog.json). If your Engine already uses this catalog, open Agent Organizer, check for updates and choose **Update** on Aces High. Choose **Install** on a new Engine. Open Home → Aces High again after the update. The Engine keeps one previous version for rollback. Your browser keeps your game progress separately.
 
 ## License
 
@@ -32,7 +32,7 @@ In Collection, the [city rivals](CITY_PLAYTEST.md#how-rivals-change) collect car
 
 On the map, tap the newspaper for **The Daily Deal**. Tap **Who’s playing? → Players** to save favorites, check your match record and look through cards you’ve seen an opponent use. [Player profiles and the paper](CITY_PLAYTEST.md#players-and-the-daily-deal) start keeping a history with your next Collection game.
 
-In Free play, choose an opponent and strategy. Open the opponent deck selector and choose **Generate a rival**. You may close the panel while the browser checks lists in the background. Open the same panel again to start a generated duel or choose the official deck. Generated lists never pay rewards. Keep **Auto** or choose **One action**, **Two actions** or **Replies** to control how far ahead the opponent plans. For generated opponents this also sets a [deck strength target](DECK_GENERATION.md). Cards flags a different planning setting if the generator offers an alternative. The save records the list and pilot so that a new batch or an expired cache cannot change an unfinished duel.
+In Free play, choose an opponent and strategy. Open the opponent deck selector and choose **Generate a rival**. You may close the panel while the browser checks lists in the background. Open the same panel again to start a generated duel or choose the official deck. Generated lists never pay rewards. Keep **Auto** or choose **One action**, **Two actions** or **Replies** to control how far ahead the opponent plans. For generated opponents this also sets a [deck strength target](DECK_GENERATION.md). Aces High flags a different planning setting if the generator offers an alternative. The save records the list and pilot so that a new batch or an expired cache cannot change an unfinished duel.
 
 ## Choose how to play
 
@@ -46,15 +46,15 @@ Visit a building or tap **Who’s playing?** on the map. Each location has three
 
 ## Social play
 
-In Collection, open **Two of Hearts → Join them**. Choose a saved chat model on your first visit. Read the exchange, pick a response, type your own or walk away. Tap a name to arrange a game. Choose **Inspect** to check the latest conversation request and raw reply. If a request fails, **Retry** sends it again. **Pickup game** stays available independently of the conversation.
+In Collection, open **Two of Hearts → Join them**. Choose a saved chat model on your first visit. Read the exchange, pick a response, type your own or walk away. Tap a name to arrange a game. If a request fails, **Retry** sends it again. **Pickup game** stays available independently of the conversation.
 
-**Who’s playing? → Players** opens profiles. Use **Chat** for a private conversation and **At the table** for match formats, stories and exchanges. **Invite a Character** lets you review a Marinara Character’s personality, art, starting deck and habits before they take a seat. [City playtest notes](CITY_PLAYTEST.md#social-play) cover the rules and what Cards shares with the model.
+**Who’s playing? → Players** opens profiles. Use **Chat** for a private conversation and **At the table** for match formats, stories and exchanges. **Invite a Character** lets you review a Marinara Character’s personality, art, starting deck and habits before they take a seat. [City playtest notes](CITY_PLAYTEST.md#social-play) cover the rules and what Aces High shares with the model.
 
 ## At the table
 
 Flick a Prize chip across the felt, or hold it briefly to lift it onto another chip. Each chip still represents a Prize. Use **Menu → Table sounds** to mute the table for this session.
 
-After a Collection win, choose **Collect boosters**. Drag either pack, swipe across its top seam, double-tap it or choose **Open a pack**. Flip cards in any order and tap a face-up card to read its print. **Reveal all** goes straight to the results. Cards saves your rewards when the duel ends. Reloading the opening shows the same pulls.
+After a Collection win, choose **Collect boosters**. Drag either pack, swipe across its top seam, double-tap it or choose **Open a pack**. Flip cards in any order and tap a face-up card to read its print. **Reveal all** goes straight to the results. Aces High saves your rewards when the duel ends. Reloading the opening shows the same pulls.
 
 ## Build a deck
 
@@ -90,7 +90,7 @@ Spark and Surge are neutral Equipment. On an Active Character, Spark deals 10 wh
 
 Professor Mari greets you and offers a guided game. Whether you play or skip the lesson, choose one starter to keep. Tap The High Roller or The Dealer to inspect the printed card before choosing **Call Your Shot** (♠♥) or **House Edge** (♦♣). In the lesson, Mari plays the other starter and guides each move until you take two Prizes. Visit **Mari’s Card Club → Classic Mari → Guided game** to replay either lesson with a loaner deck.
 
-For a new collection, open the **Cards menu → Start fresh… → Erase my Cards save**. This permanently resets Cards in this browser for this Engine address. It clears earned cards, discoveries, Dust, shop history, custom decks, records, the current duel, settings and generated opponents. Mari offers a new starter choice. Existing profiles keep both decks until you reset. Reinstalling the package leaves your browser save in place.
+For a new collection, open the **Aces High menu → Start fresh… → Erase my Aces High save**. This permanently resets Aces High in this browser for this Engine address. It clears earned cards, discoveries, Dust, shop history, custom decks, records, the current duel, settings and generated opponents. Mari offers a new starter choice. Existing profiles keep both decks until you reset. Reinstalling the package leaves your browser save in place.
 
 ### Classic Mari practice
 
@@ -118,7 +118,7 @@ Ordinary duplicates can fight side by side and share trigger events. Each player
 
 Choose a face-down Prize after a KO. A single remaining Prize is automatic. When several different abilities trigger together, choose their order and targets before any hits resolve. The history shows how they resolved.
 
-Tap a visible card during an animation to pause and inspect its print. Close the print to resume. **»** skips the current animation sequence. The menu includes help, the written duel history and Normal or Fast animation speed. Cards respects your device’s reduced motion setting.
+Tap a visible card during an animation to pause and inspect its print. Close the print to resume. **»** skips the current animation sequence. The menu includes help, the written duel history and Normal or Fast animation speed. Aces High respects your device’s reduced motion setting.
 
 Tap the history arrow on the felt to replay the opponent’s latest turn at normal speed. **×** returns to the current board. Replay shows the original draws face down, honors revealed cards and repeats the original coin flips. It never spends a move or pays out rewards. You can also start replay from the written history after a duel. The [rulebook](RULEBOOK.md) and [mechanical vocabulary](MECHANICAL_VOCABULARY.md) cover the game rules.
 
@@ -142,12 +142,12 @@ The two editions share [one master illustration](assets/ART.md) and a deck limit
 
 - The downloadable Agent owns the rules, opponents and table. The Engine host owns package validation, Home navigation, fullscreen and serving the declared artwork. A Home update can change the available controls without resetting a pending choice or a search. The main controls follow the host locale in English or Spanish. The authored cards, move descriptions and detailed rules are in English.
 - [Progress](src/progress.js) stores a deck and action log. A reload replays legal moves from the deal seed. Stale tabs and unreadable data disable writes and show a warning. A storage failure still allows in-memory play.
-- The package includes 251 card artwork files and four city files. Cards uses the Engine’s model picker, generation, Character catalog and sprite routes. The Engine handles provider credentials. Cards saves its own conversations and model selection in this browser. It leaves Engine chats and global preferences alone. Only the test harness imports staging’s schema and phone core.
+- The package includes 251 card artwork files, four city files, the host sprite sheet and a separate Ace of Spades tab icon. Aces High uses the Engine’s model picker, generation, Character catalog and sprite routes. The Engine handles provider credentials. Aces High saves its own conversations and model selection in this browser. It leaves Engine chats and global preferences alone. Only the test harness imports staging’s schema and phone core.
 - This build targets Engine 2.5.4 staging at `e32cae975be3434abd780ccdb7746ea4b658db1c`. The package keeps its Engine 2.5.3 minimum and Capability API 1.837. The host implements API 1.878. Staging's official-catalog policy applies to standalone iPhone packages.
 
 ## Build and test
 
-Use Node 24. Run these commands from the Cards checkout.
+Use Node 24. Run these commands from the Aces High checkout.
 
 ```sh
 npm ci
@@ -157,9 +157,9 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/cards-0.6.15.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/aces-high-0.6.17.zip`. Run the build before the browser or Engine checks.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
-- To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Cards package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.
+- To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Aces High package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.
 - To run the Home integration test, install the ZIP in a disposable staging test runtime. Set `CARDS_LOOPBACK` to its loopback HTTP origin and run `node tests/application.cjs`. It checks the runtime and package, verifies asset hashes and exercises the actual Home tab. Use a synthetic runtime only.
 - Run `node sim/catalogue.mjs` to rebuild both catalogues. See the [simulation instructions](sim/README.md) for paired battle tests. [Earlier verification](VERIFICATION.md) describes the original playtest build.

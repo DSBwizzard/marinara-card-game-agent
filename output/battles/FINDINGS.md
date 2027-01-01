@@ -1,6 +1,6 @@
 # First Message playtest
 
-**Marinara Cards 0.4.2 · 200,448 simulated duels · 32 tournament decks · 104 cards played**
+**Aces High 0.4.2 · 200,448 simulated duels · 32 tournament decks · 104 cards played**
 
 The most promising result was a chain that started with one of our own Characters getting knocked out. The biggest balance problem was how consistently the deck behind that chain could win even against decks trying to do completely different things.
 

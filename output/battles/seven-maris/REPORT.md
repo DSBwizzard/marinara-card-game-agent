@@ -1,6 +1,6 @@
 # Seven Maris · Official opponents
 
-Each pairing played 64 deals twice with opposite starting orders. Player seats alternate by deal. Each side used the regular Cards pilot. Draws are included in the denominator. Starter results are separate from opponent standings. The seed is 7700021.
+Each pairing played 64 deals twice with opposite starting orders. Player seats alternate by deal. Each side used the regular Aces High pilot. Draws are included in the denominator. Starter results are separate from opponent standings. The seed is 7700021.
 
 The official field played 24,320 games. The first player won 12,169, the second won 12,122, and 29 were draws. The 14 mixed decks won 49.1% of their 10,752 games against the six First Message decks.
 

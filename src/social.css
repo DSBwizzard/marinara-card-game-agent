@@ -17,7 +17,6 @@ dialog:has(.conversation)::backdrop{background:linear-gradient(#040e1a7a,#031413
 dialog:has(.conversation) article{padding:0}
 dialog:has(.conversation) .icon{background:#0009;top:0;right:0}
 .conversation header{padding:0 52px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:9px;font:bold italic clamp(16px,4cqw,21px) var(--serif);text-shadow:0 2px 3px #000}
-.conversation header>div{display:flex;gap:12px}
 .conversation .voice{min-height:44px;font:600 13px system-ui;text-decoration:underline;text-underline-offset:.3em;text-shadow:0 2px 2px #000}
 .cast{display:flex;justify-content:center;height:clamp(120px,34dvh,360px);overflow:hidden}
 .cast>div{display:grid;place-items:end center;width:47%;min-height:0}
@@ -39,10 +38,6 @@ dialog:has(.conversation) .icon{background:#0009;top:0;right:0}
 .exchange .secondLine b{color:#a0eed5}
 .exchange .playerLine b{color:#d7c4fe}
 .exchange p:last-child{margin-bottom:4px}
-.inspectChat{background:#062326;border:1px solid #bfa56c;border-radius:14px;padding:14px;text-align:left;max-height:76dvh;overflow:auto;overscroll-behavior:contain;user-select:text;-webkit-user-select:text}
-.inspectChat h3{color:#ffdf93;font:600 15px system-ui}
-.inspectChat pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.45 monospace;cursor:text;user-select:text;-webkit-user-select:text}
-.inspectChat p{font:14px system-ui;color:#f5d29c}
 .banter small{display:block;color:#f5d29c;margin-block:6px}
 .answers{display:flex;gap:8px}
 .answers button,.personActions{flex:1;min-width:0;min-height:44px;padding:7px;color:#ffe6b7;font:600 14px/1.25 system-ui;overflow-wrap:anywhere}

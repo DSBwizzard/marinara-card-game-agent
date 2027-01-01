@@ -1,6 +1,6 @@
 # Comparing rival progression
 
-These offline simulations use synthetic collections. They do not read or update a player profile. Run from the Cards checkout with Node 24.
+These offline simulations use synthetic collections. They do not read or update a player profile. Run from the Aces High checkout with Node 24.
 
 ```sh
 node --test sim/rival-habits.test.mjs

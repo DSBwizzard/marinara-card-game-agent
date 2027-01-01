@@ -351,7 +351,7 @@ class CardsTable extends HTMLElement {
     this.moves=[]
     this.pick=null
     const motion=this.motion=new TableMotion(this,replaying)
-    return motion.play(actions).catch(error=>console.error('Cards playback',error)).finally(()=>{
+    return motion.play(actions).catch(error=>console.error('Aces High playback',error)).finally(()=>{
       if(this.motion!==motion)return
       motion.stop()
       this.motion=null

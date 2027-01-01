@@ -1,4 +1,4 @@
-# Marinara Cards | Mechanical vocabulary
+# Aces High | Mechanical vocabulary
 
 **First pass • Edition 8 • Recovery choices and Active slots from rulebook edition 11**  
 A card design reference for Marinara Engine.

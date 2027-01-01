@@ -1,4 +1,4 @@
-# Cards · Next playable pass
+# Aces High · Next playable pass
 
 The local playtest includes all 60 collectible Full Arts, the felt board, direct hand controls, targeting, opponent turn playback, the four city locations and pickup games.
 

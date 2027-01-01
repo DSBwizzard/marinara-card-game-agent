@@ -1,4 +1,4 @@
-# Writing rules for Cards
+# Writing rules for Aces High
 
 Use these conventions for First Message, Professor Mari and player-made sets. The [rulebook](RULEBOOK.md#21-resolving-a-play) and [timing vocabulary](MECHANICAL_VOCABULARY.md#03-timing-words) cover timing. Proposed changes are marked separately.
 
@@ -32,7 +32,7 @@ A missing required recipient blocks the play before payment. That differs from a
 
 **Writing future printings.** Use “Deal 10 damage to target opposing Active Character” for an aimed Utility. Use “choose” for a mode, a payment, an attachment to move, a discarded card to recover or a replacement chosen after damage. Use “your partner” for a fixed recipient. “Each” affects the group and “random” lets the game select. Keep both separate from player-selected targets.
 
-**How Magic differs.** In [Magic’s Comprehensive Rules, §§115, 601.2c, 603.3d and 608.2b](https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt), card text or a rule such as the one for an Aura specifies targets. A choice alone does not indicate targeting. Targets are chosen when casting a spell, activating an ability or putting a triggered ability on the stack. On resolution, losing every target stops the spell or ability, including an independent draw. With at least one legal target left, it resolves as far as possible. Cards has similar lost-target rules for chosen recipients. Its actions and trigger groups resolve through a queue without a general window for counterplays. The engine checks recipients in each supported effect. It does not implement a universal Magic stack or target system.
+**How Magic differs.** In [Magic’s Comprehensive Rules, §§115, 601.2c, 603.3d and 608.2b](https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt), card text or a rule such as the one for an Aura specifies targets. A choice alone does not indicate targeting. Targets are chosen when casting a spell, activating an ability or putting a triggered ability on the stack. On resolution, losing every target stops the spell or ability, including an independent draw. With at least one legal target left, it resolves as far as possible. Aces High has similar lost-target rules for chosen recipients. Its actions and trigger groups resolve through a queue without a general window for counterplays. The engine checks recipients in each supported effect. It does not implement a universal Magic stack or target system.
 
 ## Thank You Note
 
@@ -64,9 +64,9 @@ This links both rewards to the removal. If the card should be disabled when no s
 | Must the first step succeed? | Do X. If you do, do Y and Z. | Both Y and Z depend on X. Keep them together. |
 | Can I decline? | You may do X. If you do, do Y. | Declining skips Y. Include “may” only for a real choice. |
 | Does the amount or result matter? | If both opposing Actives took damage this way, … | Check actual damage to both. An attempted hit is insufficient. |
-| Must something still be true later? | If … is still … when this resolves, … | State the second check explicitly under Cards rules. |
+| Must something still be true later? | If … is still … when this resolves, … | State the second check explicitly under Aces High rules. |
 
-Cards uses **“If you do”** on cards for the full-success check called **“If you did”** in §21. For partial outcomes, name the precise event. For instance, “If you discarded a card this way” can succeed after discarding one of two, while full payment of a two-card cost requires both.
+Aces High uses **“If you do”** on cards for the full-success check called **“If you did”** in §21. For partial outcomes, name the precise event. For instance, “If you discarded a card this way” can succeed after discarding one of two, while full payment of a two-card cost requires both.
 
 ### Keep the condition next to its reward
 
@@ -78,10 +78,10 @@ Cards uses **“If you do”** on cards for the full-success check called **“I
 
 Wizards uses three particularly useful patterns in its [Modern Horizons 2 release notes](https://magic.wizards.com/en/news/feature/modern-horizons-2-release-notes-2021-06-04). Faithless Salvaging can draw with an empty hand. Territorial Kavu links a draw to a discard. Bone Shards requires payment before casting. These isolate sequence, dependence and cost using a familiar action.
 
-The [Magic Comprehensive Rules](https://magic.wizards.com/en/rules) cover full payment and additional costs in 118.3, 118.8 and 601.2h, resolution costs in 118.12, and instruction order, targets and impossible actions in 608.2b–c and 609.3. Two differences are worth preserving in Cards.
+The [Magic Comprehensive Rules](https://magic.wizards.com/en/rules) cover full payment and additional costs in 118.3, 118.8 and 601.2h, resolution costs in 118.12, and instruction order, targets and impossible actions in 608.2b–c and 609.3. Two differences are worth preserving in Aces High.
 
-- In Magic, “if you do” checks choosing an optional payment or starting a mandatory payment during resolution. A replacement can change the actual event. For Cards, keep the existing success check and name the actual result when prevention or replacement matters.
-- Magic’s intervening “if” in 603.4 can check a trigger twice. Cards checks the trigger once unless the card explicitly requests another check. Target legality has its own check in [§22](RULEBOOK.md#22-losing-a-target).
+- In Magic, “if you do” checks choosing an optional payment or starting a mandatory payment during resolution. A replacement can change the actual event. For Aces High, keep the existing success check and name the actual result when prevention or replacement matters.
+- Magic’s intervening “if” in 603.4 can check a trigger twice. Aces High checks the trigger once unless the card explicitly requests another check. Target legality has its own check in [§22](RULEBOOK.md#22-losing-a-target).
 
 Wizards recommends comparing similar recent wording and testing different readings with players in [Nuts & Bolts 8](https://magic.wizards.com/en/news/making-magic/nuts-bolts-troubleshooting-2016-02-15). For each new card, ask a reader what happens when the first step fails, who pays, who chooses, which benefits remain and whether the Utility is spent. Compare those answers with the legal plays, preview and result.
 

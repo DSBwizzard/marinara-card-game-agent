@@ -1,4 +1,4 @@
-# Cards | Starter and opponent activation audit
+# Aces High | Starter and opponent activation audit
 
 The starter now includes two Surges. The 20 official opponents and the lesson lists keep their existing cards.
 
@@ -117,4 +117,4 @@ Each fraction counts games with at least one activation over games where the car
 | M7A | Party Mari 345/362 · Escort 48/310 | Spark 76/218 · Light Stick 51/173 · Second Chance 117/232 · Friendship Pin 48/274 · Reserve pack 78/146 |
 | M7B | After-Party Mari 82/365 · Trail Nurse 92/168 | Typing Indicator 10/93 · First Aid Pouch 38/98 · Friendship Pin 36/253 · Padding 151/228 · Reserve pack 111/212 |
 
-Reproduce with `node sim/activation.mjs` from the Cards checkout.
+Reproduce with `node sim/activation.mjs` from the Aces High checkout.

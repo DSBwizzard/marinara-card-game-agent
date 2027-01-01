@@ -39,6 +39,6 @@ Dust Extras converts only surplus Standard copies above the playable limit. Full
 
 ## Reproduction
 
-Run `node sim/full-art-chase.mjs` from the Cards checkout. The script runs 10,000 fresh collections per set and win rate, 80,000 total, plus one million independent boosters per set and a check of all bonus-roll intervals. It applies the actual collection functions to sampled completed wins and losses. The rates are inputs, independent of deck strength, and no live profile is involved. Opponents rotate within the target set in registry order after each win. The JSON includes both outcomes per run group and a separate reward-only saving baseline.
+Run `node sim/full-art-chase.mjs` from the Aces High checkout. The script runs 10,000 fresh collections per set and win rate, 80,000 total, plus one million independent boosters per set and a check of all bonus-roll intervals. It applies the actual collection functions to sampled completed wins and losses. The rates are inputs, independent of deck strength, and no live profile is involved. Opponents rotate within the target set in registry order after each win. The JSON includes both outcomes per run group and a separate reward-only saving baseline.
 
 First Message tests 6 Legendary, 8 Rare, 8 Uncommon and 8 Common treatments. Professor Mari tests 19, 4, 4 and 3. Non-Legendary IDs serve as test fixtures. The simulated pool exists only in the simulation process. No image-generation requests or player spending settings are part of this test.

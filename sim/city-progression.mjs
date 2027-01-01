@@ -1,4 +1,4 @@
-// Run with Node 24 from the Cards repository root. Offline, synthetic profiles only.
+// Run with Node 24 from the Aces High repository root. Offline, synthetic profiles only.
 // node sim/city-progression.mjs [number of cities] [output directory] [workers] [probe batch, 0 or 1]
 // Run both batches in the same directory. Choose a fresh directory if the rules change.
 // Each branch of a checkpoint uses the same fresh deals and both starting orders.

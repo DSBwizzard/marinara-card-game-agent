@@ -3,7 +3,7 @@ const {chromium,webkit}=require(process.env.PLAYWRIGHT_MODULE||'@playwright/test
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const {version}=require('../package.json')
-const zip=new (require('adm-zip'))((process.env.CARDS_ARTIFACTS||'artifacts')+'/cards-'+version+'.zip')
+const zip=new (require('adm-zip'))((process.env.CARDS_ARTIFACTS||'artifacts')+'/aces-high-'+version+'.zip')
 const cache=new Map()
 const key='marinara.cards.professor-mari',tag='marinara-capability-cards'
 const shots='.playtest/boosters'
