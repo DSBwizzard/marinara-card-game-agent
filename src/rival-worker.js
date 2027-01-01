@@ -1,3 +1,4 @@
+import {registerPlan} from './visitors.js'
 import {runRound} from './careers.js'
 import {makeRival} from './rival-generator.js'
 import {levels} from './encounter.js'
@@ -6,8 +7,10 @@ import {levels} from './encounter.js'
 // check with its own pilot. Never present it as the requested difficulty.
 self.onmessage=({data:{id,seed,difficulty,job,people}})=>{
   if(job){
-    const updated=runRound(people,job)
-    self.postMessage({round:job.round,people:updated})
+    for(const p of Object.values(people))if(p.baseKey)registerPlan(p.id,p.baseKey)
+    const results=[]
+    const updated=runRound(people,job,results)
+    self.postMessage({round:job.round,people:updated,results})
     return
   }
   try{

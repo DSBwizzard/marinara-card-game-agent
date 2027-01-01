@@ -10,15 +10,15 @@ import {prints} from './art.js'
 import {firstMessageGuests} from './visitors.js'
 import {available,canUse,missing,openRival,owned,protectedCopies,earned,canCraft,craft,dustOne,dustExtras,surplus,firstReward,rewardSet} from './collection.js'
 import {price,rarity,hasFullArt} from './rarity.js'
-import {playLevels,levelName,conditions,seat,rulesFor} from './encounter.js'
+import {playLevels,conditions,seat,rulesFor} from './encounter.js'
 export const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export function specialRules(rules){
   const lines=conditions(rules)
   return lines.length?'<section class="specialRules"><b>Special Conditions</b><ul>'+lines.map(text=>'<li>'+escape(text)+'</li>').join('')+'</ul></section>':''
 }
-export function introduction(plan,difficulty=seat(plan).difficulty){
+export function introduction(plan){
   if(!plan.quote)return ''
-  return '<div class="rivalQuote"><strong>'+levelName(difficulty)+'</strong>'+
+  return '<div class="rivalQuote">'+
     '<q>'+escape(plan.quote)+'</q></div>'
 }
 const sets={first:foundation,professor:expansion}
@@ -62,8 +62,9 @@ function collectionUI(host,{button,face,suits,info,print}){
   const preference=new Map()
   const level=()=>state.free?preference.get(host.book.rival)||seat(rival()).difficulty:
     host.city?.offer()?.difficulty||seat(rival()).difficulty
-  const levelsUI=(draft=false)=>!state.free?'':'<div class="skillLevels" role="group" aria-label="Difficulty">'+
-    playLevels.map(k=>button((draft?'generateLevel ':'setLevel ')+k,levelName(k),'skill',chosen(k===level()))).join('')+'</div>'
+  const levelsUI=(draft=false)=>!state.free?'':'<div class="skillLevels" role="group" aria-label="'+host.copy.planning+'">'+
+    ['auto',...playLevels].map(k=>button((draft?'generateLevel ':'setLevel ')+k,host.copy.depth[k],'skill',
+      chosen(k===(preference.get(host.book.rival)||'auto')))).join('')+'</div>'
   const lead=()=>rival().mari||rival().form
   const wallet=()=>host.copy.dust+' · '+state.dust
   const tier=k=>host.copy[rarity(k)]||''
@@ -86,6 +87,7 @@ function collectionUI(host,{button,face,suits,info,print}){
       ${firstMessageGuests.map(k=>`<div class="record"><span class="thumb">${face(k)}</span><b>${cards[k].name}</b><span>${state.wins[k]||0}</span></div>`).join('')}
       <h3>Professor Mari</h3>
       ${rivals.map(m=>`<div class="record"><span class="thumb">${face(m)}</span><b>${cards[m].name}</b>${variants.map(v=>`<span>${v} · ${state.wins[m+v]||0}</span>`).join('')}</div>`).join('')}
+      ${Object.entries(state.extraWins||{}).map(([k,n])=>'<p class="hint">'+cards[knownOpponents[k].mari||knownOpponents[k].form].name+' · '+t.alternate+' × '+n+'</p>').join('')}
       ${Object.keys(state.wins).filter(k=>!Object.hasOwn(opponents,k)).map(k=>'<p class="hint">'+t.retired+' · '+cards[knownOpponents[k].form].name+' · '+state.wins[k]+'</p>').join('')}
       `)
   }
@@ -123,7 +125,7 @@ function collectionUI(host,{button,face,suits,info,print}){
       <div class="lobbyInfo">${button('modes',(state.free?host.copy.free:host.copy.collection)+' ▾','modePicker','aria-label="'+host.copy.playMode+'"')}
       ${button('roster',currentSet+' ⇄','modePicker roster',`aria-label="${currentSet}. ${switchHint}" title="${switchHint}"`)}
       <div class="eyebrow">${pre}</div><h1>${headline}</h1>
-      ${over?`<p>${over.reason}${host.resultDust?' · <b class="payout">+'+host.resultDust+' '+host.copy.dust+'</b>':''}</p>`:introduction(plan,level())+(plan.conditions?'<p>'+escape(plan.description)+'</p>':'')}
+      ${over?`<p>${over.reason}${host.resultDust?' · <b class="payout">+'+host.resultDust+' '+host.copy.dust+'</b>':''}</p>`:introduction(plan)+(plan.conditions?'<p>'+escape(plan.description)+'</p>':'')}
       ${specialRules(seat(plan))+levelsUI()}
       ${button('chooseList',`<span><small>${over?cards[display].name:host.copy.opponent} · ${mari?host.copy.deck+' '+plan.variant:foundation}</small><b>${plan.title}</b></span><i class="onDark">${suits(cards[plan.form].suit)} ›</i>`,'selector')}
       ${button('shelf',`<span><small>${host.copy.yourDeck} · 60 ${host.copy.cards}</small><b>${escape(deck().title)}</b></span><i>${host.copy.change} ›</i>`,'selector')}
@@ -195,14 +197,13 @@ function collectionUI(host,{button,face,suits,info,print}){
     const id=host.book.rival,t=host.copy,cache=host.rivalCache
     const active=cache.job?.id===id&&cache.job.difficulty===level(),entry=cache.read(id,level())
     const notice=cache.problem?.id===id&&cache.problem.difficulty===level()?t[cache.problem.error]:''
-    const summary=entry?'<p class="verifiedLevel">'+(entry.difficulty!==level()?'Closest verified level · ':'')+
-      levelName(entry.difficulty)+' · '+(100*entry.check.wins/entry.check.games).toFixed(1)+'% wins in '+entry.check.games+' test games</p>':''
+    const summary=entry&&preference.has(id)&&entry.difficulty!==level()?'<p>'+t.otherPlan+'</p>':''
     host.modal('<div class="eyebrow">'+t.free+' · '+t.generatedTitle+'</div><h2>'+escape(cards[rival().form].name)+'</h2>'+specialRules(seat(rival()))+levelsUI(true)+
       (active?'<p data-draft-status>'+draftStatus()+'</p><p class="hint">'+t.backgroundHint+'</p>'+button('stopDraft',t.cancel,'row'):
         (notice?'<p role="status">'+notice+'</p>':'')+
-        (entry?summary+'<h3>'+counts(entry.list)+'</h3>'+button('playGenerated',t.playGenerated+' · '+levelName(entry.difficulty),'gold'):'')+
+        (entry?summary+'<h3>'+counts(entry.list)+'</h3>'+button('playGenerated',t.playGenerated,'gold'):'')+
         button('redraft',entry?t.another:t.retry,'row'))+
-      button('new',t.official+' · '+level(),'row')+
+      button('new',t.official,'row')+
       (entry&&!active?'<div class="grid">'+Object.entries(entry.list).map(([k,n])=>
         '<div class="held">'+print(k)+'<b>× '+n+'</b></div>').join('')+'</div>':''))
   }
@@ -475,8 +476,9 @@ function collectionUI(host,{button,face,suits,info,print}){
       case 'setLevel':case 'generateLevel':case 'draftRival':case 'redraft':{
         if(!state.free||editing||host.g&&!host.g.result)return
         if(action==='setLevel'||action==='generateLevel'){
-          if(!playLevels.includes(k))return
-          preference.set(book.rival,k)
+          if(k==='auto')preference.delete(book.rival)
+          else if(playLevels.includes(k))preference.set(book.rival,k)
+          else return
           if(action==='setLevel')return host.clear()
         }
         const cache=host.rivalCache,busy=cache.job?.id===book.rival&&cache.job.difficulty===level()

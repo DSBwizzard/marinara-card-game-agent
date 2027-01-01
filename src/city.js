@@ -1,34 +1,39 @@
+import {activitiesUI,seriesOpen,trial,formatLine} from './activities.js'
+import {cafeUI} from './cafe.js'
+import {importsUI,guestSprite} from './locals.js'
+import {nameOf,inviteLine} from './life.js'
+import {playersUI,greeting} from './players.js'
 import {cards} from './cards.js'
 import {opponents} from './decks.js'
 import {firstReward,openRival,rewardSet,winDust} from './collection.js'
 import {dialogue} from './scenes.js'
 import {escape,specialRules} from './binder.js'
-import {seat,levelName} from './encounter.js'
+import {seat} from './encounter.js'
 import {offers,anchor,ratings,snapshot} from './residents.js'
 import {haunts,venues,visitors,finishVisit,advancePeriod,periodAt,dayAt,inviteGuest} from './visitors.js'
 import {locations,signs,cityIcon as icon} from './city-map.js'
 
-const label=id=>id==='M4'?'Golden Mari':cards[id].name.split(',')[0]
 const first=id=>opponents[id]?id:id+'A'
 export function cityUI(host,{button,face,ib}){
-  const state=host.progress.city,inventory=host.collection
+  const state=host.progress.city,inventory=host.collection,life=host.progress.life
+  const label=id=>escape(nameOf(life,id))
   // Older matches resume at their original table, without changing their replay.
   let quick=!!host.g&&!state.match,selection=null,details=false,speaking=null,transition='',openSeats
   // Old saves can still finish a High Roller game, but can't queue a new one.
   if(host.book.rival==='L1')host.book.rival='F19'
   const paper=(action,text,glyph)=>button(action,icon(glyph)+text,'cityLink')
-  const portrait=id=>'<span class="guestPortrait">'+face(id)+'</span>'
+  const portrait=id=>'<span class="guestPortrait">'+(life.locals[id]?guestSprite(life.locals[id]):face(id))+'</span>'
   const name=room=>locations[room]?.[0]||host.copy.city
   const address=room=>'<div class="address">'+icon(locations[room][1])+name(room)+'</div>'
   const focus=cmd=>host.main.querySelector('[data-do="'+cmd+'"]')?.focus({preventScroll:true})
 
-  let table,proposals={}
+  let table,terms,proposals={}
   function offer(){
     if(inventory.free)return
     if(selection&&table)return table.chosen
     const key=host.book.rival,r=opponents[key]
     if(!r)return
-    const id=r.mari||r.form,people=host.progress.league.people
+    const id=r.guest||r.mari||r.form,people=host.progress.league.people
     const d=people[id]?.decks.find(d=>d.key===key)
     if(d)return snapshot(id,d,ratings(people))
   }
@@ -63,16 +68,29 @@ export function cityUI(host,{button,face,ib}){
     host.clear()
     focus('calendar')
   }
-  const actor=r=>r.mari==='M7'?r.form:r.mari||r.form
+  const actor=r=>r.guest?r.guest:r.mari==='M7'?r.form:r.mari||r.form
   const when=(time,short=false)=>{
     const t=host.copy
     return (short?t.shortDays:t.weekdays)[dayAt(time)%7]+' · '+t.periods[periodAt(time)]
   }
+  function challenge(id,mode){
+    if(!Object.hasOwn(host.progress.league.people,id))return
+    openSeats=visitors(state)
+    proposals={}
+    const room=venues.find(v=>openSeats[v].includes(id))
+    if(room)return choose(id,room,'pickup',mode)
+    choose(id,haunts[id][0],'pickupRequest',mode)
+  }
+  const players=playersUI(host,{button,portrait,label,when,challenge})
+  const cafe=cafeUI(host,{button,label,portrait,when,challenge,propose})
+  const activities=activitiesUI(host,{button,label,challenge,propose})
+  const imports=importsUI(host,{button})
   function clockBar(){
     const t=host.copy,note=state.invite
     const stamp=(note?icon('letter'):icon(periodAt(state.time)))+when(state.time,true)
     const title=t.calendar+' · '+when(state.time)+(note?' · '+t.rematchInvite:'')
     return '<div class="cityBar">'+button('calendar',stamp,'cityLink'+(note?' hasMail':''),'aria-label="'+title+'"')+
+      button('daily',icon('news'),'cityLink dailyLink','aria-label="'+t.paper+'" title="'+t.paper+'"')+
       paper('directory',t.directory,'pickup')+'</div>'
   }
   function calendar(){
@@ -109,8 +127,8 @@ export function cityUI(host,{button,face,ib}){
       '<div class="streets"><div class="scenery"></div></div>'+
       '<div class="venue"><div class="scenery"></div><div class="points">'+signs(room,t)+'</div></div>'+
       '<header class="skyline">'+top+nav+'</header>'+
-      (map?clockBar():'')+'</section>'+
-      (speaking?dialogue(speaking.actor,speaking.line,'listen'):selection?'<div class="meeting">'+match()+'</div>':'')+'</div>'
+      (map?clockBar():cafe.marker(room))+'</section>'+
+      (speaking?dialogue(speaking.actor,speaking.line,'listen',life.locals[speaking.actor]):selection?'<div class="meeting">'+match()+'</div>':'')+'</div>'
   }
 
   function visit(room){
@@ -119,7 +137,7 @@ export function cityUI(host,{button,face,ib}){
     transition=room==='city'?'leaving from-'+previous:previous==='city'?'entering':''
     host.g=null
     details=false
-    selection=speaking=null
+    terms=selection=speaking=null
     quick=false
     state.room=room
     state.match=null
@@ -139,12 +157,11 @@ export function cityUI(host,{button,face,ib}){
       const d=proposals[id]?.chosen
       const plan=d?opponents[anchor(id,d)]:current.mari===id?current:opponents[first(id)]
       const who=actor(plan)
-      const info=(invited?t.rematchInvite:all?rewardSet(first(id)):(deckName(d)||plan.title)+' · '+rewardSet(first(id)))+
-        (d?' · '+levelName(d.difficulty):'')
+      const info=(invited?t.rematchInvite:all?rewardSet(first(id)):(deckName(d)||plan.title)+' · '+rewardSet(first(id)))
       return button('guest '+id+' '+room,portrait(who)+'<span><strong>'+label(who)+'</strong><small>'+info+'</small></span>'+icon('next'),'guest')
     }).join('')
     const list=all?venues.map(v=>address(v)+roster(v)).join(''):roster(state.room)
-    host.modal('<div class="guests">'+(all?'':address(state.room))+'<h2 tabindex="-1" autofocus>'+(all?t.directory:t.pickup)+'</h2>'+list+'</div>')
+    host.modal('<div class="guests">'+(all?'':address(state.room))+'<h2 tabindex="-1" autofocus>'+(all?t.directory:t.pickup)+'</h2>'+(all?players.actions():'')+list+'</div>')
   }
   function speak(actor,line,next){
     speaking={actor,line,next}
@@ -154,20 +171,29 @@ export function cityUI(host,{button,face,ib}){
   function greet(){
     const r=opponents[host.book.rival]
     const who=actor(r)
-    return speak(who,selection==='invite'?host.copy.rematchLines[who]||r.quote:r.quote,'offer')
+    const line=selection==='invite'?host.copy.rematchLines[who]||r.quote:
+      greeting(host.copy,host.progress.history,who,offer(),who==='M7B'?r.quote:
+        inviteLine(host.progress,r.guest||r.mari||r.form,r.guest?'I brought '+r.title+'. Shall I deal?':r.quote))
+    return speak(who,line,'offer')
   }
-  function choose(id,room,kind){
+  function choose(id,room,kind,mode){
     if(!Object.hasOwn(haunts,id))return
     if(kind==='pickup'&&!openSeats?.[room]?.includes(id))return
     if(kind==='desk'&&(id!=='M1'||state.room!=='club'))return
     const current=opponents[host.book.rival],note=state.invite
-    if(!inventory.free&&kind!=='desk'&&note&&state.time===note.at&&inviteGuest(note)===id&&note.room===room){
+    terms=mode
+    if(!mode&&!inventory.free&&kind!=='desk'&&note&&state.time===note.at&&inviteGuest(note)===id&&note.room===room){
       host.book.rival=note.list
       kind='invite'
-    }else if((current.mari||current.form)!==id)host.book.rival=first(id)
+    }else if((current.guest||current.mari||current.form)!==id)host.book.rival=first(id)
     table=null
     if(!inventory.free){
       table=kind==='invite'?propose(id,note):kind==='pickup'&&proposals[id]?proposals[id]:propose(id)
+      if(mode?.kind==='trial'){
+        const test=trial(host.progress.league.people[id],table.options[0])
+        if(!test){terms=null;return}
+        table={options:[test],chosen:test}
+      }else if(mode)table.options=[table.chosen]
       host.book.rival=anchor(id,table.chosen)
     }
     details=false
@@ -180,31 +206,29 @@ export function cityUI(host,{button,face,ib}){
   }
   function match(){
     const t=host.copy,id=host.book.rival,r=opponents[id],m=r.mari
-    const title=label(m==='M7'?r.form:m||r.form)
-    const difficulty=host.binder.level()
+    const title=label(actor(r))
     if(!details){
-      const level='<span class="difficulty">'+levelName(difficulty)+'</span>'
       return '<section class="invitation" aria-label="'+title+'">'+
         '<h2>'+title+'</h2>'+
-        button('duelInfo',escape(deckName(offer())||r.title)+level+icon('next'),'opposingDeck','aria-description="'+t.duelInfo+'"')+
-        specialRules(seat(r))+
+        button('duelInfo',escape(deckName(offer())||r.title)+icon('next'),'opposingDeck','aria-description="'+t.duelInfo+'"')+
+        specialRules(seat(r))+(terms?'<p class="format">'+formatLine(t,terms)+'</p>':'')+
         button('shelf','<span>'+t.yourDeck+'</span><b>'+escape(host.binder.deck().title)+'</b>'+icon('next'),'playerDeck')+
         '<div class="answer">'+button(selection==='pickup'?'others':'dismiss',t.declineDuel,'decline')+button('new',t.acceptDuel,'gold')+'</div></section>'
     }
-    const owner=m||r.form
+    const owner=r.guest||m||r.form
     const choices=inventory.free?(m?[{key:m+'A'},{key:m+'B'}]:[{key:id}]):
       table.options.filter(d=>d.key||inventory.wins[first(owner)])
     const options=choices.length>1?'<div class="plans">'+choices.map((d,i)=>{
       const locked=d.key&&!openRival(inventory,d.key)
-      const note=locked?t.beatA:inventory.free?'':levelName(d.difficulty)
+      const note=locked?t.beatA:''
       const code=opponents[d.key]?.variant||String(i+1)
       const chosen=inventory.free?d.key===id:d===table.chosen
       return button('plan '+code,'<b>'+code+'</b><span>'+escape(deckName(d))+'</span>'+(note?'<small>'+escape(note)+'</small>':''),'plan',
         'aria-pressed="'+chosen+'"'+(locked?' disabled':''))
-    }).join('')+'</div>':'<h3>'+escape(r.title)+(inventory.free?'':' · '+levelName(difficulty))+'</h3>'
+    }).join('')+'</div>':'<h3>'+escape(r.title)+'</h3>'
     const gift=firstReward(id),bonus=gift.length&&!inventory.wins[id]?
       '<small>'+t.firstBonus+' · '+cards[gift[0]].name+(gift.length>1?' '+t.andPieces:'')+'</small>':''
-    const payout=inventory.free?button('draftRival',t.generated,'link'):
+    const payout=terms?.kind==='trial'?'<p>'+t.trialNote+'</p>':inventory.free?(r.guest?'':button('draftRival',t.generated,'link')):
       '<div class="winnings">'+icon('dust')+t.winLabel+' · '+winDust+' '+t.dust+' + 2 '+rewardSet(id)+' '+t.boosters+bonus+'</div>'
     return '<section class="invitation breakdown" aria-label="'+title+'"><h2>'+title+'</h2>'+options+
       (inventory.free?host.binder.levelsUI()+button('opponentList',t.list,'link'):'')+
@@ -212,7 +236,7 @@ export function cityUI(host,{button,face,ib}){
   }
   function resultLinks(){
     const t=host.copy,g=host.g
-    return (g.practice?button('practice',t.practice,'gold'):g.list!=='L1'?button('rematch',t.rematch,'gold'):'')+
+    return (g.practice?button('practice',t.practice,'gold'):g.list!=='L1'?button('rematch',seriesOpen(g.terms)?t.nextMatch:t.rematch,'gold'):'')+
       (quick?button('quick',t.quick,'row'):button('dismiss',t.backToRoom+' '+name(state.room),'row'))+
       button('history',t.history,'link')
   }
@@ -223,6 +247,8 @@ export function cityUI(host,{button,face,ib}){
       case 'visit':return visit(k)
       case 'quick':
         quick=true
+        terms=null
+        if(opponents[host.book.rival]?.guest)host.book.rival=opponents[host.book.rival].form
         host.g=null
         selection=state.match=null
         state.room='city'
@@ -306,27 +332,35 @@ export function cityUI(host,{button,face,ib}){
         const g=host.g
         if(!g?.result||g.practice||g.list==='L1')return
         if(g.generated&&(g.previousEncounter||g.previousFinish))return host.click('draftRival')
-        return host.startDuel(g.generated,g.difficulty,false,g.rival||offer())
+        const next=seriesOpen(g.terms)?{kind:'series',score:[...g.terms.score]}:g.terms?.kind==='trial'?{kind:'trial'}:null
+        return host.startDuel(g.generated,g.difficulty,false,g.rival||offer(),next)
       }
       case 'dismiss':
         if(details&&selection)return click('doneInfo')
         return visit(state.room)
-      default:return false
+      default:
+        if(selection||speaking||host.g||quick)return false
+        for(const panel of [players,cafe,imports,activities])if(panel.click(action,k)!==false)return
+        return false
     }
   }
   return {
-    render,click,resultLinks,offer,deckName,
+    render,click,resultLinks,offer,deckName,refresh:players.refresh,cancel(){cafe.cancel();imports.cancel()},
     assembled:()=>'<div class="hero assembled"><div>'+['RA','LA','RL','LL','M4'].map(k=>face(k)).join('')+'</div></div>',
+    get terms(){return terms},
     get quick(){return quick},
     get selected(){return !!selection||!!speaking},
     get active(){return !quick&&!host.g},
-    warnBeforeDuel(action){return !meeting()&&warnBeforeSkip(host.copy.playAnyway,action)},
+    warnBeforeDuel(action){return (!!terms||!meeting())&&warnBeforeSkip(host.copy.playAnyway,action)},
     start(practice){
-      if(!practice&&meeting())state.invite=null
-      if(selection==='invite')selection='pickup'
+      const appointment=!practice&&!terms&&meeting()
+      if(appointment)state.invite=null
+      terms=null
+      if(selection==='invite'||selection==='pickupRequest')selection='pickup'
       state.match=quick?null:practice?'practice':selection||state.match
       selection=null
       details=false
+      return appointment
     },
     finish(g){finishVisit(state,g,host.resultDust>0)},
     leave(){state.match=null}

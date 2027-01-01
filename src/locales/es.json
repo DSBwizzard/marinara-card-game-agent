@@ -31,6 +31,163 @@
     "F24":"Esperaba que volvieras. ¿Reparto?",
     "F26":"Todo en orden. Te toca repartir."
   },
+  "joinTable": "Unirme",
+  "chatModel": "Modelo",
+  "walkAway": "Irme",
+  "tableFallback": "Diálogo local. Elige un modelo para reconectar.",
+  "thinking": "Escuchando…",
+  "say": "Di algo…",
+  "send": "Enviar",
+  "talk": "Charlar",
+  "tellMe": "Cuéntame más.",
+  "tease": "Menos charla. Reparte.",
+  "activities": "En la mesa",
+  "addLocal": "Invitar a un Personaje",
+  "localName": "Nombre",
+  "localVoice": "Voz y personalidad",
+  "haunt": "Lugar favorito",
+  "myTime": "Hora favorita",
+  "warmth": "Estilo social",
+  "drive": "Competición",
+  "warmLevels": ["Reservado","Tranquilo","Cálido","Extrovertido"],
+  "driveLevels": ["Relajado","Curioso","Competitivo","Ambicioso"],
+  "story": "Historia personal",
+  "openLine": "Primer encuentro",
+  "nextLine": "Siguiente capítulo",
+  "loadingLocals": "Abriendo tu biblioteca…",
+  "searchLocal": "Buscar",
+  "localError": "Comprueba el nombre e inténtalo de nuevo.",
+  "voicePrivacy": "Al charlar, Cartas comparte esta voz y recuerdos relevantes con tu modelo.",
+  "updateLocal": "Actualizar Personaje",
+  "seriesInvite": "¿Al mejor de tres? Quiero la revancha.",
+  "bestThree": "Al mejor de tres",
+  "nextMatch": "Siguiente partida",
+  "seriesOver": "Resultado final",
+  "arrange": "Planear una revancha",
+  "testDeck": "Probar un mazo experimental",
+  "stakeName": "Apuesta amistosa",
+  "stakeNote": "25 de polvo por persona. Quien gane se lleva 50. Si empatan, recuperan su apuesta. Si te retiras, pierdes la tuya.",
+  "stakeBack": "Apuesta devuelta",
+  "trialNote": "Practica contra un mazo experimental. Sin premios ni avance del reloj.",
+  "swap": "Regalos e intercambios",
+  "swapLabels": {"give":"Regalar","take":"Tomar","receive":"Aceptar regalo","trade":"Intercambiar"},
+  "youGive": "Entregas",
+  "youGet": "Recibes",
+  "swapDone": "¡Listo! Nos vemos en la mesa.",
+  "swapHelp": "Solo copias normales de sobra. Tus cartas aparecen a la izquierda.",
+  "exchangePending": "Una partida está por terminar. Inténtalo en un momento.",
+  "noSwap": "No tenemos cartas de sobra para intercambiar ahora.",
+  "interests": "Intereses",
+  "localDeck": "Mazo inicial",
+  "players": "Jugadores",
+  "paper": "The Daily Deal",
+  "playNow": "Jugar",
+  "pinPlayer": "Favorito",
+  "unpinPlayer": "Quitar de favoritos",
+  "noGames": "Aún no hay partidas registradas.",
+  "yourGames": "Tus partidas",
+  "recentGames": "Últimos encuentros",
+  "otherTables": "En la ciudad",
+  "knownCards": "Cartas que has visto",
+  "unknownDeck": "Otro mazo",
+  "archiveDeck": "Mazos anteriores",
+  "editedDeck": "Cambió desde que jugaron",
+  "gameResults": ["Empate","Ganaste","Perdiste"],
+  "lastSeen": "Última partida",
+  "oneAway": "Un Premio restante",
+  "wonSeries": "Llevas {n} victorias seguidas.",
+  "lostSeries": "Llevas {n} derrotas seguidas.",
+  "playedDecks": "Mazos",
+  "alternate": "Otros mazos",
+  "unseenTable": "Juega en Colección para ver los resultados de otras mesas.",
+  "roundPending": "Partidas en curso",
+  "newer": "Edición siguiente",
+  "older": "Edición anterior",
+  "planning": "Planificación del oponente",
+  "depth": {
+    "auto": "Auto",
+    "Casual": "Una acción",
+    "Standard": "Dos acciones",
+    "Hard": "Respuestas"
+  },
+  "otherPlan": "Este oponente usa otra opción de planificación.",
+  "totals": {"win":["victoria","victorias"],"loss":["derrota","derrotas"],"draw":["empate","empates"],"turn":["turno","turnos"],"game":["partida","partidas"],"card":["carta distinta","cartas distintas"],"edit":["cambio","cambios"]},
+  "finishBy": {"prizes":"Premios","golden":"The Golden One","deck":"Mazo vacío","field":"Campo vacío"},
+  "paperHead": {
+    "rematches": "{a} tiene una cuenta pendiente con {b}",
+    "arrival": "{a} llega a las mesas de la ciudad",
+    "seriesLoss": "Ganas la serie contra {a}",
+    "seriesWin": "{a} gana al mejor de tres",
+    "result": "{a} vence a {b}",
+    "draw": "{a} y {b} empatan",
+    "streak": "{a} rompe la racha de {n} victorias de {b} en su serie",
+    "series": "{a} iguala el marcador con {b}, {n}–{n}",
+    "debut": "{a} estrena su nuevo mazo",
+    "edit": "{a} modifica un mazo",
+    "new": "{a} crea un mazo nuevo",
+    "retired": "{a} retira un mazo"
+  },
+  "greeting": {
+    "M1": [
+      "Me ganaste. ¿Puedes repetirlo?",
+      "Gané la última. ¿Repartes?"
+    ],
+    "M2": [
+      "Quiero apelar el resultado de la última partida.",
+      "Archivé esa victoria. ¿Repetimos?"
+    ],
+    "M3": [
+      "Anoté cómo me ganaste. ¿Quieres ver mis notas?",
+      "¡Le dije al Doctor que gané! ¡Asintió!"
+    ],
+    "M4": [
+      "Encontraste la forma de ganarme. ¿Seguirá funcionando?",
+      "Gané la última. Te toca."
+    ],
+    "M5": [
+      "Llegaste primero. ¿Otra carrera?",
+      "Gané la última. ¿Probamos otro camino?"
+    ],
+    "M6": [
+      "Tú ganaste. ¿Me das al menos el envoltorio?",
+      "Me quedo con esa victoria. Brilla."
+    ],
+    "M7": [
+      "¡Ganaste! ¡Esa parte sí la recuerdo!",
+      "¿Gané? ¡Hay que celebrarlo!"
+    ],
+    "M7B": [
+      "Ganaste. Me acuerdo. No grites esta vez.",
+      "¿Gané? Qué bien. Hoy en voz baja, por favor."
+    ],
+    "F19": [
+      "Tuviste la última palabra. ¿Otra toma?",
+      "Me gustó el final. Repitamos la toma."
+    ],
+    "F20": [
+      "Puse un marcador donde me ganaste.",
+      "Guardé la hoja de mi victoria. ¿Empezamos otra página?"
+    ],
+    "F22": [
+      "Me ganaste. Te devuelvo la llamada.",
+      "Gané la última. ¿Te paso la llamada?"
+    ],
+    "F24": [
+      "Me gustó cómo jugaste. Te mereces la victoria.",
+      "Gané la última partida. ¿Jugamos otra?"
+    ],
+    "F26": [
+      "Ganaste limpiamente. Pásame el mazo.",
+      "Anoto la última victoria en mi columna. Reparte."
+    ]
+  },
+  "tieLine": "Empatamos la última vez. ¿Lo resolvemos?",
+  "closeLine": "Faltaba un Premio. Sigo pensando en esa partida.",
+  "changeLine": "Cambié unas cartas desde la última vez que viste este mazo.",
+  "breakLine": "Rompiste mi racha. Quiero la revancha.",
+  "evenLine": "Vamos iguales. ¿Desempatamos?",
+  "cardCount": "Cartas vistas · {n}",
+  "cityScores": "Otras mesas",
   "pickup": "Partida libre",
   "directory": "¿Quién juega?",
   "quick": "Duelo rápido",
@@ -147,7 +304,7 @@
   "skipLine": "¿Cuál te llama más la atención? Elige un mazo para quedártelo.",
   "clubLine": "Acércate. Tengo tiempo para una partida.",
   "rollerLine": "¿Buscas un reto? Llegaste a la mesa indicada.",
-  "duelInfo": "Opciones del mazo, dificultad y recompensas",
+  "duelInfo": "Opciones del mazo y recompensas",
   "acceptDuel": "Aceptar duelo",
   "declineDuel": "Rechazar",
   "tutorial": "Partida guiada",

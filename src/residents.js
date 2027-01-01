@@ -35,7 +35,7 @@ export function pack(c,set,rng){
   const {pack,full}=booster(set,rng)
   for(const k of pack)grant(c,k,k===full)
 }
-function resident(id,rng){
+export function resident(id,rng){
   const c=collection({free:false,wins:{},starter:'pending'})
   const decks=keysFor(id).map(signature)
   const p={id,c,decks,brain:mind(),games:0,wins:0,gifts:[],observed:{},edits:0,attempts:0,
@@ -55,14 +55,17 @@ export function population(seed){
 
 const vector=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite)
 const count=n=>Number.isSafeInteger(n)&&n>=0
-export function leagueState(seed,data){
+export function leagueState(seed,data,locals={}){
+  const roster=[...ids,...Object.keys(locals)]
   if(data===undefined)return {round:0,people:population(seed),pending:[]}
   if(!count(data.round)||!Array.isArray(data.pending)||data.pending.some((job,i)=>
-    job.round!==data.round+i+1||!ids.includes(job.id)||![0,1,-1].includes(job.result?.winner)||
-    job.tables?.length!==3||!job.tables.flat().every(id=>ids.includes(id))||
+    job.round!==data.round+i+1||!roster.includes(job.id)||![0,1,-1].includes(job.result?.winner)||
+    job.tables?.length!==3||!job.tables.flat().every(id=>roster.includes(id))||
     new Set([job.id,...job.tables.flat()]).size!==7))throw Error('Invalid city schedule')
-  for(const id of ids){
+  if(Object.keys(data.people).length!==roster.length)throw Error('Invalid city roster')
+  for(const id of roster){
     const p=data.people[id],b=p.brain
+    if(locals[id]&&p.baseKey!==locals[id].base)throw Error('Invalid local deck')
     if(p.id!==id||p.c.starter!=='pending'||p.c.free||!count(p.games)||b.games!==p.games||
       !vector(b.counts,features.length)||!vector(b.credit,features.length)||!vector(b.total,4)||!vector(b.points,4)||
       Object.values(b.profiles).some(v=>!vector(v.v,5)||!vector(v.n,5))||
@@ -101,10 +104,10 @@ export function selectDeck(decks,rng){
 }
 
 export function snapshot(id,d,mode){
-  return {id,key:d.key,lead:d.lead,list:{...d.list},difficulty:mode.get(d)}
+  return {id,key:d.key,lead:d.lead,edits:d.edits,list:{...d.list},difficulty:mode.get(d)}
 }
 export function validOffer(offer,list){
-  return offer&&ids.includes(offer.id)&&anchor(offer.id,offer)===list&&legalList(offer.id,offer)&&
+  return offer&&(offer.edits==null||count(offer.edits))&&(ids.includes(offer.id)||opponents[offer.id]?.guest===offer.id)&&anchor(offer.id,offer)===list&&legalList(offer.id,offer)&&
     playLevels.includes(offer.difficulty)&&(!special(offer)||offer.difficulty===seat(opponents[list]).difficulty)
 }
 export function offers(league,id,wins,seed,appointment){

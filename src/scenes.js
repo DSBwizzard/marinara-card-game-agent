@@ -1,3 +1,4 @@
+import {guestSprite} from './locals.js'
 import {escape} from './binder.js'
 import {cards} from './cards.js'
 
@@ -7,8 +8,8 @@ export function sprite(id){
   const i=actors.indexOf(id)
   return '<span aria-hidden="true" class="speakerSprite" data-actor="'+id+'" style="background-position:'+i%5*25+'% '+Math.floor(i/5)*50+'%"></span>'
 }
-export function dialogue(id,line,action){
-  const name=id==='M1'?'Professor Mari':id==='M4'?'Golden Mari':cards[id].name.split(',')[0]
-  return '<button type="button" class="encounter" data-do="'+action+'">'+sprite(id)+
+export function dialogue(id,line,action,local){
+  const name=local?local.name:id==='M1'?'Professor Mari':id==='M4'?'Golden Mari':cards[id].name.split(',')[0]
+  return '<button type="button" class="encounter" data-do="'+action+'">'+(local?guestSprite(local):sprite(id))+
     '<span class="speech" aria-live="polite"><strong>'+escape(name)+'</strong><span>'+escape(line)+'</span><i aria-hidden="true">›</i></span></button>'
 }

@@ -1,10 +1,13 @@
+import {cityMemories} from './life.js'
+import {rememberGame,publish} from './history.js'
+import {witnessed} from './discovery.js'
 import {visitors} from './visitors.js'
 import {stream} from './residents.js'
 import {policy,matchNotes} from './learning.js'
 import {createWorker} from './rival-cache.js'
 
-export function scheduleRound(league,city,g,free){
-  if(!g.rival||g.generated||g.practice||free||![-1,0,1].includes(g.result?.winner))return
+export function scheduleRound(league,city,g,free,history){
+  if(!g.rival||g.generated||g.practice||g.terms?.kind==='trial'||free||![-1,0,1].includes(g.result?.winner))return
   const {id,lead}=g.rival,round=league.round+league.pending.length+1
   const seed=(city.seed^Math.imul(round,0x734785db))>>>0
   const rng=stream(seed)
@@ -15,7 +18,9 @@ export function scheduleRound(league,city,g,free){
     tables.push([take(row),take(row)])
   }
   const result=matchNotes(g).report(g.result.winner)
-  league.pending.push({round,id,lead,seed,tables,result})
+  if(history)rememberGame(history,g,city.time,[...witnessed(g),...result.sides[1].plays])
+  league.pending.push({round,id,lead,seed,tables,result,time:city.time})
+  return result
 }
 
 // Keep using the same policy if the previous round settles mid-duel.
@@ -53,6 +58,7 @@ export function leagueWorker(state,save,launch=createWorker){
         if(!data.people||data.round!==job.round)return fail()
         stop()
         if(state.league!==league||league.pending[0]!==job||state.problem)return
+        if(state.history)publish(state.history,job,data.results,league.people,data.people,cityMemories(state.life,job,data.results))
         league.people=data.people
         league.round=job.round
         league.pending.shift()

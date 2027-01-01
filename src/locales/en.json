@@ -31,6 +31,163 @@
     "F24":"I was hoping you’d come back. Shall I deal?",
     "F26":"Everything’s in order. Your turn to deal."
   },
+  "joinTable": "Join them",
+  "chatModel": "Chat model",
+  "walkAway": "Walk away",
+  "tableFallback": "Using local dialogue. Choose a chat model to reconnect.",
+  "thinking": "Listening…",
+  "say": "Say something…",
+  "send": "Send",
+  "talk": "Chat",
+  "tellMe": "Tell me more.",
+  "tease": "All talk. Deal me in.",
+  "activities": "At the table",
+  "addLocal": "Invite a Character",
+  "localName": "Name",
+  "localVoice": "Voice and personality",
+  "haunt": "Favorite place",
+  "myTime": "Favorite time",
+  "warmth": "Social style",
+  "drive": "Competition",
+  "warmLevels": ["Reserved","Easygoing","Warm","Outgoing"],
+  "driveLevels": ["Relaxed","Curious","Competitive","Driven"],
+  "story": "Personal story",
+  "openLine": "First meeting",
+  "nextLine": "Next chapter",
+  "loadingLocals": "Opening your Character library…",
+  "searchLocal": "Search",
+  "localError": "Check the Character name and try again.",
+  "voicePrivacy": "Cards shares this voice and relevant game memories with your chosen model when you chat.",
+  "updateLocal": "Update Character",
+  "seriesInvite": "First to two? I want another shot at you.",
+  "bestThree": "Best of three",
+  "nextMatch": "Next game",
+  "seriesOver": "Final score",
+  "arrange": "Plan a rematch",
+  "testDeck": "Try an experimental deck",
+  "stakeName": "Friendly wager",
+  "stakeNote": "25 Dust each. Winner takes 50. A draw refunds both stakes. Leaving forfeits yours.",
+  "stakeBack": "Wager refunded",
+  "trialNote": "Practice against an experimental deck. No rewards or time change.",
+  "swap": "Gifts and trades",
+  "swapLabels": {"give":"Give a card","take":"Take","receive":"Accept gift","trade":"Trade"},
+  "youGive": "You give",
+  "youGet": "You get",
+  "swapDone": "All yours. See you at the table!",
+  "swapHelp": "Only spare Standard copies. Your cards appear on the left.",
+  "exchangePending": "Someone is finishing a game. Try again in a moment.",
+  "noSwap": "We don’t have any spare cards to exchange right now.",
+  "interests": "Interests",
+  "localDeck": "Starting deck",
+  "players": "Players",
+  "paper": "The Daily Deal",
+  "playNow": "Play",
+  "pinPlayer": "Favorite",
+  "unpinPlayer": "Remove favorite",
+  "noGames": "No games on record yet.",
+  "yourGames": "Your games",
+  "recentGames": "Last meetings",
+  "otherTables": "Around town",
+  "knownCards": "Cards you’ve seen",
+  "unknownDeck": "Another deck",
+  "archiveDeck": "Past decks",
+  "editedDeck": "Changed since you played",
+  "gameResults": ["Draw","You won","You lost"],
+  "lastSeen": "Last game",
+  "oneAway": "One Prize left",
+  "wonSeries": "You’ve won {n} in a row.",
+  "lostSeries": "You’ve lost {n} in a row.",
+  "playedDecks": "Decks",
+  "alternate": "Other decks",
+  "unseenTable": "Play a Collection game to see results from other tables.",
+  "roundPending": "Games in progress",
+  "newer": "Newer issue",
+  "older": "Previous issue",
+  "planning": "Opponent planning",
+  "depth": {
+    "auto": "Auto",
+    "Casual": "One action",
+    "Standard": "Two actions",
+    "Hard": "Replies"
+  },
+  "otherPlan": "This opponent uses a different planning setting.",
+  "totals": {"win":["win","wins"],"loss":["loss","losses"],"draw":["draw","draws"],"turn":["turn","turns"],"game":["game","games"],"card":["different card","different cards"],"edit":["revision","revisions"]},
+  "finishBy": {"prizes":"Prizes","golden":"The Golden One","deck":"Empty deck","field":"Field clear"},
+  "paperHead": {
+    "rematches": "{a} has a score to settle with {b}",
+    "arrival": "{a} joins the city tables",
+    "seriesLoss": "You take the series against {a}",
+    "seriesWin": "{a} wins a best of three",
+    "result": "{a} beats {b}",
+    "draw": "{a} and {b} draw",
+    "streak": "{a} ends {b}’s {n}-game winning streak in their series",
+    "series": "{a} pulls even with {b}, {n}–{n}",
+    "debut": "{a} takes a new deck to the tables",
+    "edit": "{a} makes a deck change",
+    "new": "{a} builds a new deck",
+    "retired": "{a} retires a deck"
+  },
+  "greeting": {
+    "M1": [
+      "You got me last time. Think you can do it again?",
+      "I won the last one. Your deal?"
+    ],
+    "M2": [
+      "I’d like to appeal the result of our last game.",
+      "I filed that win under “repeat business.”"
+    ],
+    "M3": [
+      "I wrote down how you beat me. Want to see my notes?",
+      "I told the Doctor I won! He nodded!"
+    ],
+    "M4": [
+      "You found a way to beat me. Shall we see if it still works?",
+      "I took our last game. Your move."
+    ],
+    "M5": [
+      "You got there first last time. Race you again?",
+      "I won our last one. Pick a new route?"
+    ],
+    "M6": [
+      "You got the win. Can I at least have the wrapper?",
+      "I’m keeping that last win. It’s shiny."
+    ],
+    "M7": [
+      "You won! I remember that part!",
+      "Wait, I won? We should celebrate!"
+    ],
+    "M7B": [
+      "You won. I remember. Please don’t cheer this time.",
+      "I won? Oh, good. Indoor voices today, please."
+    ],
+    "F19": [
+      "You got the last word. One more take?",
+      "I liked that ending. Let’s shoot it again."
+    ],
+    "F20": [
+      "I put a bookmark where you beat me.",
+      "I kept the scorecard from my win. Shall I start a fresh page?"
+    ],
+    "F22": [
+      "You beat me. I’m calling back.",
+      "I won the last one. Shall I put you through again?"
+    ],
+    "F24": [
+      "I liked how you played that last one. You earned the win.",
+      "I took the last game. Shall we go again?"
+    ],
+    "F26": [
+      "You beat me fair and square. Hand me that deck.",
+      "I’ll put the last win in my column. You deal."
+    ]
+  },
+  "tieLine": "We drew last time. Shall we settle it?",
+  "closeLine": "One Prize left. I’m still thinking about that game.",
+  "changeLine": "I’ve changed a few cards since you saw this deck.",
+  "breakLine": "You broke my streak. I want another game.",
+  "evenLine": "We’re even. Shall we break the tie?",
+  "cardCount": "Cards seen · {n}",
+  "cityScores": "Other tables",
   "pickup": "Pickup game",
   "directory": "Who’s playing?",
   "quick": "Quick duel",
@@ -147,7 +304,7 @@
   "skipLine": "Which one catches your eye? Pick a deck to keep.",
   "clubLine": "Pull up a chair. I’ve got time for a game.",
   "rollerLine": "Looking for a challenge? You’ve come to the right table.",
-  "duelInfo": "Deck options, difficulty and rewards",
+  "duelInfo": "Deck options and rewards",
   "acceptDuel": "Accept duel",
   "declineDuel": "Decline",
   "tutorial": "Guided game",
