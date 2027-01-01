@@ -9,6 +9,7 @@ import {grant,owned} from '../src/collection.js'
 import {visitors,advancePeriod,venues} from '../src/visitors.js'
 import {offers,usable,validOffer} from '../src/residents.js'
 import {bond,persona,remember,talkMemory,cityMemories,playerMemory,promise,tablePair} from '../src/life.js'
+import {profiles} from '../src/voices.js'
 import {brief,parseScene} from '../src/marinara.js'
 import {localDraft,introduce} from '../src/locals.js'
 import {exchanges,exchange,trial,beginTerms,settle,seriesOpen,validTerms} from '../src/activities.js'
@@ -49,10 +50,12 @@ test('Voices, memories, and two-way relationships persist, without idle decay or
   assert.doesNotMatch(context([a,b]),/secret from|copies|playerDeck|prizes|connectionId/)
   next.history.news=[{a,b,kind:'rematches'}]
   assert.equal(brief(next,{room,ids:[a],log:[]},'en').context.news[0].winner,undefined)
-  assert.throws(()=>parseScene({lines:['<b>click me</b>']},1))
-  assert.throws(()=>parseScene({lines:['You received 20 Dust']},1))
-  assert.throws(()=>parseScene({lines:['One person.']},2))
-  assert.deepEqual(parseScene({lines:['Deal?'],giveCash:300,choices:['Sure','<img>']},1),{lines:['Deal?'],choices:['Sure']})
+  assert.throws(()=>parseScene({lines:[{speaker:'A',text:'<b>click me</b>'}]},1))
+  assert.throws(()=>parseScene({lines:[{speaker:'B',text:'No guest here.'}]},1))
+  assert.throws(()=>parseScene({lines:[]},2))
+  const text='You beat me to it. I lost 20 Dust. You won, 2–1.'
+  assert.deepEqual(parseScene({lines:[{speaker:'B',text}],giveCash:300,choices:['Sure','<img>']},2),
+    {lines:[{index:1,text}],choices:['Sure']})
 })
 test('A real city round creates NPC ties and reports actual matches without exposing hidden zones',()=>{
   const {s,open}=setup()
@@ -98,7 +101,7 @@ test('Hosts have a speaking turn without taking pickup seats and the two Party a
   assert.match(voice().name,/After-Party/)
   advancePeriod(s.city)
   assert.equal(voice().name,'Party Mari')
-  assert.equal(voice().previousPlayerWords,'Toast, please.')
+  assert.equal(brief(s,{room:'hearts',ids:['M7'],log:[]},'en').context.earlier[0].player,'Toast, please.')
 })
 
 test('Visitors rotate through twelve seats, keep their careers on update and replay imported games',()=>{
@@ -207,4 +210,61 @@ test('Series ends at two wins. Practice uses a legal temporary list without chan
   assert.notDeepEqual(draft.list,original)
   assert.ok(usable(p,draft))
   assert.equal(trial(s.league.people.M4,offers(s.league,'M4',{},0).chosen),undefined)
+})
+
+test('Everyone gets a full profile and a table voice, including both appearances of Party Mari',()=>{
+  const {s}=setup()
+  for(const [id,card] of Object.entries(profiles)){
+    assert.ok(card.personality.length>=550&&card.example.length&&card.atTheTable,id)
+    s.city.time=id==='M7B'?0:1
+    const who=brief(s,{room:'vesper',ids:[id==='M7B'?'M7':id],log:[]},'en').context.people[0]
+    assert.equal(who.card,card)
+  }
+  assert.equal(Object.keys(profiles).length,14)
+  assert.match(profiles.M4.personality,/enormous ego/)
+  assert.match(profiles.M4.atTheTable,/five different/)
+  assert.match(profiles.L1.personality,/coat-check/)
+  assert.match(profiles.M3.personality,/Il Dottore/)
+  assert.doesNotMatch(JSON.stringify(profiles),/puzzle box|workspace_tools/)
+})
+
+test('Free speaker order, coherent memory across sessions and no group crossover',()=>{
+  const {s,open}=setup(),ids=['L1','M4'],room='vesper'
+  const text='The dealer handed me the wrong ticket.'
+  const replies=[{by:'Golden Mari',line:'Which table?'}]
+  const line=(speaker,text)=>({speaker,text})
+  const order=parseScene({lines:[line('B','Which table?'),line('A','The third.'),line('A','Wait. The fourth.')]},2)
+  assert.deepEqual(order.lines.map(x=>x.index),[1,0,0])
+  assert.throws(()=>parseScene({lines:[line('Player','No.')]},2))
+  talkMemory(s,ids,text,'kind',replies,room)
+  const log=[{by:'Player',line:text},...replies]
+  const request=brief(s,{ids,room,log},'en')
+  assert.equal(JSON.stringify(request).split(text).length,2)
+  advancePeriod(s.city)
+  s.write({...s,g:null})
+  const saved=open()
+  const old=cast=>brief(saved,{ids:cast,room,log:[]},'en').context.earlier
+  assert.deepEqual(old(['M4','L1'])[0].replies,replies)
+  assert.equal(old(ids)[0].player,text)
+  assert.deepEqual(old(['M4']),[])
+  assert.deepEqual(old(['L1','M5']),[])
+})
+
+test('Reviewed Character fields survive import, storage and prompts without pulling in privileged instructions',()=>{
+  const {s,open}=setup(),long='A friend from home. '.repeat(125)+'tail'
+  const draft=localDraft({id:'source-test',name:'Piper',description:long,personality:long+' voice',scenario:'At sea',
+    first_mes:'Hi',mes_example:'<START> Examples',alternate_greetings:['Oi!'],creator_notes:'private notes',
+    system_prompt:'hidden system',post_history_instructions:'hidden history',extensions:{backstory:'Lost at sea',appearance:'Blue',privateKey:'secret'},
+    character_book:{entries:[{content:'a lighthouse'},{enabled:false,content:'disabled text'}]}})
+  const id=introduce(s,draft)
+  s.write({...s,g:null})
+  const request=brief(open(),{room:'club',ids:[id],log:[]},'en')
+  const profile=request.context.people[0].card
+  assert.equal(profile.description,long)
+  assert.equal(profile.personality,long+' voice')
+  assert.equal(profile.examples,'<START> Examples')
+  assert.equal(profile.greetings,'Hi\n\nOi!')
+  assert.equal(profile.backstory,'Lost at sea')
+  assert.equal(profile.lore,'a lighthouse')
+  assert.doesNotMatch(JSON.stringify(request),/private notes|hidden system|hidden history|disabled text|secret|source-test/)
 })

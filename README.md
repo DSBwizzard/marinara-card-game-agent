@@ -46,7 +46,7 @@ Visit a building or tap **Who’s playing?** on the map. Each location has three
 
 ## Social play
 
-In Collection, open **Two of Hearts → Join them**. Choose a saved chat model on your first visit. Read the exchange, pick a response, type your own or walk away. Tap a name to arrange a game. **Pickup game** stays available independently of the conversation.
+In Collection, open **Two of Hearts → Join them**. Choose a saved chat model on your first visit. Read the exchange, pick a response, type your own or walk away. Tap a name to arrange a game. Choose **Inspect** to check the latest conversation request and raw reply. If a request fails, **Retry** sends it again. **Pickup game** stays available independently of the conversation.
 
 **Who’s playing? → Players** opens profiles. Use **Chat** for a private conversation and **At the table** for match formats, stories and exchanges. **Invite a Character** lets you review a Marinara Character’s personality, art, starting deck and habits before they take a seat. [City playtest notes](CITY_PLAYTEST.md#social-play) cover the rules and what Cards shares with the model.
 
