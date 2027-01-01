@@ -20,21 +20,30 @@ export function journal(data){
   if(foils.some(k=>!hasFullArt(k)))throw Error('Invalid Full Art journal')
   return {seen:[...new Set([...seen,...initial])],foils:[...new Set([...foils,...Object.keys(data.fullArt||{})])],recent,pinned}
 }
+const glimpses=new WeakMap()
+export function witnessed(game){return [...(glimpses.get(game)||[])]}
 // Only public faces count. Never traverse a hand, deck, prize or replay log.
 export function observeTable(state,g,action){
-  if(state.free||!g.turn||g.practice||g.generated)return
+  if(state?.free||!g.turn||g.practice||g.generated||g.terms?.kind==='trial')return
+  let shown=glimpses.get(g)
+  if(g.rival&&!shown)glimpses.set(g,shown=new Set())
+  function reveal(k){
+    if(state)notice(state,k)
+    if(shown&&Object.hasOwn(cards,k))shown.add(k)
+  }
   function observe(p){
     for(const u of p.b)if(u){
-      notice(state,u.key)
-      if(u.gear)notice(state,u.gear)
+      reveal(u.key)
+      for(const k of u.energy||[])reveal(k)
+      if(u.gear)reveal(u.gear)
     }
-    for(const k of p.discard)notice(state,k)
-    if(p.revealed)for(const k of golden)notice(state,k)
+    for(const k of p.discard)reveal(k)
+    if(p.revealed)for(const k of golden)reveal(k)
   }
   for(const e of action?.events||[]){
     observe(e.frame.players[1])
-    if(e.side===1&&e.reveal)notice(state,e.reveal)
-    if(e.side===1&&['place','equip','utility','discard','return','recover','club'].includes(e.kind))notice(state,e.key)
+    if(e.side===1&&e.reveal)reveal(e.reveal)
+    if(e.side===1&&['place','equip','utility','discard','return','recover','club'].includes(e.kind))reveal(e.key)
   }
   observe(g.players[1])
 }

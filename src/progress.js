@@ -1,5 +1,8 @@
 // Cards belongs to this browser profile. Never copy a player's decks into
 // Engine chat storage or a shared package directory.
+import {lifeState} from './life.js'
+import {historyState} from './history.js'
+import {observeTable} from './discovery.js'
 import {lessonFor} from './lessons.js'
 import {fitsOpponent} from './generated-list.js'
 import { validDeck } from './cards.js'
@@ -12,7 +15,8 @@ import { recordAction } from './duel-events.js'
 import { restore } from './binder.js'
 import { collection,canUse,openRival } from './collection.js'
 import {levels} from './encounter.js'
-import {cityState} from './visitors.js'
+import {cityState,registerLocals,attachLocals} from './visitors.js'
+import {validTerms} from './activities.js'
 import {clearRivalCache} from './rival-cache.js'
 
 // The original playtest has different decks and legal actions. Never replay
@@ -40,6 +44,11 @@ function replay(game,rules,tape) {
     if(old||lesson||game.generated||!validOffer(game.rival,list)||game.rival.difficulty!==game.difficulty)
       throw Error('Invalid city opponent')
     duel.rival=game.rival
+    if(game.terms){
+      if(!validTerms(game.terms))throw Error('Invalid match format')
+      duel.terms=game.terms
+    }
+    if(game.appointment===true)duel.appointment=true
   }
   if(old)duel.previousRoster=old
   if(game.difficulty!=null){
@@ -62,8 +71,11 @@ function replay(game,rules,tape) {
   if((rules??0)<11||game.previousFieldRules===true)duel.previousFieldRules=true
   if((rules??0)<12||game.previousFinish===true)duel.previousFinish=true
   for (const move of plays) {
-    if(tape)tape.append(duel,recordAction(duel,move,recordPlay))
-    else recordPlay(duel,move)
+    if(tape||duel.rival){
+      const action=recordAction(duel,move,recordPlay)
+      tape?.append(duel,action)
+      if(duel.rival)observeTable(null,duel,action)
+    }else recordPlay(duel,move)
   }
   return duel
 }
@@ -95,7 +107,7 @@ function migrateRoster(data){
 function newProfile(){
   const stats = { wins: 0, losses: 0, draws: 0, fast: false }
   const city=cityState()
-  return { stats, game:null, book:restore(), collection:collection({free:false,wins:{},starter:'pending'}), city, league:leagueState(city.seed) }
+  return { stats, life:lifeState(), history:historyState(), game:null, book:restore(), collection:collection({free:false,wins:{},starter:'pending'}), city, league:leagueState(city.seed) }
 }
 
 export function openProgress(getStorage = () => globalThis.localStorage,tape) {
@@ -106,6 +118,8 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
     snapshot = storage.getItem(progressKey)
     if (snapshot === null) return state
     const data=JSON.parse(snapshot)
+    state.life=lifeState(data.life)
+    registerLocals(state.life.locals)
     migrateRoster(data)
     const { stats: saved, book, game, collection: savedCollection } = data
     if(data.rules!=null&&(!Number.isInteger(data.rules)||data.rules<2||data.rules>currentRules))throw Error('Unknown rules')
@@ -128,6 +142,7 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
         (choice ? game!==null||current.free||restored.decks.length : !canUse(current,selected.list)) ||
         (duel && !duel.result && !duel.practice &&
           ((duel.generated&&!current.free)||!openRival(current, gate) || !canUse(current, duel.playerDeck)))) throw Error('Invalid collection progress')
+    state.history=historyState(data.history,state.life.locals)
     state.book = restored
     archivedGame=data.archivedGame
     if(game&&!duel){
@@ -136,7 +151,8 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
     }
     state.collection = current
     state.city = cityState(data.city)
-    state.league=leagueState(state.city.seed,data.league)
+    attachLocals(state.city,state.life.locals)
+    state.league=leagueState(state.city.seed,data.league,state.life.locals)
     if(state.city.invite&&validOffer(data.city.invite.offer,state.city.invite.list))
       state.city.invite.offer=data.city.invite.offer
     if(state.city.invite&&!openRival({...current,free:false},state.city.invite.list))state.city.invite=null
@@ -188,6 +204,8 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
       const game = g && {
         practice: g.practice, list: g.list,
         ...(g.rival?{rival:g.rival}:{}),
+        ...(g.terms?{terms:g.terms}:{}),
+        ...(g.appointment?{appointment:true}:{}),
         ...(g.generated?{generated:g.generated}:{}),
         ...(g.previousRoster?{previousRoster:g.previousRoster}:{}),
         ...(g.preReview?{preReview:true}:{}),
@@ -201,7 +219,7 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
         ...(g.difficulty?{difficulty:g.difficulty}:{}),
         playerDeck: g.playerDeck, initialSeed: g.initialSeed, plays: g.plays,
       }
-      const next = JSON.stringify({ rules:currentRules, stats, game, book, collection: state.collection, city:state.city, league:state.league, archivedGame })
+      const next = JSON.stringify({ rules:currentRules, stats, game, book, collection: state.collection, city:state.city, league:state.league, history:state.history, life:state.life, archivedGame })
       if (next === snapshot) return
       storage.setItem(progressKey, next)
       snapshot = next

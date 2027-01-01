@@ -1,6 +1,7 @@
 // Coordinates follow the approved portrait (390 × 710) and wide (%) artwork.
 // Each hotspot has a generous touch rectangle and an independent sign anchor.
 const icons={
+ news:'<path d="M3 4h15v15a2 2 0 0 0 4 0V8h-4M3 4v15a2 2 0 0 0 2 2h15M6 8h9M6 12h3v5H6zM12 12h3m-3 4h3"/>',
  letter:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
  morning:'<path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 8V2m-3 3 3-3 3 3M6.5 10 4 7.5M17.5 10 20 7.5"/>',
  afternoon:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20m0-16-2.2 2.2M6.2 17.8 4 20"/>',

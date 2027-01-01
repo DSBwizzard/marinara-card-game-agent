@@ -1,4 +1,4 @@
-import {opponents} from './decks.js'
+import {opponents,knownOpponents,regulars} from './decks.js'
 
 // Each character occupies one seat, even when both of her lists are open.
 // The High Roller keeps her own table. Classic Mari hosts the Club separately.
@@ -24,12 +24,32 @@ const routines={
   evening:{M2:'hearts',M4:'diamond',F19:'diamond'},
   night:{M6:'vesper',M7:'vesper',F22:'vesper'}
 }
+// Imported seats own their lists, records and collections. Keep them out
+// of the official card pools, generator benchmarks and free-play roster.
+export function registerPlan(id,base){
+  if(!/^U[a-f0-9]{16}$/.test(id)||!firstMessageGuests.includes(base))throw Error('Unknown player')
+  const plan={...regulars[base],guest:id}
+  for(const target of [opponents,knownOpponents,regulars])
+    Object.defineProperty(target,id,{configurable:true,value:plan})
+}
+export function registerLocals(locals){
+  for(const [id,g] of Object.entries(locals)){
+    registerPlan(id,g.base)
+    if(!venues.includes(g.home)||!periods.includes(g.period))throw Error('Invalid haunt')
+    Object.defineProperty(haunts,id,{configurable:true,value:[g.home,venues[(venues.indexOf(g.home)+1)%4]]})
+    for(const p of periods)delete routines[p][id]
+    Object.defineProperty(routines[g.period],id,{configurable:true,value:g.home})
+  }
+}
+export function attachLocals(city,locals){
+  Object.defineProperty(city,'guests',{configurable:true,value:Object.keys(locals)})
+}
 export const periodAt=time=>periods[time%periods.length]
 export const dayAt=time=>Math.floor(time/periods.length)
 const validTime=n=>Number.isSafeInteger(n)&&n>=0&&n<Number.MAX_SAFE_INTEGER-8
 export function inviteGuest({list}){
   const r=Object.hasOwn(opponents,list)&&opponents[list]
-  return r?.mari||r?.form
+  return r?.guest||r?.mari||r?.form
 }
 function invitation(note){
   if(!note||typeof note.list!=='string'||!validTime(note.at)||!venues.includes(note.room))return null
@@ -56,7 +76,7 @@ export function advancePeriod(city){
 }
 export function finishVisit(city,g,rated){
   const winner=g.result?.winner
-  if(g.practice||city.match==='practice'||![0,1,-1].includes(winner))return
+  if(g.practice||g.terms?.kind==='trial'||city.match==='practice'||![0,1,-1].includes(winner))return
   advancePeriod(city)
   if(city.match!=='pickup')return
   city.played++
@@ -118,8 +138,18 @@ const tables=Object.fromEntries(periods.map(p=>[p,seating(haunts,routines[p])]))
 export function visitors(city){
   const time=city.time??0,period=periodAt(time)
   const note=city.invite
-  const deal=note&&time===note.at?
-    seating(haunts,routines[period],{id:inviteGuest(note),room:note.room}):tables[period]
+  const reserved=note&&time===note.at?{id:inviteGuest(note),room:note.room}:null
+  let profiles=haunts
+  if(city.guests?.length){
+    // Keep the twelve-seat search constant in size. Rotate through everyone
+    // and reserve a seat only for the period of a confirmed invitation.
+    const pool=[...Object.keys(haunts),...city.guests]
+    const start=(city.seed+time)%pool.length
+    const row=Array.from({length:12},(_,i)=>pool[(start+i)%pool.length])
+    if(reserved&&!row.includes(reserved.id))row[11]=reserved.id
+    profiles=Object.fromEntries(row.map(id=>[id,haunts[id]]))
+  }
+  const deal=reserved||profiles!==haunts?seating(profiles,routines[period],reserved):tables[period]
   let state=city.seed^Math.imul(time,0x85ebca6b)
   // Separate from duel, pack and deck randomness. Reopening a room changes nothing.
   return deal(()=>{

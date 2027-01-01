@@ -147,7 +147,6 @@ dialog:has(.datebook) article>.icon{background:#0a152379}
 .invitation h2{margin:0;font:bold clamp(24px,7cqw,36px)/1.1 var(--serif);text-wrap:balance}
 .invitation .opposingDeck,.invitation .playerDeck{display:flex;width:100%;gap:.48em;align-items:center;min-height:48px}
 .invitation .opposingDeck{color:#f1cf8e;font:italic clamp(17px,4.6cqw,21px)/1.2 var(--serif);margin-bottom:clamp(10px,2.7cqh,26px)}
-.invitation .difficulty{font:600 13px/1.2 system-ui,sans-serif;color:#ffdea1;border-left:1px solid #ead29966;padding-left:.7em}
 .invitation .playerDeck{border-top:1px solid #edc57a50;justify-content:space-between;text-align:left;min-height:66px}
 .invitation .playerDeck span{flex:none;font:15px system-ui,sans-serif;color:#d6dcd5}
 .invitation .playerDeck b{font:700 clamp(17px,4.8cqw,21px)/1.15 var(--serif);margin-left:auto;text-align:right}
@@ -170,7 +169,6 @@ dialog:has(.datebook) article>.icon{background:#0a152379}
 dialog:has(.guests){background:linear-gradient(149deg,#104539,#06202a 86%);border:1px solid #edc57a;border-radius:19px;box-shadow:0 16px 55px #000b,inset 0 0 0 3px #092523,inset 0 0 0 4px #c2a26055}
 .guests h2{font:700 clamp(22px,6cqw,29px)/1.04 var(--serif);letter-spacing:-.03em}
 .rivalQuote{margin-top:12px;color:#ffe7ac;font:italic 700 18px/1.23 var(--serif);text-wrap:balance}
-.rivalQuote strong{display:inline-block;margin-right:8px;padding:3px 7px;vertical-align:2px;border:1px solid #ffbf67;border-radius:5px;background:#642919;color:#ffdf9e;font:700 11px/1.1 system-ui;letter-spacing:.09em;text-transform:uppercase}
 .specialRules{margin:12px auto 6px;text-align:left;padding:10px 13px;border-left:2px solid #edbc67;background:#031b2077;border-radius:0 9px 9px 0;font:14px/1.3 system-ui}
 .specialRules b{font:700 17px var(--serif);color:#ffdf9d}
 .specialRules ul{margin:4px 0 0;padding-left:16px}
@@ -178,7 +176,6 @@ dialog:has(.guests){background:linear-gradient(149deg,#104539,#06202a 86%);borde
 .skillLevels{display:flex;margin:12px auto 5px;padding:3px;border-radius:10px;border:1px solid #d3af6688;background:#021918ad}
 .skillLevels .skill{flex:1;min-width:0;min-height:36px;color:#f8e2bd;border-radius:7px;font:bold clamp(11px,3cqw,13px) system-ui}
 .skillLevels .skill[aria-pressed=true]{background:linear-gradient(#ffefc7,#e2b772);color:#231504}
-.verifiedLevel{color:#ffda90}
 .invitation .link{min-height:36px}
 .guestPortrait{flex:none;display:block;overflow:hidden;width:60px;aspect-ratio:1;outline:1px solid #ffcc7f;border:2px solid #2a1d11;border-radius:50%;box-shadow:0 3px 8px #091c22}
 .guestPortrait>.art.illustration{background-position:50% 21%!important}

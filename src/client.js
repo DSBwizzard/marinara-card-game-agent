@@ -1,9 +1,12 @@
+import {guestSprite} from './locals.js'
 import {clubDamage} from './starter-printings.js'
 import editorCSS from './deck-editor.css'
 import {cards,pays,statusText,negatives,aceStacks,golden} from './cards.js'
 import {createGame,damage,legal,perform,who,front,bench,moveFor,openingTeam,duelCard} from './duel.js'
 import {think} from './mari.js'
 import {recordPlay} from './learning.js'
+import {beginTerms,settle} from './activities.js'
+import {playerMemory} from './life.js'
 import {scheduleRound,rivalMove,leagueWorker} from './league.js'
 import journalCSS from './album.css'
 import {observeTable,discovered} from './discovery.js'
@@ -22,13 +25,15 @@ import {lessonFor,lessonStep} from './lessons.js'
 import {dialogue,sprite} from './scenes.js'
 import scenesCSS from './scenes.css'
 import cityCSS from './city.css'
+import socialCSS from './social.css'
+import playersCSS from './players.css'
 import {cityUI} from './city.js'
 import {assets,prints,printMaster,paintingRevision} from './art.js'
 import {printPaints,activePrint} from './pinstripe.js'
 import printCSS from './pinstripe.css'
 
 import {collectionUI,escape,specialRules} from './binder.js'
-import {rulesFor,levelName} from './encounter.js'
+import {rulesFor} from './encounter.js'
 import {openProgress} from './progress.js'
 import {canUse,openRival,recordResult,winDust,lossDust} from './collection.js'
 import {messages} from './locale.js'
@@ -58,8 +63,8 @@ const suits=str=>[...str].map(symbol).join('')
 const conditions=u=>u?.status.length?`<span class="boost">${u.status.map(s=>'<span class="'+(negatives.includes(s)?'bad':'good')+'">'+tags[s]+'</span>').join('')}</span>`:''
 const guide=(legacy,previousFinish)=>`<h2>How to play</h2>
 <p><b>Take four Prizes.</b> Each knockout lets you choose one of your own face-down Prizes. Clear the opposing field to win, or leave your opponent unable to draw on their turn.</p>
-<p><b>Rivals.</b> Each Collection duel gives six other players time for three games around town. Rivals collect cards, try deck changes and learn from public plays. Easy, Medium and Hard reflect how each deck fares against other rivals. New decks start at Medium. Golden A stays Hard. Tap a rival’s deck to see your choices.</p>
-<p><b>Play modes.</b> Tap the mode or Dust balance on the map. Free play opens every card and strategy. Choose a difficulty before the duel. Special Conditions apply at every difficulty. Choose Who’s playing? to find a rival. In Collection, each win gives ${winDust} Dust and two five-card boosters from the opponent’s set. A completed loss gives ${lossDust} Dust. Leaving, practice and Free play give no rewards. Win Deck A to earn the Standard leader once and open B. Golden A includes all four limbs. Prizes stay inside the duel.</p>
+<p><b>Rivals.</b> Each Collection duel gives six other players time for three games around town. Rivals collect cards, try deck changes and learn from public plays. Open Players for your past matches or The Daily Deal for news from the other tables. Tap a rival’s deck to see your choices.</p>
+<p><b>Play modes.</b> Tap the mode or Dust balance on the map. Free play opens every card and strategy. You can adjust how far your opponent plans ahead. Special Conditions still apply. Choose Who’s playing? to find a rival. In Collection, each win gives ${winDust} Dust and two five-card boosters from the opponent’s set. A completed loss gives ${lossDust} Dust. Leaving, practice and Free play give no rewards. Win Deck A to earn the Standard leader once and open B. Golden A includes all four limbs. Prizes stay inside the duel.</p>
 <p><b>Build decks.</b> Tap a portrait to pick your opponent, then tap the deck to see the strategies. Build from scratch or copy a list. In the editor, tap a card for its rules, use + and − to change quantities, and open Deck and tap Suggest Aces.</p>
 <p><b>Build a team.</b> Place one or two Characters in Active slots and up to three on the Bench. Ordinary copies can fight side by side. A gold crown marks a Legendary. You may have only one of each Legendary name across your Active slots and Bench.</p>
 <p><b>Promotion.</b> ${legacy?'This older duel uses its original rules. If both Active slots are empty, promote one reserve before drawing. You may promote in either Prep or play a Character straight into an empty Active slot.':'Before you draw, fill open Active slots from your Bench. Choose who moves up and where. If you run out of reserves, leave any remaining slot open.'}</p>
@@ -87,12 +92,15 @@ class CardsTable extends HTMLElement {
   constructor(){
     super()
     this.attachShadow({mode:'open'})
-    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${openingCSS}\n${journalCSS}\n${editorCSS}\n${scenesCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
+    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${playersCSS}\n${openingCSS}\n${journalCSS}\n${editorCSS}\n${scenesCSS}\n${socialCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
     this.root=this.shadowRoot.querySelector('.table')
     this.main=this.root.querySelector('main')
     this.dialog=this.root.querySelector('dialog')
     this.replay=new TurnReplay()
     this.dialog.addEventListener('cancel',e=>{e.preventDefault();this.close()})
+    this.root.addEventListener('error',e=>{
+      if(e.target.matches?.('.localSprite img'))e.target.remove()
+    },true)
     this.root.addEventListener('click',e=>{
       const b=e.target.closest('button')
       if(this.motion&&!this.dialog.open){
@@ -143,7 +151,7 @@ class CardsTable extends HTMLElement {
     this.g=this.progress.game
     this.book=this.progress.book
     this.editions={}
-    this.leagueWorker=leagueWorker(this.progress,()=>this.save())
+    this.leagueWorker=leagueWorker(this.progress,()=>{this.save();this.city.refresh()})
     this.rivalCache=rivalCache(id=>this.binder.onDraft(id))
     this.binder=collectionUI(this,{button,face,suits,info:(k,full)=>this.cardInfo(k,full),print:(k,full)=>this.print(k,full)})
     this.city=cityUI(this,{button,face,ib})
@@ -254,7 +262,7 @@ class CardsTable extends HTMLElement {
     this.draw()
     this.schedule()
   }
-  disconnectedCallback(){this.leagueWorker.stop();this.rivalCache.stop();clearTimeout(this.timer);this.motion?.stop();this.dialog.close();this.opening.stop();this.toys.stop()}
+  disconnectedCallback(){this.city.cancel();this.leagueWorker.stop();this.rivalCache.stop();clearTimeout(this.timer);this.motion?.stop();this.dialog.close();this.opening.stop();this.toys.stop()}
   get volatile(){return !!this.progress.problem}
   hostProps(){
     const {packageId,packageVersion,browserFullscreen,localization}=this.capabilityProps||{}
@@ -361,11 +369,13 @@ class CardsTable extends HTMLElement {
     this.pick=null
     this.flash=''
     this.resultDust=0
-    if(g.result&&!g.practice&&g.result.winner>=-1){
+    if(g.result)settle(this.progress,g)
+    if(g.result&&!g.practice&&g.terms?.kind!=='trial'&&g.result.winner>=-1){
       const stat=['draws','wins','losses'][g.result.winner+1]
       this.stats[stat]++
       this.resultDust=recordResult(this.collection,g)
-      scheduleRound(this.progress.league,this.progress.city,g,this.collection.free)
+      const report=scheduleRound(this.progress.league,this.progress.city,g,this.collection.free,this.progress.history)
+      if(report)playerMemory(this.progress,g,report)
       this.city.finish(g)
     }
     if(g.turn){
@@ -385,6 +395,7 @@ class CardsTable extends HTMLElement {
     else finish()
   }
   close(){
+    this.city.cancel()
     if(this.motion){this.dialog.close();this.motion.resume();return}
     if(this.g?.choice&&!this.g.side)return this.decision()
     this.dialog.close()
@@ -463,13 +474,15 @@ class CardsTable extends HTMLElement {
     const owner=s?who(1,g)+'’s':'Your',top=p.discard.at(-1)
     const chips='<i class="prizeChip"><i></i></i>'.repeat(n)
     const warning=p.revealed?'Mari wins next turn':g.players[0].revealed?'You win next turn':''
-    const label=warning||cards[id]?.name||who(1,g)
+    const guest=this.progress.life.locals[g.list]
+    const avatar=guest&&!warning?'<i class="guestPortrait">'+guestSprite(guest)+'</i>':'<i style="--pic:var(--'+printMaster(warning?'M4':id)+')"></i>'
+    const label=warning||guest?.name||cards[id]?.name||who(1,g)
     const discard=button('discard '+s,(top?this.tableCard(top):'')+'<b>'+p.discard.length+'</b>',
       'grave'+(top?'':' space'),`aria-label="${owner} discard pile · ${p.discard.length}"`)
     const deck=button('stock '+s,(p.deck.length?back:'')+'<b>'+(g.turn?p.deck.length:'–')+'</b>',
       'drawPile'+(p.deck.length?'':' space'),`aria-label="${owner} deck · ${g.turn?p.deck.length:'–'}"`)
     return `<div class="half ${s?'away':'home'}">
-      ${s?`<div class="northwest ${warning?'lastTurn':''}"><i style="--pic:var(--${printMaster(warning?'M4':id)})"></i><b role="status">${escape(label)}</b></div>`:''}
+      ${s?`<div class="northwest ${warning?'lastTurn':''}">${avatar}<b role="status">${escape(label)}</b></div>`:''}
       ${limit?button('prizes',chips,'stakes',`aria-label="${owner} Prizes · ${n}"`):''}
       <div class="piles">${discard+deck}</div>
       ${this.zone(s,bench,g)+this.zone(s,front,g)}
@@ -772,15 +785,18 @@ class CardsTable extends HTMLElement {
       this.modal(`<h2>${i<2?'Active':'Bench'}</h2>${promote.map(a=>button('go '+this.moves.indexOf(a),'Promote '+this.cardName(g.players[0].b[a.from].key)+' · Bench '+(a.from-1),'row')).join('')}${chars.length?`<div class="grid">${chars.map(a=>button('go '+this.moves.indexOf(a),this.print(a.key),'held')).join('')}</div>`:promote.length?'':'<p>No character can enter here right now.</p>'}`)
     }
   }
-  startDuel(generated,level=this.binder.level(),confirmed=false,offer=this.city.offer()){
+  startDuel(generated,level=this.binder.level(),confirmed=false,offer=this.city.offer(),terms=this.city.terms){
     if(this.g&&!this.g.result||this.book.rival==='L1'||generated&&!this.collection.free)return
     if(!openRival(this.collection,this.book.rival)||!canUse(this.collection,this.binder.deck().list))return
-    if(!confirmed&&this.city.warnBeforeDuel(()=>this.startDuel(generated,level,true,offer)))return
-    this.city.start(false)
+    if(terms?.kind!=='trial'&&!confirmed&&this.city.warnBeforeDuel(()=>this.startDuel(generated,level,true,offer,terms)))return
+    if(terms&&(!offer||!beginTerms(this.progress,offer.id,terms)))return this.modal('<p>'+this.copy.exchangePending+'</p>')
+    const appointment=this.city.start(false)
     this.g=createGame(this.book.rival,{...this.binder.deck().list})
     if(this.collection.free)this.g.difficulty=level
     else if(offer){
+      if(appointment)this.g.appointment=true
       this.g.rival=offer
+      if(terms)this.g.terms=terms
       this.g.difficulty=offer.difficulty
     }
     if(generated)this.g.generated={...generated}
@@ -871,14 +887,14 @@ class CardsTable extends HTMLElement {
       case 'abandon':
         if(lessonFor(g))return this.modal('<h2>'+this.copy.leaveLesson+'?</h2><p>'+this.copy.returnLesson+'</p>'+button('leave',this.copy.leaveLesson,'row')+button('close',this.copy.keep,'gold'))
         return this.modal(`<h2>${this.copy.leave}?</h2><p>${this.copy.leaveHelp}</p>${button('leave',this.copy.confirmLeave,'row danger')+button('close',this.copy.keep,'gold')}`)
-      case 'leave':this.city.leave();this.g=null;this.save();return this.clear()
+      case 'leave':settle(this.progress,this.g,true);this.city.leave();this.g=null;this.save();return this.clear()
       case 'speed':s.fast=!s.fast;this.save();return this.menu()
       case 'sounds':this.toys.muted=!this.toys.muted;return this.menu()
       case 'prizes':return this.modal('<h2>Prizes</h2><p>Each knockout lets you take one of your Prizes into your hand. Claim all of them to win.</p>'+specialRules(rulesFor(g,1)))
       case 'stock':{
         if(!i)return this.click('deck')
         const player=g.players[i]
-        return this.modal('<h2>'+escape(who(1,g))+'</h2><p>'+escape(this.city.deckName(g.rival)||opponents[g.list]?.title||this.copy.practice)+' · '+levelName(rulesFor(g,1).difficulty)+'</p>'+specialRules(rulesFor(g,1))+(g.turn?'<p>'+player.deck.length+' in deck · '+player.hand.length+' in hand</p>':''))
+        return this.modal('<h2>'+escape(who(1,g))+'</h2><p>'+escape(this.city.deckName(g.rival)||opponents[g.list]?.title||this.copy.practice)+'</p>'+specialRules(rulesFor(g,1))+(g.turn?'<p>'+player.deck.length+' in deck · '+player.hand.length+' in hand</p>':''))
       }
       case 'discard':{
         const pile=g.players[i].discard

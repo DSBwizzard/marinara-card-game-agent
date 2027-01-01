@@ -1,4 +1,5 @@
 import wrappers from '../assets/boosters.webp'
+import {formatLine} from './activities.js'
 import {cards,expansion} from './cards.js'
 import {back} from './felt.js'
 import {rarity} from './rarity.js'
@@ -51,7 +52,7 @@ export class Opening{
     const h=this.table,g=this.game=h.g,c=h.collection,t=this.t
     this.toys.cancel()
     const {reason,winner:w,golden}=g.result
-    const paid=!c.free&&!g.generated&&!g.practice
+    const paid=!c.free&&!g.generated&&!g.practice&&g.terms?.kind!=='trial'
     this.receipt=paid&&w===0&&c.last?.id===g.list?c.last:null
     const dust=h.resultDust??(this.receipt?this.receipt.dust??winDust:paid&&w===1?lossDust:0)
     const board=this.toys.board
@@ -86,7 +87,7 @@ export class Opening{
       (this.bonus.length>1?' '+t.andPieces:'')+'<small>'+t.unlocked+'</small></div>':''
     layer.innerHTML='<div class="meeting"><section role="dialog" aria-label="'+title+'" class="invitation outcome">'+
       (golden?h.city.assembled():'<div class="flourish">♦ <i>♠</i> ♦</div>')+
-      '<h2>'+title+'</h2><p>'+escape(reason)+'</p>'+
+      '<h2>'+title+'</h2><p>'+escape(reason)+'</p>'+(g.terms?'<p>'+formatLine(t,g.terms,g.result)+'</p>':'')+
       (dust?'<div class="payout">'+cityIcon('dust')+' +'+dust+' '+t.dust+'</div>':'')+
       (this.receipt?'<div class="setLine">2 '+this.set+' '+t.boosters+'</div>'+gift+
         this.button('loot toss',t.collectPacks,'gold')+this.button('loot summary',t.revealAll,'link'):h.city.resultLinks())+

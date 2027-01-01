@@ -1,6 +1,6 @@
 # Marinara Cards
 
-This project builds a Marinara Engine Agent App for Home → Cards. Open it on a phone or desktop, or use the expand button inside Cards to enter Marinara’s fullscreen view. The Agent has a client entry point and UI permission only. It never joins a chat or calls a model.
+This project builds a Marinara Engine Agent App for Home → Cards. Open it on a phone or desktop, or use the expand button inside Cards to enter Marinara’s fullscreen view. The Agent has a client entry point and UI permission only. Optional conversations use a saved Marinara chat model when you join a table, start a chat or send a response.
 
 The two sets contain 250 distinct cards. Play a rival with either starter deck, open boosters and build a deck from your collection, or use Free play to try any list. Read the [rulebook](RULEBOOK.md) or see [development and the game data](DEVELOPMENT.md).
 
@@ -30,7 +30,9 @@ The [seven Mari rivals](PROFESSOR_MARI.md) each have an A and a B deck. The holi
 
 In Collection, the [city rivals](CITY_PLAYTEST.md#how-rivals-change) collect cards and adjust their decks as you play. Each completed duel also starts three games at other tables. Tap an opponent’s deck to see their other strategies. You can still ask for a signature deck after they branch out.
 
-In Free play, choose an opponent and strategy. Open the opponent deck selector and choose **Generate a rival**. You may close the panel while the browser checks lists in the background. Open the same panel again to start a generated duel or choose the official deck. Generated lists never pay rewards. Choose **Easy**, **Medium** or **Hard** on the invitation. With an official list the choice changes how the opponent plans. For generated rivals it also sets a [deck strength target](DECK_GENERATION.md). Check the level on the Play button if the generator offers an alternative. The save records the list and pilot so that a new batch or an expired cache cannot change an unfinished duel.
+On the map, tap the newspaper for **The Daily Deal**. Tap **Who’s playing? → Players** to save favorites, check your match record and look through cards you’ve seen an opponent use. [Player profiles and the paper](CITY_PLAYTEST.md#players-and-the-daily-deal) start keeping a history with your next Collection game.
+
+In Free play, choose an opponent and strategy. Open the opponent deck selector and choose **Generate a rival**. You may close the panel while the browser checks lists in the background. Open the same panel again to start a generated duel or choose the official deck. Generated lists never pay rewards. Keep **Auto** or choose **One action**, **Two actions** or **Replies** to control how far ahead the opponent plans. For generated opponents this also sets a [deck strength target](DECK_GENERATION.md). Cards flags a different planning setting if the generator offers an alternative. The save records the list and pilot so that a new batch or an expired cache cannot change an unfinished duel.
 
 ## Choose how to play
 
@@ -41,6 +43,12 @@ Visit a building or tap **Who’s playing?** on the map. Each location has three
 - **Collection** on the city map opens your binder. Browse recent pulls, either set, your favorites or the Full Arts you’ve seen. Face-up play and shop offers reveal cards. The binder keeps your discoveries when you dust your last copy. New profiles start in Collection. Existing profiles keep their mode.
 - **Two of Hearts** sells single boosters for 200 Dust and individual cards at 25% off the crafting price. Hold one offer while you save. The counter changes each local day or after three Collection wins or losses. See [booster odds, daily orders and pricing](COLLECTION.md).
 - **My decks** shows drafts you can browse in the current mode. Free play lists with unknown cards stay in storage until you discover those cards or return to Free play. If your current deck lacks copies when you switch, Call Your Shot takes its place.
+
+## Social play
+
+In Collection, open **Two of Hearts → Join them**. Choose a saved chat model on your first visit. Read the exchange, pick a response, type your own or walk away. Tap a name to arrange a game. **Pickup game** stays available independently of the conversation.
+
+**Who’s playing? → Players** opens profiles. Use **Chat** for a private conversation and **At the table** for match formats, stories and exchanges. **Invite a Character** lets you review a Marinara Character’s personality, art, starting deck and habits before they take a seat. [City playtest notes](CITY_PLAYTEST.md#social-play) cover the rules and what Cards shares with the model.
 
 ## At the table
 
@@ -134,7 +142,7 @@ The two editions share [one master illustration](assets/ART.md) and a deck limit
 
 - The downloadable Agent owns the rules, opponents and table. The Engine host owns package validation, Home navigation, fullscreen and serving the declared artwork. A Home update can change the available controls without resetting a pending choice or a search. The main controls follow the host locale in English or Spanish. The authored cards, move descriptions and detailed rules are in English.
 - [Progress](src/progress.js) stores a deck and action log. A reload replays legal moves from the deal seed. Stale tabs and unreadable data disable writes and show a warning. A storage failure still allows in-memory play.
-- The package includes 251 card artwork files and four city files. The game has no server entrypoint, provider integration, chat data, account data or shared package save directory. The test harness alone imports staging's schema and phone core.
+- The package includes 251 card artwork files and four city files. Cards uses the Engine’s model picker, generation, Character catalog and sprite routes. The Engine handles provider credentials. Cards saves its own conversations and model selection in this browser. It leaves Engine chats and global preferences alone. Only the test harness imports staging’s schema and phone core.
 - This build targets Engine 2.5.4 staging at `e32cae975be3434abd780ccdb7746ea4b658db1c`. The package keeps its Engine 2.5.3 minimum and Capability API 1.837. The host implements API 1.878. Staging's official-catalog policy applies to standalone iPhone packages.
 
 ## Build and test
@@ -149,7 +157,7 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/cards-0.6.13.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/cards-0.6.15.zip`. Run the build before the browser or Engine checks.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
 - To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Cards package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.

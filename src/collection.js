@@ -109,7 +109,7 @@ export function dustExtras(state){
 // without a result. Replaying saved moves never calls this function.
 export function recordResult(state,g,random=Math.random){
   const winner=g.result?.winner
-  if(state.free||g.generated||g.practice||(winner!==0&&winner!==1))return 0
+  if(state.free||g.generated||g.practice||g.terms?.kind==='trial'||(winner!==0&&winner!==1))return 0
   const alternate=g.rival&&!g.rival.key
   if(alternate&&!state.wins[knownOpponents[g.list]?.mari?knownOpponents[g.list].mari+'A':g.list])
     throw Error('Locked alternate deck')

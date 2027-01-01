@@ -128,7 +128,7 @@ function improve(p,d,r,mode){
   if(!eligible.length)return
   explore(p,eligible,{rng:r,apart,legal:usable,seed:()=>odd(r),judge:(trial,ref,kind)=>qualify(p,trial,ref,kind,r,mode)})
 }
-export function runRound(people,job){
+export function runRound(people,job,results){
   const rng=stream(job.seed),mode=ratings(people)
   const rival=people[job.id]
   const deck=rival.decks.find(d=>d.lead===job.lead)
@@ -138,8 +138,9 @@ export function runRound(people,job){
     const p=people[a],q=people[b],x=selectDeck(p.decks,rng),y=selectDeck(q.decks,rng)
     const pilots=[policy(p,b),policy(q,a)],notes=notebook()
     const seats=[seat(opponents[x.key],mode.get(x)),seat(opponents[y.key],mode.get(y))]
-    const {winner}=battle([x.list,y.list],odd(rng),Number(rng()<.5),g=>pilots[g.side](g),
+    const {winner,end,turns}=battle([x.list,y.list],odd(rng),Number(rng()<.5),g=>pilots[g.side](g),
       false,false,undefined,notes.commit,seats)
+    results?.push({winner,end,turns,leads:[x.lead,y.lead]})
     const report=notes.report(winner)
     settle(p,x,q,y,report,0,rng)
     settle(q,y,p,x,report,1,rng)
