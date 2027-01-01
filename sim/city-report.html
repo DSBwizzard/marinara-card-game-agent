@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Cards • The city after 200 duels</title>
+<style>
+:root{color-scheme:light;--ink:#103c36;--muted:#50635b;--gold:#82571d;--line:#dad8c7;--dark:#092e2b}
+*{box-sizing:border-box}body{margin:0;background:#fbf8ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{margin:auto;max-width:1120px;padding:24px clamp(15px,4vw,44px)}
+header{background:var(--dark);color:#fff5d9;border-bottom:4px double #dbb675}
+header>div{padding-block:clamp(24px,5vw,48px)}header p{margin:12px 0 0;color:#dce9df}header small{letter-spacing:.18em;color:#f5cc87;font-weight:650}
+h1,h2,h3{font:600 28px/1.12 Georgia,serif;text-wrap:balance;margin:0 0 12px}h1{font-size:clamp(35px,5vw,56px);margin:10px 0 6px;letter-spacing:-.03em}
+h2{font-size:clamp(24px,4vw,32px)}h3{font-size:21px;margin-top:16px}
+p{max-width:78ch;margin:6px 0 14px;color:var(--muted)}section{padding:18px 0 27px;border-bottom:1px solid var(--line)}
+.controls,.legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0}
+button,select{font:inherit;color:var(--ink);font-weight:650;background:#fffdf8;border:1px solid #acb8a8;border-radius:5px;min-height:42px;padding:5px 10px;cursor:pointer}
+select{max-width:100%}label{font-size:14px;font-weight:600}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.legend span{font-weight:650;font-size:14px}.legend span:before{content:"";vertical-align:middle;display:inline-block;width:19px;height:4px;margin-right:7px;background:currentColor}
+.scroll{overflow-x:auto;padding-bottom:5px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;white-space:nowrap}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #d9ded4}
+thead th{color:#53645c;font-weight:600;font-size:13px;background:#efeee3}
+tbody>tr:last-child td{border-bottom:0}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#fbf8ef;padding-left:5px;font-weight:650}
+th:first-child{background:#efeee3}tr.chosen td{background:#e5f0e8}
+.grid,.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.grid>details{background:#fffdf7;border:1px solid var(--line);padding:14px 15px;border-radius:6px}
+summary{font-weight:700;cursor:pointer}summary small{display:block;font-weight:500;margin-top:3px;color:var(--muted)}
+ul{padding:0;list-style:none;margin:12px 0 0}li{padding:5px 0;border-bottom:1px solid #eee9df;font-size:14px}b{font-weight:700}
+li b{color:var(--gold)}li span{float:right;font-weight:bold}.small,footer{font-size:14px;color:var(--muted)}footer{padding-block:24px}
+figure{margin:0;width:100%}svg{display:block;width:100%;overflow:visible}svg text{font-family:system-ui,sans-serif;fill:#41584d;font-size:13px}
+@media(max-width:730px){.grid,.twocol{grid-template-columns:1fr;gap:8px}.legend{gap:6px 14px}.legend span{font-size:12px}td,th{font-size:14px;padding:8px 7px}h3{font-size:19px}.controls{gap:10px}header small{font-size:11px}}
+</style>
+<header><div><small>♠ &nbsp; CARDS &nbsp; / &nbsp; CITY STUDY</small><h1>The city after 200 duels</h1>
+<p id="intro"></p></div></header>
+<main>
+<section hidden id="versus">
+<h2>Did rivals build better decks?</h2>
+<p>We replayed the same eight cities with stricter trials, personal preferences and a preference for signature decks. The two versions share match schedules, starting collections, rewards and skill thresholds.</p>
+<div class="controls"><label for="point">After</label><select id="point"></select></div>
+<div class="scroll" id="snapshot"></div>
+<p class="small">Signature use covers each rival’s most recent 12 games. The other rows cover current decks with new leaders. A preferred mechanic counts when a non-Legendary, non-Ace card supplies or uses one of its owner’s top three effects. The comparison row measures the same cards against the other 11 rivals’ preferences.</p>
+<h3>Every new deck gets the same chance</h3>
+<div class="scroll" id="independent"></div>
+<p class="small">Every active new deck plays 16 more games on Standard. Each faces both unmodified starters, in both orders, with four fresh deals. The rivals never see these results. The lists and sample sizes differ between versions.</p>
+<h3>What a player faces in regular games</h3>
+<div class="scroll" id="rotation"></div>
+<p class="small">Here we let rivals choose their usual decks and use their current skill. The range shows the smallest and largest changes among the eight cities. Each comparison covers the same starters, deals and turn orders.</p>
+</section>
+<section>
+<h2 id="title">Can a starter still compete?</h2>
+<p>Each line tracks rivals against the original starters. A higher score means a tougher game for the player. The dotted line marks even odds.</p>
+<div class="controls"><label for="opp">Rival</label><select id="opp"></select></div>
+<figure id="trend" aria-label="Rival results by player duel count"></figure>
+<div class="legend" id="key"></div>
+<div id="power" class="scroll"></div>
+<p class="small">The controls change the cards or skill at the time of the test. Every comparison uses the same seeds, both starters and both turn orders. Treat small differences cautiously, especially for a single rival.</p>
+</section>
+<section><h2>Collections and deck choices</h2>
+<p>The selector above also controls these averages. The last two columns cover each rival’s last 12 games, or all their games if they’ve played fewer.</p>
+<div id="growth" class="scroll"></div>
+<p class="small">“Cards” includes four free Aces among the 250 distinct cards. “Other leaders” shows how often a rival used a leader outside their original lineup.</p>
+<h3>Skill across the city</h3><div class="scroll" id="skill"></div><p class="small">These counts average across cities. Golden Mari’s special duel always starts at least on Hard. Her other decks show her current skill here.</p>
+</section>
+<section><h2>How well do new decks compete?</h2>
+<p>Across all cities, whenever a rival tried a new leader in a starter test, we replayed that matchup using the rival’s starting lineup and current skill. We kept the same seed and turn order.</p>
+<div id="head" class="scroll"></div>
+<h3>Rivals against both starters</h3>
+<p>Each row measures one rival’s full rotation. The final columns compare their original lineup with their current decks at the same skill after 200 duels.</p>
+<div class="scroll" id="standings"></div>
+<p class="small">Each rival has 320 scored matchups per checkpoint across eight cities. Deck choices vary by city. Compare large trends and treat close scores as ties.</p></section>
+<section><h2>Do the decks start looking alike?</h2>
+<p>Overlap counts shared copies and skips Aces. Two identical lists score 100%. Each row averages the eight cities. The same-leader column compares different rivals who built around the same Legendary.</p>
+<div class="scroll" id="overlap"></div>
+<h3>Which leaders did rivals choose for new decks?</h3><p>Totals across all cities. This count excludes the original decks, even after edits. Rivals can build around other Legendaries, except Golden’s five-piece win condition.</p>
+<div id="popular" class="scroll"></div>
+<div id="taste" hidden><h3>Which mechanics follow a rival into a new deck?</h3>
+<p>After 200 duels, how many ordinary cards in each rival’s new decks support their favorite mechanics? The percentages count copies. Results for rivals with few new lists can fluctuate considerably.</p><div id="preferences" class="scroll"></div>
+<p class="small">Pair edits count accepted changes that added a card alongside a compatible card the rival had seen with it in another NPC’s winning game. This counts reuse. It cannot tell us whether memory alone changed the decision.</p></div></section>
+<section><h2>Explore a rival’s actual decks</h2>
+<p>Pick a city and a point in time. Open a deck to see all 60 cards. Each record covers the deck’s history up to that point, including earlier versions.</p>
+<div class="controls"><select id="city" aria-label="City"></select><select id="rival" aria-label="Rival"></select><select id="time" aria-label="Player duels"></select></div>
+<p id="stats"></p><div id="decks" class="grid"></div><p id="history" class="small"></p></section>
+<section><h2>How the study works</h2><div class="twocol">
+<div><h3>Matches and rewards</h3><p>Every completed player duel triggers three matches at city venues. Seven different rivals play each round. The simulated player alternates between untouched High Roller and Dealer starters on Standard.</p>
+<p>Rivals start with copies for their existing decks and one booster from each set. A win earns 150 Dust and two packs from the opponent’s set. A loss earns 25 Dust. A first win against a Mari’s original A strategy also grants her regular form, plus the limbs for Golden A. The player counts as First Message.</p></div>
+<div><h3>Learning and skill</h3><p>Rivals pay attention to cards other NPCs play publicly, with extra weight after a loss. They shop every three decided games, recycle surplus standard copies and craft from discoveries. They try changes every 3–5 personal games and new leaders every 10–20, up to four decks each.</p>
+<p id="strategy">Rivals choose a random deck 65% of the time and favor past winners otherwise. Three stay on Standard. Nine can reach Hard after 20 personal games. Three of those can reach Expert after 60. Golden A keeps her special prize rules. The game’s existing AI makes all plays.</p></div>
+<div><h3>Deck trials</h3><p id="trials">Small edits must tie or beat the previous version over six matching games. A new deck must differ from each existing list by at least 12 non-Ace copies, use another leader and win at least three of eight trial games. The game checks legality and ownership. Trial games and starter tests earn nothing.</p></div>
+<div><h3>Reading the results</h3><p id="method"></p><p>The study covers the current 12 pickup rivals and both official sets. It cannot predict how a human learns or builds decks. The limited roster and starting rewards matter for future expansions.</p></div></div></section>
+<footer>Local simulation · All profiles and collections are synthetic. No save data or network access.</footer>
+</main>
+<script>
+const data=/*STUDY*/null
+const {rows,per,totals,leaders,mixdata,names}=data
+const by=id=>document.getElementById(id)
+const show=(a,d=1)=>a==null?'—':a.toFixed(d)
+const rate=a=>a==null?'—':show(a)+'%'
+const num=x=>x.toLocaleString('en-US')
+const options=a=>a.map((x,j)=>'<option value="'+j+'">'+x+'</option>').join('')
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function table(id,headers,values,chosen=-1){
+ by(id).innerHTML='<table><thead><tr>'+headers.map(x=>'<th scope=col>'+x+'</th>').join('')+'</tr></thead><tbody>'+values.map((a,i)=>'<tr'+(i===chosen?' class=chosen':'')+'>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+const tint=[['actual','Both progress','#016c5b'],['noSkill','Decks only','#944326'],['old','Skill only','#455fa2'],['untouched','No growth','#716665']]
+const labels=per.map(a=>a[0].rival)
+const compare=data.comparison
+const signed=n=>(n>0?'+':'')+show(n)
+if(compare){
+ document.title='Cards • Rival deckbuilding study'
+ document.querySelector('h1').textContent='How rivals build their decks'
+ by('versus').hidden=false
+ by('taste').hidden=false
+ table('preferences',['Rival','First test','Revised','New lists','Pair edits','Top mechanics'],compare.flavor.map(r=>[esc(r.rival),rate(r.before),rate(r.now),r.newSize,r.pairEdits+' of '+r.edits,esc(r.effects)]))
+ by('point').innerHTML=options(rows.map(r=>r.playerDuels+' player duels'))
+ by('point').value=rows.length-1
+ function comparePoint(){
+  const [a,b]=compare.paired[Number(by('point').value)]
+  const metric=(label,k,f=x=>x)=>[label,f(a[k]),f(b[k])]
+  table('snapshot',['Across 96 rivals','First test','Revised'],[
+   metric('Signature use','signature',rate),metric('Active new decks','active'),metric('Retired decks','retired'),
+   metric('Rivals with no new deck','pending'),metric('Mari A leaders','giftShare',rate),
+   metric('Preferred mechanics','fit',rate),metric('Other rivals’ preferences','shuffled',rate),
+   metric('New decks vs. starters','equal',rate)
+  ])
+ }
+ comparePoint()
+ by('point').onchange=comparePoint
+ table('independent',['Duels','First test','Revised','Lists before','Lists now','Total games'],compare.paired.filter(a=>a[0].games).map(([a,b])=>[a.duels,rate(a.equal),rate(b.equal),a.active,b.active,num(a.games+b.games)]))
+ table('rotation',['Duels','First test','Revised','Change (pts)','Range by city (pts)'],compare.paired.map(([a,b],i)=>{
+  const v=compare.outcome[i]
+  return [a.duels,rate(a.usual),rate(b.usual),signed(v.difference),signed(v.min)+' to '+signed(v.max)]
+ }))
+ by('strategy').textContent='Once rivals have other decks, they choose a signature list 65% of the time. Past results affect the choice within each group. Each rival learns preferences from their starting lineup. Public plays and attacks in games they lose to NPCs can suggest useful pairs. Seeing two compatible cards together does not prove a combo triggered. Three rivals stay on Standard, nine reach Hard at 20 personal matches and three of those reach Expert at 60. Golden A always starts at least on Hard with her usual prize rules.'
+ by('trials').textContent='Edits need one more win in six matched games. A new list must differ by 12 or more non-Ace copies, use another leader, score at least 6/12 with at least two points in each order and match an existing list. At capacity, it must beat an eligible alternate by a point to replace it. Original leaders always stay. The game checks legality and ownership. No tests earn rewards.'
+ by('title').textContent='Revised rivals against both starters'
+ tint.push(['priorScore','First test','#86517b'])
+ rows.forEach((r,j)=>r.priorScore=compare.prior[j].actual)
+ per.forEach((a,i)=>a.forEach((r,j)=>r.priorScore=compare.byRival[i][j].actual))
+}
+by('intro').textContent=totals.cities+' cities · '+per.length+' pickup rivals per city · Three background matches per player duel'
+by('opp').innerHTML=options(['All rivals',...labels])
+by('city').innerHTML=options(mixdata.map((_,i)=>'City '+(i+1)))
+by('rival').innerHTML=options(labels)
+by('time').innerHTML=options(rows.map(r=>r.playerDuels+' player duels'))
+by('time').value=rows.length-1
+by('key').innerHTML=tint.map(([k,title,c])=>'<span style="color:'+c+'">'+title+'</span>').join('')
+by('method').textContent=num(totals.career)+' city duels, '+num(totals.checks)+' deck trials and '+num(totals.probes)+' distinct starter test games. '+(compare?'We also played '+num(compare.holdout)+' independent games across the two versions. ':'')+'Each checkpoint scores '+num(rows[0].tested)+' matchups for each comparison. Identical matchups reuse their result. A draw counts as half a win.'
+function chart(a){
+ const w=Math.max(280,by('trend').clientWidth),h=235,x=i=>40+i*(w-60)/5
+ const low=Math.floor((Math.min(45,...a.flatMap(r=>tint.map(([k])=>r[k])))-2)/10)*10
+ const hi=Math.ceil((Math.max(55,...a.flatMap(r=>tint.map(([k])=>r[k])))+2)/10)*10
+ const y=v=>16+(hi-v)/(hi-low)*(h-53)
+ let b='<svg width="100%" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Rival score by checkpoint, evenly spaced. Exact scores in table below.">'
+ for(let j=low;j<=hi;j+=10)b+='<text x="33" y="'+(y(j)+4)+'" text-anchor="end">'+j+'%</text><path d="M40 '+y(j)+' H'+(w-15)+'" stroke="'+(j===50?'#6c837c" stroke-dasharray="3 5':'#d8dfcf')+'"/>'
+ a.forEach((r,i)=>{b+='<text x="'+x(i)+'" y="224" text-anchor="middle">'+r.playerDuels+'</text>'})
+ for(const [k,title,c] of [...tint].reverse()){
+  const pts=a.map((r,i)=>x(i)+','+y(r[k])).join(' ')
+  b+='<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="'+(k==='actual'?3.4:2)+'" '+(k==='untouched'?'stroke-dasharray="6 6"':'')+'/>'
+  a.forEach((r,i)=>{b+='<circle cx="'+x(i)+'" cy="'+y(r[k])+'" r="'+(k==='actual'?4.6:3.3)+'" fill="'+c+'"><title>'+r.playerDuels+' duels · '+title+' '+rate(r[k])+'</title></circle>'})
+ }
+ by('trend').innerHTML=b+'</svg>'
+}
+const selected=()=>Number(by('opp').value)?per[+by('opp').value-1]:rows
+function summary(){
+ const a=selected()
+ chart(a)
+ table('power',['Duels',...(compare?['First test']:[]),'Both','Decks only','Skill only','No growth','vs. Roller','vs. Dealer','Going first','Going second'],a.map(r=>[r.playerDuels,...(compare?[rate(r.priorScore)]:[]),'<b>'+rate(r.actual)+'</b>',...[r.noSkill,r.old,r.untouched,r.roller,r.dealer,r.first,r.second].map(rate)]))
+ table('growth',['Duels','Games per rival','Cards','Legendaries','Decks','Edits','Leaders played','Other leaders'],a.map(r=>[r.playerDuels,show(r.games),show(r.own),show(r.legends),show(r.decks,2),show(r.edits),show(r.recentLeaders),rate(r.recentOther)]))
+}
+function explore(){
+ const p=mixdata[+by('city').value][+by('time').value][+by('rival').value]
+ by('stats').textContent=p.games+' personal games · '+p.own+' cards · '+p.legends+' Legendaries · '+p.edits+' successful changes'
+ if(compare){
+  by('history').textContent=p.matched+' edits reused a pair from a rival’s winning game. '+p.retired.map(d=>'After game '+d.after+', '+d.next+' replaced '+d.name+' ('+d.games+' games).').join(' ')
+ }
+ by('decks').innerHTML=p.decks.map(d=>{
+  const list=Object.entries(d.list).filter(([k,n])=>n).sort(([a],[b])=>Number(b===d.lead)-Number(a===d.lead)||names[a].localeCompare(names[b]))
+  return '<details><summary>'+esc(d.name)+'<small>'+esc(d.orig||'New deck')+' · '+d.mode+' · '+d.wins+' wins in '+d.played+' games · '+d.edits+' edits</small></summary><ul>'+list.map(([k,v])=>'<li><span>×'+v+'</span>'+(k===d.lead?'<b>'+esc(names[k])+'</b>':esc(names[k]))+'</li>').join('')+'</ul></details>'
+ }).join('')
+}
+table('head',['Duels','Tests','New leader','Starting lineup','Gap (points)'],rows.filter(r=>r.newSamples).map(r=>[r.playerDuels,num(r.newSamples),rate(r.newDeck),rate(r.oldForNew),show(r.newDeck-r.oldForNew)]))
+table('standings',['Rival','Start','25','50','100','200','Original at 200','Change vs. original'],[...per].sort((a,b)=>b.at(-1).actual-a.at(-1).actual).map(a=>{
+ const r=a.at(-1),d=r.actual-r.old
+ return [esc(r.rival),...[0,2,3,4,5].map(i=>rate(a[i].actual)),rate(r.old),(d>0?'+':'')+show(d)+' pts']
+}))
+table('skill',['Duels','Standard','Hard','Expert'],rows.map(r=>[r.playerDuels,...[r.Standard,r.Hard,r.Expert].map(v=>show(v*per.length/100))]))
+table('overlap',['Duels','Non-Ace names','Leaders','Different rivals','Same leader','Within one rival'],rows.map(r=>[r.playerDuels,show(r.coverage),show(r.leaders),rate(r.cross),rate(r.same),rate(r.within)]))
+table('popular',['Leader','25 duels','50 duels','100 duels','200 duels','Career games'],leaders.filter(r=>r.after200).map(r=>[esc(r.leader),r.after25,r.after50,r.after100,r.after200,r.games]))
+by('opp').onchange=()=>{summary();if(+by('opp').value){by('rival').value=+by('opp').value-1;explore()}}
+for(const id of ['city','rival','time'])by(id).onchange=explore
+window.addEventListener('resize',()=>chart(selected()))
+summary()
+explore()
+</script></html>

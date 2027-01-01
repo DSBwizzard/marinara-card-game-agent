@@ -58,7 +58,7 @@ function duo(k,v){
   return row.get(b)
 }
 const dEnough=(g,a,t)=>damage(g,a.from,a.n,a.to,a.borrow)>=t.hp
-function plan(g,skill,depth=skill.actions) {
+function plan(g,skill,adjust,depth=skill.actions) {
   const p=g.players[g.side],q=g.players[1-g.side]
   let top={score:0,action:{type:'end'}}
   const lines=[]
@@ -118,10 +118,11 @@ function plan(g,skill,depth=skill.actions) {
       else if(m.kind==='Protect')score=p.b[a.to].status.includes('Protected')?0:triggeredBy(u,'shieldReducedAttack')?24:13
       else score=Math.min(cards[p.b[a.to].key].hp-p.b[a.to].hp,m.kind==='Heal'?30:m.kind==='Triage'?10:20)*.65+(a.clear?15:0)
     }
+    if(a.type==='move')score+=adjust(g,a,moveFor(g,a).move,score)
     const next=projection(g)
     perform(next,a)
     while(next.choice&&!next.result)perform(next,decide(next,legal(next)))
-    const follow=!next.result&&next.phase==='action'&&depth>1?plan(next,skill,depth-1):null
+    const follow=!next.result&&next.phase==='action'&&depth>1?plan(next,skill,adjust,depth-1):null
     if(next.result)score+=next.result.winner===g.side?1000:next.result.winner===-1?-5:-1000
     else if(follow&&follow.action.type!=='end')score+=follow.score*.99
     else if(skill.replies&&score>0){
@@ -260,7 +261,11 @@ export function trainPartner(g,a){
 export function think(g){
   return trainPartner(g,choose(g))
 }
-export function choose(g) {
+export function withBias(g,adjust){
+  return trainPartner(g,choose(g,adjust))
+}
+const neutral=()=>0
+export function choose(g,adjust=neutral) {
   const moves=legal(g),p=g.players[g.side],q=g.players[1-g.side]
   if(g.choice)return decide(g,moves)
   const duoBonus=k=>actives(p).some(u=>duo(k,u.key))?100:0
@@ -292,6 +297,7 @@ export function choose(g) {
       const exchange=play.find(a=>utilityRole(a.key)==='exchange'&&p.hand.some(k=>utilityRole(k)!=='exchange'&&!cards[k].golden))
       if(exchange&&(!p.exchanged||p.prizeLeft))return exchange
     }
+    const options=adjust.prep&&!p.assembly?[]:null
     if(chars.length){
       const space=p.b.filter(u=>!u).length
       const exploring=p.b.some(u=>mechanics[u?.key]?.needs.includes('distinctBench'))
@@ -301,7 +307,10 @@ export function choose(g) {
       const early=play.find(a=>utilityRole(a.key)==='drawVacancies')
       if(early&&candidate.to>1&&space>1&&p.deck.length>4)return early
       // Keep room for the featured Character if a search can bring it out.
-      if(space>1||cards[candidate.key].legendary||!play.some(a=>a.pick&&cards[a.pick].legendary&&canField(p,a.pick)))return candidate
+      if(space>1||cards[candidate.key].legendary||!play.some(a=>a.pick&&cards[a.pick].legendary&&canField(p,a.pick))){
+        if(!options)return candidate
+        options.push([candidate,fit(candidate.key)])
+      }
     }
     const charges=play.filter(a=>cards[a.key].type==='Ace')
     if(charges.length){
@@ -323,18 +332,26 @@ export function choose(g) {
           (u.files&&cards[u.key].moves.some(m=>m.file&&pays(energy,m.cost)&&!pays(u.energy,m.cost))?48:0)+
           (cards[u.key].moves.some(m=>m.cost.length>=3&&m.effect==='spend'&&u.energy.length<m.cost.length)?10:0))*(a.to<2?1:.5)-u.energy.length*2+u.hp/90
       }
-      const candidate=best(charges,value)
-      if(value(candidate)>3 || (!p.b.some(u=>u&&rank(u)) && p.b.some(u=>u&&u.energy.length<1)))return candidate
+      const candidate=best(charges,a=>{const base=value(a);return base+adjust(g,a,null,base)})
+      if(value(candidate)>3 || (!p.b.some(u=>u&&rank(u)) && p.b.some(u=>u&&u.energy.length<1))){
+        if(!options)return candidate
+        options.push([candidate,value(candidate)])
+      }
     }
     const gear=play.filter(a=>cards[a.key].type==='Equipment')
-    if(gear.length)return shieldUpgrade(g,gear)??best(gear,a=>{
-      const u=p.b[a.to]
-      const item=wear(a.key),recoil=cards[u.key].moves.some(m=>m.effect==='recoil')
-      return (item?.event==='wearerRecoil'&&recoil?55:0)+(item?.event==='swapIn'&&a.to>1?38:0)+
-        (a.to>1&&actives(p).some(v=>triggeredBy(v,'playEquipmentOnReserve')&&v.found!==g.turn)?40:0)+
-        (a.to<2?25:0)+rank(u)/3+(item?.if==='wearerInjured'&&recoil?20:0)+
-        (item?.event==='wearerAttackKO'&&item.draw&&u.hp<60?20:0)
-    })
+    if(gear.length){
+      const gearScore=a=>{
+        const u=p.b[a.to]
+        const item=wear(a.key),recoil=cards[u.key].moves.some(m=>m.effect==='recoil')
+        return adjust(g,a,null,24)+(item?.event==='wearerRecoil'&&recoil?55:0)+(item?.event==='swapIn'&&a.to>1?38:0)+
+          (a.to>1&&actives(p).some(v=>triggeredBy(v,'playEquipmentOnReserve')&&v.found!==g.turn)?40:0)+
+          (a.to<2?25:0)+rank(u)/3+(item?.if==='wearerInjured'&&recoil?20:0)+
+          (item?.event==='wearerAttackKO'&&item.draw&&u.hp<60?20:0)
+      }
+      const item=shieldUpgrade(g,gear)??best(gear,gearScore)
+      if(!options)return item
+      options.push([item,gearScore(item)])
+    }
     const events=play.filter(a=>cards[a.key].type==='Utility')
     const value=a=>{
       const u=p.b[a.to]
@@ -385,13 +402,17 @@ export function choose(g) {
           25+(actives(q).some(t=>t.hp>rank(u)&&t.hp<=rank(u)+20)?20:0)+rank(u)/20
       }
     }
-    const event=best(events,value)
-    if(event&&value(event)>0)return event
+    const event=best(events,a=>{const base=value(a);return base+adjust(g,a,null,base)})
+    if(event&&value(event)>0){
+      if(!options)return event
+      options.push([event,value(event)])
+    }
+    if(options?.length)return adjust.prep(g,options,charges,rank)
     if(chars.length)return chars[0]
     const bet=moves.find(a=>a.type==='bet'&&q.b[a.to].hp<=50&&attackTargets(q).includes(a.to))
     if(bet&&g.turn>1&&p.hand.some(k=>!(p.assembly&&cards[k].golden))&&p.deck.length>3)return bet
     if(g.phase==='prep2')return {type:'end'}
   }
-  const next=plan(projection(g),levels[rulesFor(g,g.side).difficulty]).action
+  const next=plan(projection(g),levels[rulesFor(g,g.side).difficulty],adjust).action
   return next.type==='end'&&g.phase==='action'?{type:'prep2'}:next
 }

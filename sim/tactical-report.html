@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards · Learning at the table</title>
+<style>
+:root{--paper:#faf7ee;--ink:#103d35;--muted:#53655f;--gold:#865827;--border:#dcd9c9;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+main,header div{max-width:1030px;margin:auto;padding:22px clamp(15px,4vw,46px)}header{background:#082f2c;color:#fff4db;border-bottom:4px double #d4af70}
+header div{padding-block:32px}header small{letter-spacing:.18em;color:#f1cd88;font-size:12px;font-weight:700}header p{color:#d8e9d9;margin:10px 0 0}
+h1,h2,h3{font:600 28px/1.14 Georgia,serif;margin:0 0 10px;text-wrap:balance}h1{font-size:clamp(33px,5vw,54px);margin-top:9px;letter-spacing:-.025em}
+h2{font-size:clamp(24px,3vw,33px)}h3{font-size:21px;margin-top:22px}
+p{max-width:81ch;margin:5px 0 14px;color:var(--muted)}
+section{padding:20px 0 25px;border-bottom:1px solid var(--border)}
+.note,footer{font-size:14px;color:var(--muted);padding-top:10px}footer{padding-bottom:18px}
+label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:650;font-size:15px;margin:14px 0}select{max-width:100%;border-radius:6px;padding:7px 10px;background:white;font:inherit;color:inherit;min-height:42px;border:1px solid #bcc8c3}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;white-space:nowrap}
+.scroll{overflow-x:auto}td,th{text-align:right;padding:7px 10px;border-bottom:1px solid #dfdfd1}th{color:var(--muted);background:#edeee5;font-size:14px}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--paper);text-align:left;padding-left:5px;font-weight:600}th:first-child{background:#edeee5}tr:last-child td{border-bottom:0}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 0;gap:12px 18px}
+.legend div{display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:14px;line-height:1.4}
+.legend b{display:grid;place-items:center;width:32px;height:32px;color:white;border-radius:50%}
+#trend svg{display:block;width:100%;overflow:visible}svg text{font:12px system-ui;fill:#384b45}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700}details p{margin-top:10px}
+@media(max-width:680px){.legend{grid-template-columns:1fr}.legend div{align-items:center}td,th{font-size:13px;padding:7px 5px}section{padding:17px 0}p{font-size:15px}header div{padding-block:24px}}
+</style>
+<header><div><small>♣ &nbsp; CARDS &nbsp; / &nbsp; TACTICAL STUDY</small>
+<h1>Learning at the table</h1><p>Eight cities · 96 rivals · 500 player duels per city · Three background matches per duel</p></div></header>
+<main>
+<section>
+<h2>Do experienced rivals play better?</h2>
+<p>Each version plays the same deals with the same decks and difficulty settings. Higher scores mean a tougher opponent. Each version adds one source of experience.</p>
+<div class="legend" id="key"></div>
+<label>Test against <select id="target"><option value="Starters">Both starters</option><option value="Roller">The High Roller</option><option value="Dealer">The Dealer</option><option value="Rivals">Other rivals using A</option></select></label>
+<div id="trend"></div><div class="scroll" id="results"></div>
+<p class="note" id="caption"></p>
+<h3>How certain are the differences?</h3>
+<label>After <select id="when"></select> player duels</label>
+<div class="scroll" id="comparison"></div>
+<p class="note">Gaps and intervals use percentage points. We paired results within each city and calculated an approximate 95% interval across the eight differences. An interval spanning zero leaves room for either version to win. These exploratory intervals do not adjust for multiple comparisons.</p>
+</section>
+<section><h2>What happens when the player switches tactics?</h2>
+<p>We ran 96 rematch series, one per rival. The simulated player followed one style for ten games, then changed how they allocated Aces and chose attack targets for eight games. Half started by concentrating Aces and attacking wounded or heavily funded targets. The rest started with the opposite approach.</p>
+<p>At each checkpoint we tested the new style on identical deals, including before the switch. “No profile” gives D the same experience but hides this player's history.</p>
+<div class="scroll" id="flip"></div>
+<h3>Did D revise its expectations?</h3>
+<p>The two percentages show how many rivals expected the new behavior after the switch. A neutral estimate counts toward neither style. Limited opportunities to choose between targets can slow adaptation.</p>
+<div class="scroll" id="habits"></div><h3>Can a player fool a rival?</h3><p>For each rival we simulated two histories of ten encounters. In one, the player stayed consistent. In the other, the player showed the opposite habits. We gave identical copies of D each profile, plus a control with no player profile, then replayed the same 384 test games. General tactical knowledge stayed identical.</p><div id="bait" class="scroll"></div><p class="note" id="baitnote"></p>
+</section>
+<section><h2>Can the rivals use unfamiliar cards?</h2>
+<p>Three synthetic Characters combined existing abilities and attacks in new ways. We gave each one a different legal list in each city. The first test pits experienced rivals against these new opponents. The second gives each guest 24 training matches and tests how it pilots its own deck against both starters.</p>
+<div class="scroll" id="guest"></div>
+<p class="note">The guests use supported card effects. These tests do not cover mechanics the rules engine cannot yet express.</p></section>
+<section><h2>Do rivals retain their style?</h2>
+<p>Each row describes what the version actually did across its career. The last columns compare six action rates with the same rival in A and with other rivals in A. Smaller means more similar.</p>
+<div class="scroll" id="style"></div>
+<p class="note">The six rates cover wide attacks, attacks from a damaged Character, targeting a funded or damaged Character, stacking Aces and attaching Aces to the Bench. They offer one measure of playing style.</p>
+<h3>Individual results against both starters</h3>
+<label>After <select id="time"></select> player duels</label>
+<div class="scroll" id="people"></div>
+<p class="note">Only 128 test games per rival at each checkpoint. Treat small gaps as noise.</p></section>
+<section><h2>Storage and computation</h2>
+<p id="cpu"></p>
+<div class="scroll" id="performance"></div>
+<p class="note">The browser timed each version on identical board states in rotating order. The 95th percentile covers 95% of individual decisions. Sizes count serialized tactical memory for all twelve rivals in a city, before browser storage overhead.</p>
+<p id="wall"></p><p id="stress"></p>
+<p class="note">Desktop Chromium with a mobile viewport and CPU throttling approximates a slower device. It cannot establish frame rate, heat or battery use on a physical phone.</p></section>
+<section><h2>What the experiment measured</h2>
+<p id="games"></p>
+<details open><summary>Deck progression and difficulty</summary><p>The approved deckbuilding simulation supplied snapshots from duels 0, 10, 25, 50, 100 and 200. Every version used the latest available snapshot for the next stretch. From 200 to 500 we kept the same pool and continued learning. Every version followed the same rotation, including the preference for signature decks. Difficulty followed the same personal experience thresholds and caps. Golden A kept her prize rules.</p></details>
+<details><summary>Learning model</summary><p>All versions start with the current pilot. A small, bounded adjustment can change attack scoring, Ace placement, Equipment and Utility choices. It cannot invent actions, expand the search, change mandatory choices or reorder the pilot’s Prep priorities.</p><p>B tracks twenty action features. It rewards a favorable change in visible board health and unit survival through the reply, with 22% weight on the final outcome. C adds public examples from the opposing side at half weight. D also estimates five habits per opponent, with a maximum of sixteen profiles. The estimates fade with repeated meetings. The model uses general scoring rules and existing game mechanics. It learns no card-specific rules.</p></details>
+<details><summary>Scoring and controls</summary><p>The simulated player alternated unmodified starters on Standard. NPCs also played each other at city venues. Evaluation games grant nothing and never update memories. Each test uses both starting orders. Draws count as half a win. We reused matched test seeds over time, so the checkpoints are not independent.</p>
+<div id="orders" class="scroll"></div></details>
+</section>
+<footer>Cards · Offline simulation · Synthetic profiles only</footer>
+</main>
+<script>
+const data=/*DATA*/null
+const el=k=>document.getElementById(k)
+const f=(v,n=1)=>Number(v).toFixed(n),pct=v=>f(v)+'%',ms=v=>f(v,2)+' ms',signed=v=>(v>0?'+':'')+f(v)
+const colors=['#304946','#a04919','#345eb1','#854475']
+const letters=['A','B','C','D']
+const labels=['Current pilot','Learn from own play','Also learn from opponents','Also remember individuals']
+const checkpoints=[0,10,25,50,100,200,500]
+for(const id of ['when','time']){
+ el(id).innerHTML=checkpoints.map(t=>'<option>'+t+'</option>').join('')
+ el(id).value='500'
+}
+el('key').innerHTML=letters.map((l,i)=>'<div><b style="background:'+colors[i]+'">'+l+'</b><span>'+labels[i]+'</span></div>').join('')
+function table(id,labels,rows){
+ el(id).innerHTML='<table><thead><tr>'+labels.map(x=>'<th scope=col>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+const four=r=>letters.map(l=>pct(r[l]))
+function plot(rows){
+ const w=Math.max(265,el('trend').clientWidth),h=218,values=rows.flatMap(r=>letters.map(l=>r[l]))
+ const lo=Math.floor(Math.min(...values,48)-1),hi=Math.ceil(Math.max(...values,52)+1)
+ const x=i=>38+(w-58)*i/6,y=v=>14+((hi-v)/(hi-lo))*(h-51)
+ let svg='<svg viewBox="0 0 '+w+' '+h+'" height="'+h+'" aria-label="Scores by checkpoint. See table for exact values.">'
+ for(let i=lo;i<=hi;i++)if(i%2===0){
+ svg+='<text x="0" y="'+(y(i)+4)+'">'+i+'%</text><path d="M34 '+y(i)+' H'+(w-15)+'" stroke="'+(i===50?'#77938a':'#d7ddd4')+'"/>'
+ }
+ rows.forEach((r,i)=>{svg+='<text text-anchor="middle" x="'+x(i)+'" y="206">'+r.duels+'</text>'})
+ letters.forEach((k,j)=>{
+ const c=colors[j]
+ svg+='<polyline fill="none" stroke="'+c+'" stroke-width="2.2" points="'+rows.map((r,i)=>x(i)+','+y(r[k])).join(' ')+'"/>'
+ rows.forEach((r,i)=>{svg+='<circle cx="'+x(i)+'" cy="'+y(r[k])+'" r="3.5" fill="'+c+'"><title>'+k+' · '+r.duels+' duels · '+pct(r[k])+'</title></circle>'})
+ })
+ el('trend').innerHTML=svg+'</svg>'
+}
+function show(){
+ const group=data.rows.filter(r=>r.target===el('target').value)
+ plot(group)
+ table('results',['Duels',...letters],group.map(r=>[r.duels,...four(r)]))
+ el('caption').textContent=group[0].n.toLocaleString()+' matched tests per version per checkpoint. Checkpoints are evenly spaced on the chart. The card pool stops changing at duel 200.'
+ const row=group.find(r=>r.duels===+el('when').value)
+ const list=[['B vs A',row.Bdiff,row.Blow,row.Bhigh],['C vs A',row.Cdiff,row.Clow,row.Chigh],['D vs A',row.diff,row.low,row.high],['D vs C',row.DvsC,row.DvsC_low,row.DvsC_high]]
+ table('comparison',['Comparison','Gap','95% interval'],list.map(([a,v,l,h])=>[a,signed(v),signed(l)+' to '+signed(h)]))
+}
+function showPeople(){
+ table('people',['Rival',...letters],data.personal.filter(r=>r.duels===+el('time').value).map(r=>[r.rival,...four(r)]))
+}
+el('target').onchange=el('when').onchange=show
+el('time').onchange=showPeople
+window.addEventListener('resize',show)
+show()
+showPeople()
+const moment=i=>['Prior history','After bait','1 reversal','3 reversals','8 reversals'][i]
+table('flip',['History',...letters,'No profile','D gap (pts)'],data.switches.map((r,i)=>[moment(i),...four(r),pct(r.without),signed(r.onlyMemory)]))
+table('habits',['History','Ace stacking','Target choice'],data.switches.map((r,i)=>[moment(i),pct(r.reverseStack),pct(r.reverseFocus)]))
+const b=data.bait
+table('bait',['Consistent','Misleading','No profile','Gap (pts)'],[[pct(b.honest),pct(b.misled),pct(b.unaware),signed(b.diff)]])
+el('baitnote').textContent='Changing from consistent to misleading history changed '+b.changed+' outcomes out of '+b.n+'. The estimated gap ranges from '+signed(b.low)+' to '+signed(b.high)+' points at 95% confidence. These deliberately extreme players are stress tests for the model.'
+table('guest',['Test',...letters,'Games each'],data.guestScores.filter(r=>r.key==='all').map(r=>[r.type==='face'?'Face guest':'Play as guest',...four(r),r.n]))
+table('style',['Version','Wide','Stack','Reserve','Self gap','Other gap'],data.style.map(r=>[r.arm,pct(r.wide),pct(r.stack),pct(r.reserve),f(r.self)+' pts',f(r.others)+' pts']))
+const slow=data.perf.results[1]
+if(data.perf.busy)el('stress').textContent='In a separate run with other simulations using the CPU, the 95th percentile rose to '+ms(data.perf.busy.decisions[0].p95)+' for A and '+ms(data.perf.busy.decisions[3].p95)+' for D. A production build should pause background work during live decisions.'
+el('cpu').textContent='Chromium ran '+slow.decisions[0].n.toLocaleString()+' decisions per version with 4× CPU slowdown. “Changed” counts choices that differed from A on the same board.'
+table('performance',['Pilot','Mean','95th','Changed','Memory'],slow.decisions.map((s,i)=>[letters[i],ms(s.mean),ms(s.p95),pct(slow.decisive[i]/s.n*100),f(data.memory.find(a=>a.arm===letters[i]&&a.duels===500).avgCity/1024)+' KiB']))
+el('wall').textContent='At 4× slowdown, one complete simulated match averaged '+ms(slow.games[0].mean)+' with A and '+ms(slow.games[1].mean)+' with D. Updating the two players’ memories after the game averaged '+ms(slow.update.mean)+'.'
+el('games').textContent=Object.values(data.testsTotal).reduce((s,v)=>s+v,0).toLocaleString()+' games across the four versions, including 64,000 city games. The benchmark uses additional runs.'
+table('orders',['Test','Rival starts',...letters],data.orders.filter(r=>r.duels===500).map(r=>[r.target,r.order,...four(r)]))
+</script></html>

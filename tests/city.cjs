@@ -18,6 +18,7 @@ async function run(engine){
     p.setDefaultTimeout(4200)
     p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
     await p.route('**/*',route=>{
+      if(route.request().url().startsWith('blob:https://cards.test/'))return route.continue()
       const url=new URL(route.request().url())
       if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>html,body{height:100%;margin:0}</style>'})
       const file=url.pathname.split('/').pop()
@@ -63,7 +64,7 @@ async function run(engine){
         const [iw,ih]=room==='city'?(wide?[1672,941]:[941,1672]):(wide?[3344,1882]:[1882,3344])
         const ratio=(box.width*sx/iw)/(box.height*sy/ih)
         if(!Number.isFinite(ratio)||Math.abs(1-ratio)>.001)issues.push('distorted artwork '+ratio)
-        const signs=[...root.querySelectorAll('.placard,.token,.skyline h1,.skyline button,.district>.cityLink')]
+        const signs=[...root.querySelectorAll('.placard,.token,.skyline h1,.skyline button,.cityBar button')]
         for(const sign of signs){
           const rect=sign.getBoundingClientRect(),b=sign.closest('button')
           if(rect.left<bounds.left-1||rect.top<bounds.top-1||rect.right>bounds.right+1||rect.bottom>bounds.bottom+1)issues.push('clip '+sign.textContent)
@@ -199,8 +200,9 @@ async function run(engine){
     await act((await seats()).find(v=>v.startsWith('guest M4 ')));await act('listen')
     await act('duelInfo')
     assert.equal(await by('setLevel Hard').getAttribute('aria-pressed'),'true')
-    await act('setLevel Expert')
-    assert.equal(await by('setLevel Expert').getAttribute('aria-pressed'),'true')
+    assert.deepEqual(await app.locator('.skillLevels .skill').allTextContents(),['Easy','Medium','Hard'])
+    await act('setLevel Casual')
+    assert.equal(await by('setLevel Casual').getAttribute('aria-pressed'),'true')
     assert.match(await app.locator('.specialRules').textContent(),/no Prizes/)
     await shot('golden-levels')
     await act('plan B')
@@ -213,6 +215,7 @@ async function run(engine){
     assert.equal((await read()).collection.free,false)
     await act('exitBrowse');await act('visit city')
     await shot('city')
+    await act('calendar');await shot('calendar');await act('close')
     await act('directory')
     const all=await seats()
     assert.equal(new Set(all.map(v=>v.split(' ')[1])).size,12)
@@ -331,8 +334,14 @@ async function run(engine){
       }
       assert.ok(await by('rematch').isVisible())
     }
+    await p.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).league.round===3,key,{timeout:60000})
     const saved=await read()
+    assert.equal(saved.league.pending.length,0)
+    assert.equal(saved.league.people.M7.brain.games,3)
+    assert.equal(Object.values(saved.league.people).reduce((sum,p)=>sum+p.games,0),21)
     assert.equal(saved.city.played,3)
+    assert.equal(saved.city.time,3)
+    assert.deepEqual(saved.city.invite,{list:'M7A',at:7,room:party.split(' ')[2],offer:saved.game.rival})
     assert.equal(saved.collection.dust,325)
     assert.equal(saved.collection.wins.M7A,2)
     await load()
@@ -344,7 +353,11 @@ async function run(engine){
     await act('visit city');await act('directory')
     assert.notDeepEqual(await seats(),all)
     await act((await seats()).find(v=>v.startsWith('guest M7 ')));await act('listen')
-    await act('duelInfo');await act('plan B')
+    await act('duelInfo')
+    if(await by('plan B').getAttribute('aria-pressed')==='true'){
+      await act('plan A');await act('listen');await act('duelInfo')
+    }
+    await act('plan B')
     assert.match(await app.locator('.speech').textContent(),/back to bed/)
     await shot('morning')
     await act('listen')
@@ -354,7 +367,49 @@ async function run(engine){
     assert.equal(await app.locator('.speech').count(),0)
     assert.equal(await app.locator('.placard:visible').count(),0)
     await shot('after-party')
-    await act('others');await act('close');await act('visit city');await act('visit hearts')
+    await act('others');await act('close');await act('visit city')
+    await act('calendar')
+    await shot('appointment')
+    assert.equal(await by('meetRival').count(),0)
+    await act('close')
+    const beforeWait=await read()
+    for(let time=4;time<=7;time++){
+      await act('calendar');await act('waitPeriod')
+      assert.equal((await read()).city.time,time)
+      assert.deepEqual((await read()).city.invite,saved.city.invite)
+    }
+    await load()
+    const due=await read()
+    assert.deepEqual(due.collection,beforeWait.collection)
+    await act('calendar')
+    await shot('appointment-now')
+    await act('waitPeriod')
+    assert.equal((await read()).city.time,7)
+    await act('close')
+    await act('directory')
+    assert.ok((await seats()).includes(party))
+    await act((await seats()).find(v=>v.startsWith('guest F19 ')));await act('listen');await act('new')
+    assert.equal(await by('proceedAnyway').isVisible(),true)
+    assert.equal((await read()).game,null)
+    await act('close');await act('others');await act('close');await act('visit city')
+    await act('calendar');await act('meetRival')
+    assert.match(await app.locator('.speech').textContent(),/saved your seat/)
+    await act('listen');await act('new')
+    assert.equal((await read()).game.list,'M7A')
+    assert.equal((await read()).city.invite,null)
+    await act('menu');await act('abandon');await act('leave');await act('visit city')
+    assert.equal((await read()).city.time,7)
+    // Test the other two choices from the same saved appointment.
+    await p.evaluate(({key,due})=>localStorage.setItem(key,JSON.stringify(due)),{key,due})
+    await load();await act('calendar');await act('declineInvite')
+    assert.equal((await read()).city.invite,null)
+    assert.equal((await read()).city.time,7)
+    await p.evaluate(({key,due})=>localStorage.setItem(key,JSON.stringify(due)),{key,due})
+    await load();await act('calendar');await act('waitPeriod');await act('proceedAnyway')
+    assert.equal((await read()).city.time,8)
+    assert.equal((await read()).city.invite,null)
+    assert.deepEqual((await read()).collection,due.collection)
+    await act('visit hearts')
     await act('shop')
     await shot('card-counter')
     const stock=(await read()).collection.shop.stock
@@ -511,6 +566,37 @@ async function run(engine){
     assert.equal(await app.locator('dialog .feltAce i').count(),2)
     assert.equal(await app.locator('dialog .cardActions,dialog .printFace').count(),0)
     await act('close')
+    // Exercise a mature rival in a disposable profile. They keep the two
+    // signature lists and bring one ordinary alternate from each set.
+    const {opponents}=await import('../src/decks.js')
+    await app.evaluate((el,choices)=>{
+      const city=el.progress.city
+      Object.assign(city,{room:'city',match:null,invite:null})
+      el.collection.wins.M4A=1
+      const rival=el.progress.league.people.M4
+      for(const {lead,list} of choices){
+        rival.decks.push({lead,list,games:8,won:5,edits:0,rated:8,points:5})
+        for(const [k,n] of Object.entries(list)){
+          if(['♣','♦','♥','♠'].includes(k))continue
+          rival.c.copies[k]=Math.max(n,rival.c.copies[k]||0)
+        }
+      }
+      el.save()
+    },['F19','M5A'].map(k=>({lead:opponents[k].form,list:opponents[k].list})))
+    await load()
+    await act('directory')
+    await act((await seats()).find(v=>v.startsWith('guest M4 ')));await act('listen')
+    await act('duelInfo');await act('plan 3')
+    assert.equal(await app.locator('.plans .plan').count(),4)
+    assert.equal(await app.locator('.specialRules').count(),0)
+    assert.equal(await by('plan 3').getAttribute('aria-pressed'),'true')
+    await shot('rival-decks')
+    await act('doneInfo');await act('new');await act('go 0')
+    await load()
+    const alt=await read()
+    assert.deepEqual(alt.game.rival.list,opponents.F19.list)
+    assert.equal(await app.evaluate(el=>el.g.seats[1].prizes),4)
+    assert.equal(alt.collection.wins.M4B,undefined)
     assert.deepEqual(errors,[])
     console.log(engine.name(),'passed',sizes.length,'layouts, venues, desk, practice, pickup, rewards, rematch, shop and saves')
   }finally{await browser.close()}

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards · Rivals at the table</title>
+<style>
+:root{--paper:#faf7ee;--ink:#103d35;--muted:#53655f;--gold:#865827;--border:#dcd9c9;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+main,header div{max-width:1030px;margin:auto;padding:22px clamp(15px,4vw,46px)}header{background:#082f2c;color:#fff4db;border-bottom:4px double #d4af70}
+header div{padding-block:32px}header small{letter-spacing:.18em;color:#f1cd88;font-size:12px;font-weight:700}header p{color:#d8e9d9;margin:10px 0 0}
+h1,h2,h3{font:600 28px/1.14 Georgia,serif;margin:0 0 10px;text-wrap:balance}h1{font-size:clamp(33px,5vw,54px);margin-top:9px;letter-spacing:-.025em}
+h2{font-size:clamp(24px,3vw,33px)}h3{font-size:21px;margin-top:22px}
+p{max-width:81ch;margin:5px 0 14px;color:var(--muted)}
+section{padding:20px 0 25px;border-bottom:1px solid var(--border)}
+.note,footer{font-size:14px;color:var(--muted);padding-top:10px}footer{padding-bottom:18px}
+label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:650;font-size:15px;margin:14px 0}select{max-width:100%;border-radius:6px;padding:7px 10px;background:white;font:inherit;color:inherit;min-height:42px;border:1px solid #bcc8c3}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;white-space:nowrap}
+.scroll{overflow-x:auto}td,th{text-align:right;padding:7px 10px;border-bottom:1px solid #dfdfd1}th{color:var(--muted);background:#edeee5;font-size:14px}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--paper);text-align:left;padding-left:5px;font-weight:600}th:first-child{background:#edeee5}tr:last-child td{border-bottom:0}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 0;gap:12px 18px}
+.legend div{display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:14px;line-height:1.4}
+.legend b{display:grid;place-items:center;width:32px;height:32px;color:white;border-radius:50%}
+#trend svg{display:block;width:100%;overflow:visible}svg text{font:12px system-ui;fill:#384b45}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700}details p{margin-top:10px}
+@media(max-width:680px){.legend{grid-template-columns:1fr}.legend div{align-items:center}td,th{font-size:13px;padding:7px 5px}section{padding:17px 0}p{font-size:15px}header div{padding-block:24px}}
+</style>
+
+<style>
+header a{color:#f3d692;text-decoration-thickness:1px;text-underline-offset:5px}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;margin-top:18px}
+section{scroll-margin-top:10px}
+.number{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:12px;text-transform:uppercase;padding-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 16px}
+.stat{padding:10px 12px;border-left:2px solid #b69252;background:#f3eee0;line-height:1.35;font-size:14px}
+.stat strong{display:block;font:700 30px Georgia,serif;margin:0 0 4px}
+#bars{display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:center;margin:12px 0}
+.pair{display:grid;grid-template-columns:1fr 45px;align-items:center;gap:3px 9px;font:600 14px system-ui,sans-serif}
+.pair i{background:#ece5d5;height:11px;display:block}
+.pair b{height:100%;display:block;background:#bc8a3f}
+.pair i:first-child b{background:#176252}
+.dot{display:inline-block;width:.7em;height:.7em;margin-right:.2em;border-radius:50%}
+.legend2{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:13px}
+@media(max-width:600px){.stat{padding:9px 6px;font-size:13px}.stat strong{font-size:22px}.grid{gap:4px}#bars{font-size:14px}td,th{font-size:12.5px;padding:8px 4px}.legend2{font-size:13px}}
+</style>
+<header><div><small>CARDS &nbsp; / &nbsp; RIVAL STUDY 03</small>
+<h1>Who’s across the table?</h1>
+<p>Eight simulated cities · 12 rivals per city · 500 player duels of experience</p>
+<nav><a href="#safari">Safari Mari</a><a href="#level">Difficulty</a><a href="#style">Playing styles</a></nav>
+</div></header><main>
+<section id="safari">
+<div class="number">01 · Safari Mari</div>
+<h2>Where the Aces go</h2>
+<p>Safari can fill her Bench for a damage bonus while saving her Aces for the two Characters who can attack now. Switching off the learned Ace decisions removes almost all of her advantage.</p>
+<label>Signature deck <select id="deck"><option value="Both">Both, equally often</option><option value="M5A">A · Safari Mari</option><option value="M5B">B · Safari Mari, Guide</option></select></label>
+<div class="grid" id="stats"></div>
+<p class="note" id="base"></p>
+<div id="experiment" class="scroll"></div>
+<h3>What happens in play?</h3><p>Scenery Giant can hit for 70 with two Aces and a full Bench. The Benched Characters count even if they have no Aces themselves.</p>
+<div id="moves" class="scroll"></div>
+<p class="note">Early means Safari’s first four turns. Damage counts attack power that landed, including overkill. The last two rows count hits for 50 or more over the whole duel. The four supporting Characters are Scout, Scenery Giant, Route Scout and Birdwatcher.</p>
+<details><summary>Which Ace decisions matter most?</summary>
+<p>Each test removes just one preference from the trained rival. A bigger loss indicates a more valuable preference. These effects can overlap.</p>
+<div class="scroll" id="ace"></div>
+</details>
+<h3>When the other side learns</h3>
+<div class="scroll" id="rivals"></div>
+<p class="note" id="foe"></p><p>The city rankings put Safari A in Hard in all eight cities. Safari B landed in Hard four times, Medium three times and Easy once.</p></section>
+<section id="level">
+<div class="number">02 · Difficulty</div>
+<h2>How much can the pilot change?</h2>
+<p>All 350 ordinary lists played the same deals at Easy, Medium and Hard. Each city ranked each rival and deck together by their results in ordinary background duels and split the list into thirds. Fresh deals tested those groups.</p>
+<label>Opponent <select id="versus"><option value="starters">Both starters</option><option value="roller">The High Roller</option><option value="dealer">The Dealer</option><option value="first">Starters · Rival goes first</option><option value="second">Starters · Rival goes second</option></select></label>
+<div class="legend2"><span><i class="dot" style="background:#176252"></i>Same lists at every level</span><span><i class="dot" style="background:#bc8a3f"></i>Group by past results</span></div>
+<div id="bars"></div>
+<p class="note">Bars run from 0 to 100%. Different opponents can move the scores. These are benchmarks against automated players.</p>
+<h3>Where the city test lands</h3>
+<div id="difficulty" class="scroll"></div>
+<p>All eight cities placed Easy, Medium and Hard in order against the starters. Six cities did so against other rivals. Treat the labels as estimates of the challenge.</p><p class="note">The city test uses 11,200 new games against starters and 2,800 against other experienced rivals. The app’s difficulty targets describe an intended challenge. They cannot predict an individual player’s win rate.</p>
+<details><summary>How much match history is enough?</summary><p>These tests keep the final decks and skills fixed. Each row limits how much background history the ranking can see. The scores come from the original sweep of starter deals.</p><div class="scroll" id="history"></div><p class="note">Each deck starts with three virtual wins and three virtual losses for rating purposes. The test counts only regular NPC matches. At 50 player duels, 276 of 350 lists still had fewer than ten appearances. At 300, only six did. The test uses 300 duels of history after the lists stopped changing.</p></details><details><summary>How much does past difficulty matter?</summary>
+<p>Read across each row to see the same group of decks under different pilots. The Hard group includes all previously advanced opponents.</p>
+<div id="assigned" class="scroll"></div>
+<p id="golden" class="note"></p>
+</details>
+<details><summary>Can every rival offer every level?</summary>
+<p>In a separate test, using half the deals to pick a deck and the other half to test it gives these results. Keeping signature decks in 65% of games leaves fewer ways to adjust difficulty. Citywide ranking offers a wider range.</p>
+<div id="pool" class="scroll"></div>
+<p class="note">Each column shows a separate selection strategy. Each test swaps the two halves and averages the results. This comparison uses a starter benchmark. The city test above uses actual background results from the same simulated careers and a fresh evaluation.</p>
+</details>
+</section>
+<section id="style">
+<div class="number">03 · Playing styles</div>
+<h2>Can you tell the rivals apart?</h2>
+<p>In normal play, six habits help identify the rival. For each city, the test compares each rival’s behavior with the average for every identity in the other seven cities. A random guess would score 8.3%.</p>
+<div id="recognition" class="scroll"></div>
+<label>Player duels <select id="window"><option value="50">1–50</option><option value="200">51–200</option><option value="500" selected>201–500</option></select></label>
+<label>Habit <select id="habit"><option value="reserve">Attach to a Benched Character</option><option value="stack">Stack Aces</option><option value="wide">Attack both enemies</option><option value="wounded">Target an injured Character</option><option value="funded">Target a Character with 2+ Aces</option><option value="exposed">Attack while injured</option></select></label>
+<div id="people" class="scroll"></div>
+<p class="note">Rates use all Ace attachments from hand or all damaging moves. Each city contributes equally. Normal play combines deck composition, opponents, experience and skill.</p>
+<h3>Same cards, same choices</h3>
+<p>All 12 rivals considered the same decisions at Hard difficulty. Each position offered at least two plays beyond passing. The game’s original pilot made the actual move, so the board stayed identical for everyone.</p>
+<div class="scroll" id="same"></div>
+<p class="note">“Disagree” measures how often two rivals picked different moves. “Unanimous” requires all 12 to agree. This test includes obvious choices.</p>
+<p>Deck choice accounts for much of a rival’s identity. On the same board at the same skill level, rivals usually agree. Their individual preferences show up more often on Ace placement than Utility plays.</p><h3>A small preference experiment</h3>
+<p>Each rival gives a small bonus to plays that suit the effects in their original decks. I tried bonuses of up to 4 and 10 points in the bot’s decision score. These bonuses influence close decisions. They change no card stats or rules.</p>
+<div class="scroll" id="flavor"></div>
+<p class="note">The preference tests reuse the previous study’s opponents and skill settings. They use the same 4,608 starter games and 1,152 rival games per version. They measure decisions and outcomes. Human playtesting would tell us whether the differences feel distinct.</p>
+</section>
+<footer id="foot"></footer>
+</main>
+<script>
+const data=/*DATA*/
+const $=id=>document.getElementById(id)
+const pct=v=>v.toFixed(1)+'%'
+const fmt=x=>x.toLocaleString('en-US')
+const tier=x=>({Casual:'Easy',Standard:'Medium',Hard:'Hard'})[x]
+const table=(id,cols,rows)=>{
+  const row=(r,t='td')=>'<tr>'+r.map(x=>'<'+t+'>'+x+'</'+t+'>').join('')+'</tr>'
+  $(id).innerHTML='<table><thead>'+row(cols,'th')+'</thead><tbody>'+rows.map(r=>row(r)).join('')+'</tbody></table>'
+}
+function safari(){
+  const group=$('deck').value,forDeck=x=>x.key===group
+  const sample=data.safari.filter(forDeck),get=k=>sample.find(r=>r.policy===k)
+  const old=get('regular'),newer=get('full')
+  const card=(v,label)=>'<div class="stat"><strong>'+pct(v)+'</strong>'+label+'</div>'
+  $('stats').innerHTML=card(old.score,'Current pilot')+card(newer.score,'Learning + Prep')+card(get('noAce').score,'No Ace learning')
+  $('base').textContent=fmt(old.n)+' games per version. Same Hard setting, both starting orders and both starters. Draws count as half a win.'
+  table('experiment',['Change to Safari','Score'],[
+    ['Use the original lists with learning','originalFull'],['Borrow another rival’s memory','foreign'],['Remove personal history','noPersonal'],['Disable flexible Prep','noPrep'],['Use flexible Prep on its own','prepOnly'],
+    ['Ignore learned attack preferences','noAttack'],['Ignore learned Ace preferences','noAce'],['Ignore learned Equipment preferences','noGear'],['Ignore learned Utility preferences','noUtility']
+  ].map(([text,key])=>[text,pct(get(key).score)]))
+  table('moves',['Per game','Current','Learning'],[['Early Aces to Bench','earlyBench'],['Early attacks costing 2+ Aces','earlyTwo'],['Early attack damage','earlyDamage'],['Early KOs dealt','earlyKO'],['Hits of 50+ by Safari','leaderHits50'],['Hits of 50+ by four Bench payoffs','benchHits50']].map(([label,k])=>[label,old[k].toFixed(2),newer[k].toFixed(2)]))
+  table('ace',['Preference removed','Score','Loss (pts)'],data.aces.filter(forDeck).slice(0,5).map((x,i)=>[['Make a move ready','Stack Aces','Save Aces for Active Characters','Invest in an injured ally','Enable a partner effect'][i],pct(x.score),x.delta.toFixed(2)]))
+  const v=data.against.filter(forDeck)
+  table('rivals',['Who learns?','Safari score'],v.map(x=>[({neither:'Neither side','Safari alone':'Only Safari','rival alone':'Only her opponent',both:'Both sides'})[x.off],pct(x.score)]))
+  $('foe').textContent=fmt(v[0].n)+' matches per version against all 11 other rivals, with their own decks and experience.'
+}
+function difficulty(){
+  const k=$('versus').value
+  const names={first:'Goes first',second:'Goes second',dealer:'The Dealer',roller:'The High Roller'}
+  const bar=(v)=>'<i><b style="width:'+v+'%"></b></i><span>'+pct(v)+'</span>'
+  $('bars').innerHTML=data.tiers.map((t,i)=>{
+    const base=k==='starters'?t.score:data.seats.find(x=>x.name===names[k]&&x.mode===t.mode).score
+    const row=data.confirmed.find(r=>r.mode===t.mode)
+    return '<strong>'+tier(t.mode)+'</strong><div class="pair">'+bar(base)+bar(row[k])+'</div>'
+  }).join('')
+}
+table('difficulty',['Level','Target','vs. Starters','vs. NPCs'],data.confirmed.map((x,i)=>[tier(x.mode),pct(data.tiers[i].target),pct(x.starters),pct(x.rivals)]))
+table('assigned',['Original level','Easy','Medium','Hard'],data.bands.map(r=>[tier(r.assigned),pct(r.Casual),pct(r.Standard),pct(r.Hard)]))
+$('golden').textContent='Golden A keeps her special rules. Her eight city lists played separately at Hard and scored '+pct(data.tiers[2].special)+' against the starters.'
+table('pool',['Level','Within a rival','65% signature','Citywide'],data.ladder.map(r=>[tier(r.level),pct(r.byRival),pct(r.signature),pct(r.city)]))
+table('history',['Duels','Easy','Medium','Hard'],[50,100,300].map(t=>[t,...data.history.filter(x=>x.elapsed===t).map(x=>pct(x.score))]))
+table('recognition',['Duels','Current pilot','Learning + Prep'],[50,200,500].map((t,i)=>[['1–50','51–200','201–500'][i],...data.style.filter(r=>r.end===t).map(r=>pct(r.accuracy))]))
+function profiles(){
+ const t=+$('window').value,k=$('habit').value
+ const select=policy=>data.signature.filter(x=>x.end===t&&x.policy===policy)
+ const base=select('regular')
+ table('people',['Rival','Current','Learning'],select('lean').sort((a,b)=>b[k]-a[k]).map(x=>[x.name,pct(base.find(y=>y.name===x.name)[k]),pct(x[k])]))
+}
+table('same',['At duel','Disagree','Unanimous'],data.choices.filter(x=>x.category==='all').map(r=>[r.t,pct(r.pair),pct(r.unanimous)]))
+table('flavor',['Preference','Disagree','vs. Starters','vs. NPCs'],data.flavor.filter(r=>r.kind==='all').map((r,i)=>[['None','Small','Stronger'][i],pct(r.pair),...data.preference.filter(x=>x.size===r.size&&['Starters','Rivals'].includes(x.name)).map(x=>pct(x.rate))]))
+$('foot').textContent='Local simulation only. '+fmt(data.count.boards)+' shared decisions. The tests reuse frozen careers, including earlier training settings. The final three-level test caps every opponent at Hard. Three background matches per player duel. All player stand-ins use bots. The game and live saves remain untouched.'
+$('deck').onchange=safari
+$('versus').onchange=difficulty
+$('habit').onchange=$('window').onchange=profiles
+safari()
+difficulty()
+profiles()
+</script>
+</html>

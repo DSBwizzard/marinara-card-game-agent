@@ -1,9 +1,15 @@
+import {runRound} from './careers.js'
 import {makeRival} from './rival-generator.js'
 import {levels} from './encounter.js'
 
 // Rank by the requested strength. A fallback already passed an independent
 // check with its own pilot. Never present it as the requested difficulty.
-self.onmessage=({data:{id,seed,difficulty}})=>{
+self.onmessage=({data:{id,seed,difficulty,job,people}})=>{
+  if(job){
+    const updated=runRound(people,job)
+    self.postMessage({round:job.round,people:updated})
+    return
+  }
   try{
     let closest
     const distance=r=>Math.abs(r.target-levels[difficulty].target)

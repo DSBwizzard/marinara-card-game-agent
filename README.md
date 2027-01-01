@@ -28,11 +28,13 @@ The five replaced Legendary slots keep their IDs and copy counts. Their decks ha
 
 The [seven Mari rivals](PROFESSOR_MARI.md) each have an A and a B deck. The holiday pair share one portrait slot. Choose Party Mari for Countdown to Midnight or After-Party Mari for Five More Minutes. [Current results and coverage](output/battles/seven-maris/REPORT.md) include both starting orders. Saved victories follow the opponent when a former C moves to B. Retired wins stay separate and old matches keep their original cards. See the [city guide](CITY_PLAYTEST.md) for the four locations.
 
-In Free play, choose an opponent and strategy. Open the opponent deck selector and choose **Generate a rival**. You may close the panel while the browser checks lists in the background. Open the same panel again to start a generated duel or choose the official deck. Generated lists never pay rewards. Choose **Casual**, **Standard**, **Hard** or **Expert** on the invitation. With an official list the choice changes how the opponent plans. For generated rivals it also sets a [deck strength target](DECK_GENERATION.md). Check the level on the Play button if the generator offers an alternative. The save records the list and pilot so that a new batch or an expired cache cannot change an unfinished duel.
+In Collection, the [city rivals](CITY_PLAYTEST.md#how-rivals-change) collect cards and adjust their decks as you play. Each completed duel also starts three games at other tables. Tap an opponent’s deck to see their other strategies. You can still ask for a signature deck after they branch out.
+
+In Free play, choose an opponent and strategy. Open the opponent deck selector and choose **Generate a rival**. You may close the panel while the browser checks lists in the background. Open the same panel again to start a generated duel or choose the official deck. Generated lists never pay rewards. Choose **Easy**, **Medium** or **Hard** on the invitation. With an official list the choice changes how the opponent plans. For generated rivals it also sets a [deck strength target](DECK_GENERATION.md). Check the level on the Play button if the generator offers an alternative. The save records the list and pilot so that a new batch or an expired cache cannot change an unfinished duel.
 
 ## Choose how to play
 
-Visit a building or tap **Who’s playing?** on the map. Each location has three pickup opponents. The lineup changes every three completed pickup games and on a new local day. Tap **Free play** or the Dust balance to change modes or see your last boosters. Visit Classic Mari’s desk for your win record. **Menu → Quick duel** keeps the direct set and deck selector.
+Visit a building or tap **Who’s playing?** on the map. Each location has three pickup opponents. The map clock tracks the weekday and time. Finish a duel or wait one period to rotate the tables. A letter marks a [rematch invitation](CITY_PLAYTEST.md#city-clock-and-invitations). Tap **Free play** or the Dust balance to change modes or see your last boosters. Visit Classic Mari’s desk for your win record. **Menu → Quick duel** keeps the direct set and deck selector.
 
 - **Free play** starts with every card and matchup available. Try the whole expansion here, including the five-piece deck and Discarded Research. Practice and free play leave collection wins and ownership unchanged.
 - **Collection** starts with your choice of Call Your Shot or House Edge and unlimited basic Aces. Each win gives 150 Dust and two five-card boosters from the opponent’s set. A completed loss gives 25 Dust. Leaving a duel gives nothing. The first win against each Mari’s A list grants its Standard form and opens B. Golden A includes all four limbs. B wins pay normal rewards.
@@ -102,7 +104,7 @@ In **Practice** choose **Call Your Shot** or **House Edge**. Professor Mari pilo
 
 **Promotion and suits.** Before your draw, tap a reserve or an empty Active slot to promote. Fill as many vacancies as you can. After setup, play new Characters onto your Bench. Characters in either row can supply a Utility's suit. Suited Equipment must match its wearer.
 
-**Finish.** Resolve end effects, then choose cards to discard until you have seven or fewer. Holding all five Golden pieces now reveals them to your opponent. Keep them through the opposing turn to win before your next Promotion or Draw. Golden A defaults to Hard. At every difficulty she starts with zero Prizes and cannot claim Prizes or win through them. You still get four. Golden B defaults to Standard and both players get four. Copying a rival’s list never changes your rules. Older saved duels retain their original rules and opponent list.
+**Finish.** Resolve end effects, then choose cards to discard until you have seven or fewer. Holding all five Golden pieces now reveals them to your opponent. Keep them through the opposing turn to win before your next Promotion or Draw. Golden A defaults to Hard. At every difficulty she starts with zero Prizes and cannot claim Prizes or win through them. You still get four. Golden B starts at Medium and both players get four. Copying a rival’s list never changes your rules. Older saved duels retain their original rules and opponent list.
 
 Ordinary duplicates can fight side by side and share trigger events. Each player can field one of each Legendary name, marked with a gold crown. Each Mari deck features its own Legendary form. Both starters contain three copies of their leader.
 
@@ -147,7 +149,7 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/cards-0.6.12.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/cards-0.6.13.zip`. Run the build before the browser or Engine checks.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
 - To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Cards package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.

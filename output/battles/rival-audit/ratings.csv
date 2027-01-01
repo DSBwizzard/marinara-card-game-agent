@@ -1,0 +1,351 @@
+"city","name","lead","slot","signature","Casual","Standard","Hard"
+0,"Classic Mari","Classic Mari",0,true,75,84.375,84.375
+0,"Classic Mari","Classic Mari, Class Captain",1,true,62.5,78.125,71.875
+0,"Classic Mari","Office Mari",2,false,71.875,68.75,71.875
+0,"Classic Mari","Safari Mari",3,false,53.125,56.25,53.125
+0,"Office Mari","Office Mari",0,true,43.75,53.125,50
+0,"Office Mari","Office Mari, Archivist",1,true,21.875,25,31.25
+0,"Office Mari","Feral Raccoon Mari",2,false,43.75,46.875,50
+0,"Office Mari","The High Roller",3,false,43.75,53.125,56.25
+0,"Dottore Mari","Dottore Mari, Superfan",0,true,37.5,37.5,37.5
+0,"Dottore Mari","Dottore Mari, Fan Club President",1,true,37.5,53.125,53.125
+0,"Dottore Mari","Lorebook Keeper, Living Archive",2,false,75,75,71.875
+0,"Dottore Mari","Feral Raccoon Mari",3,false,15.625,18.75,21.875
+0,"Golden Mari","Golden Mari, Powerlifter",1,true,37.5,46.875,46.875
+0,"Safari Mari","Safari Mari",0,true,71.875,75,71.875
+0,"Safari Mari","Safari Mari, Guide",1,true,62.5,65.625,62.5
+0,"Safari Mari","Party Mari",2,false,28.125,21.875,25
+0,"Safari Mari","Switchboard Siren, On Call",3,false,50,62.5,65.625
+0,"Feral Raccoon Mari","Feral Raccoon Mari",0,true,56.25,53.125,59.375
+0,"Feral Raccoon Mari","Feral Mari, Magpie",1,true,34.375,37.5,46.875
+0,"Feral Raccoon Mari","After-Party Mari",2,false,46.875,56.25,56.25
+0,"Feral Raccoon Mari","Dottore Mari, Superfan",3,false,18.75,21.875,18.75
+0,"Party Mari","Party Mari",0,true,50,53.125,53.125
+0,"Party Mari","After-Party Mari",1,true,39.063,39.063,35.938
+0,"Party Mari","Classic Mari, Class Captain",2,false,68.75,68.75,71.875
+0,"Party Mari","Narrative Director, Final Cut",3,false,26.563,34.375,25
+0,"Narrative Director","Narrative Director, Final Cut",0,true,37.5,43.75,46.875
+0,"Narrative Director","Party Mari",1,false,34.375,46.875,46.875
+0,"Narrative Director","Safari Mari",2,false,25,43.75,40.625
+0,"Narrative Director","Classic Mari",3,false,50,65.625,75
+0,"Lorebook Keeper","Lorebook Keeper, Living Archive",0,true,32.813,40.625,40.625
+0,"Lorebook Keeper","Classic Mari",1,false,68.75,68.75,75
+0,"Switchboard Siren","Switchboard Siren, On Call",0,true,53.125,46.875,46.875
+0,"Switchboard Siren","Office Mari",1,false,50,46.875,43.75
+0,"Switchboard Siren","Classic Mari",2,false,40.625,50,56.25
+0,"Switchboard Siren","The High Roller",3,false,71.875,81.25,87.5
+0,"Relationship Tracker","Relationship Tracker, Kindred Spirits",0,true,43.75,43.75,43.75
+0,"Relationship Tracker","Classic Mari, Class Captain",1,false,31.25,31.25,28.125
+0,"Relationship Tracker","After-Party Mari",2,false,28.125,28.125,37.5
+0,"Relationship Tracker","Party Mari",3,false,59.375,65.625,65.625
+0,"Quartermaster","Quartermaster, Fully Equipped",0,true,43.75,50,56.25
+0,"Quartermaster","Safari Mari",1,false,65.625,65.625,65.625
+0,"Quartermaster","Feral Raccoon Mari",2,false,50,53.125,56.25
+0,"Quartermaster","Lorebook Keeper, Living Archive",3,false,71.875,68.75,68.75
+1,"Classic Mari","Classic Mari",0,true,18.75,34.375,34.375
+1,"Classic Mari","Classic Mari, Class Captain",1,true,56.25,62.5,68.75
+1,"Classic Mari","The High Roller",2,false,62.5,62.5,59.375
+1,"Classic Mari","Office Mari, Archivist",3,false,31.25,31.25,34.375
+1,"Office Mari","Office Mari",0,true,46.875,43.75,50
+1,"Office Mari","Office Mari, Archivist",1,true,40.625,40.625,46.875
+1,"Office Mari","Party Mari",2,false,78.125,78.125,75
+1,"Office Mari","Golden Mari, Powerlifter",3,false,59.375,59.375,56.25
+1,"Dottore Mari","Dottore Mari, Superfan",0,true,56.25,59.375,65.625
+1,"Dottore Mari","Dottore Mari, Fan Club President",1,true,18.75,35.938,32.813
+1,"Dottore Mari","Il Dottore, Meticulous",2,false,37.5,53.125,56.25
+1,"Golden Mari","Golden Mari, Powerlifter",1,true,34.375,28.125,35.938
+1,"Golden Mari","Safari Mari",2,false,50,40.625,46.875
+1,"Golden Mari","Office Mari",3,false,37.5,50,56.25
+1,"Safari Mari","Safari Mari",0,true,59.375,62.5,65.625
+1,"Safari Mari","Safari Mari, Guide",1,true,43.75,40.625,43.75
+1,"Safari Mari","Classic Mari, Class Captain",2,false,59.375,75,75
+1,"Feral Raccoon Mari","Feral Raccoon Mari",0,true,62.5,50,53.125
+1,"Feral Raccoon Mari","Feral Mari, Magpie",1,true,62.5,65.625,65.625
+1,"Feral Raccoon Mari","The High Roller",2,false,25,32.813,37.5
+1,"Feral Raccoon Mari","Quartermaster, Fully Equipped",3,false,46.875,46.875,53.125
+1,"Party Mari","Party Mari",0,true,46.875,50,50
+1,"Party Mari","After-Party Mari",1,true,43.75,40.625,43.75
+1,"Party Mari","Narrative Director, Final Cut",2,false,37.5,34.375,31.25
+1,"Party Mari","Classic Mari",3,false,34.375,43.75,43.75
+1,"Narrative Director","Narrative Director, Final Cut",0,true,62.5,65.625,65.625
+1,"Narrative Director","Feral Raccoon Mari",1,false,25,25,28.125
+1,"Narrative Director","Classic Mari",2,false,62.5,75,75
+1,"Narrative Director","Party Mari",3,false,48.438,51.563,48.438
+1,"Lorebook Keeper","Lorebook Keeper, Living Archive",0,true,34.375,34.375,34.375
+1,"Lorebook Keeper","Golden Mari, Powerlifter",1,false,18.75,28.125,28.125
+1,"Switchboard Siren","Switchboard Siren, On Call",0,true,53.125,46.875,53.125
+1,"Switchboard Siren","Safari Mari",1,false,62.5,68.75,67.188
+1,"Switchboard Siren","Relationship Tracker, Kindred Spirits",2,false,68.75,68.75,75
+1,"Switchboard Siren","Safari Mari, Guide",3,false,43.75,50,53.125
+1,"Relationship Tracker","Relationship Tracker, Kindred Spirits",0,true,40.625,37.5,37.5
+1,"Relationship Tracker","Feral Raccoon Mari",1,false,37.5,37.5,34.375
+1,"Relationship Tracker","Dottore Mari, Fan Club President",2,false,31.25,37.5,37.5
+1,"Relationship Tracker","Office Mari",3,false,75,81.25,84.375
+1,"Quartermaster","Quartermaster, Fully Equipped",0,true,37.5,37.5,37.5
+1,"Quartermaster","Feral Raccoon Mari",1,false,53.125,53.125,56.25
+1,"Quartermaster","Party Mari",2,false,50,53.125,56.25
+1,"Quartermaster","The Dealer",3,false,43.75,65.625,65.625
+2,"Classic Mari","Classic Mari",0,true,56.25,65.625,71.875
+2,"Classic Mari","Classic Mari, Class Captain",1,true,56.25,56.25,50
+2,"Classic Mari","Feral Raccoon Mari",2,false,57.813,57.813,60.938
+2,"Classic Mari","The High Roller",3,false,59.375,56.25,62.5
+2,"Office Mari","Office Mari",0,true,50,50,46.875
+2,"Office Mari","Office Mari, Archivist",1,true,53.125,59.375,62.5
+2,"Office Mari","The High Roller",2,false,53.125,59.375,56.25
+2,"Office Mari","Party Mari",3,false,31.25,31.25,31.25
+2,"Dottore Mari","Dottore Mari, Superfan",0,true,46.875,53.125,50
+2,"Dottore Mari","Dottore Mari, Fan Club President",1,true,50,59.375,59.375
+2,"Dottore Mari","Il Dottore, Meticulous",2,false,31.25,37.5,40.625
+2,"Dottore Mari","The Dealer",3,false,35.938,39.063,35.938
+2,"Golden Mari","Golden Mari, Powerlifter",1,true,25,25,31.25
+2,"Golden Mari","Lorebook Keeper, Living Archive",2,false,18.75,25,28.125
+2,"Golden Mari","Narrative Director, Final Cut",3,false,34.375,40.625,43.75
+2,"Safari Mari","Safari Mari",0,true,71.875,75,71.875
+2,"Safari Mari","Safari Mari, Guide",1,true,43.75,46.875,43.75
+2,"Safari Mari","Feral Raccoon Mari",2,false,62.5,56.25,53.125
+2,"Safari Mari","Switchboard Siren, On Call",3,false,65.625,81.25,78.125
+2,"Feral Raccoon Mari","Feral Raccoon Mari",0,true,37.5,43.75,40.625
+2,"Feral Raccoon Mari","Feral Mari, Magpie",1,true,59.375,59.375,59.375
+2,"Feral Raccoon Mari","The Dealer",2,false,53.125,53.125,56.25
+2,"Feral Raccoon Mari","Safari Mari",3,false,62.5,62.5,59.375
+2,"Party Mari","Party Mari",0,true,73.438,78.125,81.25
+2,"Party Mari","After-Party Mari",1,true,43.75,50,68.75
+2,"Party Mari","Classic Mari",2,false,46.875,56.25,59.375
+2,"Party Mari","The High Roller",3,false,29.688,31.25,37.5
+2,"Narrative Director","Narrative Director, Final Cut",0,true,59.375,59.375,56.25
+2,"Narrative Director","Office Mari",1,false,56.25,62.5,62.5
+2,"Narrative Director","The Dealer",2,false,43.75,54.688,60.938
+2,"Narrative Director","Classic Mari",3,false,75,87.5,90.625
+2,"Lorebook Keeper","Lorebook Keeper, Living Archive",0,true,40.625,43.75,43.75
+2,"Lorebook Keeper","Dottore Mari, Superfan",1,false,40.625,50,46.875
+2,"Switchboard Siren","Switchboard Siren, On Call",0,true,37.5,53.125,59.375
+2,"Switchboard Siren","Classic Mari",1,false,65.625,75,75
+2,"Switchboard Siren","The High Roller",2,false,34.375,46.875,40.625
+2,"Switchboard Siren","Office Mari",3,false,37.5,34.375,40.625
+2,"Relationship Tracker","Relationship Tracker, Kindred Spirits",0,true,62.5,65.625,62.5
+2,"Relationship Tracker","Safari Mari",1,false,43.75,43.75,59.375
+2,"Relationship Tracker","The High Roller",2,false,43.75,46.875,50
+2,"Relationship Tracker","Feral Mari, Magpie",3,false,34.375,50,56.25
+2,"Quartermaster","Quartermaster, Fully Equipped",0,true,34.375,34.375,37.5
+2,"Quartermaster","Feral Raccoon Mari",1,false,59.375,50,59.375
+2,"Quartermaster","Il Dottore, Meticulous",2,false,18.75,34.375,34.375
+2,"Quartermaster","Relationship Tracker, Kindred Spirits",3,false,34.375,31.25,31.25
+3,"Classic Mari","Classic Mari",0,true,50,59.375,62.5
+3,"Classic Mari","Classic Mari, Class Captain",1,true,59.375,65.625,65.625
+3,"Classic Mari","Switchboard Siren, On Call",2,false,40.625,37.5,50
+3,"Classic Mari","Office Mari",3,false,59.375,62.5,68.75
+3,"Office Mari","Office Mari",0,true,40.625,40.625,43.75
+3,"Office Mari","Office Mari, Archivist",1,true,40.625,34.375,31.25
+3,"Office Mari","Classic Mari, Class Captain",2,false,59.375,59.375,62.5
+3,"Office Mari","Switchboard Siren, On Call",3,false,71.875,75,81.25
+3,"Dottore Mari","Dottore Mari, Superfan",0,true,34.375,34.375,43.75
+3,"Dottore Mari","Dottore Mari, Fan Club President",1,true,21.875,34.375,31.25
+3,"Dottore Mari","Il Dottore, Meticulous",2,false,50,65.625,68.75
+3,"Golden Mari","Golden Mari, Powerlifter",1,true,35.938,46.875,53.125
+3,"Golden Mari","The High Roller",2,false,50,53.125,59.375
+3,"Golden Mari","The Dealer",3,false,28.125,31.25,31.25
+3,"Safari Mari","Safari Mari",0,true,75,78.125,84.375
+3,"Safari Mari","Safari Mari, Guide",1,true,68.75,65.625,68.75
+3,"Feral Raccoon Mari","Feral Raccoon Mari",0,true,50,50,50
+3,"Feral Raccoon Mari","Feral Mari, Magpie",1,true,43.75,40.625,40.625
+3,"Feral Raccoon Mari","Classic Mari",2,false,65.625,62.5,56.25
+3,"Feral Raccoon Mari","Dottore Mari, Fan Club President",3,false,53.125,59.375,62.5
+3,"Party Mari","Party Mari",0,true,50,62.5,68.75
+3,"Party Mari","After-Party Mari",1,true,59.375,68.75,62.5
+3,"Party Mari","Safari Mari",2,false,71.875,68.75,75
+3,"Party Mari","Narrative Director, Final Cut",3,false,25,46.875,43.75
+3,"Narrative Director","Narrative Director, Final Cut",0,true,28.125,34.375,34.375
+3,"Narrative Director","Dottore Mari, Fan Club President",1,false,15.625,34.375,37.5
+3,"Narrative Director","Classic Mari",2,false,43.75,46.875,46.875
+3,"Lorebook Keeper","Lorebook Keeper, Living Archive",0,true,43.75,56.25,53.125
+3,"Lorebook Keeper","Feral Raccoon Mari",1,false,65.625,68.75,68.75
+3,"Switchboard Siren","Switchboard Siren, On Call",0,true,50,62.5,68.75
+3,"Switchboard Siren","The High Roller",1,false,75,75,75
+3,"Switchboard Siren","Office Mari",2,false,15.625,37.5,43.75
+3,"Switchboard Siren","Dottore Mari, Superfan",3,false,31.25,40.625,37.5
+3,"Relationship Tracker","Relationship Tracker, Kindred Spirits",0,true,46.875,46.875,43.75
+3,"Relationship Tracker","Party Mari",1,false,65.625,67.188,67.188
+3,"Relationship Tracker","Feral Raccoon Mari",2,false,53.125,62.5,65.625
+3,"Relationship Tracker","The Dealer",3,false,37.5,46.875,40.625
+3,"Quartermaster","Quartermaster, Fully Equipped",0,true,15.625,18.75,15.625
+3,"Quartermaster","Classic Mari",1,false,50,53.125,59.375
+3,"Quartermaster","The Dealer",2,false,43.75,43.75,46.875
+3,"Quartermaster","Classic Mari, Class Captain",3,false,40.625,53.125,53.125
+4,"Classic Mari","Classic Mari",0,true,28.125,43.75,50
+4,"Classic Mari","Classic Mari, Class Captain",1,true,40.625,40.625,40.625
+4,"Classic Mari","The High Roller",2,false,43.75,46.875,56.25
+4,"Classic Mari","Party Mari",3,false,23.438,31.25,31.25
+4,"Office Mari","Office Mari",0,true,43.75,53.125,56.25
+4,"Office Mari","Office Mari, Archivist",1,true,59.375,59.375,62.5
+4,"Office Mari","Party Mari",2,false,56.25,59.375,60.938
+4,"Office Mari","Safari Mari",3,false,65.625,65.625,68.75
+4,"Dottore Mari","Dottore Mari, Superfan",0,true,34.375,34.375,34.375
+4,"Dottore Mari","Dottore Mari, Fan Club President",1,true,62.5,75,75
+4,"Dottore Mari","Office Mari",2,false,46.875,50,50
+4,"Dottore Mari","Feral Raccoon Mari",3,false,21.875,18.75,15.625
+4,"Golden Mari","Golden Mari, Powerlifter",1,true,25,25,25
+4,"Golden Mari","Safari Mari",2,false,25,31.25,34.375
+4,"Safari Mari","Safari Mari",0,true,43.75,56.25,56.25
+4,"Safari Mari","Safari Mari, Guide",1,true,50,53.125,56.25
+4,"Safari Mari","Feral Raccoon Mari",2,false,68.75,71.875,75
+4,"Safari Mari","Switchboard Siren, On Call",3,false,43.75,40.625,40.625
+4,"Feral Raccoon Mari","Feral Raccoon Mari",0,true,40.625,40.625,43.75
+4,"Feral Raccoon Mari","Feral Mari, Magpie",1,true,50,59.375,59.375
+4,"Feral Raccoon Mari","Office Mari",2,false,43.75,40.625,40.625
+4,"Feral Raccoon Mari","Quartermaster, Fully Equipped",3,false,40.625,37.5,37.5
+4,"Party Mari","Party Mari",0,true,46.875,64.063,64.063
+4,"Party Mari","After-Party Mari",1,true,53.125,62.5,68.75
+4,"Party Mari","The High Roller",2,false,37.5,40.625,43.75
+4,"Party Mari","Feral Raccoon Mari",3,false,34.375,43.75,46.875
+4,"Narrative Director","Narrative Director, Final Cut",0,true,37.5,40.625,43.75
+4,"Narrative Director","Classic Mari",1,false,71.875,75,75
+4,"Narrative Director","The High Roller",2,false,43.75,37.5,43.75
+4,"Narrative Director","Party Mari",3,false,40.625,40.625,40.625
+4,"Lorebook Keeper","Lorebook Keeper, Living Archive",0,true,71.875,71.875,68.75
+4,"Lorebook Keeper","The High Roller",1,false,65.625,65.625,68.75
+4,"Lorebook Keeper","Classic Mari",2,false,59.375,62.5,75
+4,"Switchboard Siren","Switchboard Siren, On Call",0,true,31.25,59.375,56.25
+4,"Switchboard Siren","Classic Mari, Class Captain",1,false,71.875,75,78.125
+4,"Switchboard Siren","Safari Mari, Guide",2,false,62.5,65.625,65.625
+4,"Switchboard Siren","The Dealer",3,false,81.25,84.375,84.375
+4,"Relationship Tracker","Relationship Tracker, Kindred Spirits",0,true,40.625,43.75,46.875
+4,"Relationship Tracker","Narrative Director, Final Cut",1,false,25,31.25,34.375
+4,"Relationship Tracker","The Dealer",2,false,43.75,59.375,59.375
+4,"Relationship Tracker","After-Party Mari",3,false,46.875,43.75,43.75
+4,"Quartermaster","Quartermaster, Fully Equipped",0,true,65.625,59.375,59.375
+4,"Quartermaster","Classic Mari, Class Captain",1,false,53.125,59.375,59.375
+4,"Quartermaster","Feral Raccoon Mari",2,false,34.375,37.5,37.5
+5,"Classic Mari","Classic Mari",0,true,28.125,40.625,40.625
+5,"Classic Mari","Classic Mari, Class Captain",1,true,34.375,40.625,37.5
+5,"Classic Mari","Party Mari",2,false,48.438,53.125,59.375
+5,"Classic Mari","Feral Raccoon Mari",3,false,37.5,46.875,43.75
+5,"Office Mari","Office Mari",0,true,46.875,50,56.25
+5,"Office Mari","Office Mari, Archivist",1,true,21.875,28.125,25
+5,"Office Mari","Party Mari",2,false,50,53.125,59.375
+5,"Office Mari","Classic Mari",3,false,59.375,68.75,78.125
+5,"Dottore Mari","Dottore Mari, Superfan",0,true,21.875,43.75,46.875
+5,"Dottore Mari","Dottore Mari, Fan Club President",1,true,25,34.375,34.375
+5,"Dottore Mari","Il Dottore, Meticulous",2,false,21.875,25,28.125
+5,"Dottore Mari","Party Mari",3,false,78.125,71.875,78.125
+5,"Golden Mari","Golden Mari, Powerlifter",1,true,46.875,50,46.875
+5,"Golden Mari","The High Roller",2,false,37.5,43.75,53.125
+5,"Safari Mari","Safari Mari",0,true,62.5,59.375,68.75
+5,"Safari Mari","Safari Mari, Guide",1,true,53.125,56.25,56.25
+5,"Safari Mari","Office Mari",2,false,28.125,59.375,56.25
+5,"Safari Mari","Classic Mari",3,false,71.875,81.25,84.375
+5,"Feral Raccoon Mari","Feral Raccoon Mari",0,true,53.125,56.25,53.125
+5,"Feral Raccoon Mari","Feral Mari, Magpie",1,true,78.125,78.125,81.25
+5,"Feral Raccoon Mari","Safari Mari",2,false,56.25,62.5,65.625
+5,"Feral Raccoon Mari","The Dealer",3,false,62.5,59.375,62.5
+5,"Party Mari","Party Mari",0,true,53.125,59.375,59.375
+5,"Party Mari","After-Party Mari",1,true,46.875,46.875,53.125
+5,"Party Mari","Office Mari",2,false,46.875,46.875,50
+5,"Party Mari","The High Roller",3,false,53.125,59.375,62.5
+5,"Narrative Director","Narrative Director, Final Cut",0,true,50,53.125,53.125
+5,"Narrative Director","Party Mari",1,false,60.938,67.188,64.063
+5,"Narrative Director","Il Dottore, Meticulous",2,false,43.75,40.625,43.75
+5,"Narrative Director","Classic Mari",3,false,28.125,34.375,34.375
+5,"Lorebook Keeper","Lorebook Keeper, Living Archive",0,true,31.25,43.75,50
+5,"Lorebook Keeper","Dottore Mari, Superfan",1,false,31.25,43.75,43.75
+5,"Lorebook Keeper","Golden Mari, Powerlifter",2,false,21.875,21.875,25
+5,"Switchboard Siren","Switchboard Siren, On Call",0,true,59.375,62.5,65.625
+5,"Switchboard Siren","The High Roller",1,false,50,56.25,46.875
+5,"Switchboard Siren","Office Mari",2,false,62.5,75,75
+5,"Switchboard Siren","Party Mari",3,false,62.5,68.75,62.5
+5,"Relationship Tracker","Relationship Tracker, Kindred Spirits",0,true,31.25,31.25,28.125
+5,"Relationship Tracker","Narrative Director, Final Cut",1,false,21.875,25,21.875
+5,"Relationship Tracker","Office Mari",2,false,37.5,43.75,46.875
+5,"Quartermaster","Quartermaster, Fully Equipped",0,true,68.75,71.875,68.75
+5,"Quartermaster","The High Roller",1,false,50,62.5,62.5
+5,"Quartermaster","Dottore Mari, Fan Club President",2,false,53.125,59.375,71.875
+5,"Quartermaster","Feral Raccoon Mari",3,false,53.125,56.25,59.375
+6,"Classic Mari","Classic Mari",0,true,43.75,56.25,56.25
+6,"Classic Mari","Classic Mari, Class Captain",1,true,40.625,50,53.125
+6,"Classic Mari","Safari Mari",2,false,40.625,43.75,37.5
+6,"Classic Mari","Office Mari",3,false,62.5,81.25,84.375
+6,"Office Mari","Office Mari",0,true,59.375,53.125,50
+6,"Office Mari","Office Mari, Archivist",1,true,50,46.875,50
+6,"Office Mari","Party Mari",2,false,53.125,56.25,59.375
+6,"Office Mari","Switchboard Siren, On Call",3,false,43.75,43.75,40.625
+6,"Dottore Mari","Dottore Mari, Superfan",0,true,53.125,53.125,53.125
+6,"Dottore Mari","Dottore Mari, Fan Club President",1,true,15.625,21.875,21.875
+6,"Dottore Mari","Classic Mari",2,false,43.75,40.625,53.125
+6,"Dottore Mari","Feral Raccoon Mari",3,false,40.625,40.625,50
+6,"Golden Mari","Golden Mari, Powerlifter",1,true,53.125,46.875,46.875
+6,"Golden Mari","Dottore Mari, Superfan",2,false,50,43.75,37.5
+6,"Golden Mari","Dottore Mari, Fan Club President",3,false,25,31.25,31.25
+6,"Safari Mari","Safari Mari",0,true,75,75,75
+6,"Safari Mari","Safari Mari, Guide",1,true,53.125,68.75,62.5
+6,"Safari Mari","Classic Mari",2,false,46.875,46.875,50
+6,"Safari Mari","Office Mari",3,false,40.625,34.375,37.5
+6,"Feral Raccoon Mari","Feral Raccoon Mari",0,true,56.25,56.25,62.5
+6,"Feral Raccoon Mari","Feral Mari, Magpie",1,true,43.75,37.5,43.75
+6,"Feral Raccoon Mari","Safari Mari",2,false,68.75,75,75
+6,"Feral Raccoon Mari","Office Mari, Archivist",3,false,28.125,43.75,50
+6,"Party Mari","Party Mari",0,true,43.75,46.875,46.875
+6,"Party Mari","After-Party Mari",1,true,53.125,65.625,62.5
+6,"Party Mari","Classic Mari",2,false,43.75,43.75,46.875
+6,"Party Mari","Safari Mari",3,false,25,25,31.25
+6,"Narrative Director","Narrative Director, Final Cut",0,true,46.875,43.75,53.125
+6,"Narrative Director","Office Mari",1,false,34.375,34.375,37.5
+6,"Narrative Director","Classic Mari",2,false,34.375,46.875,50
+6,"Narrative Director","Party Mari",3,false,37.5,56.25,56.25
+6,"Lorebook Keeper","Lorebook Keeper, Living Archive",0,true,46.875,65.625,65.625
+6,"Switchboard Siren","Switchboard Siren, On Call",0,true,62.5,65.625,75
+6,"Switchboard Siren","Office Mari, Archivist",1,false,53.125,46.875,46.875
+6,"Switchboard Siren","Lorebook Keeper, Living Archive",2,false,31.25,43.75,43.75
+6,"Switchboard Siren","Office Mari",3,false,34.375,40.625,31.25
+6,"Relationship Tracker","Relationship Tracker, Kindred Spirits",0,true,34.375,43.75,43.75
+6,"Relationship Tracker","Feral Raccoon Mari",1,false,37.5,37.5,37.5
+6,"Relationship Tracker","Classic Mari",2,false,68.75,71.875,71.875
+6,"Relationship Tracker","The High Roller",3,false,6.25,6.25,6.25
+6,"Quartermaster","Quartermaster, Fully Equipped",0,true,56.25,62.5,56.25
+6,"Quartermaster","Lorebook Keeper, Living Archive",1,false,37.5,37.5,50
+6,"Quartermaster","Feral Mari, Magpie",2,false,43.75,37.5,40.625
+6,"Quartermaster","Classic Mari, Class Captain",3,false,46.875,50,50
+7,"Classic Mari","Classic Mari",0,true,54.688,68.75,68.75
+7,"Classic Mari","Classic Mari, Class Captain",1,true,53.125,62.5,62.5
+7,"Classic Mari","Switchboard Siren, On Call",2,false,53.125,53.125,53.125
+7,"Classic Mari","Office Mari",3,false,43.75,43.75,46.875
+7,"Office Mari","Office Mari",0,true,34.375,34.375,46.875
+7,"Office Mari","Office Mari, Archivist",1,true,59.375,59.375,59.375
+7,"Office Mari","Party Mari",2,false,50,59.375,59.375
+7,"Office Mari","Safari Mari",3,false,53.125,59.375,59.375
+7,"Dottore Mari","Dottore Mari, Superfan",0,true,40.625,40.625,40.625
+7,"Dottore Mari","Dottore Mari, Fan Club President",1,true,46.875,56.25,56.25
+7,"Dottore Mari","Feral Raccoon Mari",2,false,18.75,25,34.375
+7,"Dottore Mari","The Dealer",3,false,18.75,18.75,21.875
+7,"Golden Mari","Golden Mari, Powerlifter",1,true,46.875,50,50
+7,"Golden Mari","Party Mari",2,false,46.875,59.375,59.375
+7,"Golden Mari","The High Roller",3,false,31.25,37.5,40.625
+7,"Safari Mari","Safari Mari",0,true,53.125,59.375,59.375
+7,"Safari Mari","Safari Mari, Guide",1,true,50,46.875,50
+7,"Safari Mari","Classic Mari",2,false,39.063,50,53.125
+7,"Safari Mari","Switchboard Siren, On Call",3,false,46.875,53.125,53.125
+7,"Feral Raccoon Mari","Feral Raccoon Mari",0,true,50,56.25,59.375
+7,"Feral Raccoon Mari","Feral Mari, Magpie",1,true,40.625,40.625,46.875
+7,"Feral Raccoon Mari","Party Mari",2,false,18.75,18.75,18.75
+7,"Feral Raccoon Mari","The High Roller",3,false,56.25,56.25,56.25
+7,"Party Mari","Party Mari",0,true,64.063,68.75,75
+7,"Party Mari","After-Party Mari",1,true,71.875,75,75
+7,"Party Mari","The Dealer",2,false,53.125,65.625,68.75
+7,"Party Mari","Switchboard Siren, On Call",3,false,62.5,71.875,75
+7,"Narrative Director","Narrative Director, Final Cut",0,true,56.25,62.5,65.625
+7,"Narrative Director","Party Mari",1,false,53.125,50,50
+7,"Narrative Director","Safari Mari",2,false,50,43.75,56.25
+7,"Narrative Director","Classic Mari",3,false,62.5,68.75,68.75
+7,"Lorebook Keeper","Lorebook Keeper, Living Archive",0,true,56.25,62.5,62.5
+7,"Lorebook Keeper","Relationship Tracker, Kindred Spirits",1,false,37.5,34.375,37.5
+7,"Lorebook Keeper","Classic Mari",2,false,40.625,56.25,56.25
+7,"Switchboard Siren","Switchboard Siren, On Call",0,true,50,40.625,53.125
+7,"Switchboard Siren","Dottore Mari, Fan Club President",1,false,28.125,40.625,50
+7,"Switchboard Siren","Office Mari",2,false,62.5,68.75,62.5
+7,"Switchboard Siren","The High Roller",3,false,78.125,87.5,87.5
+7,"Relationship Tracker","Relationship Tracker, Kindred Spirits",0,true,50,53.125,50
+7,"Relationship Tracker","The High Roller",1,false,56.25,56.25,65.625
+7,"Relationship Tracker","Switchboard Siren, On Call",2,false,68.75,71.875,75
+7,"Relationship Tracker","Party Mari",3,false,65.625,65.625,67.188
+7,"Quartermaster","Quartermaster, Fully Equipped",0,true,68.75,71.875,68.75
+7,"Quartermaster","Classic Mari, Class Captain",1,false,43.75,56.25,64.063
+7,"Quartermaster","Safari Mari, Guide",2,false,71.875,68.75,65.625
+7,"Quartermaster","Feral Raccoon Mari",3,false,31.25,37.5,37.5

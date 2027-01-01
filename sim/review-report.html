@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards · Learning from each play</title>
+<style>
+:root{--paper:#faf7ee;--ink:#103d35;--muted:#53655f;--gold:#865827;--border:#dcd9c9;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+main,header div{max-width:1030px;margin:auto;padding:22px clamp(15px,4vw,46px)}header{background:#082f2c;color:#fff4db;border-bottom:4px double #d4af70}
+header div{padding-block:32px}header small{letter-spacing:.18em;color:#f1cd88;font-size:12px;font-weight:700}header p{color:#d8e9d9;margin:10px 0 0}
+h1,h2,h3{font:600 28px/1.14 Georgia,serif;margin:0 0 10px;text-wrap:balance}h1{font-size:clamp(33px,5vw,54px);margin-top:9px;letter-spacing:-.025em}
+h2{font-size:clamp(24px,3vw,33px)}h3{font-size:21px;margin-top:22px}
+p{max-width:81ch;margin:5px 0 14px;color:var(--muted)}
+section{padding:20px 0 25px;border-bottom:1px solid var(--border)}
+.note,footer{font-size:14px;color:var(--muted);padding-top:10px}footer{padding-bottom:18px}
+label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:650;font-size:15px;margin:14px 0}select{max-width:100%;border-radius:6px;padding:7px 10px;background:white;font:inherit;color:inherit;min-height:42px;border:1px solid #bcc8c3}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;white-space:nowrap}
+.scroll{overflow-x:auto}td,th{text-align:right;padding:7px 10px;border-bottom:1px solid #dfdfd1}th{color:var(--muted);background:#edeee5;font-size:14px}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--paper);text-align:left;padding-left:5px;font-weight:600}th:first-child{background:#edeee5}tr:last-child td{border-bottom:0}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 0;gap:12px 18px}
+.legend div{display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:14px;line-height:1.4}
+.legend b{display:grid;place-items:center;width:32px;height:32px;color:white;border-radius:50%}
+#trend svg{display:block;width:100%;overflow:visible}svg text{font:12px system-ui;fill:#384b45}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700}details p{margin-top:10px}
+@media(max-width:680px){.legend{grid-template-columns:1fr}.legend div{align-items:center}td,th{font-size:13px;padding:7px 5px}section{padding:17px 0}p{font-size:15px}header div{padding-block:24px}}
+</style>
+
+<style>
+.dash{display:flex;gap:22px;flex-wrap:wrap}
+.dash label{margin:7px 0}
+.graph{display:grid;grid-template-columns:minmax(90px,150px) 1fr 57px;align-items:center;gap:9px;font-size:15px;margin-top:12px}
+.track{height:18px;background:#ebe7da;position:relative;border-radius:2px}
+.track i{display:block;height:100%;border-radius:2px}
+.track:before{position:absolute;content:"";left:50%;height:130%;top:-15%;border-left:1px dashed #877755}
+.graph strong{text-align:right}
+@media(max-width:540px){.graph{font-size:13px}.dash{gap:6px}td,th{padding-inline:5px}#compare td:first-child{white-space:normal;max-width:118px}}
+</style>
+<header><div><small>CARDS &nbsp; / &nbsp; NPC STUDY 02</small>
+<h1>Learning from each play</h1>
+<p>Eight cities · 96 rivals · Three background matches per duel</p></div></header>
+<main>
+<section><h2>How often do the rivals win?</h2>
+<p><strong>Keep action credit and flexible Prep.</strong> Across the final 4,608 games against starters per version, that combination gained 4.12 percentage points over the current pilot. Adding attack review moved the score by 0.09 points.</p>
+<p>Each rival plays the same decks and deals in both starting orders. Draws count as half a win. Choose a matchup to explore the results.</p>
+<div class="dash">
+<label>Opponent <select id="target"><option>Starters</option><option>High Roller</option><option>Dealer</option><option>Rivals</option></select></label>
+<label>Player duels <select id="time"><option>0</option><option>50</option><option>200</option><option selected>500</option></select></label>
+<label id="set">Deals <select id="sample"><option value="all">All</option><option value="extra">New only</option><option value="original">Original only</option></select></label>
+</div>
+<div id="graph" class="graph"></div><p class="note" id="note"></p>
+<details open><summary>What each rival learns</summary>
+<div class="legend">
+<div><b style="background:#626b69">1</b><span><strong>Current game</strong><br>Uses the existing pilot at the assigned difficulty.</span></div>
+<div><b style="background:#73516f">2</b><span><strong>Old memory</strong><br>Remembers individual opponents and gives the whole turn one score.</span></div>
+<div><b style="background:#30638e">3</b><span><strong>Action credit</strong><br>Scores each play’s effects and checks whether a Character uses an investment.</span></div>
+<div><b style="background:#9e622c">4</b><span><strong>Add review</strong><br>Replays one attack after a duel and tries up to two alternatives.</span></div>
+<div><b style="background:#317561">5</b><span><strong>All three</strong><br>Also compares competing Prep plays, including which Character gets an Ace.</span></div>
+<div><b style="background:#103d35">6</b><span><strong>Credit + Prep</strong><br>Learns from individual actions and compares Prep choices. Skips attack review.</span></div>
+</div></details>
+</section>
+<section><h2>Which changes matter?</h2>
+<p>Each row measures the change in score against a specific comparison. A range that crosses zero leaves room for both improvement and regression.</p>
+<div id="compare" class="scroll"></div>
+<p class="note">Approximate 95% intervals use paired differences across eight cities. Treat them as exploratory. The last row switches Prep on only at evaluation time with the old learner’s memory.</p>
+</section>
+<section><h2>Who gets stronger?</h2>
+<p id="peopleNote"></p>
+<div id="people" class="scroll"></div>
+<h3>Experience and turn order</h3>
+<div id="skill" class="scroll"></div>
+<p class="note">The groups have different players and decks. Compare policies within a row. The study holds decks and difficulty steady after duel 200. Golden Mari’s special plan keeps its prize rules and original Prep sequence.</p></section>
+<section><h2>Unfamiliar Characters</h2>
+<p>Three synthetic guest leaders combine existing effects in new ways. City rivals face them at duel 200. The guests also learn from 24 city matches each before playing against both starters.</p>
+<div class="scroll" id="guest"></div>
+<p class="note">These fixtures test supported mechanics. They cannot tell us how a brand-new rule will behave.</p></section>
+<section><h2>What changed on the table?</h2>
+<p id="actions"></p><div class="scroll" id="moves"></div>
+<p class="note">In a separate 384-game test per version, an Ace counts as used if removing one matching copy would make a move unaffordable on this turn or the next friendly turn. Other uses, such as passive effects, can also make an Ace valuable.</p>
+<details><summary>How similar are the rivals?</summary><p id="styleNote"></p></details>
+</section>
+<section><h2>Cost on a slower CPU</h2>
+<p>Chromium ran the same 3,616 decisions at a 390 × 844 viewport with 4× CPU throttling. This test measures JavaScript on desktop hardware. A real phone may behave differently.</p>
+<div class="scroll" id="performance"></div>
+<p class="note">Times in milliseconds. The slowest 5% of decisions take longer than the p95 figure. Full match timings include 36 games per version with both sides playing and learning. Keep background matches off the interface thread.</p>
+</section>
+<footer>Local simulation only. Bots stand in for the player. Results reflect deck snapshots and the existing duel engine. The extra deals at duel 500 use new seeds. The streamlined version follows up on the early comparison.</footer>
+</main>
+<script>
+const data=/*DATA*/
+const $=id=>document.getElementById(id)
+const names=['Current game','Old memory','Action credit','Add review','All three','Credit + Prep']
+const arms=['A','D','E','F','G','J']
+const colors=['#626b69','#73516f','#30638e','#9e622c','#317561','#103d35']
+const pct=x=>x.toFixed(1)+'%'
+const delta=x=>(x>0?'+':'')+x.toFixed(2)
+const table=(id,header,rows)=>{
+  const line=(r,t='td')=>'<tr>'+r.map(cell=>'<'+t+'>'+cell+'</'+t+'>').join('')+'</tr>'
+  $(id).innerHTML='<table><thead>'+line(header,'th')+'</thead><tbody>'+rows.map(r=>line(r)).join('')+'</tbody></table>'
+}
+const summary=(title,q)=>[title,...['A','D','G','J'].map(k=>pct(q[k]))]
+const labels=['Current','Old','All 3','Credit + Prep']
+function show(){
+  const target=$('target').value,duels=+$('time').value,sample=duels===500?$('sample').value:'original'
+  $('set').style.display=duels===500?'flex':'none'
+  const ok=r=>r.duels===duels&&target===r.target&&r.sample===sample
+  const q=data.scores.find(ok)
+  $('graph').innerHTML=arms.map((k,i)=>'<span>'+names[i]+'</span><div class="track"><i style="background:'+colors[i]+';width:'+q[k]+'%"></i></div><strong>'+pct(q[k])+'</strong>').join('')
+  $('note').textContent=q.n.toLocaleString()+' deals including both turn orders per version. Each bar starts at zero. The dashed mark shows 50%.'
+  const pairs=[['ED','Action credit vs old'],['FE','Review vs credit'],['GF','Prep added to review'],['GJ','Review with Prep'],['JA','Credit + Prep vs current'],['JD','Credit + Prep vs old'],['PD','Prep on old memory']]
+  table('compare',['Change','Points','95% interval','Cities ahead'],pairs.map(([pair,text])=>{
+    const r=data.effects.find(x=>ok(x)&&x.arm+x.control===pair)
+    return [text,delta(r.delta),delta(r.low)+' to '+delta(r.high),r.ahead+' / 8']
+  }))
+  $('peopleNote').textContent='After 500 duels, all three sets of deals against '+(target==='Starters'?'both starters':target==='Rivals'?'other rivals with the current pilot':target)+'. Individual results have smaller samples.'
+  table('people',['Rival',...labels],data.detail.filter(x=>x.target===target).map(x=>summary(x.name,x)))
+  const late=x=>x.target===target&&x.sample==='all'
+  table('skill',['Group',...labels],[...data.difficulty.filter(x=>x.target===target).map(x=>summary(x.mode,x)),...data.orders.filter(late).map(x=>summary('Goes '+x.order,x))])
+}
+for(const k of ['target','sample','time'])$(k).onchange=show
+show()
+table('guest',['Role',...labels],data.guests.filter(x=>x.key==='all').map(x=>summary((x.type==='face'?'Vs guest':'As guest')+' ('+x.n+')',x)))
+const f=data.behavior[3],g=data.behavior[5]
+$('actions').textContent='Of '+f.audited.toLocaleString()+' attack reviews, '+f.missed.toLocaleString()+' found an alternative that scored at least eight points higher in the simulation. On fresh deals, removing review changed '+f.changed+' of '+f.decisions.toLocaleString()+' decisions. Removing flexible Prep changed '+g.changed+' of '+g.decisions.toLocaleString()+' decisions.'
+table('moves',['Version','Aces used','Attached','Use rate'],data.behavior.map((x,i)=>[names[i],x.used,x.ace,pct(x.pct)]))
+$('styleNote').textContent='With action credit and flexible Prep, a rival’s six behavior rates differed by an average of '+g.self.toFixed(1)+' points from its own original style, and by '+g.others.toFixed(1)+' from other rivals. The rates cover attacking while injured, spreading damage, targeting injuries and invested Characters, stacking Aces and funding the Bench.'
+table('performance',['Version','Mean','p95','Match','Learn'],data.performance.filter(x=>x.throttle===4).map((x,i)=>[names[i],x.mean.toFixed(2),x.p95.toFixed(1),x.gameMean.toFixed(0),x.updateMean.toFixed(2)]))
+</script>
+</html>

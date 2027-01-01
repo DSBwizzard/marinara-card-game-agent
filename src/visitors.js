@@ -1,3 +1,5 @@
+import {opponents} from './decks.js'
+
 // Each character occupies one seat, even when both of her lists are open.
 // The High Roller keeps her own table. Classic Mari hosts the Club separately.
 export const venues=['club','diamond','vesper','hearts']
@@ -14,24 +16,72 @@ export function preference(id,place,profiles=haunts){
   return rank===0?5:rank===1?3:1
 }
 
+export const periods=['morning','afternoon','evening','night']
+// At their usual hour, regulars favor a particular table. All twelve stay playable.
+const routines={
+  morning:{M1:'hearts',F20:'club',F26:'diamond'},
+  afternoon:{M3:'hearts',M5:'club',F24:'hearts'},
+  evening:{M2:'hearts',M4:'diamond',F19:'diamond'},
+  night:{M6:'vesper',M7:'vesper',F22:'vesper'}
+}
+export const periodAt=time=>periods[time%periods.length]
+export const dayAt=time=>Math.floor(time/periods.length)
+const validTime=n=>Number.isSafeInteger(n)&&n>=0&&n<Number.MAX_SAFE_INTEGER-8
+export function inviteGuest({list}){
+  const r=Object.hasOwn(opponents,list)&&opponents[list]
+  return r?.mari||r?.form
+}
+function invitation(note){
+  if(!note||typeof note.list!=='string'||!validTime(note.at)||!venues.includes(note.room))return null
+  const id=inviteGuest(note)
+  return Object.hasOwn(haunts,id)&&preference(id,note.room)?{list:note.list,room:note.room,at:note.at}:null
+}
 export function cityState(data){
-  const seed=data?.seed
+  const seed=Number.isInteger(data?.seed)&&data.seed>=0&&data.seed<=0xffffffff?
+    data.seed:crypto.getRandomValues(new Uint32Array(1))[0]
+  const time=validTime(data?.time)?data.time:0
   return {
-    seed:Number.isInteger(seed)&&seed>=0&&seed<=0xffffffff?seed:crypto.getRandomValues(new Uint32Array(1))[0],
+    seed,time,
+    invite:data?.invite?.at>=time?invitation(data.invite):null,
+    untilInvite:[1,2,3,4,5].includes(data?.untilInvite)?data.untilInvite:3,
     played:Number.isSafeInteger(data?.played)&&data.played>=0?data.played:0,
     room:venues.includes(data?.room)?data.room:'city',
     match:['pickup','desk','practice'].includes(data?.match)?data.match:null
   }
 }
-export function finishVisit(city,g){
-  if(city.match==='pickup'&&!g.practice&&[0,1,-1].includes(g.result?.winner))city.played++
+// Waiting only moves the clock. Only a settled Collection pickup earns an invitation.
+export function advancePeriod(city){
+  city.time++
+  if(city.invite&&city.time>city.invite.at)city.invite=null
+}
+export function finishVisit(city,g,rated){
+  const winner=g.result?.winner
+  if(g.practice||city.match==='practice'||![0,1,-1].includes(winner))return
+  advancePeriod(city)
+  if(city.match!=='pickup')return
+  city.played++
+  if(!rated||g.generated||winner===-1||city.invite)return
+  const note=invitation({list:g.list,room:city.room,at:city.time+2})
+  if(!note||--city.untilInvite)return
+  // Meet at the same table in two to five periods. Save the actual variant,
+  // time and venue once, independent of subsequent visits or clock changes.
+  const id=inviteGuest(note)
+  const hour=periods.findIndex(p=>Object.hasOwn(routines[p],id))
+  if(hour>=0)note.at+=(hour+periods.length-note.at%periods.length)%periods.length
+  if(g.rival)note.offer=g.rival
+  city.invite=note
+  city.untilInvite=3+((city.seed^Math.imul(city.played,0x9e3779b9))>>>0)%3
 }
 
 // Weight complete seatings, so the last guest gets the same consideration as
 // the first. Cache totals by the remaining seat counts (4^4 states today).
-export function seating(profiles){
+export function seating(profiles,regulars={},reserved=null){
   const people=Object.keys(profiles).filter(k=>k!=='L1')
-  const weights=people.map(id=>venues.map(v=>preference(id,v,profiles)))
+  const weights=people.map(id=>venues.map(v=>{
+    if(reserved?.id===id&&reserved.room!==v)return 0
+    const weight=preference(id,v,profiles)
+    return weight&&regulars[id]===v?12:weight
+  }))
   const cache=new Map()
   function options(i,seats){
     const key=seats.join(',')
@@ -64,10 +114,13 @@ export function seating(profiles){
     return result
   }
 }
-const deal=seating(haunts)
-export function visitors(city,now=new Date()){
-  const day=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate()
-  let state=city.seed^Math.imul(day,0x85ebca6b)^Math.imul(Math.floor(city.played/3),0x9e3779b9)
+const tables=Object.fromEntries(periods.map(p=>[p,seating(haunts,routines[p])]))
+export function visitors(city){
+  const time=city.time??0,period=periodAt(time)
+  const note=city.invite
+  const deal=note&&time===note.at?
+    seating(haunts,routines[period],{id:inviteGuest(note),room:note.room}):tables[period]
+  let state=city.seed^Math.imul(time,0x85ebca6b)
   // Separate from duel, pack and deck randomness. Reopening a room changes nothing.
   return deal(()=>{
     state=(state+0x6d2b79f5)|0

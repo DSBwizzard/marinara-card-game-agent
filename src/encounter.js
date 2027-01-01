@@ -6,6 +6,9 @@ export const levels=Object.freeze({
   Hard:{target:.575,actions:2,replies:1},
   Expert:{target:.65,actions:2,replies:2}
 })
+// Keep the legacy pilot readable for saved matches and prior study runs.
+export const playLevels=['Casual','Standard','Hard']
+export const levelName=k=>({Casual:'Easy',Standard:'Medium',Hard:'Hard',Expert:'Hard'})[k]
 export const normal=Object.freeze({difficulty:'Standard',prizes:4,handLimit:7})
 export function seat(plan,level=plan?.difficulty??normal.difficulty){
   const {prizes=normal.prizes,handLimit=normal.handLimit}=plan?.conditions??{}
@@ -22,6 +25,6 @@ export function conditions({prizes,handLimit}){
   return lines
 }
 export function band(rate){
-  const names=Object.keys(levels)
+  const names=playLevels
   return names.reduce((a,b)=>Math.abs(rate-levels[b].target)<Math.abs(rate-levels[a].target)?b:a)
 }
