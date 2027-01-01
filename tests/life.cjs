@@ -1,18 +1,20 @@
 const assert=require('node:assert/strict')
 module.exports=async function socialTest({p,app,load,key,by,act,read,shot}){
   const calls=[]
-  let slow=false
+  let slow=false,fail=false
   await p.route('**/api/generate/raw',async route=>{
     const data=route.request().postDataJSON()
     calls.push(data)
     if(slow)await new Promise(done=>setTimeout(done,1200))
     const context=JSON.parse(data.messages[1].content)
-    const lines=context.people.map((v,i)=>context.transcript.length?
-      i?'Good. I’ll bring the cocoa.':'Then you can settle this. Which way is north?':
-      i?'On a napkin?':'I drew a map of every good table in the city.')
-    await route.fulfill({json:{content:JSON.stringify({lines,choices:['Show me.','Who taught you?']})}}).catch(()=>{})
+    const lines=context.transcript.length?
+      [{speaker:'B',text:'You beat me to it. I’ll bring the cocoa.'}]:
+      [{speaker:'A',text:'I drew a map of every good table in the city.'},{speaker:'B',text:'On a napkin?'}]
+    const content=fail?'<script>bad-reply</script>':JSON.stringify({lines,choices:['Show me.','Who taught you?']})
+    await route.fulfill({json:{runId:'example-run',content}}).catch(()=>{})
   })
   await p.route('**/api/characters/catalog*',route=>route.fulfill({json:{items:[{id:'visitor1',name:'Piper',description:'A warm pirate who repairs clocks.',tags:['sailing']}]}}))
+  await p.route('**/api/characters/visitor1',route=>route.fulfill({json:{id:'visitor1',data:{name:'Piper',description:'A warm pirate who repairs clocks.',personality:'Long story. '.repeat(100)+'tail',mes_example:'Ahoy!'}}}))
   await p.route('**/api/sprites/visitor1/match*',route=>route.fulfill({json:{source:'none'}}))
   await p.route('**/api/sprites/visitor1',route=>route.fulfill({json:[]}))
   await load()
@@ -43,6 +45,29 @@ module.exports=async function socialTest({p,app,load,key,by,act,read,shot}){
   await load();await act('listenIn')
   assert.equal(calls.length,2)
   assert.match(await app.locator('.exchange').innerText(),/cocoa/)
+  const before=await read()
+  fail=true
+  await input.fill('Wait for what?')
+  await act('sendLine')
+  await input.waitFor()
+  assert.equal(await input.inputValue(),'Wait for what?')
+  assert.deepEqual((await read()).life,before.life)
+  await act('inspectChat')
+  const inspect=app.locator('.inspectChat')
+  assert.match(await inspect.innerText(),/bad-reply/)
+  assert.match(await inspect.innerText(),/example-run/)
+  assert.match(await inspect.innerText(),/Invalid JSON/)
+  assert.doesNotMatch(await inspect.innerText(),/test-only|connectionId/)
+  assert.equal(await inspect.locator('script').count(),0)
+  await act('inspectChat')
+  fail=false
+  await act('sendLine')
+  await input.waitFor()
+  assert.equal(calls.length,4)
+  assert.deepEqual(calls[2],calls[3])
+  assert.equal((await read()).life.conversations[0].text,'Wait for what?')
+  assert.equal((await read()).life.conversations[0].replies.length,1)
+  assert.doesNotMatch(JSON.stringify(await read()),/bad-reply|example-run/)
   slow=true
   await act('say 0');await by('stopChat').waitFor()
   await act('close')
@@ -61,6 +86,8 @@ module.exports=async function socialTest({p,app,load,key,by,act,read,shot}){
   const data=await read(),guest=Object.keys(data.life.locals)[0]
   assert.ok(guest)
   assert.equal(data.life.locals[guest].base,'F26')
+  assert.ok(data.life.locals[guest].voice.endsWith('tail'))
+  assert.equal(data.life.locals[guest].examples,'Ahoy!')
   assert.equal(data.league.people[guest].games,0)
   await load()
   await act('directory');await act('players');await act('profile '+guest)
@@ -70,7 +97,7 @@ module.exports=async function socialTest({p,app,load,key,by,act,read,shot}){
   await load()
   assert.equal((await read()).game.rival.id,guest)
   assert.equal(await app.evaluate(e=>e.progress.problem),undefined)
-  assert.equal((await read()).life.bonds[id+'|you'].lastWords,'I keep my maps under the counter.')
+  assert.ok((await read()).life.conversations.some(x=>x.text==='I keep my maps under the counter.'))
   // Play through the last action of a real game in the bundled UI and let
   // the real worker run three games, including the new resident's career.
   const {battle}=await import('../src/sparring.js')

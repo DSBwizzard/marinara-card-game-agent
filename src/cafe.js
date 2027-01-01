@@ -2,41 +2,29 @@ import {escape} from './binder.js'
 import {sprite} from './scenes.js'
 import {locations} from './city-map.js'
 import {visitors,venues,haunts} from './visitors.js'
-import {appearance,bond,persona,tablePair,talkMemory,promise} from './life.js'
+import {appearance,nameOf,bond,persona,tablePair,talkMemory,promise} from './life.js'
 import {brief,generate,parseScene,pickModel} from './marinara.js'
 import {guestSprite} from './locals.js'
 
-const opening={
-  hearts:['You can tell who’s bluffing by who lets their coffee go cold.','You’ve been staring at my coffee for ten minutes.'],
-  club:['If I let you see my opening hand, will you tell me what you’d play?','Sure. Deal me the same seven. We’ll see where we disagree.'],
-  diamond:['Do you practice your victory speech?','Only in the elevator. The acoustics are excellent.'],
-  vesper:['Want to make a prediction before we cut the deck?','Sure. You’ll ask for a rematch.']
-}
 function replyTone(text,t){
   if(text===t.tease||/\b(rematch|challenge|dare|bet|revancha|apuesto)\b/i.test(text))return 'tease'
   if(text===t.tellMe||text.endsWith('?'))return 'advice'
   if(/\b(loser|pathetic|idiot|shut up|tramposo|idiota|perdedor)\b/i.test(text))return 'taunt'
   return 'kind'
 }
-function localLines(state,scene,reply){
-  const {life}=state,[a,b]=scene.ids
-  if(reply)return {lines:b?['I’ll have to think about that.','How about a game while we wait?']:['Let’s talk over a game.'],choices:[]}
-  if(!b)return {lines:[persona(life,a).stories[0]],choices:[]}
-  const last=bond(life,a,b).memories.find(m=>m.kind==='win'||m.kind.endsWith('loss'))
-  if(last)return {lines:last.kind==='win'?['Did you ever figure out how to beat me?','I was hoping for a volunteer to test my theory.']:
-    ['I need a second opinion about our last game.','I liked the result just fine.'],choices:[]}
-  return {lines:opening[scene.room],choices:[]}
-}
 export function cafeUI(host,{button,label,portrait,challenge,propose,when}){
   const state=host.progress,{life,city}=state
   const actor=id=>appearance(id,city.time)
   const speaker=id=>label(actor(id))
-  let current,request,status='',typing=false
+  let current,request,status='',typing=false,draft='',trace=null,inspect=false,failed=false
   const sceneOpen=()=>host.dialog.open&&host.dialog.querySelector('.conversation')
   function cancel(){
     request?.abort()
     request=null
     typing=false
+    trace=null
+    draft=''
+    inspect=failed=false
   }
   function marker(room){
     if(state.collection.free)return ''
@@ -48,20 +36,38 @@ export function cafeUI(host,{button,label,portrait,challenge,propose,when}){
   const draw=()=>{
     const s=current,t=host.copy
     const arriving=!sceneOpen()
+    const head='<section class="conversation"><header>'+locations[s.room][0]+'<div>'+
+      (trace&&!typing?button('inspectChat',inspect?t.done:t.inspectChat,'voice','aria-expanded="'+inspect+'"'):'')+
+      (typing||inspect?'':button('changeVoice',t.chatModel,'voice'))+'</div></header>'
+    if(inspect&&trace){
+      const block=(title,text)=>'<h3>'+title+'</h3><pre>'+escape(String(text??'—'))+'</pre>'
+      const details=block(t.chatValidation,trace.validation)+(trace.runId?block(t.chatRun,trace.runId):'')+
+        block(t.chatRaw,trace.raw)+block(t.chatPrompt,JSON.stringify(trace.messages,null,2))
+      return host.modal(head+'<div class="inspectChat"><p>'+t.chatTraceHint+'</p>'+details+'</div></section>',false,t.inspectChat)
+    }
     const cast=s.ids.map(id=>'<div>'+(life.locals[id]?guestSprite(life.locals[id]):sprite(actor(id)))+'</div>').join('')
-    const spoken=s.log.slice(-(s.ids.length+(s.log.length>s.ids.length?1:0))).map(item=>'<p><b>'+escape(item.by)+'</b> '+escape(item.line)+'</p>').join('')
+    const spoken=s.log.map(item=>'<p class="'+(item.by==='Player'?'playerLine':item.by===nameOf(life,actor(s.ids[0]))?'firstLine':'secondLine')+'"><b>'+escape(item.by)+'</b> '+escape(item.line)+'</p>').join('')
     const replies=s.choices.map((v,i)=>button('say '+i,escape(v),'quip')).join('')
     const table=s.ids.filter(id=>id!=='L1').map(id=>button('socialMenu '+id,speaker(id)+' ›','personActions')).join('')
-    const input='<div class="chatInput"><input maxlength="420" aria-label="'+t.say+'" placeholder="'+t.say+'">'+button('sendLine',t.send)+'</div>'
-    host.modal('<section class="conversation"><header>'+locations[s.room][0]+button('changeVoice',t.chatModel,'voice')+'</header>'+
-      '<div class="cast'+(arriving?' enteringCast':'')+'">'+cast+'</div><section class="banter"><div class="exchange" aria-live="polite">'+spoken+'</div>'+
-      (status?'<small role="status">'+escape(status)+'</small>':'')+
-      (typing?button('stopChat',t.cancel,'link'):!s.log.length?button('joinChat',t.joinTable,'gold'):
+    const input='<div class="chatInput"><input maxlength="420" aria-label="'+t.say+'" placeholder="'+t.say+'">'+button('sendLine',failed?t.retry:t.send)+'</div>'
+    host.modal(head+'<div class="cast'+(arriving?' enteringCast':'')+'">'+cast+'</div><section class="banter"><div class="exchange" tabindex="0" aria-live="polite">'+spoken+'</div>'+
+      (status?'<small role="status">'+status+'</small>':'')+
+      (typing?button('stopChat',t.cancel,'link'):!s.log.length?button('joinChat',failed?t.retry:t.joinTable,'gold'):
         '<div class="answers">'+replies+'</div>'+input)+
       '<div class="chatPeople">'+table+'</div>'+button('close',t.walkAway,'link')+'</section></section>',false,t.joinTable)
     const field=host.dialog.querySelector('.chatInput input')
-    if(field)field.onkeydown=e=>{
-      if(e.key==='Enter'&&!e.isComposing){e.preventDefault();click('sendLine')}
+    if(field){
+      field.value=draft
+      field.oninput=()=>{draft=field.value}
+      field.onkeydown=e=>{
+        if(e.key==='Enter'&&!e.isComposing){e.preventDefault();click('sendLine')}
+      }
+    }
+    const view=host.dialog.querySelector('.exchange')
+    // Show the start of a long new answer. Earlier turns remain scrollable.
+    if(view){
+      const first=view.children[s.lastStart??0]
+      view.scrollTop=first?first.offsetTop:view.scrollHeight
     }
   }
   function enter(room,ids){
@@ -69,65 +75,67 @@ export function cafeUI(host,{button,label,portrait,challenge,propose,when}){
     status=''
     const slot=ids.length===1?ids[0]:room
     const old=life.scenes[slot]
-    if(old?.time===city.time&&old.ids.join()===ids.join())current=old
-    else current=life.scenes[slot]={ids,room,time:city.time,log:[],choices:[]}
+    // A legacy turn may contain invented fallback text. Don't feed it back.
+    if(old?.dialogue===2&&old.time===city.time&&old.room===room&&old.ids.join()===ids.join())current=old
+    else current=life.scenes[slot]={ids,room,time:city.time,log:[],choices:[],dialogue:2}
     if(room==='hearts')life.visitedCafe=true
     if(current.log.length)return draw()
     return speak()
   }
-  // Generation is always a consequence of an explicit gesture. Navigation,
-  // another conversation and a reset invalidate outstanding requests.
+  // Only a player gesture starts a request. A failure never commits a turn.
   async function speak(text='',tone='kind'){
     if(typing)return
     const s=current,controller=request=new AbortController(),signal=controller.signal
-    const active=()=>request===controller&&!signal.aborted&&host.isConnected&&sceneOpen()&&s===current
+    const active=()=>request===controller&&host.isConnected&&sceneOpen()&&s===current&&s.time===city.time
     const t=host.copy
     status=t.thinking
+    draft=text
+    trace=null
+    failed=false
     typing=true
     draw()
     let result
     try{
       if(!life.connection&&host.capabilityProps?.ui?.pickConnection){
-        // The Engine picker lives outside our modal dialog.
         host.dialog.close()
-        let ok=false
-        try{ok=await pickModel(host)}finally{
+        try{await pickModel(host)}finally{
           if(request===controller&&host.isConnected&&!host.dialog.open&&!host.g)draw()
         }
-        if(!ok)throw Error('No selection')
       }
-      if(!life.connection)throw Error('No model')
       if(!active())return
+      if(!life.connection)throw Error('No model')
       const log=text?[...s.log,{by:'Player',line:text}]:s.log
       const timer=setTimeout(()=>controller.abort('timeout'),45000)
+      trace={}
       try{
-        result=parseScene(await generate(life.connection,brief(state,{...s,log},host.root.lang||'en'),signal),s.ids.length)
+        const payload=brief(state,{...s,log},host.root.lang||'en')
+        const response=await generate(life.connection,payload,signal,trace)
+        if(!active())return
+        signal.throwIfAborted()
+        result=parseScene(response,s.ids.length)
+        trace.validation=t.chatValid
       }finally{clearTimeout(timer)}
+    }catch(error){
       if(!active())return
-      status=''
-    }catch{
-      if(request!==controller||!host.isConnected||!sceneOpen())return
-      status=t.tableFallback
-      result=localLines(state,s,text)
+      if(trace)trace.validation=signal.aborted?t.chatTimeout:String(error?.message||t.chatInvalid)
+      status=!life.connection?t.chooseChat:signal.aborted?t.chatTimeout:trace?.raw!=null?t.chatInvalid:t.chatFailed
+      failed=true
+      request=null
+      typing=false
+      return draw()
     }
-    if(request!==controller||!host.isConnected||!sceneOpen())return
-    cancel()
+    if(!active())return
+    request=null
+    draft=status=''
+    typing=false
+    const replies=result.lines.map(({index,text})=>({by:nameOf(life,actor(s.ids[index])),line:text}))
     if(text){
       s.log.push({by:'Player',line:text})
-      talkMemory(state,s.ids,text,tone)
+      talkMemory(state,s.ids,text,tone,replies,s.room)
     }
-    for(const [i,id] of s.ids.entries()){
-      s.log.push({by:state.life.locals[id]?.name||speaker(id),line:result.lines[i]})
-      if(text){
-        const m=bond(life,id)
-        m.lastWords=text.slice(0,180)
-        m.audience=s.ids.slice().sort().join('|')
-        m.reply=result.lines[i]
-        m.exchanges=[{audience:m.audience,text:m.lastWords,line:m.reply},...(m.exchanges||[]).filter(x=>x.audience!==m.audience)].slice(0,5)
-      }
-    }
-    s.log=s.log.slice(-12)
-    s.choices=result.choices.length?result.choices:[t.tellMe,t.tease]
+    s.log=[...s.log,...replies].slice(-30)
+    s.lastStart=s.log.length-replies.length-(text?1:0)
+    s.choices=result.choices
     host.save()
     draw()
   }
@@ -150,20 +158,22 @@ export function cafeUI(host,{button,label,portrait,challenge,propose,when}){
         if(choice?.trim())return speak(choice.trim().slice(0,420),replyTone(choice.trim(),t))
         return
       }
+      case 'inspectChat':
+        if(sceneOpen()&&trace&&!typing){inspect=!inspect;draw()}
+        return
       case 'changeVoice':{
-        if(!sceneOpen())return
-        cancel()
+        if(!sceneOpen()||typing)return
         host.dialog.close()
         const s=current
         return pickModel(host).catch(()=>false).then(ok=>{
           if(!host.isConnected||s!==current||host.g||host.dialog.open||s.time!==city.time)return
-          status=ok?'':t.tableFallback
+          status=ok||life.connection?'':t.chooseChat
           draw()
         })
       }
       case 'joinChat':if(sceneOpen())return speak()
         return
-      case 'stopChat':if(sceneOpen()){cancel();status='';draw()}
+      case 'stopChat':if(sceneOpen()){const text=draft;cancel();draft=text;status='';draw()}
         return
       case 'socialMenu':if(current&&sceneOpen()&&current.ids.includes(k)){
         cancel()

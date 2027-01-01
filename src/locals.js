@@ -5,9 +5,11 @@ import {resident,stream} from './residents.js'
 import {registerLocals,attachLocals,firstMessageGuests,venues,periods} from './visitors.js'
 import {locations} from './city-map.js'
 
+import {clean,fields,takeFields} from './character-profile.js'
+
 const name=s=>String(s??'').replace(/[^\p{L}\p{M}\p{N} .’'-]/gu,'').trim().slice(0,36)
 const media=s=>typeof s==='string'&&/^\/api\/(?:sprites\/[a-zA-Z0-9_%.+~-]+\/file|avatars\/file)\/[a-zA-Z0-9_%.+~-]+(?:\?[a-zA-Z0-9=&_-]+)?$/.test(s)&&!s.includes('..')?s:''
-const clean=s=>String(s??'').replace(/[<>]/g,'').trim().slice(0,400)
+const blocks=items=>Array.isArray(items)?items.map(clean).filter(Boolean).join('\n\n'):''
 const identity=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('')
 const number=n=>Math.max(0,Math.min(3,Number.parseInt(n,10)||0))
 export function localDraft(c,sprites=[]){
@@ -23,8 +25,11 @@ export function localDraft(c,sprites=[]){
   return {source:c.id,name:name(c.name),base,home,period:/nocturnal|night/i.test(text)?'night':periods[(seed>>>4)%4],
     warmth:/kind|warm|cheerful|generous/i.test(text)?3:/shy|aloof/i.test(text)?0:1,
     drive:/ambitious|competit|warrior|pirate|champion/i.test(text)?3:1,
-    voice:clean(c.personality||c.description||c.explicitSummary||'Curious newcomer who likes a close game.'),
-    interests:clean([c.tags?.slice(0,5).join(', '),c.explicitSummary].filter(Boolean).join('. ')),
+    voice:clean(c.personality),interests:clean(c.tags?.join(', ')),description:clean(c.description),
+    backstory:clean(c.extensions?.backstory),appearance:clean(c.extensions?.appearance),scenario:clean(c.scenario),
+    greetings:blocks([c.first_mes,...(Array.isArray(c.alternate_greetings)?c.alternate_greetings:[])]),
+    examples:clean(c.mes_example),lore:blocks(Array.isArray(c.character_book?.entries)?
+      c.character_book.entries.filter(e=>e?.enabled!==false).map(e=>e?.content):[]),
     story:'I nearly turned around at the door on my first day here.',
     interest:'Then someone offered me a seat. I’m glad I stayed.',artwork,avatar,shade:seed%360}
 }
@@ -42,7 +47,7 @@ export function introduce(state,draft){
     !firstMessageGuests.includes(draft.base)||!venues.includes(draft.home)||!periods.includes(draft.period))return
   const prior=Object.keys(life.locals).find(k=>life.locals[k].source===draft.source)
   const id=prior||'U'+identity()
-  const g={source:draft.source,name:name(draft.name),voice:clean(draft.voice),interests:clean(draft.interests),story:clean(draft.story),interest:clean(draft.interest),
+  const g={...takeFields(draft),source:draft.source,name:name(draft.name),voice:clean(draft.voice),interests:clean(draft.interests),story:clean(draft.story),interest:clean(draft.interest),
     home:draft.home,period:draft.period,drive:number(draft.drive),warmth:number(draft.warmth),
     base:life.locals[id]?.base||draft.base,shade:numberHue(draft.shade),avatar:media(draft.avatar),artwork:media(draft.artwork)}
   life.locals[id]=g
@@ -85,8 +90,9 @@ export function importsUI(host,{button}){
     if(prior)draft.base=prior.base
     const choice=(key,caption,items,format)=>'<label>'+caption+'<select name="'+key+'"'+(prior&&key==='base'?' disabled':'')+'>'+
       items.map(v=>'<option value="'+v+'"'+(draft[key]===v?' selected':'')+'>'+escape(format(v))+'</option>').join('')+'</select></label>'
-    const field=(k,caption)=>'<label>'+caption+'<textarea name="'+k+'" maxlength="'+(k==='name'?36:400)+'">'+escape(draft[k])+'</textarea></label>'
+    const field=(k,caption)=>'<label>'+caption+'<textarea name="'+k+'"'+(k==='name'?' maxlength="36"':'')+'>'+escape(draft[k])+'</textarea></label>'
     host.modal('<section class="reviewLocal"><h2>'+t.addLocal+'</h2>'+guestSprite(draft)+field('name',t.localName)+field('voice',t.localVoice)+field('interests',t.interests)+
+      '<details><summary>'+t.characterFields+'</summary>'+fields.map(k=>field(k,t.characterLabels[k])).join('')+'</details>'+
       choice('base',t.localDeck,firstMessageGuests,k=>opponents[k].title)+choice('home',t.haunt,venues,k=>locations[k][0])+
       choice('period',t.myTime,periods,k=>t.periods[k])+choice('warmth',t.warmth,[0,1,2,3],n=>t.warmLevels[n])+
       choice('drive',t.drive,[0,1,2,3],n=>t.driveLevels[n])+'<details><summary>'+t.story+'</summary>'+field('story',t.openLine)+field('interest',t.nextLine)+'</details>'+
@@ -97,14 +103,28 @@ export function importsUI(host,{button}){
     if(!c)return
     cancel()
     const pending=request=new AbortController()
-    const path='sprites/'+encodeURIComponent(c.id)
+    const key=encodeURIComponent(c.id)
+    host.modal('<h2>'+host.copy.addLocal+'</h2><p>'+host.copy.loadingLocals+'</p>')
+    let card
+    try{
+      const result=await engine('characters/'+key,pending.signal)
+      if(result.id!==c.id||!result.data?.name)throw Error('Invalid character')
+      card=result.data
+    }catch{
+      if(request===pending&&host.dialog.open)host.modal('<p>'+host.copy.cardUnavailable+'</p>'+button('reviewLocal '+i,host.copy.retry,'row'))
+      return
+    }
+    if(request!==pending||!host.dialog.open)return
+    const path='sprites/'+key
     const match=await engine(path+'/match?kind=full-body',pending.signal).catch(()=>null)
     if(request!==pending||!host.dialog.open)return
     const sprites=media(match?.sprite?.url)?[match.sprite]:await engine(path,pending.signal).catch(()=>[])
     if(request!==pending||!host.dialog.open)return
     const previous=Object.values(state.life.locals).find(x=>x.source===c.id)
-    draft=localDraft(c,Array.isArray(sprites)?sprites:[])
-    if(previous)draft={...draft,...previous,avatar:draft.avatar,artwork:draft.artwork}
+    draft=localDraft({...card,id:c.id,avatarPath:c.avatarPath},Array.isArray(sprites)?sprites:[])
+    if(previous){
+      for(const key of ['name','base','home','period','warmth','drive','story','interest'])draft[key]=previous[key]
+    }
     available=[]
     review()
   }

@@ -1,3 +1,4 @@
+import {profiles} from './voices.js'
 import {cards} from './cards.js'
 import {mechanics} from './mechanics.js'
 import {opponents} from './decks.js'
@@ -6,20 +7,20 @@ import {visitors,periodAt} from './visitors.js'
 // Each regular has a voice, a reason to come back, and a small story to tell.
 // Party and After-Party share their history, but speak differently.
 const cast={
- M1:['Generous teacher. Asks a question, then lets you think. Loves cocoa and clever plays.',2,1,'I used to shuffle under the desk during faculty meetings.','Then the dean asked if I could deal him in. That’s how the club got its first four chairs.'],
- M2:['Dry, precise, fiercely competitive. Keeps score on stationery. Loves fountain pens.',0,3,'I ordered a stamp that says “APPROVED” just for deck lists.','I stamped my first tournament entry so hard I left the date on my desk.'],
- M3:['Sweet, excitable collector. Adores Il Dottore. Tucks research notes in her scrapbook.',3,1,'I brought a second notebook in case the Doctor ever asks to see my research.','The first one has little hearts in all the margins. You understand.'],
- M4:['Unhurried, exacting, quietly funny. Collects antique puzzle boxes and likes impossible finishes.',0,3,'My favorite puzzle box took me a summer to open. Guess what was inside.','Another box. I still carry the little one in my coat pocket.'],
- M5:['Curious naturalist. Loves team play, trail maps and bird calls. Invites newcomers along.',3,1,'There’s a bird outside the club that does a perfect impression of a shuffle.','I tried recording it yesterday. All you can hear is me begging it to do it again.'],
- M6:['Delighted scavenger. Sharp eye for value and a terrible poker face. Collects shiny wrappers.',1,3,'I’m making something out of those foil wrappers. No peeking.','It’s a crown. It crinkles so loud I can’t hear anyone ask for a rematch.'],
- M7:['Tipsy, affectionate party host. Laughs mid-sentence, loves dancing and a dramatic countdown.',3,2,'I promised I’d sing if I ever made a final. I really should pick a song.','I picked one! The problem is I only know the part where everyone claps.'],
- M7B:['Hungover, fond of friends, speaks softly. Wants toast, a quiet game and five more minutes.',2,1,'Whoever put felt on these tables deserves a medal.','The chips, though. Could we make those out of felt too?'],
- F19:['Theatrical, playful director. Loves stage lighting and photo finishes. Talks in short directions.',1,3,'I used to work the spotlight up at the Diamond.','Once, I followed the wrong player all the way to the kitchen. Beautiful exit.'],
- F20:['Thoughtful archivist with a wicked memory. Loves marginalia, precise rulings and old books.',1,2,'I keep a ledger of the things people use as bookmarks.','The strangest was a key. I’ve been looking for its owner ever since.'],
- F22:['Night operator. Dry wit, loves gossip and unexpected reversals. Speaks like taking a call.',2,2,'The best calls come in right after the last train.','There’s a gentleman who calls just to tell me how his cat did at cards.'],
- F24:['Warm and perceptive. Notices unlikely partnerships. Loves introductions and group photographs.',3,1,'I’m trying to get a photo of everyone who plays here.','Every time I count us in, someone makes a face. I think I’ll keep those.'],
- F26:['Practical tinkerer. Patient collector, loves bargains, repaired gear and long games.',1,2,'I made a deck box out of a broken clock.','It still ticks when I’m deciding what to play. Drives people up the wall.'],
- L1:['Elegant casino host. Flirts with risk, loves sleight of hand and bold calls. Never leaves the Vesper.',1,3,'I learned to cut a deck before I learned to tie my shoes.','My first audience was the coat check. Toughest crowd I ever had.']
+ M1:[2,1,'I used to shuffle under the desk during faculty meetings.','Then the dean asked if I could deal him in. That’s how the club got its first four chairs.'],
+ M2:[0,3,'I ordered a stamp that says “APPROVED” just for deck lists.','I stamped my first tournament entry so hard I left the date on my desk.'],
+ M3:[3,1,'I brought a second notebook in case the Doctor ever asks to see my research.','The first one has little hearts in all the margins. You understand.'],
+ M4:[0,3,'Someone at the gym asked how long it took me to get this good.','I said twenty minutes. I included the warm-up.'],
+ M5:[3,1,'There’s a bird outside the club that does a perfect impression of a shuffle.','I tried recording it yesterday. All you can hear is me begging it to do it again.'],
+ M6:[1,3,'I’m making something out of those foil wrappers. No peeking.','It’s a crown. It crinkles so loud I can’t hear anyone ask for a rematch.'],
+ M7:[3,2,'I promised I’d sing if I ever made a final. I really should pick a song.','I picked one! The problem is I only know the part where everyone claps.'],
+ M7B:[2,1,'Whoever put felt on these tables deserves a medal.','The chips, though. Could we make those out of felt too?'],
+ F19:[1,3,'I used to work the spotlight up at the Diamond.','Once, I followed the wrong player all the way to the kitchen. Beautiful exit.'],
+ F20:[1,2,'I keep a ledger of the things people use as bookmarks.','The strangest was a key. I’ve been looking for its owner ever since.'],
+ F22:[2,2,'The best calls come in right after the last train.','There’s a gentleman who calls just to tell me how his cat did at cards.'],
+ F24:[3,1,'I’m trying to get a photo of everyone who plays here.','Every time I count us in, someone makes a face. I think I’ll keep those.'],
+ F26:[1,2,'I made a deck box out of a broken clock.','It still ticks when I’m deciding what to play. Drives people up the wall.'],
+ L1:[1,3,'I learned to cut a deck before I learned to tie my shoes.','My first audience was the coat check. Toughest crowd I ever had.']
 }
 export const nameOf=(life,id)=>life.locals[id]?.name||(id==='M4'?'Golden Mari':cards[id]?.name.split(',')[0])||'Player'
 // The two holiday appearances share a relationship and a collection.
@@ -29,7 +30,8 @@ export function appearance(id,time){
 export function persona(life,id){
   const g=life.locals[id]
   if(g)return {voice:[g.voice,g.interests].filter(Boolean).join(' Interests: '),warmth:g.warmth,drive:g.drive,stories:[g.story,g.interest]}
-  const [voice,warmth,drive,...stories]=cast[id]||cast.M1
+  const [warmth,drive,...stories]=cast[id]||cast.M1
+  const voice=profiles[id]?.personality||profiles.M1.personality
   return {voice,warmth,drive,stories}
 }
 export const venuesFlavor={
@@ -42,6 +44,7 @@ export function lifeState(data={}){
   const record=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{}
   const connection=typeof data?.connection==='string'?data.connection:null
   return {visitedCafe:!!data?.visitedCafe,locals:record(data?.locals),bonds:record(data?.bonds),connection,scenes:record(data?.scenes),
+    conversations:Array.isArray(data?.conversations)?data.conversations.slice(0,18):[],
     reputation:record(data?.reputation),offers:record(data?.offers)}
 }
 const initial=()=>({familiarity:0,affection:0,respect:0,trust:0,competition:0,memories:[]})
@@ -141,8 +144,14 @@ export function tablePair(state,room){
   const b=salt%2?rest.sort((x,y)=>score(y)-score(x))[0]:rest[salt%rest.length]
   return [a,b]
 }
-export function talkMemory(state,ids,text,tone){
+export const audience=ids=>[...ids].sort().join('|')
+export function talkMemory(state,ids,text,tone,replies=[],room=state.city.room){
   const {life,city}=state
+  // One copy of the exchange for this exact group. A quiet listener is
+  // present, but doesn't get an invented reply in their own name.
+  const group=audience(ids)
+  const moment={group,at:city.time,room,text,replies}
+  life.conversations=[moment,...life.conversations].slice(0,18)
   for(const id of ids){
     const r=bond(life,id)
     if(r.lastChat===city.time)continue
@@ -150,10 +159,8 @@ export function talkMemory(state,ids,text,tone){
     const tease=tone==='tease'
     const delta={familiarity:1,affection:tone==='taunt'?-2:tease?drive>=2?1:-1:warmth>=2?2:1,
       respect:tone==='advice'?2:0,competition:tone==='taunt'?3:tease?2:0,trust:tone==='taunt'?-1:tone==='kind'?1:0}
-    const m=remember(life,id,'you',delta,'conversation',city.time,{text:text.slice(0,180)})
+    const m=remember(life,id,'you',delta,'conversation',city.time)
     m.lastChat=city.time
-    m.lastWords=text.slice(0,180)
-    m.audience=ids.slice().sort().join('|')
     remember(life,'you',id,{familiarity:1,affection:tease?0:1},'conversation',city.time)
   }
 }
