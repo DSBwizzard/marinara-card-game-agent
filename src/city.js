@@ -3,8 +3,9 @@ import {opponents} from './decks.js'
 import {firstReward,openRival,rewardSet,winDust} from './collection.js'
 import {dialogue} from './scenes.js'
 import {escape,specialRules} from './binder.js'
-import {seat} from './encounter.js'
-import {haunts,venues,visitors,finishVisit} from './visitors.js'
+import {seat,levelName} from './encounter.js'
+import {offers,anchor,ratings,snapshot} from './residents.js'
+import {haunts,venues,visitors,finishVisit,advancePeriod,periodAt,dayAt,inviteGuest} from './visitors.js'
 import {locations,signs,cityIcon as icon} from './city-map.js'
 
 const label=id=>id==='M4'?'Golden Mari':cards[id].name.split(',')[0]
@@ -21,6 +22,80 @@ export function cityUI(host,{button,face,ib}){
   const address=room=>'<div class="address">'+icon(locations[room][1])+name(room)+'</div>'
   const focus=cmd=>host.main.querySelector('[data-do="'+cmd+'"]')?.focus({preventScroll:true})
 
+  let table,proposals={}
+  function offer(){
+    if(inventory.free)return
+    if(selection&&table)return table.chosen
+    const key=host.book.rival,r=opponents[key]
+    if(!r)return
+    const id=r.mari||r.form,people=host.progress.league.people
+    const d=people[id]?.decks.find(d=>d.key===key)
+    if(d)return snapshot(id,d,ratings(people))
+  }
+  function propose(id,appointment){
+    const seed=state.seed^Math.imul(state.time,0x25e391)
+    const result=offers(host.progress.league,id,inventory.wins,seed,appointment?.offer)
+    if(appointment&&!appointment.offer)result.chosen=result.options.find(d=>d.key===appointment.list)
+    return result
+  }
+  function deckName(d){
+    if(!d)return
+    if(d.key)return opponents[d.key].title
+    return inventory.seen.includes(d.lead)?cards[d.lead].name:cards[d.lead].suit+' '+host.copy.deck
+  }
+  const meeting=()=>!inventory.free&&state.invite?.at===state.time&&state.invite.room===state.room&&
+    state.invite.list===host.book.rival&&(!state.invite.offer||state.invite.offer.lead===offer()?.lead)&&(selection==='invite'||selection==='pickup'||(!selection&&state.match==='pickup'))
+  let proceed
+  function warnBeforeSkip(labelForAction,action){
+    const note=state.invite,t=host.copy
+    if(!note||state.time!==note.at)return false
+    const who=label(actor(opponents[note.list]))
+    const warning=t.missInvite.replace('{who}',who).replace('{venue}',name(note.room))
+    proceed=action
+    host.modal('<h2>'+t.rematchInvite+'</h2><p>'+escape(warning)+'</p>'+
+      button('proceedAnyway',labelForAction,'row')+button('close',t.cancel,'gold'))
+    return true
+  }
+  function wait(){
+    advancePeriod(state)
+    openSeats=null
+    host.save()
+    host.clear()
+    focus('calendar')
+  }
+  const actor=r=>r.mari==='M7'?r.form:r.mari||r.form
+  const when=(time,short=false)=>{
+    const t=host.copy
+    return (short?t.shortDays:t.weekdays)[dayAt(time)%7]+' · '+t.periods[periodAt(time)]
+  }
+  function clockBar(){
+    const t=host.copy,note=state.invite
+    const stamp=(note?icon('letter'):icon(periodAt(state.time)))+when(state.time,true)
+    const title=t.calendar+' · '+when(state.time)+(note?' · '+t.rematchInvite:'')
+    return '<div class="cityBar">'+button('calendar',stamp,'cityLink'+(note?' hasMail':''),'aria-label="'+title+'"')+
+      paper('directory',t.directory,'pickup')+'</div>'
+  }
+  function calendar(){
+    const t=host.copy,time=state.time,today=dayAt(time),week=Math.floor(today/7),note=state.invite
+    const days=t.shortDays.map((label,i)=>{
+      const day=week*7+i
+      return '<span'+(day===today?' aria-current="date"':'')+'>'+label+
+        (note&&dayAt(note.at)===day&&note.at>time?icon('letter'):'')+'</span>'
+    }).join('')
+    let letter=''
+    if(note){
+      const who=actor(opponents[note.list]),ready=time===note.at
+      letter='<section class="dateNote"><div class="dateSender">'+portrait(who)+'<div><small>'+t.rematchInvite+
+        '</small><strong>'+escape(label(who))+'</strong></div></div>'+
+        '<div class="address">'+icon(locations[note.room][1])+name(note.room)+'</div>'+
+        '<b>'+(ready?t.atTable:when(note.at))+'</b>'+
+        '<div class="dateAnswer">'+button('declineInvite',t.declineDuel,'link')+
+        (ready?inventory.free?button('switch collection',t.toCollection,'meet'):button('meetRival',t.meetRival+icon('next'),'meet'):'')+'</div></section>'
+    }
+    host.modal('<div class="datebook"><header data-period="'+periodAt(time)+'"><small>'+t.week+' '+(week+1)+'</small>'+
+      '<h2>'+icon(periodAt(time))+when(time)+'</h2></header><div class="weekdayStrip">'+days+'</div>'+letter+
+      button('waitPeriod',icon(periodAt(time+1))+t.waitPeriod[periodAt(time+1)],note?.at===time?'link':'gold')+'</div>',false,t.calendar)
+  }
   function render(){
     const t=host.copy,room=state.room,map=room==='city'
     const overlay=!!selection||!!speaking
@@ -30,11 +105,11 @@ export function cityUI(host,{button,face,ib}){
     const nav='<nav>'+ib('menu',t.menu)+host.fullMarkup+'</nav>'
     const step=transition
     transition=''
-    return '<div class="town"><section class="district '+step+'" data-room="'+room+'" aria-label="'+name(room)+'"'+(overlay?' inert':'')+'>'+
+    return '<div class="town"><section class="district '+step+'" data-room="'+room+'" data-period="'+periodAt(state.time)+'" aria-label="'+name(room)+'"'+(overlay?' inert':'')+'>'+
       '<div class="streets"><div class="scenery"></div></div>'+
       '<div class="venue"><div class="scenery"></div><div class="points">'+signs(room,t)+'</div></div>'+
       '<header class="skyline">'+top+nav+'</header>'+
-      (map?paper('directory',t.directory,'pickup'):'')+'</section>'+
+      (map?clockBar():'')+'</section>'+
       (speaking?dialogue(speaking.actor,speaking.line,'listen'):selection?'<div class="meeting">'+match()+'</div>':'')+'</div>'
   }
 
@@ -55,12 +130,17 @@ export function cityUI(host,{button,face,ib}){
   function guests(all){
     const t=host.copy
     openSeats=visitors(state)
+    proposals={}
     host.save()
     const roster=room=>openSeats[room].map(id=>{
-      const current=opponents[host.book.rival]
-      const plan=current.mari===id?current:opponents[first(id)]
-      const who=id==='M7'?plan.form:id
-      const info=all?rewardSet(first(id)):plan.title+' · '+rewardSet(first(id))
+      const current=opponents[host.book.rival],note=state.invite
+      const invited=!inventory.free&&note&&state.time===note.at&&inviteGuest(note)===id
+      if(!inventory.free)proposals[id]=propose(id,invited?note:null)
+      const d=proposals[id]?.chosen
+      const plan=d?opponents[anchor(id,d)]:current.mari===id?current:opponents[first(id)]
+      const who=actor(plan)
+      const info=(invited?t.rematchInvite:all?rewardSet(first(id)):(deckName(d)||plan.title)+' · '+rewardSet(first(id)))+
+        (d?' · '+levelName(d.difficulty):'')
       return button('guest '+id+' '+room,portrait(who)+'<span><strong>'+label(who)+'</strong><small>'+info+'</small></span>'+icon('next'),'guest')
     }).join('')
     const list=all?venues.map(v=>address(v)+roster(v)).join(''):roster(state.room)
@@ -73,19 +153,28 @@ export function cityUI(host,{button,face,ib}){
   }
   function greet(){
     const r=opponents[host.book.rival]
-    return speak(r.mari==='M7'?r.form:r.mari||r.form,r.quote,'offer')
+    const who=actor(r)
+    return speak(who,selection==='invite'?host.copy.rematchLines[who]||r.quote:r.quote,'offer')
   }
   function choose(id,room,kind){
     if(!Object.hasOwn(haunts,id))return
     if(kind==='pickup'&&!openSeats?.[room]?.includes(id))return
     if(kind==='desk'&&(id!=='M1'||state.room!=='club'))return
-    const current=opponents[host.book.rival]
-    if((current.mari||current.form)!==id)host.book.rival=first(id)
+    const current=opponents[host.book.rival],note=state.invite
+    if(!inventory.free&&kind!=='desk'&&note&&state.time===note.at&&inviteGuest(note)===id&&note.room===room){
+      host.book.rival=note.list
+      kind='invite'
+    }else if((current.mari||current.form)!==id)host.book.rival=first(id)
+    table=null
+    if(!inventory.free){
+      table=kind==='invite'?propose(id,note):kind==='pickup'&&proposals[id]?proposals[id]:propose(id)
+      host.book.rival=anchor(id,table.chosen)
+    }
     details=false
     selection=kind
     state.room=room
     host.save()
-    if(kind==='pickup')return greet()
+    if(kind!=='desk')return greet()
     host.clear()
     focus('new')
   }
@@ -94,20 +183,25 @@ export function cityUI(host,{button,face,ib}){
     const title=label(m==='M7'?r.form:m||r.form)
     const difficulty=host.binder.level()
     if(!details){
-      const level=difficulty==='Standard'?'':'<span class="difficulty">'+escape(difficulty)+'</span>'
+      const level='<span class="difficulty">'+levelName(difficulty)+'</span>'
       return '<section class="invitation" aria-label="'+title+'">'+
         '<h2>'+title+'</h2>'+
-        button('duelInfo',escape(r.title)+level+icon('next'),'opposingDeck','aria-description="'+t.duelInfo+'"')+
+        button('duelInfo',escape(deckName(offer())||r.title)+level+icon('next'),'opposingDeck','aria-description="'+t.duelInfo+'"')+
         specialRules(seat(r))+
         button('shelf','<span>'+t.yourDeck+'</span><b>'+escape(host.binder.deck().title)+'</b>'+icon('next'),'playerDeck')+
         '<div class="answer">'+button(selection==='pickup'?'others':'dismiss',t.declineDuel,'decline')+button('new',t.acceptDuel,'gold')+'</div></section>'
     }
-    const options=m?'<div class="plans">'+['A','B'].map(v=>{
-      const plan=opponents[m+v],locked=!openRival(inventory,m+v)
-      const note=locked?t.beatA:inventory.free?'':seat(plan).difficulty
-      return button('plan '+v,'<b>'+v+'</b><span>'+escape(plan.title)+'</span>'+(note?'<small>'+escape(note)+'</small>':''),'plan',
-        'aria-pressed="'+(v===r.variant)+'"'+(locked?' disabled':''))
-    }).join('')+'</div>':'<h3>'+escape(r.title)+(inventory.free?'':' · '+escape(difficulty))+'</h3>'
+    const owner=m||r.form
+    const choices=inventory.free?(m?[{key:m+'A'},{key:m+'B'}]:[{key:id}]):
+      table.options.filter(d=>d.key||inventory.wins[first(owner)])
+    const options=choices.length>1?'<div class="plans">'+choices.map((d,i)=>{
+      const locked=d.key&&!openRival(inventory,d.key)
+      const note=locked?t.beatA:inventory.free?'':levelName(d.difficulty)
+      const code=opponents[d.key]?.variant||String(i+1)
+      const chosen=inventory.free?d.key===id:d===table.chosen
+      return button('plan '+code,'<b>'+code+'</b><span>'+escape(deckName(d))+'</span>'+(note?'<small>'+escape(note)+'</small>':''),'plan',
+        'aria-pressed="'+chosen+'"'+(locked?' disabled':''))
+    }).join('')+'</div>':'<h3>'+escape(r.title)+(inventory.free?'':' · '+levelName(difficulty))+'</h3>'
     const gift=firstReward(id),bonus=gift.length&&!inventory.wins[id]?
       '<small>'+t.firstBonus+' · '+cards[gift[0]].name+(gift.length>1?' '+t.andPieces:'')+'</small>':''
     const payout=inventory.free?button('draftRival',t.generated,'link'):
@@ -133,6 +227,34 @@ export function cityUI(host,{button,face,ib}){
         selection=state.match=null
         state.room='city'
         host.save();return host.clear()
+      case 'calendar':
+        if(state.room==='city'&&!quick&&!selection&&!host.g)return calendar()
+        return
+      case 'proceedAnyway':{
+        if(!proceed||!host.dialog.open||!host.dialog.querySelector('[data-do=proceedAnyway]'))return
+        const resume=proceed
+        proceed=null
+        return resume()
+      }
+      case 'waitPeriod':
+      case 'meetRival':
+      case 'declineInvite':{
+        if(state.room!=='city'||quick||selection||host.g||!host.dialog.open||!host.dialog.querySelector('.datebook'))return
+        const note=state.invite
+        if(action==='meetRival'){
+          if(!inventory.free&&note&&state.time===note.at)return choose(inviteGuest(note),note.room,'invite')
+          return
+        }
+        if(action==='waitPeriod'){
+          if(!warnBeforeSkip(t.waitAnyway,wait))wait()
+          return
+        }
+        if(note)state.invite=null
+        openSeats=null
+        host.save()
+        host.clear()
+        return focus('calendar')
+      }
       case 'directory':return guests(true)
       case 'pickup':return guests(false)
       case 'desk':if(state.room==='club')return speak('M1',t.clubLine,'club')
@@ -162,9 +284,14 @@ export function cityUI(host,{button,face,ib}){
         return focus(details?'doneInfo':'duelInfo')
       case 'plan':{
         const m=opponents[host.book.rival].mari
-        if(!selection||!m||!openRival(inventory,m+k))return
-        const changed=host.book.rival!==m+k
-        host.book.rival=m+k
+        if(!selection)return
+        const id=m||host.book.rival
+        const next=inventory.free?{key:m+k}:table.options.find((d,i)=>(opponents[d.key]?.variant||String(i+1))===k)
+        if(!next||(!next.key&&!inventory.wins[first(id)])||!openRival(inventory,anchor(id,next)))return
+        const changed=inventory.free?host.book.rival!==next.key:table.chosen!==next
+        if(changed&&selection==='invite')selection='pickup'
+        if(!inventory.free)table.chosen=next
+        host.book.rival=anchor(id,next)
         host.save()
         if(changed&&m==='M7'){
           details=false
@@ -179,7 +306,7 @@ export function cityUI(host,{button,face,ib}){
         const g=host.g
         if(!g?.result||g.practice||g.list==='L1')return
         if(g.generated&&(g.previousEncounter||g.previousFinish))return host.click('draftRival')
-        return host.startDuel(g.generated,g.difficulty)
+        return host.startDuel(g.generated,g.difficulty,false,g.rival||offer())
       }
       case 'dismiss':
         if(details&&selection)return click('doneInfo')
@@ -188,17 +315,20 @@ export function cityUI(host,{button,face,ib}){
     }
   }
   return {
-    render,click,resultLinks,
+    render,click,resultLinks,offer,deckName,
     assembled:()=>'<div class="hero assembled"><div>'+['RA','LA','RL','LL','M4'].map(k=>face(k)).join('')+'</div></div>',
     get quick(){return quick},
     get selected(){return !!selection||!!speaking},
     get active(){return !quick&&!host.g},
+    warnBeforeDuel(action){return !meeting()&&warnBeforeSkip(host.copy.playAnyway,action)},
     start(practice){
+      if(!practice&&meeting())state.invite=null
+      if(selection==='invite')selection='pickup'
       state.match=quick?null:practice?'practice':selection||state.match
       selection=null
       details=false
     },
-    finish(g){finishVisit(state,g)},
+    finish(g){finishVisit(state,g,host.resultDust>0)},
     leave(){state.match=null}
   }
 }

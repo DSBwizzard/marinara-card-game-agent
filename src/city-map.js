@@ -1,6 +1,11 @@
 // Coordinates follow the approved portrait (390 × 710) and wide (%) artwork.
 // Each hotspot has a generous touch rectangle and an independent sign anchor.
 const icons={
+ letter:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+ morning:'<path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 8V2m-3 3 3-3 3 3M6.5 10 4 7.5M17.5 10 20 7.5"/>',
+ afternoon:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20m0-16-2.2 2.2M6.2 17.8 4 20"/>',
+ evening:'<path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 2v6M9 5l3 3 3-3M6.5 10 4 7.5M17.5 10 20 7.5"/>',
+ night:'<path d="M20.8 14.3A9.3 9.3 0 1 1 9.7 3.2a8.4 8.4 0 0 0 11.1 11.1Z"/><path d="M17 2v6m-3-3h6"/>',
  next:'<path d="M8 4l8 8-8 8"/>',
  collection:'<path d="M7.5 17l-3 1L1 5.5l11-3 .8 2.5"/><rect x="9" y="6.9" width="12" height="15" rx="1.6" transform="rotate(10 15 14.4)"/><path fill="currentColor" stroke="none" d="M15.6 10c.9 2.2 3.1 3.5 2.8 5.1-.4 2-2.5 1.7-3.4.7l.4 2.5-2.6-.5 1.5-2.3c-1.5.8-3.3-.3-2.8-2.1.3-1.2 2.4-1.9 4.1-3.4Z"/>',
  dust:'<g fill="currentColor" stroke="none"><path d="M10 2Q11 12 18.7 13Q11 14 10 23Q8.5 14 1 13Q9 11.5 10 2Z"/><path d="M18 0Q19 5 23 5.7Q19 6.6 18 11Q17 6.6 13 5.7Q17 5 18 0Z"/><path d="M20 14Q20.3 17.4 23 18Q20.3 18.5 20 22Q19 18.5 16 18Q19 17.5 20 14Z"/></g>',

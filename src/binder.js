@@ -10,7 +10,7 @@ import {prints} from './art.js'
 import {firstMessageGuests} from './visitors.js'
 import {available,canUse,missing,openRival,owned,protectedCopies,earned,canCraft,craft,dustOne,dustExtras,surplus,firstReward,rewardSet} from './collection.js'
 import {price,rarity,hasFullArt} from './rarity.js'
-import {levels,conditions,seat,rulesFor} from './encounter.js'
+import {playLevels,levelName,conditions,seat,rulesFor} from './encounter.js'
 export const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export function specialRules(rules){
   const lines=conditions(rules)
@@ -18,7 +18,7 @@ export function specialRules(rules){
 }
 export function introduction(plan,difficulty=seat(plan).difficulty){
   if(!plan.quote)return ''
-  return '<div class="rivalQuote">'+(difficulty==='Standard'?'':'<strong>'+escape(difficulty)+'</strong>')+
+  return '<div class="rivalQuote"><strong>'+levelName(difficulty)+'</strong>'+
     '<q>'+escape(plan.quote)+'</q></div>'
 }
 const sets={first:foundation,professor:expansion}
@@ -60,9 +60,10 @@ function collectionUI(host,{button,face,suits,info,print}){
   const rival=()=>opponents[host.book.rival]
   const chosen=on=>on?' aria-pressed="true"':' aria-pressed="false"'
   const preference=new Map()
-  const level=()=>state.free&&preference.get(host.book.rival)||seat(rival()).difficulty
+  const level=()=>state.free?preference.get(host.book.rival)||seat(rival()).difficulty:
+    host.city?.offer()?.difficulty||seat(rival()).difficulty
   const levelsUI=(draft=false)=>!state.free?'':'<div class="skillLevels" role="group" aria-label="Difficulty">'+
-    Object.keys(levels).map(k=>button((draft?'generateLevel ':'setLevel ')+k,k,'skill',chosen(k===level()))).join('')+'</div>'
+    playLevels.map(k=>button((draft?'generateLevel ':'setLevel ')+k,levelName(k),'skill',chosen(k===level()))).join('')+'</div>'
   const lead=()=>rival().mari||rival().form
   const wallet=()=>host.copy.dust+' · '+state.dust
   const tier=k=>host.copy[rarity(k)]||''
@@ -89,7 +90,7 @@ function collectionUI(host,{button,face,suits,info,print}){
       `)
   }
   function victory(id){
-    const {form,variant}=knownOpponents[id],n=state.wins[id],t=host.copy
+    const {form,variant}=knownOpponents[id],n=(state.last.alternate?state.extraWins:state.wins)[id],t=host.copy
     const bonus=state.last.originalGift?[state.last.originalGift]:n===1?firstReward(id):[]
     const strip=(keys,art)=>'<div class="pack">'+keys.map(k=>{
       const full=k===art
@@ -195,11 +196,11 @@ function collectionUI(host,{button,face,suits,info,print}){
     const active=cache.job?.id===id&&cache.job.difficulty===level(),entry=cache.read(id,level())
     const notice=cache.problem?.id===id&&cache.problem.difficulty===level()?t[cache.problem.error]:''
     const summary=entry?'<p class="verifiedLevel">'+(entry.difficulty!==level()?'Closest verified level · ':'')+
-      escape(entry.difficulty)+' · '+(100*entry.check.wins/entry.check.games).toFixed(1)+'% wins in '+entry.check.games+' test games</p>':''
+      levelName(entry.difficulty)+' · '+(100*entry.check.wins/entry.check.games).toFixed(1)+'% wins in '+entry.check.games+' test games</p>':''
     host.modal('<div class="eyebrow">'+t.free+' · '+t.generatedTitle+'</div><h2>'+escape(cards[rival().form].name)+'</h2>'+specialRules(seat(rival()))+levelsUI(true)+
       (active?'<p data-draft-status>'+draftStatus()+'</p><p class="hint">'+t.backgroundHint+'</p>'+button('stopDraft',t.cancel,'row'):
         (notice?'<p role="status">'+notice+'</p>':'')+
-        (entry?summary+'<h3>'+counts(entry.list)+'</h3>'+button('playGenerated',t.playGenerated+' · '+entry.difficulty,'gold'):'')+
+        (entry?summary+'<h3>'+counts(entry.list)+'</h3>'+button('playGenerated',t.playGenerated+' · '+levelName(entry.difficulty),'gold'):'')+
         button('redraft',entry?t.another:t.retry,'row'))+
       button('new',t.official+' · '+level(),'row')+
       (entry&&!active?'<div class="grid">'+Object.entries(entry.list).map(([k,n])=>
@@ -474,7 +475,7 @@ function collectionUI(host,{button,face,suits,info,print}){
       case 'setLevel':case 'generateLevel':case 'draftRival':case 'redraft':{
         if(!state.free||editing||host.g&&!host.g.result)return
         if(action==='setLevel'||action==='generateLevel'){
-          if(!Object.hasOwn(levels,k))return
+          if(!playLevels.includes(k))return
           preference.set(book.rival,k)
           if(action==='setLevel')return host.clear()
         }

@@ -13,7 +13,13 @@ main:has(>.town):before,main:has(>.town):after{display:none}
 [data-room=vesper] .venue>.scenery{background-position:left bottom}
 [data-room=hearts] .venue>.scenery{background-position:right bottom}
 .district:after{content:"";pointer-events:none;background:linear-gradient(180deg,#030e1bed,transparent 12%,transparent 91%,#01142488)}
-.points,.skyline,.district>.cityLink{z-index:2}
+.points,.skyline,.cityBar{z-index:2}
+[data-period=morning]{--sky:linear-gradient(135deg,#ffe7a752,transparent 67%);--light:brightness(1.1) saturate(.92)}
+[data-period=afternoon]{--sky:linear-gradient(185deg,#82ceff28,transparent 55%);--light:brightness(1.14)}
+[data-period=evening]{--sky:linear-gradient(to bottom,#b8406529,transparent 60%)}
+[data-period=night]{--sky:linear-gradient(170deg,#0a124975,#10204422 70%);--light:brightness(.83) contrast(1.09)}
+.scenery,.datebook header:before{filter:var(--light,none)}
+.scenery:after{content:"";position:absolute;inset:0;background:var(--sky);pointer-events:none}
 .skyline{position:absolute;inset:0 0 auto;height:max(44px,15cqw);padding:0 2.5cqw;display:flex;align-items:center;gap:1cqw;color:#fff4dc;text-shadow:0 2px 5px #090b12,0 0 6px #150c0c}
 .skyline nav{position:static;display:flex;margin-left:auto;gap:0}
 .skyline .icon{width:clamp(33px,10cqw,44px);min-height:44px}
@@ -23,7 +29,14 @@ main:has(>.town):before,main:has(>.town):after{display:none}
 .cityLink{gap:.42em;font-weight:650;font-size:clamp(12px,3.6cqw,19px);text-shadow:inherit;min-height:44px;padding:0 .35em;white-space:nowrap}
 .cityLink[data-do=modes]{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .cityLink[data-do="visit city"] svg{transform:rotate(180deg);stroke-width:2.6}
-.district>.cityLink{position:absolute;bottom:max(2px,1.1cqh);left:50%;translate:-50% 0;padding:0 1em;min-height:40px;font:700 clamp(14px,3.8cqw,18px) var(--serif);border-radius:40px;background:#05192ae8;box-shadow:0 2px 10px #0009,inset 0 0 0 1px #dbb474ac}
+.cityBar{position:absolute;bottom:max(2px,1.1cqh);left:50%;translate:-50% 0;display:flex;align-items:center;border-radius:40px;background:#04162cfa;box-shadow:0 2px 10px #0009,inset 0 0 0 1px #dbb474c9}
+.cityBar .cityLink{min-height:44px;border-radius:40px;padding:0 .96em;font:700 clamp(13px,3.75cqw,18px) var(--serif)}
+.cityBar .cityLink+.cityLink:before{content:"";height:1.34em;width:1px;position:absolute;left:0;background:#d7b57977}
+.cityBar .hasMail svg{color:#1d1922;background:#ffdf94;width:1.62em;height:1.62em;padding:.2em;border-radius:50%}
+@container city (max-width:360px){.cityBar .cityLink{padding:0 .68em;font-size:3.8cqw}}
+@container city (max-aspect-ratio: 6/5){
+  [data-place=hearts] .placard{margin-top:min(-1.7cqh,calc(6.7cqh - 54px - 4.6cqw))}
+}
 [data-room=club],[data-place=club]{--lit:#254b81;--shade:#091e44;--pip:#266ac0}
 [data-room=diamond],[data-place=diamond]{--lit:#7b3217;--shade:#411626;--pip:#ee7122}
 [data-room=vesper],[data-place=vesper]{--lit:#174743;--shade:#041e21;--pip:#0a151c}
@@ -48,7 +61,6 @@ main:has(>.town):before,main:has(>.town):after{display:none}
 @container city (aspect-ratio < 6/5){
   /* Map and room quadrants share a 941 × 1672 portrait ratio. */
   .streets .scenery,.venue>.scenery{inset:50% auto auto 50%;width:max(100cqw,56.28cqh);height:auto;aspect-ratio:941/1672;translate:-50% -50%}
-  [data-place=hearts] .placard{margin-top:min(-1.7cqh,calc(6.7cqh - 48px - 4.6cqw))}
   [data-room=diamond] .skyline h1{font-size:4.48cqw}
   [data-room=club] [data-place=practice] .placard{margin-left:-.7cqw}
 }
@@ -67,7 +79,9 @@ main:has(>.town):before,main:has(>.town):after{display:none}
   .cityLink[data-do="visit city"]{font:700 clamp(15px,min(1.32cqw,2.28cqh),24px)/1 var(--serif)}
   .skyline nav{margin-left:0}
   .skyline h1+nav{margin-left:auto}
-  .district>.cityLink{bottom:3cqh;font-size:clamp(15px,1.35cqw,22px)}
+  .cityBar{bottom:3cqh}
+  [data-room=city] :is([data-place=hearts],[data-place=vesper]) .placard{margin-top:min(0px,calc(9cqh - 78px))}
+  .cityBar .cityLink{font-size:clamp(15px,1.35cqw,22px)}
   .landmark{left:var(--wx);top:var(--wy);width:var(--ww);height:var(--wh)}
   .placard,[data-room=city] .placard{left:var(--wsx);top:var(--wsy);font-size:clamp(13px,min(1.38cqw,2.33cqh),24px);min-height:2.15em;line-height:1.15;border-radius:.46em}
   [data-room=city] .placard{font-size:clamp(13px,min(1.44cqw,2.42cqh),25px)}
@@ -92,6 +106,39 @@ main:has(>.town):before,main:has(>.town):after{display:none}
 .entering:not([data-room=city]) .streets{animation:hideTown 0s .58s forwards}
 @keyframes hideTown{to{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.district:not([data-room=city]) .streets{display:none}}
+
+/* The datebook shares the skyline and light of the map. */
+dialog:has(.datebook){background:#081b2b;color:#fff1d1;border-color:#e3bd78}
+dialog:has(.datebook) article{padding:0 16px 20px}
+dialog:has(.datebook) article>.icon{background:#0a152379}
+.datebook header{margin:0 -16px;isolation:isolate;position:relative;overflow:hidden;padding:50px 18px 13px;text-shadow:0 1px 5px #071323}
+.datebook header:before,.datebook header:after{content:"";position:absolute;inset:0;z-index:-1}
+.datebook header:before{background:var(--sky),var(--city-map-wide) center 28%/cover}
+.datebook header:after{background:linear-gradient(180deg,#04182c19,#081b2b9c 46%,#081b2b 99%)}
+.datebook small{display:block;font:700 11px/1.35 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#ffdd95}
+.datebook h2{display:flex;align-items:center;gap:8px;font:bold clamp(21px,5.65vw,26px)/1.15 var(--serif);padding:0;margin-top:6px}
+.datebook h2 svg{color:#ffdc86;flex:none}
+.weekdayStrip{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;padding:9px 0 14px;border-top:1px solid #f6d08a59;text-align:center;font:600 13px system-ui;color:#e2dac7}
+.weekdayStrip span{display:grid;place-items:center;position:relative;min-height:37px}
+.weekdayStrip [aria-current]{color:#241802;background:linear-gradient(#fff2cb,#e5bd73);border-radius:50%;width:37px;justify-self:center}
+.weekdayStrip svg{position:absolute;top:75%;width:17px;height:17px;color:#fadc9b;background:#081b2b;border-radius:3px;padding:1px}
+.dateNote{padding:14px 16px 4px;margin:2px 0 9px;border-radius:10px;border:1px solid #c69754;background:linear-gradient(145deg,#fff6de,#efd2a4);box-shadow:inset 0 0 0 3px #fff4da,inset 0 0 0 4px #95642f66;color:#352418}
+.dateSender{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.dateSender .guestPortrait{width:50px;box-shadow:0 2px 4px #42230d70}
+.dateSender strong{font:bold 21px/1.1 var(--serif)}
+.dateSender small{color:#855124;letter-spacing:.1em;margin-bottom:4px}
+.dateNote .address{color:#453522;margin:0 0 3px}
+.dateNote .address svg{color:#803324;filter:none}
+.dateNote b{font:700 17px var(--serif)}
+.dateAnswer{display:flex;justify-content:space-between;border-top:1px solid #87512745;margin-top:10px}
+.dateAnswer button{min-height:44px;color:#66472b;text-decoration-color:#87512766}
+.dateAnswer .meet{color:#064735;font:bold 18px var(--serif)}
+.dateAnswer svg{width:18px}
+.datebook .gold{gap:9px;font-size:clamp(16px,4.6vw,19px);padding-inline:10px}
+.datebook .gold svg{width:20px;height:20px;flex:none}
+.datebook:has(.meet) .dateAnswer{align-items:center;padding:7px 0 4px;gap:8px}
+.dateAnswer .meet{padding:4px 14px;background:#064735;color:#fff2d2;border-radius:24px}
+.datebook .link[data-do=waitPeriod]{display:flex;margin:5px auto -9px;gap:8px}
 
 /* Match selection and the in-room player list. */
 /* The venue fades into a single decision. Deck information opens separately. */

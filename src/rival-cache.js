@@ -63,7 +63,7 @@ export function rivalCache(notify,launch=createWorker,revision=__RIVAL_REVISION_
   }
   return {read,start,stop,get job(){return job},get problem(){return problem}}
 }
-function createWorker(){
+export function createWorker(){
   const url=URL.createObjectURL(new Blob([__RIVAL_WORKER__],{type:'text/javascript'}))
   try{
     const worker=new Worker(url)

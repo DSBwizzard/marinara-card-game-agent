@@ -5,7 +5,9 @@ import {fitsOpponent} from './generated-list.js'
 import { validDeck } from './cards.js'
 import { starters, opponents, knownOpponents, currentId, previousRoster, previousLists, preReviewLists, lastOriginalRules } from './decks.js'
 import { earlierPrints } from './sets.js'
-import { createGame, perform } from './duel.js'
+import { createGame } from './duel.js'
+import {leagueState,validOffer} from './residents.js'
+import {recordPlay} from './learning.js'
 import { recordAction } from './duel-events.js'
 import { restore } from './binder.js'
 import { collection,canUse,openRival } from './collection.js'
@@ -34,6 +36,11 @@ function replay(game,rules,tape) {
   // coincidentally legal replay substitute new cards into a previous match.
   if(rules==null&&!lesson&&['F19','F20','F22','F24','F26'].some(k=>list===k||playerDeck[k]))return null
   const duel = createGame(list, playerDeck, initialSeed, practice)
+  if(game.rival){
+    if(old||lesson||game.generated||!validOffer(game.rival,list)||game.rival.difficulty!==game.difficulty)
+      throw Error('Invalid city opponent')
+    duel.rival=game.rival
+  }
   if(old)duel.previousRoster=old
   if(game.difficulty!=null){
     if(lesson||!Object.hasOwn(levels,game.difficulty))throw Error('Unknown difficulty')
@@ -55,8 +62,8 @@ function replay(game,rules,tape) {
   if((rules??0)<11||game.previousFieldRules===true)duel.previousFieldRules=true
   if((rules??0)<12||game.previousFinish===true)duel.previousFinish=true
   for (const move of plays) {
-    if(tape)tape.append(duel,recordAction(duel,move,perform))
-    else perform(duel,move)
+    if(tape)tape.append(duel,recordAction(duel,move,recordPlay))
+    else recordPlay(duel,move)
   }
   return duel
 }
@@ -87,7 +94,8 @@ function migrateRoster(data){
 }
 function newProfile(){
   const stats = { wins: 0, losses: 0, draws: 0, fast: false }
-  return { stats, game:null, book:restore(), collection:collection({free:false,wins:{},starter:'pending'}), city:cityState() }
+  const city=cityState()
+  return { stats, game:null, book:restore(), collection:collection({free:false,wins:{},starter:'pending'}), city, league:leagueState(city.seed) }
 }
 
 export function openProgress(getStorage = () => globalThis.localStorage,tape) {
@@ -112,6 +120,8 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
     const restored = restore(book)
     const duel = game === null ? null : replay(game,data.rules,tape)
     const gate=duel?.previousRoster&&knownOpponents[duel.list]?.mari?knownOpponents[duel.list].mari+'A':duel?.list
+    if(duel?.rival&&!duel.rival.key&&!current.wins[opponents[duel.list].mari?duel.rival.id+'A':duel.rival.id])
+      throw Error('Locked alternate deck')
     const choice=current.starter==='pending'
     const selected=restored.selected<0?Object.values(starters).find(d=>d.index===restored.selected):restored.decks[restored.selected]
     if (!openRival(current, restored.rival) ||
@@ -126,6 +136,10 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
     }
     state.collection = current
     state.city = cityState(data.city)
+    state.league=leagueState(state.city.seed,data.league)
+    if(state.city.invite&&validOffer(data.city.invite.offer,state.city.invite.list))
+      state.city.invite.offer=data.city.invite.offer
+    if(state.city.invite&&!openRival({...current,free:false},state.city.invite.list))state.city.invite=null
     if(!duel)state.city.match=null
     state.game = duel
     Object.assign(state.stats, saved)
@@ -173,6 +187,7 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
       if(!current())return
       const game = g && {
         practice: g.practice, list: g.list,
+        ...(g.rival?{rival:g.rival}:{}),
         ...(g.generated?{generated:g.generated}:{}),
         ...(g.previousRoster?{previousRoster:g.previousRoster}:{}),
         ...(g.preReview?{preReview:true}:{}),
@@ -186,7 +201,7 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
         ...(g.difficulty?{difficulty:g.difficulty}:{}),
         playerDeck: g.playerDeck, initialSeed: g.initialSeed, plays: g.plays,
       }
-      const next = JSON.stringify({ rules:currentRules, stats, game, book, collection: state.collection, city:state.city, archivedGame })
+      const next = JSON.stringify({ rules:currentRules, stats, game, book, collection: state.collection, city:state.city, league:state.league, archivedGame })
       if (next === snapshot) return
       storage.setItem(progressKey, next)
       snapshot = next

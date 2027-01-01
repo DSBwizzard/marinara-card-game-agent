@@ -1,0 +1,7 @@
+"arm","ace","used","pct","decisions","changed","histChanges","histExamined","audited","missed","alternatives","bytes","self","others","bench","stack","transitions"
+"A",2976,2059,69.187,18118,0,0,0,0,0,0,0,0,3.631,41.189,29.451,""
+"D",2952,2082,70.528,17879,0,0,0,0,0,0,42004.25,1.991,3.959,36.075,31.968,""
+"E",2939,2109,71.759,17913,433,0,0,0,0,0,43940.125,1.856,3.863,35.369,31.291,"Ace to Ace 214 / move to move 147 / Utility to Utility 42 / Equipment to Equipment 19 / swap to move 7 / end to move 2 / move to swap 1 / move to Ace 1"
+"F",2952,2114,71.612,17986,80,0,0,26676,711,37079,46558.25,1.896,3.877,35.269,31.352,"move to move 71 / move to swap 4 / move to end 3 / swap to move 1 / swap to end 1"
+"G",2934,2156,73.483,17846,904,59319,286307,26681,729,37284,46584.875,2.232,4.041,33.896,32.034,"Character to Ace 476 / Character to Utility 147 / Ace to Utility 108 / Ace to Ace 68 / Equipment to Utility 51 / Character to Equipment 48 / Ace to Equipment 6"
+"J",2924,2152,73.598,17779,918,59472,286365,0,0,0,43961.5,2.174,3.997,33.992,31.975,"Character to Ace 481 / Character to Utility 149 / Ace to Utility 108 / Ace to Ace 71 / Equipment to Utility 53 / Character to Equipment 50 / Ace to Equipment 6"

@@ -33,14 +33,17 @@ export function collection(data={free:false,wins:{},starter:'roller'}){
   for(const [k,n] of Object.entries(fullArt)){
     if(!hasFullArt(k)||!Object.hasOwn(copies,k)||!nonnegative(n)||n>copies[k])throw Error('Invalid Full Art count')
   }
-  if(last!==null&&(!record(last)||!Object.hasOwn(wins,last.id)||!Array.isArray(last.packs)||last.packs.length!==2||
+  const extraWins=data.extraWins||{}
+  if(!record(extraWins)||Object.entries(extraWins).some(([id,n])=>!knownOpponents[id]||
+    !nonnegative(n)||!n||!wins[knownOpponents[id].mari?knownOpponents[id].mari+'A':id]))throw Error('Invalid alternate wins')
+  if(last!==null&&(!record(last)||!Object.hasOwn(last.alternate?extraWins:wins,last.id)||!Array.isArray(last.packs)||last.packs.length!==2||
     !last.packs.every(pack=>Array.isArray(pack)&&pack.length===5&&new Set(pack).size===5&&
       pack.every(k=>typeof k==='string'&&(pools[rewardSet(last.id)].includes(k)||setOf(k)===rewardSet(last.id)&&retired.has(k))))))throw Error('Invalid packs')
   if(last?.fullArt!==undefined&&(!Array.isArray(last.fullArt)||last.fullArt.length!==2||
     !last.fullArt.every((k,i)=>k===null||hasFullArt(k)&&last.packs[i].includes(k))))throw Error('Invalid pack editions')
   if(last?.originalGift!==undefined&&(last.originalGift!==knownOpponents[last.id].form||!knownOpponents[last.id].mari||knownOpponents[last.id].variant==='A'||wins[last.id]!==1))throw Error('Invalid previous gift')
   if(last?.dust!==undefined&&!nonnegative(last.dust))throw Error('Invalid pack reward')
-  return {free,wins,copies,fullArt,last,dust,legacySpark,starter,...journal({...data,starter}),shop:readShop(data.shop)}
+  return {free,wins,...(data.extraWins?{extraWins}:{}),copies,fullArt,last,dust,legacySpark,starter,...journal({...data,starter}),shop:readShop(data.shop)}
 }
 export function openRival(state,id){
   if(Object.hasOwn(regulars,id))return true
@@ -107,6 +110,9 @@ export function dustExtras(state){
 export function recordResult(state,g,random=Math.random){
   const winner=g.result?.winner
   if(state.free||g.generated||g.practice||(winner!==0&&winner!==1))return 0
+  const alternate=g.rival&&!g.rival.key
+  if(alternate&&!state.wins[knownOpponents[g.list]?.mari?knownOpponents[g.list].mari+'A':g.list])
+    throw Error('Locked alternate deck')
   const oldMatch=g.previousRoster&&g.list==='retired-'+g.previousRoster&&Object.hasOwn(knownOpponents,g.list)&&state.wins[knownOpponents[g.list].mari+'A']
   if(!(oldMatch||openRival(state,g.list))||!canUse(state,g.playerDeck))throw Error('Invalid collection duel')
   state.shop.played++
@@ -116,10 +122,11 @@ export function recordResult(state,g,random=Math.random){
   }
   const id=g.list,set=rewardSet(id)
   state.dust+=winDust
-  state.wins[id]=(state.wins[id]||0)+1
-  if(state.wins[id]===1)firstReward(id).forEach(k=>grant(state,k))
+  const wins=alternate?(state.extraWins??={}):state.wins
+  wins[id]=(wins[id]||0)+1
+  if(!alternate&&wins[id]===1)firstReward(id).forEach(k=>grant(state,k))
   const draws=[booster(set,random),booster(set,random)]
   for(const {pack,full} of draws)for(const k of pack)grant(state,k,k===full)
-  state.last={id,dust:winDust,packs:draws.map(d=>d.pack),fullArt:draws.map(d=>d.full)}
+  state.last={id,...(alternate?{alternate:true}:{}),dust:winDust,packs:draws.map(d=>d.pack),fullArt:draws.map(d=>d.full)}
   return winDust
 }

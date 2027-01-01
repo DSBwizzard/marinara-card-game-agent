@@ -1,0 +1,37 @@
+"key","policy","group","score"
+"Both","regular","High Roller",52.539
+"Both","regular","Dealer",49.219
+"Both","regular","First",53.125
+"Both","regular","Second",48.633
+"Both","full","High Roller",62.109
+"Both","full","Dealer",60.547
+"Both","full","First",63.672
+"Both","full","Second",58.984
+"Both","noAce","High Roller",52.539
+"Both","noAce","Dealer",49.414
+"Both","noAce","First",52.93
+"Both","noAce","Second",49.023
+"M5A","regular","High Roller",52.734
+"M5A","regular","Dealer",47.266
+"M5A","regular","First",53.516
+"M5A","regular","Second",46.484
+"M5A","full","High Roller",66.016
+"M5A","full","Dealer",64.453
+"M5A","full","First",67.188
+"M5A","full","Second",63.281
+"M5A","noAce","High Roller",51.953
+"M5A","noAce","Dealer",48.047
+"M5A","noAce","First",53.125
+"M5A","noAce","Second",46.875
+"M5B","regular","High Roller",52.344
+"M5B","regular","Dealer",51.172
+"M5B","regular","First",52.734
+"M5B","regular","Second",50.781
+"M5B","full","High Roller",58.203
+"M5B","full","Dealer",56.641
+"M5B","full","First",60.156
+"M5B","full","Second",54.688
+"M5B","noAce","High Roller",53.125
+"M5B","noAce","Dealer",50.781
+"M5B","noAce","First",52.734
+"M5B","noAce","Second",51.172

@@ -11,18 +11,23 @@ The [local Free play feature](src/rival-cache.js) runs only when requested. The 
 5. [Play both orders](src/rival-generator.js) on two shared deals against each of the other 19 official opponents. The two closest lists get two more deals per opponent. Check one finalist with five new deals per opponent. The first verification costs up to 684 + 152 + 190 games per batch, or 1,080 per guest batch against 20 opponents. A second verification for an alternate level adds 190 or 200 games. The deals are new each time. The opponents repeat.
 6. [Cache](src/rival-cache.js) a successful list with the worker revision. Each table runs at most one worker and can cancel it. Failures leave ordinary duels available. No deck, phone profile or chat history leaves the device.
 
+## Collection opponents
+
+The [city worker](src/careers.js) uses the same generator with the rival's own available copies. The [city guide](CITY_PLAYTEST.md#how-rivals-change) explains the rotation. The [study runner](sim/city-live.mjs) exercises the live policies with both starters, plays both starting orders and reloads the population every round. Run `node sim/city-live.mjs 200 8642` to repeat it.
+
+The worker compares each proposed edit with the current list against three opponents, using the same deals in both starting orders. A change needs one more point than the current list. A win earns one point and a draw earns half. A new deck must differ from every existing one by twelve or more non-Ace copies. It needs six points in twelve games with two or more in each order, and must at least tie the reference deck. Replacing another deck requires a one-point advantage. Trials never award cards, ratings or experience.
+
 ## Difficulty and special conditions
 
 [Encounter settings](src/encounter.js) define separate choices for planning, target win rate and duel rules. An opponent definition can set a default difficulty and a conditions object with a Prize count and hand limit. For example, Golden A specifies `difficulty: 'Hard', conditions: {prizes: 0}`. The invitation, duel, pilot and simulator use the same values. The player keeps the normal rules. To compare a different setup, pass two explicit seat descriptions to [battle](src/sparring.js).
 
 | Difficulty | Own actions to compare | Opposing attacks to anticipate | Generated target |
 |---|---:|---:|---:|
-| Casual | 1 | 0 | 40% |
-| Standard | 2 | 0 | 50% |
+| Easy | 1 | 0 | 40% |
+| Medium | 2 | 0 | 50% |
 | Hard | 2 | 1 | 57.5% |
-| Expert | 2 | 2 | 65% |
 
-The [pilot](src/mari.js) compares lines using visible Characters, Equipment, attached Aces and public counts. Hard and Expert [estimate retaliation](src/decision.js) on the most promising lines and prioritize disruption against a revealed win. They cannot look at the opponent’s hidden cards or predict the next draw. Fixed decks keep their cards at every level. A target describes a generated matchup against the test field. It promises no particular win rate against people or with an official list.
+The [pilot](src/mari.js) compares lines using visible Characters, Equipment, attached Aces and public counts. On Hard, the pilot [estimates retaliation](src/decision.js) on the most promising lines and prioritizes disruption against a revealed win. It cannot look at the opponent’s hidden cards or predict the next draw. Fixed decks keep their cards at every level. A target describes a generated matchup against the test field. It promises no particular win rate against people or with an official list.
 
 The worker tries up to three batches. Each candidate uses the requested pilot and conditions. Verification requires a win rate nearest the requested target, within nine percentage points, and a gap of at most 20 points between starting orders. If the results suggest another level, the worker retests with that pilot on fresh deals. It may offer the closest verified alternative under its actual label. The player chooses whether to accept. The cache separates requests by opponent, level and worker revision. An unfinished duel retains its actual list and pilot, even after the cache changes.
 

@@ -65,11 +65,11 @@ const main=async()=>{
       // Exercise the bundled worker with a disposable profile. The first
       // offer can be dismissed without cancelling a running batch.
       await tap('rival M4')
-      await tap('setLevel Expert')
-      assert.equal(await by('setLevel Expert').getAttribute('aria-pressed'),'true')
+      await tap('setLevel Hard')
+      assert.equal(await by('setLevel Hard').getAttribute('aria-pressed'),'true')
       await tap('new');await tap('go 0')
       await load()
-      assert.deepEqual(await p.locator(tag).evaluate(e=>e.g.seats.map(s=>[s.difficulty,s.prizes])),[['Standard',4],['Expert',0]])
+      assert.deepEqual(await p.locator(tag).evaluate(e=>e.g.seats.map(s=>[s.difficulty,s.prizes])),[['Standard',4],['Hard',0]])
       await p.evaluate(()=>localStorage.clear())
       await load();await free()
       await tap('rival M3')

@@ -1506,7 +1506,7 @@ export function perform(g,proposal) {
       g.seats??=script?[0,1].map(()=>seat({conditions:{prizes:2}})):[normal,seat(plan,g.difficulty)]
       deal(g,deckFor(g.playerDeck))
       const teaching=script?.decks[1]??(g.practice==='house'?starter:g.practice==='roller'?houseEdge:null)
-      deal(g,deckFor(teaching??g.generated??opponentDeck(g.list,g.previousList,g.preReview,g.previousRoster,g.previousFinish,g.previousEncounter)))
+      deal(g,deckFor(teaching??g.rival?.list??g.generated??opponentDeck(g.list,g.previousList,g.preReview,g.previousRoster,g.previousFinish,g.previousEncounter)))
       const diff=g.players[1].miss-g.players[0].miss
       // The bonus is optional. Mari stops once she has a second hand’s worth.
       // Reserve the agreed Prizes even in an extreme redraw run.
