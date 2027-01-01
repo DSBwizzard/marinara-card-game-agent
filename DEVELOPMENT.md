@@ -1,6 +1,6 @@
-# Developing Cards
+# Developing Aces High
 
-Cards builds a client-only Agent App for Marinara Engine. Use Node 24 and npm from the repository root.
+Aces High builds a client-only Agent App for Marinara Engine. Use Node 24 and npm from the repository root.
 
 ```sh
 npm ci
@@ -29,7 +29,7 @@ Keep stable card IDs when updating a card. A saved deck and a replay both depend
 
 The browser stores each player's collection, settings, decks and active duel under `marinara.cards.professor-mari` for the current Engine origin. Publishing source or installing a package does not transfer that browser data. Use synthetic profiles for tests. Keep personal characters, connection settings, deployment scripts, generated ZIPs and local captures out of commits.
 
-The Engine package uses all 256 asset slots, including [the conversation sprite sheet](production/CITY_ART.md). The client embeds the two wrappers from `assets/boosters.webp` at build time. Table physics runs in memory. The opening reads the existing collection receipt, so it can replay the presentation after a reload without granting a second reward.
+The Ace of Spades tab icon has its own entry in the file manifest. Keep the package ID and storage keys stable for upgrades. The Engine package uses all 256 asset slots, including [the conversation sprite sheet](production/CITY_ART.md). The client embeds the two wrappers from `assets/boosters.webp` at build time. Table physics runs in memory. The opening reads the existing collection receipt, so it can replay the presentation after a reload without granting a second reward.
 
 ## Changes
 
@@ -39,7 +39,7 @@ Branch from `staging` for development. Open a pull request into `staging` and pr
 
 1. For changed package bytes, bump the version in both npm files before CI. Verify the package in a disposable Engine and run the browser tests.
 2. After the staging merge, check the successful Linux, Windows and package parity jobs. Download both Actions artifacts. Check their digests against GitHub, then verify each build receipt against the staging commit, tree, version, ZIP length and SHA-256. Both inner ZIPs must match the tested package.
-3. On a catalog publication request, create a draft GitHub prerelease here at the checked staging commit. Use the first 16 hex digits of the ZIP SHA-256 for `agent-catalog-artifacts-<digest>` and `cards-<version>-<digest>.zip`. Link the workflow run in the notes. Verify the uploaded digest before publishing and download the asset publicly to check it again. Never replace a published ZIP in place.
-4. Read the latest [shared catalog](https://github.com/DSBwizzard/marinara-villages-agent/blob/agent-catalog/catalog.json) and its blob SHA. Update only the Cards entry and generation time. Include the ZIP manifest, category `misc`, HTTPS release asset URL, byte count and complete SHA-256. Preserve other packages and the Villages workflow link. Use the blob SHA to avoid overwriting concurrent changes. Verify the public catalog and the update in Agent Organizer.
+3. On a catalog publication request, create a draft GitHub prerelease here at the checked staging commit. Use the first 16 hex digits of the ZIP SHA-256 for `agent-catalog-artifacts-<digest>` and `aces-high-<version>-<digest>.zip`. Link the workflow run in the notes. Verify the uploaded digest before publishing and download the asset publicly to check it again. Never replace a published ZIP in place.
+4. Read the latest [shared catalog](https://github.com/DSBwizzard/marinara-villages-agent/blob/agent-catalog/catalog.json) and its blob SHA. Update only the Aces High entry and generation time. Include the ZIP manifest, category `misc`, HTTPS release asset URL, byte count and complete SHA-256. Preserve other packages and the Villages workflow link. Use the blob SHA to avoid overwriting concurrent changes. Verify the public catalog and the update in Agent Organizer.
 
 The owner chooses when to install. Engine manages rollback and retains one previous version. Keep live data, credentials and machine-specific files out of the package.

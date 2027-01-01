@@ -174,7 +174,7 @@ const cell=v=>'"'+String(v??'').replaceAll('"','""')+'"'
 write('leaders.csv','\ufeff'+[columns,...rows.map(r=>columns.map(k=>r[k]))].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n')
 write('index.html',readFileSync(new URL('./field-report.html',import.meta.url),'utf8').replace('/*RESULTS*/',()=>JSON.stringify(data).replaceAll('<','\\u003c')))
 const s=groups[0]
-const md=['# Cards · Background deck study','',
+const md=['# Aces High · Background deck study','',
   '**'+s.pass+' of '+s.requests+' requests qualified.** '+s.first+' passed on the first batch. '+s.unique+' distinct accepted lists reached the independent audit. Across the '+s.leaders+' qualifying leaders, the mean distance from 50% changed from '+s.oldError+' points on the initial draft to '+s.error+' points after selection. '+s.middle+' averaged between 45% and 55% on fresh deals. This band is descriptive. The generator uses a wider screen.','',
   'Across individual lists, '+spread.inside+' of '+s.pass+' stayed within 41–59% on new deals, and '+spread.center+' were between 45% and 55%. The individual rates ranged from '+fmt(spread.low)+' to '+fmt(spread.high)+'. Mean absolute distance from 50% per list went from '+spread.rawDistance+' to '+spread.distance+' points.','',
   '## What changed between decks','',

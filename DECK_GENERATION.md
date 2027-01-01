@@ -1,4 +1,4 @@
-# Background deck generation in Cards
+# Background deck generation in Aces High
 
 The [local Free play feature](src/rival-cache.js) runs only when requested. The existing [Deck lab](DECK_LAB.html) is an earlier snapshot for comparison. Official opponent lists and Collection rewards remain separate.
 
@@ -74,6 +74,6 @@ Three lessons from the [combined trials](output/battles/three-live/REPORT.md) ap
 
 ## Player-made expansions
 
-Marinara can suggest the fantasy and a few mechanical goals from the player’s Character. Cards should accept only validated game effects, with local identifiers that survive renames and avoid collisions. A custom card that uses existing mechanics can join the index immediately. A genuinely new mechanic needs a rule implementation, signature examples and tests before the generator can promise support for it. Show the player which part needs review. An unfamiliar name or unusual theme alone should never exclude a card.
+Marinara can suggest the fantasy and a few mechanical goals from the player’s Character. Aces High should accept only validated game effects, with local identifiers that survive renames and avoid collisions. A custom card that uses existing mechanics can join the index immediately. A genuinely new mechanic needs a rule implementation, signature examples and tests before the generator can promise support for it. Show the player which part needs review. An unfamiliar name or unusual theme alone should never exclude a card.
 
 **Next design check** — Track when each play was possible and skipped. A missing partner, an unaffordable move and a missed opportunity call for different fixes. The combined run of the seven approved changes provides a baseline for the next check.

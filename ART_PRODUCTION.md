@@ -1,4 +1,4 @@
-# Cards · Print production
+# Aces High · Print production
 
 [Open the local print room](ART_REVIEW.html) · [Batch list](production/batches.json) · [Art direction](assets/ART.md) · [Playtest gates](PLAYTEST_CHECKLIST.md)
 
@@ -68,14 +68,14 @@ The exported revision ties each entry to the card, illustration, printing, study
 
 ## Reproduce the checks
 
-Run from the Cards checkout. The room works offline beside the local assets. The browser test uses the same Playwright installation as the other browser checks.
+Run from the Aces High checkout. The room works offline beside the local assets. The browser test uses the same Playwright installation as the other browser checks.
 
 | Command | Purpose |
 | --- | --- |
 | `npm run art:check` | Validate the 250 IDs, packaged source paths, approved references and edition pool without writing files. |
 | `npm run art:proof` | Run preflight and regenerate ART_REVIEW.html from the current workspace. |
 | `npm run test:art` | Rebuild, decode assets, render every ID, check titles, costs, rules, frame selection, attachments, mobile width and review export in offline Chromium and WebKit. |
-| `npm test` | Run the Cards test suite, including approval and drift checks. |
+| `npm test` | Run the Aces High test suite, including approval and drift checks. |
 | `npm run art:complete` | Require all 250 records to be Verified for their current revisions. This deliberately fails while work remains. |
 
 To capture one batch, set the process environment variable `ART_BATCH` to a unique batch prefix such as `Royal 01` for the browser test. Each browser writes a fresh folder under `.playtest/proofs/` with a paired sheet, individual print images, table context and revision list. Captures use two device pixels per CSS pixel. Read type on the individual print or the live SVG before judging a reduced sheet. Archive the relevant evidence with the handoff. These are local review files.

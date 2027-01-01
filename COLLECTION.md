@@ -89,7 +89,7 @@ Reopen the mode menu to review the last two packs. The game saves them with the 
 
 A rarity label can mean different things in different games. Compare the tiers from the bottom and distinguish a per-card chance from a per-pack chance.
 
-| Game | Distribution | Lesson for Cards |
+| Game | Distribution | Lesson for Aces High |
 |---|---|---|
 | Hearthstone | A [five-card Standard pack](https://hearthstone.blizzard.com/en-gb/blog/24276666/) gives at least one Rare, the second tier, or better. [Reported pack statistics](https://hearthstone.wiki.gg/wiki/Card_pack_statistics) give average rates of 21% for a normal Epic and 5% for a normal Legendary. [Blizzard guarantees the first Legendary within ten expansion packs](https://hearthstone.blizzard.com/en-us/news/20852959/hearthstone-update-upcoming-card-pack-changes-6-22-2017%C2%A0). | Our second tier is Uncommon. Our first-win Mari forms reward progress outside random packs. |
 | Magic Arena | [Wizards’ odds](https://magic.wizards.com/en/mtgarena/drop-rates) give an ordinary eight-card pack five Commons, two Uncommons and one Rare or Mythic slot. Mythic upgrades vary by set, often around one in seven or one in eight. | A guaranteed third-tier slot makes Rares plentiful at two packs per win. |
@@ -98,9 +98,9 @@ A rarity label can mean different things in different games. Compare the tiers f
 
 ## Duplicate and crafting references
 
-| Game | Published approach | What it suggests for Cards |
+| Game | Published approach | What it suggests for Aces High |
 |---|---|---|
-| Hearthstone | Players can [disenchant cards and craft a specific card](https://hearthstone.blizzard.com/en-gb/news/10245930). Its [duplicate protection](https://hearthstone.blizzard.com/en-us/news/23357896/ashes-of-outland-patch-17-0-march-26) tracks earlier acquisitions, including cards later disenchanted. | Let people trade away cards they dislike. Cards allows immediate repeats even after dusting. |
+| Hearthstone | Players can [disenchant cards and craft a specific card](https://hearthstone.blizzard.com/en-gb/news/10245930). Its [duplicate protection](https://hearthstone.blizzard.com/en-us/news/23357896/ashes-of-outland-patch-17-0-march-26) tracks earlier acquisitions, including cards later disenchanted. | Let people trade away cards they dislike. Aces High allows immediate repeats even after dusting. |
 | Pokémon TCG Live | [Trade Credits](https://support.pokemon.com/hc/en-us/articles/6483661185172-What-are-the-in-game-currencies-used-in-Pok%C3%A9mon-TCG-Live-How-are-they-used) come from automatic conversion above copy limits, including special one-copy rules. Players can [get a chosen card while editing a deck](https://support.pokemon.com/hc/en-us/articles/6488739095700-How-Do-I-Exchange-Trade-Credits-to-Obtain-Cards). | Respect different deck limits. Offer bulk cleanup and let the player choose when it happens. Put crafting beside the missing card. |
 | Magic Arena | [Published booster rules](https://magic.wizards.com/en/mtgarena/drop-rates) give Vault progress for extra commons and uncommons. Eligible rare and mythic duplicates get replacements or gems. [Wildcards](https://mtgarena-support.wizards.com/hc/en-us/articles/360001216746-How-to-Redeem-a-Wildcard) buy a card of the matching rarity. | Duplicates should make progress toward a specific choice. Both sets share one balance, with prices by rarity and edition. |
 

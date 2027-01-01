@@ -22,10 +22,13 @@ const {outputFiles:[client]}=await build({
 })
 const display=({name,description,tab,open})=>({name,description,homeBrowserTab:{label:tab,ariaLabel:open}})
 const {name,description,homeBrowserTab}=display(en)
+// Keep the installed package identity and browser saves across the title change.
 const id='cards'
+const icon='ace-of-spades.png'
+homeBrowserTab.iconPaths=[icon]
 const agents=[{id,name,description,author:'DSBwizzard',phase:'pre_generation',enabledByDefault:false,
   category:'misc',defaultPromptTemplate:'',execution:'feature',libraryHidden:true,runtimeDisabled:true}]
-const files={'agents.json':json(agents),'client.js':Buffer.from(client.contents)}
+const files={[icon]:await readFile('assets/'+icon),'agents.json':json(agents),'client.js':Buffer.from(client.contents)}
 for(const asset of assets)files[asset]=await readFile('assets/'+asset)
 const manifest={
   schemaVersion:2,capabilityApi:{major:1,minor:837},
@@ -55,6 +58,6 @@ const check=new AdmZip(archive)
 for(const entry of check.getEntries())assert.equal(entry.header.made,0x0a14,entry.entryName)
 for(const item of manifest.files)assert.equal(digest(check.readFile(item.path)),item.sha256)
 await mkdir(out,{recursive:true})
-await writeFile(out+'/cards-'+version+'.zip',archive)
+await writeFile(out+'/aces-high-'+version+'.zip',archive)
 console.log(id,version,archive.length,digest(archive))
 

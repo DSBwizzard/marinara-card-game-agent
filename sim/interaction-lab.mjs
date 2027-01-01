@@ -1,5 +1,5 @@
 // One throwaway Character in this Node process only. No import, app or save edits.
-// Run from the Cards root with node sim/interaction-lab.mjs.
+// Run from the Aces High root with node sim/interaction-lab.mjs.
 import assert from 'node:assert/strict'
 import {cards,setOf} from '../src/cards.js'
 import {cards as originals} from '../src/printings.js'

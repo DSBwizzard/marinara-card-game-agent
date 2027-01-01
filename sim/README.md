@@ -23,7 +23,7 @@ The first command runs six independent requests per leader using up to ten worke
 
 ## Playable background rivals
 
-Run from the Cards root using Node 24. The first command prepares a repeatable sample for all 20 leaders and an original guest. The second checks the resulting decks on fresh deals. The third writes the [art coverage](../output/battles/seven-maris/generated/ART.md) and the blank CSV inventory. Keep any annotations on a separate copy of the CSV.
+Run from the Aces High root using Node 24. The first command prepares a repeatable sample for all 20 leaders and an original guest. The second checks the resulting decks on fresh deals. The third writes the [art coverage](../output/battles/seven-maris/generated/ART.md) and the blank CSV inventory. Keep any annotations on a separate copy of the CSV.
 
 ```sh
 node sim/background.mjs
@@ -37,7 +37,7 @@ The art audit rebuilds the deck coverage snapshot. Use [print production](../ART
 
 ## Generated support and opponent balance
 
-The [support experiment](../output/battles/drafts/REPORT.md) uses the archived open drafts and the current official opponents. Run these from the Cards root with Node 24.
+The [support experiment](../output/battles/drafts/REPORT.md) uses the archived open drafts and the current official opponents. Run these from the Aces High root with Node 24.
 
 ```sh
 node sim/draft-diagnosis.mjs
@@ -54,7 +54,7 @@ These commands and results refer to the original 24-opponent checkout.
 
 ## Golden C and both official sets
 
-Read the [balance report](../output/battles/training/REPORT.md). All three changes now run in the local application. To compare the playable game with the archived 52,992 results without replacing them, run `node sim/set-study.mjs --verify`. To rebuild the study, run these commands from the Cards root with Node 24.
+Read the [balance report](../output/battles/training/REPORT.md). All three changes now run in the local application. To compare the playable game with the archived 52,992 results without replacing them, run `node sim/set-study.mjs --verify`. To rebuild the study, run these commands from the Aces High root with Node 24.
 
 ```sh
 node sim/set-study.mjs
@@ -77,7 +77,7 @@ node sim/generator-trials.mjs --joint --confirm --verify
 
 ## Seven approved changes and Golden C
 
-Read the [combined comparison](../output/battles/seven/REPORT.md) and [Gym Leader investigation](../output/battles/seven/GOLDEN_C.md). The original generator tests still use the pre-review lists. The joint mode uses all seven changes in both seats. To repeat from the Cards root, use Node 24 and run the following commands.
+Read the [combined comparison](../output/battles/seven/REPORT.md) and [Gym Leader investigation](../output/battles/seven/GOLDEN_C.md). The original generator tests still use the pre-review lists. The joint mode uses all seven changes in both seats. To repeat from the Aces High root, use Node 24 and run the following commands.
 
 ```sh
 node sim/audit.mjs 8 2 1012487 seven
@@ -92,7 +92,7 @@ The Gym Leader workers compare a fixed field against one altered list, rule or p
 
 ## Generator and deck review
 
-Open [Deck lab](../DECK_LAB.html) locally. The [report](../output/battles/generator/REPORT.md) compares unchanged controls with separate candidates. Rebuild the lab from the recorded trials using `node sim/generator-report.mjs`. To repeat the entire study, run these commands from the Cards root.
+Open [Deck lab](../DECK_LAB.html) locally. The [report](../output/battles/generator/REPORT.md) compares unchanged controls with separate candidates. Rebuild the lab from the recorded trials using `node sim/generator-report.mjs`. To repeat the entire study, run these commands from the Aces High root.
 
 ```sh
 node sim/interaction-lab.mjs
@@ -120,7 +120,7 @@ node sim/interaction-lab.mjs
 
 ## Three-deck diagnosis
 
-The [results](../output/battles/three-decks/REPORT.md) separate opening rules, card text, deck composition and bot decisions. Run the following commands from the Cards root. Only the simulation workers use experimental cards and policies. The original-sample checks depend on the lists and combat rules used for the archived rulings runs.
+The [results](../output/battles/three-decks/REPORT.md) separate opening rules, card text, deck composition and bot decisions. Run the following commands from the Aces High root. Only the simulation workers use experimental cards and policies. The original-sample checks depend on the lists and combat rules used for the archived rulings runs.
 
 ```sh
 node sim/three-decks.mjs
@@ -136,7 +136,7 @@ Run `node sim/five-trials.mjs` to compare each of five experimental effects inde
 
 ## Target and the eight rulings
 
-The [paired comparison](../output/battles/rulings/COMPARISON.md) checks the first run against the [recorded previous build](../output/battles/ten-cards/FINDINGS.md). Keep that baseline intact. A second run uses a disjoint seed range and the same previous-rules path as a resumed duel. Reproduce from the Cards root with the following commands.
+The [paired comparison](../output/battles/rulings/COMPARISON.md) checks the first run against the [recorded previous build](../output/battles/ten-cards/FINDINGS.md). Keep that baseline intact. A second run uses a disjoint seed range and the same previous-rules path as a resumed duel. Reproduce from the Aces High root with the following commands.
 
 ```sh
 node sim/audit.mjs 8 2 1012487 rulings --rulings-decks
@@ -150,7 +150,7 @@ The last command verifies identical decks, paired seeds, seats and policies. It 
 
 ## Official set review
 
-Run these from the Cards root. The first three commands reproduce the original comparisons using the pre-rebuild lists as controls and write measurements alongside the scripts. The partner trials verify that each second trial matches the current 60 cards in order. The last two commands use the current opponent lists and place an independent 38-deck run under `.playtest/rebuilt`.
+Run these from the Aces High root. The first three commands reproduce the original comparisons using the pre-rebuild lists as controls and write measurements alongside the scripts. The partner trials verify that each second trial matches the current 60 cards in order. The last two commands use the current opponent lists and place an independent 38-deck run under `.playtest/rebuilt`.
 
 ```sh
 node sim/foundations.mjs
@@ -167,7 +167,7 @@ The review generator uses one line per gameplay card in `foundation-notes.txt`. 
 
 The audit runs the Agent's rules against 38 decks. It pairs the starter, six First Message opponents, 18 Mari decks and 13 other archetypes, switches the starting player for every deal and alternates the physical seats. Mari and an independent greedy bot play separate groups of matches.
 
-Run from the Cards root with Node 24. The first two values choose the number of paired deals per matchup for each policy. The third controls the starting seed sequence. The final argument selects the destination. A scratch run stays under `.playtest`.
+Run from the Aces High root with Node 24. The first two values choose the number of paired deals per matchup for each policy. The third controls the starting seed sequence. The final argument selects the destination. A scratch run stays under `.playtest`.
 
 ```sh
 node sim/audit.mjs 32 8 1012487 professor-mari

@@ -1,4 +1,4 @@
-# Marinara Cards | Comprehensive duel rulebook
+# Aces High | Comprehensive duel rulebook
 
 **First pass • Workshop edition 11**  
 A two-player trading card game for Marinara Engine.

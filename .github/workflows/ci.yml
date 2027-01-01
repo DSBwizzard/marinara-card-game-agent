@@ -31,16 +31,16 @@ jobs:
       - run: git diff --exit-code HEAD
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: cards-linux
+          name: aces-high-linux
           path: |
-            artifacts/cards-*.zip
+            artifacts/aces-high-*.zip
             artifacts/build-receipt.json
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
       - id: package
         shell: bash
-        run: echo "sha256=$(sha256sum artifacts/cards-*.zip | cut -c1-64)" >> "$GITHUB_OUTPUT"
+        run: echo "sha256=$(sha256sum artifacts/aces-high-*.zip | cut -c1-64)" >> "$GITHUB_OUTPUT"
     outputs:
       sha256: ${{ steps.package.outputs.sha256 }}
   validate-windows:
@@ -60,16 +60,16 @@ jobs:
       - run: git diff --exit-code HEAD
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: cards-windows
+          name: aces-high-windows
           path: |
-            artifacts/cards-*.zip
+            artifacts/aces-high-*.zip
             artifacts/build-receipt.json
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
       - id: package
         shell: bash
-        run: echo "sha256=$(sha256sum artifacts/cards-*.zip | cut -c1-64)" >> "$GITHUB_OUTPUT"
+        run: echo "sha256=$(sha256sum artifacts/aces-high-*.zip | cut -c1-64)" >> "$GITHUB_OUTPUT"
     outputs:
       sha256: ${{ steps.package.outputs.sha256 }}
   package-parity:
@@ -84,4 +84,4 @@ jobs:
         run: |
           [[ "$LINUX_SHA" =~ ^[0-9a-f]{64}$ ]]
           test "$LINUX_SHA" = "$WINDOWS_SHA"
-          echo "Identical Cards builds $LINUX_SHA"
+          echo "Identical Aces High builds $LINUX_SHA"

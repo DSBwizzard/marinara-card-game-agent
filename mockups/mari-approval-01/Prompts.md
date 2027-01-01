@@ -4,7 +4,7 @@ Generated individually with the built-in imagegen tool. These are proposed illus
 
 ## References
 
-I used the Engine appearance packs in `packages/client/src/lib/mari-work-animations.ts` and personality descriptions in `packages/server/src/services/professor-mari/mari-single-speaker.ts` at Marinara Engine revision `1e60ab559b6c7d7108efd191dd5e353314958ea1`. For each preset I supplied the three corresponding images below from `packages/client/public/sprites/mari/`. All 18 files matched the sprites served by the Cards preview.
+I used the Engine appearance packs in `packages/client/src/lib/mari-work-animations.ts` and personality descriptions in `packages/server/src/services/professor-mari/mari-single-speaker.ts` at Marinara Engine revision `1e60ab559b6c7d7108efd191dd5e353314958ea1`. For each preset I supplied the three corresponding images below from `packages/client/public/sprites/mari/`. All 18 files matched the sprites served by the Aces High preview.
 
 ## Shared direction
 

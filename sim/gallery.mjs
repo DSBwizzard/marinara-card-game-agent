@@ -45,7 +45,7 @@ section{padding:22px}footer{display:flex;justify-content:space-between;gap:8px}
 #close{position:fixed;top:12px;right:12px;color:white;background:#052922ef;padding:8px 16px;border-radius:24px}
 @media(max-width:740px){article{display:block}button,input{font-size:14px}main span{font-size:17px}section{padding:16px}#close{position:sticky;float:right;height:38px;margin-bottom:-38px}}
 </style>
-<header><small>Marinara Cards &nbsp; ◆ &nbsp; Gallery</small><h1>First Message</h1>
+<header><small>Aces High &nbsp; ◆ &nbsp; Gallery</small><h1>First Message</h1>
 <p>90 new illustrations and the original Golden Mari. Select a print to read the card.</p></header>
 <nav><input type="search" placeholder="Find a card" aria-label="Find a card"></nav>
 <main></main><dialog><button id="close">Close</button><article></article></dialog>

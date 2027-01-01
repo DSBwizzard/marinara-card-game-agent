@@ -49,7 +49,7 @@ export function leagueWorker(state,save,launch=createWorker){
       const fail=()=>{
         if(current!==active)return
         stop()
-        console.warn('Cards could not finish the city round. It will retry on the next visit.')
+        console.warn('Aces High could not finish the city round. It will retry on the next visit.')
       }
       active.timeout=setTimeout(fail,180000)
       worker.onerror=worker.onmessageerror=fail
@@ -68,7 +68,7 @@ export function leagueWorker(state,save,launch=createWorker){
       worker.postMessage({job,people:league.people})
     }catch{
       stop()
-      console.warn('Cards could not start the city worker. Progress is queued.')
+      console.warn('Aces High could not start the city worker. Progress is queued.')
     }
   }
   return {resume,stop}

@@ -16,15 +16,14 @@ export function cafeUI(host,{button,label,portrait,challenge,propose,when}){
   const state=host.progress,{life,city}=state
   const actor=id=>appearance(id,city.time)
   const speaker=id=>label(actor(id))
-  let current,request,status='',typing=false,draft='',trace=null,inspect=false,failed=false
+  let current,request,status='',typing=false,draft='',failed=false
   const sceneOpen=()=>host.dialog.open&&host.dialog.querySelector('.conversation')
   function cancel(){
     request?.abort()
     request=null
     typing=false
-    trace=null
     draft=''
-    inspect=failed=false
+    failed=false
   }
   function marker(room){
     if(state.collection.free)return ''
@@ -36,15 +35,8 @@ export function cafeUI(host,{button,label,portrait,challenge,propose,when}){
   const draw=()=>{
     const s=current,t=host.copy
     const arriving=!sceneOpen()
-    const head='<section class="conversation"><header>'+locations[s.room][0]+'<div>'+
-      (trace&&!typing?button('inspectChat',inspect?t.done:t.inspectChat,'voice','aria-expanded="'+inspect+'"'):'')+
-      (typing||inspect?'':button('changeVoice',t.chatModel,'voice'))+'</div></header>'
-    if(inspect&&trace){
-      const block=(title,text)=>'<h3>'+title+'</h3><pre>'+escape(String(text??'—'))+'</pre>'
-      const details=block(t.chatValidation,trace.validation)+(trace.runId?block(t.chatRun,trace.runId):'')+
-        block(t.chatRaw,trace.raw)+block(t.chatPrompt,JSON.stringify(trace.messages,null,2))
-      return host.modal(head+'<div class="inspectChat"><p>'+t.chatTraceHint+'</p>'+details+'</div></section>',false,t.inspectChat)
-    }
+    const head='<section class="conversation"><header>'+locations[s.room][0]+
+      (typing?'':button('changeVoice',t.chatModel,'voice'))+'</header>'
     const cast=s.ids.map(id=>'<div>'+(life.locals[id]?guestSprite(life.locals[id]):sprite(actor(id)))+'</div>').join('')
     const spoken=s.log.map(item=>'<p class="'+(item.by==='Player'?'playerLine':item.by===nameOf(life,actor(s.ids[0]))?'firstLine':'secondLine')+'"><b>'+escape(item.by)+'</b> '+escape(item.line)+'</p>').join('')
     const replies=s.choices.map((v,i)=>button('say '+i,escape(v),'quip')).join('')
@@ -90,7 +82,6 @@ export function cafeUI(host,{button,label,portrait,challenge,propose,when}){
     const t=host.copy
     status=t.thinking
     draft=text
-    trace=null
     failed=false
     typing=true
     draw()
@@ -106,19 +97,16 @@ export function cafeUI(host,{button,label,portrait,challenge,propose,when}){
       if(!life.connection)throw Error('No model')
       const log=text?[...s.log,{by:'Player',line:text}]:s.log
       const timer=setTimeout(()=>controller.abort('timeout'),45000)
-      trace={}
       try{
         const payload=brief(state,{...s,log},host.root.lang||'en')
-        const response=await generate(life.connection,payload,signal,trace)
+        const response=await generate(life.connection,payload,signal)
         if(!active())return
         signal.throwIfAborted()
         result=parseScene(response,s.ids.length)
-        trace.validation=t.chatValid
       }finally{clearTimeout(timer)}
-    }catch(error){
+    }catch{
       if(!active())return
-      if(trace)trace.validation=signal.aborted?t.chatTimeout:String(error?.message||t.chatInvalid)
-      status=!life.connection?t.chooseChat:signal.aborted?t.chatTimeout:trace?.raw!=null?t.chatInvalid:t.chatFailed
+      status=!life.connection?t.chooseChat:signal.aborted?t.chatTimeout:t.chatFailed
       failed=true
       request=null
       typing=false
@@ -158,9 +146,6 @@ export function cafeUI(host,{button,label,portrait,challenge,propose,when}){
         if(choice?.trim())return speak(choice.trim().slice(0,420),replyTone(choice.trim(),t))
         return
       }
-      case 'inspectChat':
-        if(sceneOpen()&&trace&&!typing){inspect=!inspect;draw()}
-        return
       case 'changeVoice':{
         if(!sceneOpen()||typing)return
         host.dialog.close()

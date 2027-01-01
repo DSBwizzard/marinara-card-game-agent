@@ -59,7 +59,7 @@ else{
   mkdirSync(folder,{recursive:true})
   writeFileSync(folder+'/REPORT.md',`# Seven Maris · Official opponents
 
-Each pairing played ${rounds} deals twice with opposite starting orders. Player seats alternate by deal. Each side used the regular Cards pilot. Draws are included in the denominator. Starter results are separate from opponent standings. The seed is ${base}.
+Each pairing played ${rounds} deals twice with opposite starting orders. Player seats alternate by deal. Each side used the regular Aces High pilot. Draws are included in the denominator. Starter results are separate from opponent standings. The seed is ${base}.
 
 The official field played ${outcomes.length.toLocaleString('en-US')} games. The first player won ${first.toLocaleString('en-US')}, the second won ${(outcomes.length-first-draws).toLocaleString('en-US')}, and ${draws} were draws. The 14 mixed decks won ${rate(mixedWins,cross.length*2)} of their ${(cross.length*2).toLocaleString('en-US')} games against the six First Message decks.
 

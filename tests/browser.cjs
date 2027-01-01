@@ -2,7 +2,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || '@playwright/test')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
-const archive=new (require('adm-zip'))((process.env.CARDS_ARTIFACTS||'artifacts')+'/cards-'+require('../package.json').version+'.zip')
+const archive=new (require('adm-zip'))((process.env.CARDS_ARTIFACTS||'artifacts')+'/aces-high-'+require('../package.json').version+'.zip')
 const {version,id}=JSON.parse(archive.readAsText('manifest.json'))
 const tag='marinara-capability-'+id
 const problems=[]

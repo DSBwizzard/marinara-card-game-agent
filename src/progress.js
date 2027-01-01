@@ -1,4 +1,4 @@
-// Cards belongs to this browser profile. Never copy a player's decks into
+// Aces High belongs to this browser profile. Never copy a player's decks into
 // Engine chat storage or a shared package directory.
 import {lifeState} from './life.js'
 import {historyState} from './history.js'
