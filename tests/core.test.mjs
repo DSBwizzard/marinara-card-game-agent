@@ -76,10 +76,10 @@ test('Basic Aces keep their suit keys and The High Roller is a Character',()=>{
     assert.doesNotMatch(text.join(' '),/\benerg(?:y|ies)\b/i)
   }
 })
-test('250 legal, distinct designs and 14 distinct Mari decks',()=>{
+test('375 legal, distinct designs and 14 distinct Mari decks',()=>{
   const all=Object.values(cards)
-  assert.deepEqual(countList(Object.fromEntries(all.map(c=>[c.key,1]))),{total:250,Character:129,Equipment:52,Utility:65,Ace:4})
-  assert.equal(new Set(all.map(c=>c.name)).size,250)
+  assert.deepEqual(countList(Object.fromEntries(all.map(c=>[c.key,1]))),{total:375,Character:193,Equipment:76,Utility:102,Ace:4})
+  assert.equal(new Set(all.map(c=>c.name)).size,375)
   for(const c of all.filter(c=>c.hp))assert.ok(c.moves.length+Number(!!c.passive)<=3)
   assert.equal(new Set(Object.values(strategies).map(({list})=>JSON.stringify(Object.entries(list).sort()))).size,14)
   for(const {mari,list,form} of Object.values(strategies)){

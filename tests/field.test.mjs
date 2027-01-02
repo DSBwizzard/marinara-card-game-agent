@@ -30,7 +30,7 @@ test('Combat challengers preserve the opening list, partners, legal wearers, set
     const pool=suits.flatMap(s=>Array(d[s]||0).fill(s))
     const allies=Object.keys(d).map(k=>cards[k]).filter(c=>c.hp)
     for(const k of Object.keys(d)){
-      assert.ok(!baseOnly||setOf(k)===foundation)
+      assert.ok(!baseOnly||suits.includes(k)||setOf(k)===setOf(lead))
       const c=cards[k]
       if(c.hp)assert.ok([...c.suit].every(s=>before[s]))
       if(c.type==='Equipment'||c.type==='Utility')assert.ok(allies.some(a=>a.suit.includes(c.suit)))
@@ -89,8 +89,8 @@ test('A renamed profile produces the same draft, combat lineup and game results'
 test('Stale checks are rejected and a guest has one more opponent to face',()=>{
   const check=n=>({games:n,wins:n/2,first:Math.floor(n/4),second:Math.ceil(n/4)})
   assert.equal(accepted(check(180)),false)
-  assert.equal(accepted(check(190)),true)
-  assert.equal(accepted(check(200)),false)
-  assert.equal(accepted(check(200),.5,20),true)
-  assert.equal(accepted({...check(190),first:60,second:35}),false)
+  assert.equal(accepted(check(190)),false)
+  assert.equal(accepted(check(200)),true)
+  assert.equal(accepted(check(210),.5,21),true)
+  assert.equal(accepted({...check(200),first:65,second:35}),false)
 })

@@ -1,0 +1,20 @@
+:host{display:block;height:100%;min-height:0;color-scheme:dark}
+section:not([hidden]){height:100%;display:grid;overflow:auto;background:radial-gradient(ellipse at 50% 18%,#17594a,#062a27 58%,#06161b);color:#fff2d0}
+main,dialog{font:16px/1.4 system-ui;text-align:center;box-sizing:border-box}
+main{width:min(100%,490px);margin:auto;padding:18px}
+dialog{width:min(92%,360px);background:#0b3631;border:1px solid #bf964e;color:#ffeccc;border-radius:16px;padding:24px}
+dialog::backdrop{background:#001013bf}
+h1{font:italic 700 clamp(26px,5vmin,38px) Georgia,serif;margin:0 0 22px}
+p{font-size:14px;max-width:33ch;text-wrap:balance;margin:18px auto;color:#e3dbbe}
+button{font:600 16px/1.25 system-ui;color:inherit;cursor:pointer;min-height:48px;min-width:46px;background:#08232185;border:1px solid #bc9b62;border-radius:12px;padding:10px}
+button:focus-visible{outline:3px solid #ffd68f;outline-offset:1px}
+button:hover{background:#315e4e}
+main>button,dialog>button{display:block;width:100%;margin:8px auto}
+.slot{display:flex;background:#092620ad;border:1px solid #e6c6809c;border-radius:14px;margin:10px 0}
+.slot button,.quiet{background:transparent;border:none;color:#ffe0a0}
+.slot button:hover,.quiet:hover{background:#bfdfae15}
+.open{flex:1;text-align:left;display:flex;gap:16px;align-items:center;min-height:84px}
+.open i{font:italic 700 27px Georgia,serif;padding:0 6px}
+.open span{border-left:1px solid #ebc57c66;padding:3px 12px;font:700 21px Georgia,serif;color:#fff3d6}
+small{display:block;font:13px/1.4 system-ui;margin-top:4px;color:#e5d4b3}
+.red{color:#ffbdab;border-color:#ae7968}

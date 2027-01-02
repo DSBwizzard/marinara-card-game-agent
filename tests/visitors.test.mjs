@@ -6,7 +6,7 @@ import {openProgress} from '../src/progress.js'
 import {createGame} from '../src/duel.js'
 
 
-test('Each of the twelve pickup rivals gets one seat and keeps her own preferences',()=>{
+test('Each of the thirteen pickup rivals gets one seat and keeps her own preferences',()=>{
   assert.deepEqual(Object.keys(haunts).sort(),[...rivals,...Object.keys(regulars).filter(k=>k!=='L1')].sort())
   const counts=Object.fromEntries(Object.keys(haunts).map(k=>[k,Object.fromEntries(venues.map(v=>[v,0]))]))
   for(let seed=0;seed<2000;seed++)for(let time=0;time<4;time++){
@@ -14,7 +14,7 @@ test('Each of the twelve pickup rivals gets one seat and keeps her own preferenc
     assert.deepEqual(Object.values(list).flat().sort(),Object.keys(haunts).sort())
     assert.ok(!list.club.includes('M1'))
     for(const v of venues){
-      assert.equal(list[v].length,3)
+      assert.ok([3,4].includes(list[v].length))
       for(const k of list[v])counts[k][v]++
     }
   }
@@ -73,7 +73,7 @@ test('An invitation changes nothing about a rival’s life until the exact meeti
   const now=visitors(city)
   assert.ok(now.hearts.includes('M7'))
   assert.equal(Object.values(now).flat().filter(id=>id==='M7').length,1)
-  assert.deepEqual(Object.values(now).map(t=>t.length),[3,3,3,3])
+  assert.deepEqual(Object.values(now).map(t=>t.length).sort(),[3,3,3,4])
   assert.deepEqual(visitors(cityState(city)),now)
   advancePeriod(city)
   assert.equal(city.invite,null)
@@ -103,7 +103,7 @@ test('Profile extensions can join the rotation without editing the official visi
   const next=seating({...haunts,L1:['vesper','club'],guest:['club','hearts']})
   const tables=next(()=>.55)
   assert.deepEqual(Object.values(tables).flat().sort(),[...Object.keys(haunts),'guest'].sort())
-  assert.deepEqual(Object.values(tables).map(arr=>arr.length).sort(),[3,3,3,4])
+  assert.deepEqual(Object.values(tables).map(arr=>arr.length).sort(),[3,3,4,4])
 })
 test('City metadata survives save and replay and safely defaults for previous saves',()=>{
   let snapshot

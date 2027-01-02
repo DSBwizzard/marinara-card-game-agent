@@ -1,4 +1,4 @@
-import {cards,retired,limit,setOf,expansion,suitNames} from './cards.js'
+import {cards,retired,limit,setOf,printCode,collectorLine,collectorNumber,suitNames} from './cards.js'
 
 // Index the source lines before the printer splits them into SVG text runs.
 // A narrow card, a Full Art and its Standard print share one search result.
@@ -10,8 +10,8 @@ export function normalizeText(value){
 
 function cardText(c){
   const {key,name,suit='',type,hp,text,passive,rules=[],moves=[],flavor,themes=[]}=c
-  const set=setOf(key),code=set===expansion?'PM':'FMS'
-  const fields=[name,suit,...[...suit].map(s=>suitNames[s]),type,set,code,key,
+  const set=setOf(key),code=printCode(key)
+  const fields=[name,suit,...[...suit].map(s=>suitNames[s]),type,set,collectorLine(key),code+collectorNumber(key),code,key,
     c.legendary?'legendary':'',limit(key)===1?'restricted one per deck':'']
   if(type==='Ace')fields.push('A'+suit,'Aces')
   else fields.push(hp&&hp+' HP',...(rules.length?rules.flatMap(r=>[r.kind,r.text]):[passive]),

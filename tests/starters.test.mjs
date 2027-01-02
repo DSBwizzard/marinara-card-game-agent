@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {cards,setOf,foundation,validDeck,countList} from '../src/cards.js'
+import {cards,setOf,casino,validDeck,countList} from '../src/cards.js'
 import {pools} from '../src/booster.js'
 import {price,rarity} from '../src/rarity.js'
 import {starter,houseEdge,opponents,deckFor} from '../src/decks.js'
@@ -27,6 +27,33 @@ function table(left,right){
 }
 const hit=(from,n=0,to=0)=>({type:'move',from,n,to})
 const review={type:'review',from:1}
+test('Unbound turns the first forced swap into a discard and draw, with or without Superfan',()=>{
+  for(const partner of ['M3','D1']){
+    const g=table(partner,'RQ2'),[p,q]=g.players
+    q.b[2]={...unit('H3'),id:24}
+    perform(g,hit(1))
+    if(g.side===1)perform(g,{type:'bringIn',to:2})
+    assert.equal(q.b[0].key,'H3')
+    if(partner==='D1')perform(g,{type:'order',index:1})
+    assert.deepEqual(p.discard,['S2'])
+    assert.deepEqual(p.hand,['D4'])
+    if(partner==='M3'){
+      perform(g,{type:'souvenir',pick:'S2'})
+      assert.deepEqual(p.hand,['D4','S2'])
+    }else{
+      perform(g,hit(0,1))
+      if(g.side===1)perform(g,{type:'bringIn',to:2})
+      assert.equal(q.b[0].key,'S4')
+      assert.deepEqual(p.hand,['D4'])
+      assert.equal(p.deck.length,5)
+    }
+  }
+  const g=table('M3','RQ2')
+  perform(g,hit(1))
+  assert.deepEqual(g.players[0].hand,[])
+  assert.deepEqual(g.players[0].discard,[])
+  assert.ok(Object.values(opponents).every(d=>!d.list.RQ2))
+})
 test('Echo Announcer and Lab Photographer both let Superfan keep one of the two discards',()=>{
   for(const [id,suit] of [['S6','♠'],['P3A2','♦']]){
     const g=table('M3',id),p=g.players[0]
@@ -92,14 +119,14 @@ test('Research works alone. Short piles, identical cards and the eight-card thre
   for(const deck of [[],['S1'],['S1','S1'],['S1','S1','S1']]){
     const g=table('S4','RQ'),p=g.players[0]
     p.deck=[...deck];p.discard=Array(7).fill('♠')
-    assert.equal(damage(g,1,1,0),30)
+    assert.equal(damage(g,1,1,0),40)
     assert.equal(legal(g).some(a=>a.type==='review'),!!deck.length)
     if(!deck.length)continue
     perform(g,review)
     perform(g,{type:'study',pick:'S1'})
     assert.equal(g.choice,null)
     assert.equal(p.deck.length,deck.length-1)
-    assert.equal(damage(g,1,1,0),50)
+    assert.equal(damage(g,1,1,0),60)
   }
 })
 test('Official Fan Club reveals and bottoms the matching copy, once per attack and once per foe',()=>{
@@ -145,7 +172,7 @@ test('Existing collections retain both protected lists and their shared allocati
   for(const deck of [starter,houseEdge]){
     assert.ok(validDeck(deck)&&canUse(c,deck))
     assert.deepEqual(countList(deck),{Character:18,Utility:13,Equipment:7,Ace:22,total:60})
-    assert.ok(Object.keys(deck).every(k=>setOf(k)===foundation))
+    assert.ok(Object.keys(deck).every(k=>setOf(k)===casino))
     const copies=deckFor(deck)
     assert.deepEqual(['Common','Uncommon','Rare','Legendary'].map(r=>copies.filter(k=>rarity(k)===r).length),[33,2,0,3])
   }
@@ -153,7 +180,7 @@ test('Existing collections retain both protected lists and their shared allocati
   grant(c,'DL');dustOne(c,'DL')
   assert.equal(c.dust,price('DL').dust)
   assert.ok(canUse(c,houseEdge))
-  assert.ok(!pools[foundation].includes('F27')&&pools[foundation].includes('DL'))
+  assert.ok(!pools[casino].includes('F27')&&pools[casino].includes('DL'))
   assert.ok(cards.F27)
 })
 test('Choose once, collect the other deck, then reset to a new choice',()=>{
@@ -177,7 +204,7 @@ test('Choose once, collect the other deck, then reset to a new choice',()=>{
     let needed=0
     for(const [k,n] of Object.entries(other)){
       if(cards[k].type==='Ace')continue
-      assert.ok(pools[foundation].includes(k))
+      assert.ok(pools[casino].includes(k))
       for(let i=protectedCopies(c,k);i<n;i++){
         grant(c,k)
         needed++

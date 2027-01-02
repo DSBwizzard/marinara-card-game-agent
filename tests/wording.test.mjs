@@ -28,7 +28,7 @@ function use(g,type,fields={}){
   perform(g,a)
 }
 const playOptions=(g,key)=>legal(g).filter(a=>a.type==='play'&&a.key===key)
-test('All 250 cards • declared recipients, separate choices and automatic groups',()=>{
+test('All 375 cards • declared recipients, separate choices and automatic groups',()=>{
   const lead={'♠':'S1','♦':'D1','♣':'C2','♥':'H1'}
   const seen=new Set()
   const assertSlots=(options,expected,label)=>{
@@ -80,7 +80,7 @@ test('All 250 cards • declared recipients, separate choices and automatic grou
     }
     seen.add(c.key)
   }
-  assert.equal(seen.size,250)
+  assert.equal(seen.size,375)
 })
 test('Taunt limits a chosen attack, never a Utility. Each and random need no chosen recipient',()=>{
   const g=table('S1'),[p,q]=g.players
@@ -221,7 +221,7 @@ test('A rescue uses Second Chance before the defender picks a reserve, even with
 })
 test('Standard issue cannot pass a replacement to a Character without a first move',()=>{
   const eligible=Object.values(cards).filter(c=>c.replace&&cards.M4.suit.includes(c.suit))
-  assert.equal(eligible.length,10)
+  assert.equal(eligible.length,22)
   for(const {key,suit} of eligible){
     const g=table(suit==='♠'?'S1':'C2','C1','M4'),[p]=g.players
     p.hand=[key]

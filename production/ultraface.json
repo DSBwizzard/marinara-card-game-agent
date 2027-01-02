@@ -1,0 +1,745 @@
+{
+  "digest": "ed32a3a0a416a47952d22acb84dcc6dcb3353d2f88ae21cffefa23794d0a36d0",
+  "anchorOffset": 273888,
+  "heads": [
+    317,
+    331,
+    363,
+    377,
+    403,
+    417,
+    435,
+    447
+  ],
+  "layers": [
+    {
+      "op": "Conv",
+      "inputs": [
+        0
+      ],
+      "out": 247,
+      "outChannels": 16,
+      "inChannels": 3,
+      "kernel": 3,
+      "stride": 2,
+      "dilation": 1,
+      "offset": 0,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        247
+      ],
+      "out": 250,
+      "outChannels": 16,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 448,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        250
+      ],
+      "out": 253,
+      "outChannels": 32,
+      "inChannels": 16,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 608,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        253
+      ],
+      "out": 256,
+      "outChannels": 32,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 2,
+      "dilation": 1,
+      "offset": 1152,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        256
+      ],
+      "out": 259,
+      "outChannels": 32,
+      "inChannels": 32,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 1472,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        259
+      ],
+      "out": 262,
+      "outChannels": 32,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 2528,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        262
+      ],
+      "out": 265,
+      "outChannels": 32,
+      "inChannels": 32,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 2848,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        265
+      ],
+      "out": 268,
+      "outChannels": 32,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 2,
+      "dilation": 1,
+      "offset": 3904,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        268
+      ],
+      "out": 271,
+      "outChannels": 64,
+      "inChannels": 32,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 4224,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        271
+      ],
+      "out": 274,
+      "outChannels": 64,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 6336,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        274
+      ],
+      "out": 277,
+      "outChannels": 64,
+      "inChannels": 64,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 6976,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        277
+      ],
+      "out": 280,
+      "outChannels": 64,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 11136,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        280
+      ],
+      "out": 283,
+      "outChannels": 64,
+      "inChannels": 64,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 11776,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        283
+      ],
+      "out": 285,
+      "outChannels": 8,
+      "inChannels": 64,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 15936
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        285
+      ],
+      "out": 288,
+      "outChannels": 16,
+      "inChannels": 8,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 16456,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        288
+      ],
+      "out": 290,
+      "outChannels": 16,
+      "inChannels": 16,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 2,
+      "offset": 17624
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        283
+      ],
+      "out": 292,
+      "outChannels": 8,
+      "inChannels": 64,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 19944
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        292
+      ],
+      "out": 295,
+      "outChannels": 16,
+      "inChannels": 8,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 20464,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        295
+      ],
+      "out": 297,
+      "outChannels": 16,
+      "inChannels": 16,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 3,
+      "offset": 21632
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        283
+      ],
+      "out": 299,
+      "outChannels": 8,
+      "inChannels": 64,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 23952
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        299
+      ],
+      "out": 302,
+      "outChannels": 12,
+      "inChannels": 8,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 24472,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        302
+      ],
+      "out": 305,
+      "outChannels": 16,
+      "inChannels": 12,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 25348,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        305
+      ],
+      "out": 307,
+      "outChannels": 16,
+      "inChannels": 16,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 5,
+      "offset": 27092
+    },
+    {
+      "op": "Concat",
+      "inputs": [
+        290,
+        297,
+        307
+      ],
+      "out": 308
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        308
+      ],
+      "out": 310,
+      "outChannels": 64,
+      "inChannels": 48,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 29412
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        283
+      ],
+      "out": 312,
+      "outChannels": 64,
+      "inChannels": 64,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 32548
+    },
+    {
+      "op": "Add",
+      "inputs": [
+        310,
+        312
+      ],
+      "out": 314
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        314
+      ],
+      "out": 316,
+      "outChannels": 64,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 36708,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        316
+      ],
+      "out": 317,
+      "outChannels": 6,
+      "inChannels": 64,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 37348
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        314
+      ],
+      "out": 330,
+      "outChannels": 64,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 37738,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        330
+      ],
+      "out": 331,
+      "outChannels": 12,
+      "inChannels": 64,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 38378
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        314
+      ],
+      "out": 345,
+      "outChannels": 64,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 2,
+      "dilation": 1,
+      "offset": 39158,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        345
+      ],
+      "out": 348,
+      "outChannels": 128,
+      "inChannels": 64,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 39798,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        348
+      ],
+      "out": 351,
+      "outChannels": 128,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 48118,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        351
+      ],
+      "out": 354,
+      "outChannels": 128,
+      "inChannels": 128,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 49398,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        354
+      ],
+      "out": 357,
+      "outChannels": 128,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 65910,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        357
+      ],
+      "out": 360,
+      "outChannels": 128,
+      "inChannels": 128,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 67190,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        360
+      ],
+      "out": 362,
+      "outChannels": 128,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 83702,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        362
+      ],
+      "out": 363,
+      "outChannels": 4,
+      "inChannels": 128,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 84982
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        360
+      ],
+      "out": 376,
+      "outChannels": 128,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 85498,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        376
+      ],
+      "out": 377,
+      "outChannels": 8,
+      "inChannels": 128,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 86778
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        360
+      ],
+      "out": 391,
+      "outChannels": 128,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 2,
+      "dilation": 1,
+      "offset": 87810,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        391
+      ],
+      "out": 394,
+      "outChannels": 256,
+      "inChannels": 128,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 89090,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        394
+      ],
+      "out": 397,
+      "outChannels": 256,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 122114,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        397
+      ],
+      "out": 400,
+      "outChannels": 256,
+      "inChannels": 256,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 124674,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        400
+      ],
+      "out": 402,
+      "outChannels": 256,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 190466,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        402
+      ],
+      "out": 403,
+      "outChannels": 4,
+      "inChannels": 256,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 193026
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        400
+      ],
+      "out": 416,
+      "outChannels": 256,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 194054,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        416
+      ],
+      "out": 417,
+      "outChannels": 8,
+      "inChannels": 256,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 196614
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        400
+      ],
+      "out": 430,
+      "outChannels": 64,
+      "inChannels": 256,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 198670,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        430
+      ],
+      "out": 432,
+      "outChannels": 64,
+      "inChannels": 1,
+      "kernel": 3,
+      "stride": 2,
+      "dilation": 1,
+      "offset": 215118,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        432
+      ],
+      "out": 434,
+      "outChannels": 256,
+      "inChannels": 64,
+      "kernel": 1,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 215758,
+      "relu": true
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        434
+      ],
+      "out": 435,
+      "outChannels": 6,
+      "inChannels": 256,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 232398
+    },
+    {
+      "op": "Conv",
+      "inputs": [
+        434
+      ],
+      "out": 447,
+      "outChannels": 12,
+      "inChannels": 256,
+      "kernel": 3,
+      "stride": 1,
+      "dilation": 1,
+      "offset": 246228
+    }
+  ]
+}

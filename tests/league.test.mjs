@@ -32,7 +32,7 @@ function play(league,id,first=0){
 test('Independent collections share their own copies across signatures and store personal preferences',()=>{
   const league=leagueState(52)
   assert.deepEqual(leagueState(52,clone(league)),league)
-  assert.equal(ids.length,12)
+  assert.equal(ids.length,13)
   assert.ok(!league.people.L1)
   const likes=new Set()
   for(const p of Object.values(league.people)){
@@ -42,10 +42,10 @@ test('Independent collections share their own copies across signatures and store
     likes.add(JSON.stringify(p.likes))
     for(const d of p.decks)assert.ok(usable(p,d))
     assert.equal(Object.values(p.c.copies).reduce((a,b)=>a+b,0),
-      10+Object.keys(cards).filter(k=>cards[k].type!=='Ace').reduce((a,k)=>a+Math.max(...p.decks.map(d=>d.list[k]||0)),0))
+      15+Object.keys(cards).filter(k=>cards[k].type!=='Ace').reduce((a,k)=>a+Math.max(...p.decks.map(d=>d.list[k]||0)),0))
   }
-  assert.equal(likes.size,12)
-  assert.equal(Object.values(league.people).flatMap(p=>p.decks).length,19)
+  assert.equal(likes.size,13)
+  assert.equal(Object.values(league.people).flatMap(p=>p.decks).length,20)
   assert.deepEqual(league.people.M4.decks[0].list,opponents.M4A.list)
   assert.notEqual(league.people.M4.decks[0].list,opponents.M4A.list)
 })

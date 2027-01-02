@@ -4,18 +4,49 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import AdmZip from 'adm-zip'
 import pkg from '../package.json' with {type:'json'}
-import {assets} from '../src/art.js'
+import {packageAssets as assets} from '../src/art.js'
+import {externalArt,slots,pilotId} from '../production/expansion.mjs'
 
 const hash = data => createHash('sha256').update(data).digest('hex')
-const out = process.env.CARDS_ARTIFACTS||'artifacts'
+const pilot=process.argv.includes('--grand-opening')
+const browserTest=process.argv.includes('--browser-test')
+const campaigns=!pilot&&!browserTest
+const out = process.env.CARDS_ARTIFACTS||(browserTest?'artifacts/browser':process.argv.includes('--campaigns')?'artifacts/campaigns':pilot?'artifacts/pilot':'artifacts')
 const archive = readFileSync(out+'/aces-high-' + pkg.version + '.zip')
 const zip = new AdmZip(archive)
 const manifest = JSON.parse(zip.readAsText('manifest.json'))
 assert.equal(manifest.id, 'cards')
 assert.equal(manifest.version, pkg.version)
-assert.deepEqual(manifest.permissions, ['ui'])
-assert.deepEqual(manifest.entrypoints, {agents:'agents.json', client:'client.js'})
-assert.deepEqual(manifest.contributions.assets.paths, assets)
+const entrypoints={agents:'agents.json', client:'client.js'}
+const packaged=assets.filter(path=>!pilot||!externalArt.has(path))
+if(pilot||campaigns){
+  entrypoints.server='server.mjs'
+  if(manifest.entrypoints.phoneServer)entrypoints.phoneServer='phone-server.js'
+  assert.equal(manifest.capabilityApi.minor,entrypoints.phoneServer?877:869)
+}
+if(pilot){
+  const read=path=>readFileSync(out+'/content/'+pilotId+'/'+path)
+  const ref=JSON.parse(read('current.json'))
+  const data=read(ref.sha256+'.json')
+  assert.equal(hash(data),ref.sha256)
+  assert.equal(data.length,ref.bytes)
+  const set=JSON.parse(data)
+  assert.equal(set.set,pilotId)
+  assert.deepEqual(Object.keys(set.cards),Object.keys(slots))
+  for(const [id,name] of Object.entries(slots)){
+    const file=set.cards[id]
+    if(!name){assert.equal(file,null);continue}
+    const bytes=read(file.sha256+'.webp')
+    assert.equal(hash(bytes),file.sha256)
+    assert.equal(bytes.length,file.bytes)
+    assert.deepEqual(bytes,readFileSync('assets/'+name+'.webp'))
+  }
+  console.log('Verified',externalArt.size,'external masters and',packaged.length,'Agent assets')
+}
+assert.equal(manifest.restartRequired,pilot||campaigns)
+assert.deepEqual(manifest.permissions,pilot?['ui','storage','routes','network']:campaigns?['ui','storage','routes']:['ui'])
+assert.deepEqual(manifest.entrypoints,entrypoints)
+assert.deepEqual(manifest.contributions.assets.paths,packaged)
 const icon='ace-of-spades.png'
 assert.deepEqual(manifest.contributions.homeBrowserTab.iconPaths,[icon])
 assert.deepEqual(zip.readFile(icon),readFileSync('assets/'+icon))
@@ -26,7 +57,7 @@ for(const display of [manifest,...Object.values(manifest.localizations)]){
   assert.equal(tab.label,display.name)
   assert.ok(tab.ariaLabel.includes(display.name))
 }
-const files = [icon,'agents.json','client.js',...assets].sort()
+const files = [icon,...Object.values(entrypoints),...packaged].sort()
 assert.deepEqual(manifest.files.map(f => f.path).sort(), files)
 assert.deepEqual(zip.getEntries().map(e => e.entryName).sort(), [...files,'manifest.json'].sort())
 const declared = new Map(manifest.files.map(f => [f.path, f]))
@@ -40,6 +71,7 @@ for (const [path, file] of declared) {
 }
 console.log('Verified', files.length + 1, 'files. ZIP SHA-256', hash(archive))
 if(process.argv.includes('--receipt')){
+  assert.ok(!pilot&&!browserTest,'Pilot builds are local only')
   const revision=ref=>execFileSync('git',['rev-parse',ref],{encoding:'utf8'}).trim()
   const receipt={
     id:manifest.id,version:manifest.version,bytes:archive.length,sha256:hash(archive),

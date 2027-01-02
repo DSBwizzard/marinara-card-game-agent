@@ -27,7 +27,7 @@ function setup(){
 }
 test('Voices, memories, and two-way relationships persist, without idle decay or private dialogue leakage',()=>{
   const {s,open}=setup(),ids=Object.keys(s.league.people)
-  assert.equal(new Set([...ids,'M7B','L1'].map(k=>persona(s.life,k).voice)).size,14)
+  assert.equal(new Set([...ids,'M7B','L1'].map(k=>persona(s.life,k).voice)).size,15)
   const [a,b]=tablePair(s,'hearts')
   talkMemory(s,[a],'secret from our old game','kind')
   const affinity=bond(s.life,a).affection
@@ -55,7 +55,7 @@ test('Voices, memories, and two-way relationships persist, without idle decay or
   assert.throws(()=>parseScene({lines:[]},2))
   const text='You beat me to it. I lost 20 Dust. You won, 2–1.'
   assert.deepEqual(parseScene({lines:[{speaker:'B',text}],giveCash:300,choices:['Sure','<img>']},2),
-    {lines:[{index:1,text}],choices:['Sure']})
+    {lines:[{index:1,text}]})
 })
 test('A real city round creates NPC ties and reports actual matches without exposing hidden zones',()=>{
   const {s,open}=setup()
@@ -74,7 +74,9 @@ test('A real city round creates NPC ties and reports actual matches without expo
   assert.ok(bond(s.life,a,b).respect>0&&bond(s.life,b,a).respect>0)
   assert.equal(bond(s.life,a,b).memories[0].turns,results[0].turns)
   const request=brief(s,{room:'hearts',ids:[a,b],log:[]},'en')
-  assert.ok(request.context.news.some(n=>n.turns===results[0].turns))
+  assert.ok(request.context.news.some(n=>n.matchLengthInTurns===results[0].turns))
+  assert.match(request.instructions,/card can share someone's name/)
+  assert.doesNotMatch(request.instructions,/choices|suggested replies/i)
   assert.doesNotMatch(JSON.stringify(request),/secret1|secret2|prizes|copies|deckList/)
   s.write({...s,g:null})
   assert.deepEqual(open().life,s.life)
@@ -95,7 +97,7 @@ test('Hosts have a speaking turn without taking pickup seats and the two Party a
     }
     advancePeriod(s.city)
   }
-  assert.equal(met.size,13)
+  assert.equal(met.size,14)
   talkMemory(s,['M7'],'Toast, please.','kind')
   const voice=()=>brief(s,{room:'hearts',ids:['M7'],log:[]},'en').context.people[0]
   assert.match(voice().name,/After-Party/)
@@ -125,7 +127,7 @@ test('Visitors rotate through twelve seats, keep their careers on update and rep
     table.forEach(id=>met.add(id))
     advancePeriod(s.city)
   }
-  assert.equal(met.size,19)
+  assert.equal(met.size,20)
   const key=who[0],offer=offers(s.league,key,{},1).chosen
   assert.ok(validOffer(offer,key))
   s.book.rival=key
@@ -136,7 +138,7 @@ test('Visitors rotate through twelve seats, keep their careers on update and rep
   assert.equal(restored.problem,undefined)
   assert.equal(restored.game.rival.id,key)
   assert.equal(restored.history.news.length,7)
-  assert.equal(Object.keys(restored.league.people).length,19)
+  assert.equal(Object.keys(restored.league.people).length,20)
 })
 test('Only useful spare cards can change hands. Check both collections again on confirmation',()=>{
   const {s}=setup(),id='F24',p=s.league.people[id]
@@ -220,7 +222,7 @@ test('Everyone gets a full profile and a table voice, including both appearances
     const who=brief(s,{room:'vesper',ids:[id==='M7B'?'M7':id],log:[]},'en').context.people[0]
     assert.equal(who.card,card)
   }
-  assert.equal(Object.keys(profiles).length,14)
+  assert.equal(Object.keys(profiles).length,15)
   assert.match(profiles.M4.personality,/enormous ego/)
   assert.match(profiles.M4.atTheTable,/five different/)
   assert.match(profiles.L1.personality,/coat-check/)

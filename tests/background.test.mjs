@@ -11,7 +11,7 @@ import {rivalCache} from '../src/rival-cache.js'
 import {createGame,perform} from '../src/duel.js'
 import {openProgress} from '../src/progress.js'
 import {recordResult} from '../src/collection.js'
-const result={id:'M3A',target:.5,list:opponents.M3A.list,check:{first:47,second:48,wins:95,games:190}}
+const result={id:'M3A',target:.5,list:opponents.M3A.list,check:{first:50,second:50,wins:100,games:200}}
 
 test('A renamed lead and partner are discovered from their lines with the originals removed',()=>{
   for(const [a,b] of [['M3','RQ'],['M4B','B4']]){
@@ -34,9 +34,9 @@ test('A novel effect relationship changes priorities without a named recipe',()=
   assert.ok(priorities(describe({...c,trigger:'learn'})).recoil)
 })
 test('Targets are configurable, order dominance and mismatched rivals fail validation',()=>{
-  assert.equal(accepted({games:190,first:57,second:57,wins:114}),false)
-  assert.equal(accepted({games:190,first:57,second:57,wins:114},.60),true)
-  assert.equal(accepted({games:190,first:70,second:20,wins:90}),false)
+  assert.equal(accepted({games:200,first:60,second:60,wins:120}),false)
+  assert.equal(accepted({games:200,first:60,second:60,wins:120},.60),true)
+  assert.equal(accepted({games:200,first:75,second:25,wins:100}),false)
   assert.ok(validEntry('M3A',result))
   assert.ok(!validEntry('M3A',result,.6))
   assert.ok(!validEntry('M3A',{...result,list:starter}))

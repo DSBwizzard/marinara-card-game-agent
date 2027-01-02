@@ -4,12 +4,31 @@ import {openProgress,progressKey} from '../src/progress.js'
 import {createGame,perform,legal,mariOpening,duelCard} from '../src/duel.js'
 import {starter,strategies,regulars,opponents,previousRoster,currentId,previousLists,preReviewLists,deckFor} from '../src/decks.js'
 import {collection,openRival,owned,available,missing,canUse,recordResult,craft,dustOne,surplus,dustExtras} from '../src/collection.js'
-import {cards,limit,golden,foundation,expansion,setOf} from '../src/cards.js'
+import {cards,limit,golden,casino,suits,foundation,expansion,setOf} from '../src/cards.js'
 import {messages} from '../src/locale.js'
 import {think} from '../src/mari.js'
 import {price,rarity} from '../src/rarity.js'
 import {change} from '../src/deck-swap.js'
 
+test('Rules 14 restores the exact two-set opponent before and after a fresh save',()=>{
+  for(const id of ['F19','M1A','M2B']){
+    const {open,storage}=profile()
+    const state=open(),g=createGame(id,starter,77)
+    state.collection.free=true
+    state.book.rival=id
+    g.priorSets=true
+    perform(g,{type:'deal',first:1})
+    save(state,g)
+    const snapshot=JSON.parse(storage.value)
+    snapshot.rules=14
+    delete snapshot.game.priorSets
+    storage.value=JSON.stringify(snapshot)
+    const restored=open()
+    assert.deepEqual(restored.game,g)
+    save(restored,restored.game)
+    assert.deepEqual(open().game,g)
+  }
+})
 function profile(choice='roller'){
   const calls=[]
   const storage={
@@ -27,6 +46,26 @@ function profile(choice='roller'){
 function save(state,g=null){
   state.write({stats:state.stats,book:state.book,g})
 }
+
+test('A two-set save preserves earned and purchased packs across repeated loads',()=>{
+  const {open,storage}=profile()
+  const state=open()
+  save(state)
+  const data=JSON.parse(storage.value),c=data.collection
+  data.rules=14
+  const pack=['L1','S1','S4','H1','H2']
+  c.wins.L1=1
+  c.last={id:'L1',packs:[pack,pack]}
+  c.shop.receipt={set:foundation,pack,full:null}
+  storage.value=JSON.stringify(data)
+  for(let i=0;i<2;i++){
+    const restored=open()
+    assert.ok(!restored.problem)
+    assert.deepEqual(restored.collection.last.packs,[pack,pack])
+    assert.deepEqual(restored.collection.shop.receipt.pack,pack)
+    save(restored)
+  }
+})
 
 test('A fresh profile saves the deck, draft, selection and record alongside a deterministic game',()=>{
   const {storage,calls,open}=profile()
@@ -106,6 +145,7 @@ test('Rules 10 duels keep direct placement and free Prep promotions across resav
   for(const promote of [true,false]){
     const {storage,open}=profile()
     const state=open(),g=createGame('M1A',starter,3)
+    g.priorSets=true
     g.previousFinish=true;g.previousFieldRules=true
     perform(g,{type:'deal',first:0})
     if(g.phase==='bonus')perform(g,{type:'bonus',count:0})
@@ -130,7 +170,7 @@ test('Rules 10 duels keep direct placement and free Prep promotions across resav
 })
 
 test('Save and reload between two promotions without drawing early or twice',()=>{
-  const {open}=profile(),state=open(),g=createGame('M1A',starter,3)
+  const {open}=profile(),state=open(),g=createGame('M1A',starter,25)
   perform(g,{type:'deal',first:1})
   if(g.phase==='bonus')perform(g,{type:'bonus',count:0})
   for(const [to,key] of mariOpening(g.players[0]).entries())perform(g,{type:'play',key,to})
@@ -413,11 +453,12 @@ test('An owned Gym Leader keeps her original effect across v7 replay and resave'
 test('Rules 4 keeps its combat rules through multiple saves without falling back to earlier decks or Utility effects',()=>{
   const {storage,open}=profile()
   const state=open(),g=createGame('F20',strategies.M2A.list,3)
+  g.priorSets=true
   state.collection.free=true
   perform(g,{type:'deal',first:0})
   save(state,g)
   const old=JSON.parse(storage.value)
-  assert.equal(old.rules,14)
+  assert.equal(old.rules,15)
   old.rules=4
   storage.value=JSON.stringify(old)
   const resumed=open()
@@ -482,23 +523,23 @@ test('Language selection accepts regional variants and falls back to English',()
   assert.deepEqual(Object.keys(messages('es')),Object.keys(messages()))
 })
 
-test('The starter is all First Message. Every rival mixes sets and every Professor Mari card has a rival source',()=>{
+test('Grand Opening supplies the starter. Regulars stay on theme. Mari mixes sets and leaves Unbound to discover',()=>{
   const keys=Object.keys(cards)
   const additions=keys.filter(k=>setOf(k)===expansion)
   assert.equal(additions.length,125)
   assert.equal(keys.filter(k=>setOf(k)===foundation).length,125)
-  assert.ok(Object.keys(starter).every(k=>setOf(k)===foundation))
-  assert.equal(Object.keys(regulars).length,6)
+  assert.ok(Object.keys(starter).every(k=>setOf(k)===casino))
+  assert.equal(Object.keys(regulars).length,7)
   for(const d of Object.values(regulars)){
     assert.ok(d.list[d.form]&&cards[d.form].legendary)
-    assert.ok(Object.keys(d.list).every(k=>setOf(k)===foundation))
+    assert.ok(Object.keys(d.list).every(k=>suits.includes(k)||setOf(k)===setOf(d.form)))
   }
   for(const d of Object.values(strategies)){
     assert.equal(setOf(d.form),expansion)
     assert.ok(Object.keys(d.list).some(k=>k!==d.form&&setOf(k)===expansion))
-    assert.ok(Object.keys(d.list).some(k=>cards[k].hp&&setOf(k)===foundation))
+    assert.ok(Object.keys(d.list).some(k=>!suits.includes(k)&&setOf(k)!==expansion))
   }
-  for(const k of additions)assert.ok(Object.values(strategies).some(d=>d.list[k]),k)
+  assert.deepEqual(additions.filter(k=>!Object.values(strategies).some(d=>d.list[k])),['RQ2'])
 })
 
 test('Actual copies limit Collection decks. Alternate lists can share a copy and unlimited basic Aces',()=>{
@@ -533,7 +574,7 @@ test('Actual copies limit Collection decks. Alternate lists can share a copy and
 })
 
 const victory=id=>({list:id,playerDeck:starter,result:{winner:0}})
-test('First Message opponents award base packs. Two packs may contain the exact same cards',()=>{
+test('Regular opponents award their own set’s packs. Two packs may contain the exact same cards',()=>{
   const state=collection()
   state.free=false
   for(const id of Object.keys(regulars)){
@@ -545,7 +586,7 @@ test('First Message opponents award base packs. Two packs may contain the exact 
       assert.deepEqual(pack.map(rarity),['Common','Common','Common','Uncommon','Uncommon'])
       for(const k of pack){
         assert.notEqual(cards[k].type,'Ace')
-        assert.equal(setOf(k),foundation)
+        assert.equal(setOf(k),setOf(regulars[id].form))
       }
     }
   }

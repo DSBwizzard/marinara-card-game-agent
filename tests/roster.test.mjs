@@ -103,13 +103,13 @@ test('Coffee removes one chosen negative and can let After-Party Mari rest on a 
   assert.equal(rest.hp,cards.M7B.hp-10)
 })
 
-test('Each rival has exactly two distinct leads. Every Professor Mari card has an official deck',()=>{
-  assert.equal(Object.keys(opponents).length,20)
+test('Each rival has exactly two distinct leads. Unbound stays out of the authored decks',()=>{
+  assert.equal(Object.keys(opponents).length,21)
   assert.equal(Object.keys(strategies).length,14)
   assert.deepEqual(rivals.map(k=>strategies[k+'B'].form),['M1C','M2B','M3C','M4B','M5C','M6C','M7B'])
   assert.equal(new Set(Object.values(strategies).map(d=>d.form)).size,14)
-  assert.equal(pools[expansion].filter(k=>cards[k].legendary).length,15)
-  assert.deepEqual(new Set(Object.values(strategies).flatMap(d=>Object.keys(d.list).filter(k=>setOf(k)===expansion))),new Set(pools[expansion]))
+  assert.equal(pools[expansion].filter(k=>cards[k].legendary).length,16)
+  assert.deepEqual(new Set(Object.values(strategies).flatMap(d=>Object.keys(d.list).filter(k=>setOf(k)===expansion))),new Set(pools[expansion].filter(k=>k!=='RQ2')))
   for(const k of retired){
     assert.ok(!pools[expansion].includes(k))
     assert.ok(!canCraft(collection({free:false,wins:{},dust:5000}),k))

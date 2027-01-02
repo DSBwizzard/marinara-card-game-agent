@@ -1,0 +1,26 @@
+.artStudio{display:grid;gap:14px;text-align:left;min-width:0}
+.artStudio h2{font:italic bold 24px/1.2 var(--serif);padding-right:34px;min-height:40px;margin:0;overflow-wrap:anywhere}
+.artStudio textarea{font:16px/1.45 system-ui;resize:vertical;color:#fff3d6;border:1px solid #deb87e88;background:#001a1d99;width:100%;height:clamp(135px,35dvh,360px);padding:12px;border-radius:10px}
+.artStudio select{max-width:calc(100% - 40px);min-height:44px;background:#002621;color:#ffefcc;border-radius:9px;border:1px solid #deb87e88;font:700 18px var(--serif);padding:6px}
+.artStudio .artGuest summary{cursor:pointer;color:#e9cf9d}
+.artStudio .artGuest label{display:grid;gap:6px}
+.artStudio .artGuest textarea{height:112px}
+.artStudio label{display:flex;align-items:center;gap:8px}
+.artStudio input{accent-color:#efca7d}
+.artStudio input[type=checkbox]{flex:0 0 22px;width:22px;min-width:22px;height:22px;margin:0}
+.artStudio label:has([type=checkbox]){display:grid;grid-template-columns:22px minmax(0,1fr);min-height:44px;cursor:pointer}
+.artStudio .proofs,.artStudio nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.artStudio .proofs{width:min(100%,75dvh);margin:auto}
+.artStudio .artBar{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.artStudio :is(.artBar,nav) :is(button,a){font-size:16px;min-height:44px;margin:0;width:auto;flex:1;padding:8px;text-align:center}
+.artStudio a{display:grid;place-items:center;text-decoration:none}
+.artStudio small{display:block;font:14px/1.45 system-ui;color:#e9cf9d}
+.artStudio img{margin:auto;max-height:55dvh;max-width:100%;border-radius:10px}
+dialog:has(.artStudio){width:min(94%,840px)}
+article:has(.artStudio){width:100%;max-width:100%;padding:16px}
+article:has(.artStudio)>.icon{z-index:20;background:#052c24}
+.artStudio nav{position:static}
+.artStudio .artCrop{font-size:14px;color:#e9cf9d}
+.artStudio .artCrop input{flex:1;min-width:50px;height:30px}
+.artStudio nav button{overflow-wrap:anywhere}
+@container(max-width:520px){.artStudio .proofs{grid-template-columns:repeat(2,min(85%,53dvh));overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px}.artStudio .proofs>*{scroll-snap-align:center}}

@@ -1,4 +1,4 @@
-import {cards,suits,suitNames,countList,retired,setOf,foundation,expansion,validDeck} from './cards.js'
+import {cards,suits,suitNames,countList,retired,setOf,casino,foundation,expansion,validDeck} from './cards.js'
 import {available,owned,missing,canUse} from './collection.js'
 import {aceSplit} from './decks.js'
 import {cuts,exchange} from './workshop.js'
@@ -20,7 +20,7 @@ const glyph={
 }
 const pressed=on=>'aria-pressed="'+!!on+'"'
 const disabled=off=>off?' disabled':''
-const sets={first:foundation,professor:expansion}
+const sets={opening:casino,first:foundation,professor:expansion}
 
 // The draft is the only saved state. Closing the collection keeps its filters
 // and scroll position until the player leaves this editor.

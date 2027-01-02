@@ -1,4 +1,4 @@
-import {cards,setOf} from './cards.js'
+import {cards,setOf,casino,expansion} from './cards.js'
 import {earned,owned} from './collection.js'
 import {price,rarity} from './rarity.js'
 import {progress} from './discovery.js'
@@ -18,7 +18,7 @@ export function counterView(host,{button,print}){
       const n=full?earned(c,k,true):owned(c,k)
       return button('offer '+id,print(k,full)+'<b>'+label+'</b><small>'+(full?'✦ ':'')+t[rarity(k)]+' · ×'+n+'</small>','stockCard',sold?'disabled':'aria-label="'+cards[k].name+' · '+label+'"')
     }
-    const pack=(set,i)=>button('packOffer '+i,'<i style="--setX:'+(i?'86.7':'13.28')+'%"><span class="foilFront"></span></i><span>'+set+'<small>'+packCost+' '+t.dust+'</small></span>','buyPack')
+    const pack=(set,i)=>button('packOffer '+i,'<i class="'+(set===casino?'openingSet':'')+'" style="--setX:'+(set===expansion?'86.7':'13.28')+'%"><span class="foilFront"></span></i><span>'+set+'<small>'+packCost+' '+t.dust+'</small></span>','buyPack')
     const request=sets.map((set,i)=>{
       const n=progress(c,set)
       return n<100||n>=125?'':button('specialOrder '+i,set+' · '+n+'/125','row')

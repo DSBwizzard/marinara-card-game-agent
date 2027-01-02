@@ -1,0 +1,3 @@
+roller        45.7  46.6  44.8  18.2 1000 3 0
+house         54.3  55.2  53.4  18.2 1000 3 0
+{ prizes: 934, field: 66 } Distinct cards played 30

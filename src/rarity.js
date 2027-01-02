@@ -4,6 +4,8 @@ import {prints} from './art.js'
 // Basics are always free. Legendary already has a field rule. All other
 // rarities affect collecting only, never targeting, damage or deck limits.
 const rare=new Set([
+  'V06','V08','V13','V14','V18','V22','V23','VU3','VU5','VU13','VU16','VG5','VG8','VG2',
+  'N08','N11','N15','N20','N24','N37','N40','NU6','NU18','NG4',
   'SC','PT','TN','SD',
   'S10','H10','D10','C9','B3','D7','F09','F11','F17','F18','F21','F23','F25','F27',
   'E8','EH4','ES5','ED3','EC1','EC5','G5','GH3','GD3','FG5','FG6',
@@ -11,6 +13,8 @@ const rare=new Set([
   'P1BX','P2AX','P3BU','P4BU','P5CX','P6CX'
 ])
 const uncommon=new Set([
+  'V07','V10','V11','V12','V15','V16','V19','V20','V21','VU2','VU4','VU8','VU10','VU11','VU14','VU15','VG1','VG4','VG6',
+  'N03','N06','N10','N14','N18','N22','N27','N31','N33','N38','NU4','NU13','NU17','NG5','NG15',
   'S5','S7','S8','H5','H7','H8','H9','D5','D9','C2','C6','C7',
   'F02','F08','F12','F16','D6','E7','ES3','EH5','ED1','ED2','EC3','EC6',
   'FU2','FU5','FU7','G4','G7','GD1','GS3','GC2','FG2','FG4','FG7',

@@ -43,6 +43,8 @@ export const prints={
   ...Object.fromEntries(Object.entries(standardCrops).map(([key,standardCrop])=>
     [key,{crop:50,standardCrop,full:false,standardOnly:true}]))
 }
+import newPrints from './foundation-art.json' with {type:'json'}
+import atlas from './atlas.json' with {type:'json'}
 export const artwork=Object.fromEntries(ids.map(k=>[k,(portraitPrints[k]?'pinstripe-':'fm-')+k.toLowerCase()]))
 // A dedicated illustration supersedes a role portrait only for that ID.
 // Keep edition eligibility independent of the artwork inventory.
@@ -51,12 +53,16 @@ for(const id of Object.keys(illustrations)){
   const crop=framing[id]??50
   prints[id]={crop,standardCrop:crop,full:false,standardOnly:true}
 }
+for(const [id,standardCrop] of Object.entries(newPrints)){
+  artwork[id]='art-'+id.toLowerCase()
+  prints[id]={crop:50,standardCrop,full:false}
+}
 const royalCrops={M2B:23,M3C:26,M4B:3,M5C:14,M6:27,M6C:29}
 const royalWindows={
   M6:{y:19},M2B:{y:17},M3C:{y:33},M5C:{y:32},M6C:{y:31}
 }
 for(const tiers of Object.values(editions))for(const id of Object.values(tiers).flat()){
-  const print=prints[id]??={crop:50,standardCrop:royalCrops[id],full:false}
+  const print=prints[id]??={crop:50,standardCrop:royalCrops[id]??50,full:false}
   delete print.standardOnly
   if(royalWindows[id])print.fullWindow=royalWindows[id]
   if(id==='M4B')print.square=true
@@ -73,3 +79,10 @@ const cityArt=['portrait','wide'].flatMap(view=>['map','rooms'].map(page=>'city-
 // a card still needs it, keeping saved prints within the Engine asset budget.
 const sheets=[...new Set(Object.keys(sprites).filter(k=>!artwork[k]).map(k=>/^[SH]/.test(k)?'people.png':'objects.png'))]
 export const assets=[...sheets,'mari-golden.webp',...Object.values(artwork).map(id=>id+'.webp'),...cityArt,'hosts.webp']
+export {atlas}
+const folios=Object.fromEntries(Object.entries(atlas).map(([id,[sheet]])=>[printMaster(id)+'.webp',sheet+'.webp']))
+export const packageAssets=[...new Set(assets.map(name=>folios[name]??name))]
+export const packagedMaster=id=>atlas[id]?.[0]??printMaster(id)
+// Five 5:7 portraits share one texture. Apply horizontal positioning only
+// to this window so the vertical crop continues to use the artist's setting.
+export const tileStyle=id=>atlas[id]?'background-size:500% auto;background-position-x:'+atlas[id][1]*25+'%;':''

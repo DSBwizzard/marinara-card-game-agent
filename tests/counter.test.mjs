@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {cards,foundation,expansion} from '../src/cards.js'
+import {cards,casino,foundation,expansion} from '../src/cards.js'
 import {starter,starterCards,opponents} from '../src/decks.js'
 import {collection,canUse,craft,owned,recordResult,dustOne,canCraft} from '../src/collection.js'
 import {discovered,progress,notice,observeTable,pageKeys} from '../src/discovery.js'
@@ -18,11 +18,12 @@ const low=()=>0
 test('A fresh journal hides off-list prints and Free play never scouts for Collection',()=>{
   const c=collection()
   assert.equal(c.free,false)
-  assert.equal(progress(c,foundation),20)
+  assert.equal(progress(c,casino),20)
+  assert.equal(progress(c,foundation),0)
   assert.equal(progress(c,expansion),0)
   const absent=stock.filter(k=>!starterCards[k]&&!Object.entries(opponents).some(([id,d])=>id!=='L1'&&d.list[k]))
-  assert.equal(absent.length,26)
-  assert.ok(absent.every(k=>pools[foundation].includes(k)))
+  assert.deepEqual(absent.filter(k=>pools[expansion].includes(k)),["RQ2"])
+  assert.ok([casino,foundation].every(s=>absent.some(k=>pools[s].includes(k))))
   c.dust=5000
   assert.ok(!canCraft(c,absent[0]))
   const foe={hand:['M6'],prizes:['M4'],deck:['M5'],b:[{key:'M1',gear:'LA'}],discard:['M2']}
@@ -47,7 +48,7 @@ test('A fresh journal hides off-list prints and Free play never scouts for Colle
 test('Offers survive a restart and a date rollback. Only three qualifying results or a new day refresh stock',()=>{
   const c=rich()
   visit(c,day,low)
-  assert.equal(new Set(c.shop.stock.map(o=>o.k)).size,4)
+  assert.equal(new Set(c.shop.stock.map(o=>o.k)).size,5)
   assert.ok(c.shop.stock.every(({k,full})=>discovered(c,k,full)))
   const [first,second]=c.shop.stock
   assert.ok(reserve(c,first))
@@ -69,8 +70,8 @@ test('Offers survive a restart and a date rollback. Only three qualifying result
   assert.equal(c.shop.played,0)
   assert.ok(c.shop.stock.every(o=>o.k!==first.k&&!o.sold))
   visit(c,day+1,()=>.999)
-  assert.ok(c.shop.stock[3].full)
-  assert.ok(discovered(c,c.shop.stock[3].k,true))
+  assert.ok(c.shop.stock.at(-1).full)
+  assert.ok(discovered(c,c.shop.stock.at(-1).k,true))
   const held=c.shop.held
   assert.ok(buy(c,held))
   assert.ok(!buy(c,held))

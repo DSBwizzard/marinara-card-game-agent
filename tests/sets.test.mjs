@@ -1,25 +1,27 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {cards,countList,setOf,foundation,expansion} from '../src/cards.js'
+import {cards,countList,setOf,casino,foundation,expansion} from '../src/cards.js'
 import {firstMessage,professorMari,rematchSupport} from '../src/sets.js'
 import {artwork} from '../src/art.js'
 import {sketches} from '../src/sketches.js'
 import {unit,createGame,perform,legal,moveFor,damage} from '../src/duel.js'
-import {opponents,previousRoster,previousLists,preReviewLists,reviewSwaps,deckFor} from '../src/decks.js'
+import {housePrints} from '../src/foundations.js'
+import {opponents,priorFoundations,previousRoster,previousLists,preReviewLists,reviewSwaps,deckFor} from '../src/decks.js'
 import {think} from '../src/mari.js'
 import {foil} from '../sim/foil.mjs'
 
 const additions=Object.values({...firstMessage,...professorMari})
-test('Two full sets, four shared Aces and a face for every new game card',()=>{
+test('Three full sets, four shared Aces and a face for every new game card',()=>{
   const counts=set=>countList(Object.fromEntries(Object.keys(cards).filter(k=>setOf(k)===set).map(k=>[k,1])))
-  assert.deepEqual(counts(foundation),{Character:60,Equipment:26,Utility:35,Ace:4,total:125})
+  assert.deepEqual(counts(casino),{Character:60,Equipment:27,Utility:34,Ace:4,total:125})
+  assert.deepEqual(counts(foundation),{Character:64,Equipment:23,Utility:38,Ace:0,total:125})
   assert.deepEqual(counts(expansion),{Character:69,Equipment:26,Utility:30,Ace:0,total:125})
   assert.equal(additions.length,125)
   const missing=[...additions,...Object.values(rematchSupport)].filter(c=>!c.role&&!artwork[c.key])
   assert.deepEqual(Object.keys(sketches).sort(),missing.map(c=>c.key).sort())
   assert.equal(new Set(Object.values(sketches)).size,missing.length)
   for(const c of additions){
-    assert.equal(cards[c.key],c)
+    assert.deepEqual(cards[c.key],housePrints[c.key]?{...c,name:housePrints[c.key]}:c)
     if(artwork[c.key])assert.ok(!c.role)
     else if(c.role)assert.ok(artwork[c.role]&&!sketches[c.key])
     else assert.doesNotMatch(sketches[c.key],/undefined|NaN/)
@@ -115,7 +117,7 @@ test('Each revised opponent changes only two cards and preserves its Ace split',
   for(const [id,from,to] of [['F19','FU5','FU6'],['M1A','S6','S9'],['M2A','P2AU','E1']]){
     const expected=deckFor(previousLists[id])
     expected.splice(expected.lastIndexOf(from)-1,2,to,to)
-    assert.deepEqual(deckFor(preReviewLists[id]??(previousRoster[id]||opponents[id]).list),expected)
+    assert.deepEqual(deckFor(preReviewLists[id]??previousRoster[id]?.list??priorFoundations[id]),expected)
   }
 })
 test('The seven approvals keep every other card and the original Ace counts',()=>{
@@ -126,7 +128,7 @@ test('The seven approvals keep every other card and the original Ace counts',()=
     if(!(list[from]-=n))delete list[from]
     list[to]=(list[to]||0)+n
     if(id==='F26'){list.F15=list.F27;delete list.F27}
-    assert.deepEqual(previousRoster[id]?.list??opponents[id].list,list)
+    assert.deepEqual(previousRoster[id]?.list??priorFoundations[id],list)
   }
 })
 test('Both pilots prefer to equip Office Mari with Desk Calendar when legal, even on the Bench',()=>{

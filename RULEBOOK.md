@@ -5,7 +5,7 @@ A two-player trading card game for Marinara Engine.
 
 This is the rules reference for the next engine. It takes precedence over earlier paper sheets and prototype behavior. The local playtest includes First Message and Professor Mari. This edition clarifies recovery choices, Active slots and the Bench.
 
-[All 250 card wordings and the eight rulings](WORDING_REVIEW.html) · [Card writing guide](CARD_WORDING.md) · [Balance comparison](output/battles/rulings/COMPARISON.md)
+[Historical two-set wording review and the eight rulings](WORDING_REVIEW.html) · [Card writing guide](CARD_WORDING.md) · [Balance comparison](output/battles/rulings/COMPARISON.md)
 
 This edition includes the 17 workshop rulings and 20 first-pass vocabulary rulings. See section 30 for the index. **Trial** marks balance targets for testing. Examples illustrate play without adding cards to the set.
 
@@ -720,13 +720,13 @@ Players can discover the combinations for themselves. A different version should
 
 ### Opening the game
 
-Choose one 60-card starter, Call Your Shot or House Edge. You keep its copies and have unlimited basic Aces of all four suits. You can collect the other deck’s cards in First Message packs, buy them at the counter or craft them after discovery. You can practice with a loaner, choose one of six First Message opponents or challenge the seven Maris. Free play makes every card and list available for testing.
+Choose Call Your Shot or House Edge. You keep your starter and have unlimited basic Aces. Collect the other deck through Grand Opening packs, the counter or crafting. The Dealer, five Agent opponents and seven Maris offer pickup games. Free play unlocks every card for testing.
 
 ### Building a rival
 
 Each rival deck features a Legendary Character as its centerpiece. Each Mari has two forms, one per list. Classic A lends moves. Call Your Shot features The High Roller. House Edge features The Dealer. In Practice at the Club, Professor Mari plays the other starter. All follow normal draw and play rules.
 
-First Message contains 125 distinct cards, including the four shared basic Aces. Its six opponents use only that set. The seven Maris share one 125-card Professor Mari expansion. Each has two 60-card decks that mix the two sets. In Collection, face each rival’s A list first. A victory opens B for that Mari. Free play allows every matchup and card. Safari A’s The Whole Expedition counts different full Character names on the friendly Bench. Two copies of the same name give a single +10 bonus. Three different names give +30. Cartographer and Scenery Giant still count every occupied Bench slot.
+Grand Opening (GRO), First Message (FMS) and Professor Mari (PRF) each have 125 cards. The four basic Aces in Grand Opening work across all sets. Each Mari starts with A. Beat A to open B. Safari A’s The Whole Expedition counts distinct full Character names on your Bench, up to +30. Cartographer and Scenery Giant count occupied slots.
 
 **Trial pairs.** Classic ♠♥, Office ♥♦, Dottore ♠♦, Golden ♠♣, Safari ♥♣, Feral Raccoon ♦♣, Party ♠♥ and After-Party ♥♣. These are deck themes. Every Mari can use the full base set.
 

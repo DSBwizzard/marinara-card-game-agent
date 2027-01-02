@@ -37,7 +37,7 @@ export function revisedPrints(base){
     ...namedRules({kind:'Peer Review',text:'Once in Prep 1 while Active, you may look at the top three cards of your deck. Discard one. Return the rest in any order.'}),
     moves:[
       attack('Failed Experiment','♦',20,'dig','Discard the top two cards of your deck.'),
-      attack('Breakthrough','♠♦',30,'breakthrough','+20 if your discard pile has at least eight cards.')
+      attack('Breakthrough','♠♦',40,'breakthrough','+20 if your discard pile has at least eight cards.')
     ]}
   next.M3C={...base.M3C,name:'Dottore Mari, Fan Club President',trigger:'membership',themes:['focus','power','draw'],
     ...namedRules({kind:'Official Fan Club',text:'Once on your turn while Active, before your partner attacks, you may reveal a copy of them from your hand and put it on the bottom of your deck. If you do, that attack deals '+clubDamage+' more damage.'}),

@@ -2,13 +2,16 @@ import {cards as originals} from './printings.js'
 import {firstMessage,professorMari,rematchSupport} from './sets.js'
 import {dealer,revisedPrints} from './starter-printings.js'
 import {holiday} from './holiday.js'
+import {opening,agents,segment,housePrints} from './foundations.js'
+import catalogue from './collector.json' with {type:'json'}
 
 // Retired cards remain addressable by saved matches and owned deck lists.
 // Enumeration is the live catalog used for packs, generation and print batches.
 const base={...originals,...firstMessage,...professorMari,...rematchSupport,...holiday}
 const updates=revisedPrints(base)
 for(const set of [firstMessage,professorMari])for(const key of Object.keys(updates))if(set[key])set[key]=updates[key]
-export const cards={...base,...updates,DL:dealer}
+export const cards={...base,...updates,DL:dealer,...opening,...agents,RQ2:segment}
+for(const [key,name] of Object.entries(housePrints))cards[key]={...cards[key],name}
 export const retired=new Set(['M1B','M2C','M3B','M4C','M5B','M6B','F27'])
 for(const key of retired)Object.defineProperty(cards,key,{enumerable:false})
 for(const key of ['M1C','M3C','M5C','M6C'])cards[key]={...cards[key],form:'B'}
@@ -16,16 +19,25 @@ export const golden=['M4','LA','RA','LL','RL']
 // Set membership is independent of the art edition and the draft order.
 // Historical IDs keep their set for old receipts and owned copies.
 export const foundation='First Message', expansion='Professor Mari'
+export const casino='Grand Opening'
+export const setNames=[casino,foundation,expansion]
+const house=new Set([...'L1 S1 S2 S4 S5 H1 H2 H3 H4 H5 E1 E2 E3 EH1 ES1 EH2 G1 G2 GS1 GS2 GH1 GH2 G3 G4 G5 G6 E4 E5 S7 S8 D4 C5 E6 ES4 GC1 GC3 ♠ ♥ ♦ ♣ F01 F02 F03 F04 F05 F06 F07 F08 F09 F10 F11 F12 F13 F14 F15 F16 F17 F18 F21 F23 F25 FU1 FU2 FU3 FU4 FU5 FU6 FU7 FU8 FG1 FG2 FG3 FG4 FG5 FG6 FG7 DL B4'.split(' '),...Object.keys(opening)])
 const professor=new Set([
   ...Object.keys(professorMari),...Object.keys(holiday),...Object.keys(rematchSupport),
   'M1','M1B','M1C','S6','GS4','S3',
   'M2','M2B','M2C','D1','GD2','B2',
   'M3','M3B','M3C','D8','S9','ED5','RQ',
-  'M4','M4B','M4C','C10','B4','C3','LA','RA','LL','RL','PX',
+  'M4','M4B','M4C','C10','RQ2','C3','LA','RA','LL','RL','PX',
   'M5','M5B','M5C','C8','B5','GC4',
   'M6','M6B','M6C','EC2','B6','ED4'
 ])
-export const setOf=key=>professor.has(key)?expansion:foundation
+export const setOf=key=>house.has(key)?casino:professor.has(key)?expansion:foundation
+export const printCode=k=>({[casino]:'GRO',[foundation]:'FMS',[expansion]:'PRF'})[setOf(k)]
+// Freeze published numbers independently of name changes, editions and replay keys.
+export const collectorKeys=Object.values(catalogue).flat()
+const numbers=new Map(Object.values(catalogue).flatMap(ids=>ids.map((id,i)=>[id,String(i+1).padStart(3,'0')])))
+export const collectorNumber=k=>numbers.get(k)
+export const collectorLine=k=>printCode(k)+' · '+(numbers.has(k)?numbers.get(k)+'/125':k)
 export const suitNames={'♠':'Spades','♥':'Hearts','♦':'Diamonds','♣':'Clubs'}
 export const suits=Object.keys(suitNames)
 // Keep first-attachment order. An Ace with its own card key keeps its own

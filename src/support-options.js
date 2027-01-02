@@ -11,7 +11,7 @@ export function supportOptions({list,seed,available,baseOnly,book=mechanics,exte
   const energy=entries.flatMap(([k,n])=>book[k].type==='Ace'?Array(n).fill(k):[])
   const cap=c=>Math.min(c.limit,available?available[c.key]??0:c.limit)
   const pool=Object.values(book).filter(c=>['Utility','Equipment'].includes(c.type)&&cap(c)>0&&
-    (!baseOnly||c.set===foundation)&&allies.some(u=>u.suit.includes(c.suit)&&
+    (!baseOnly||c.set===(allies.find(x=>x.legendary)?.set??foundation))&&allies.some(u=>u.suit.includes(c.suit)&&
       (!c.lines[0].needsFirstMove||u.offers.includes('benchMove')))&&
     c.lines.every(l=>l.phase!=='action'||pays(energy,l.cost)))
   const setup=c=>c.offers.some(t=>t.startsWith('search')||t==='prizeExchange')

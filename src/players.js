@@ -83,6 +83,7 @@ export function playersUI(host,{button,portrait,label,when,challenge}){
       '<div class="myRecord">'+(r?'<strong>'+t.yourGames+'</strong><br>'+score(r)+run+'<small>'+t.lastSeen+' · '+date(recent(id))+'</small>':t.noGames)+'</div>'+
       (pending?'<p class="dateLine">'+t.rematchInvite+' · '+date(city.invite.at)+'</p>':'')+
       button('askPlayer '+id,t.playNow,'gold')+
+      (host.progress.life.locals[id]?button('illustrate '+id,t.artTitle,'row'):'')+
       (host.collection.free?'':'<div class="cityPages">'+button('coffee '+id,t.talk)+button('activities '+id,t.activities)+'</div>')+
       (r?'<details><summary>'+t.recentGames+'</summary><ul>'+meetings+'</ul></details>':'')+
       '<h3>'+t.playedDecks+'</h3>'+p.decks.map(d=>deckRow(id,d.lead,d)).join('')+

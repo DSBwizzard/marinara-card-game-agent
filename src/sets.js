@@ -8,7 +8,7 @@ const effects=new Map()
 for(const c of Object.values(originals))for(const m of c.moves||[]){
   if(m.effect&&!effects.has(m.effect))effects.set(m.effect,m.text)
 }
-function hit(kind,cost,amount,effect=''){
+export function hit(kind,cost,amount,effect=''){
   const m={kind,cost,amount,effect,text:effects.get(effect)||''}
   if(effect==='wide')return {...m,effect:'',each:true,text:'Hit each opposing Active Character.'}
   if(effect==='twice')return {...m,effect:'',hits:2,text:'Hit the same target twice.'}
@@ -128,7 +128,7 @@ function support(key,name,suit,tags,data){
   const set=key.startsWith('F')?firstMessage:professorMari
   set[key]={key,name,suit,themes:tags.split(' '),...data}
 }
-function utilityText({target,heal,status,damage,draw,mill,dig,recover,arrange,drawIf}){
+export function utilityText({target,heal,status,damage,draw,mill,dig,recover,arrange,drawIf}){
   if(target==='benchShield')return 'Heal target injured friendly Benched Character for '+heal+' HP. Give target friendly Active Character '+status+'.'
   const who={ally:'target friendly Active Character',foe:'target opposing Active Character',
     team:'each friendly Active Character',foes:'each opposing Active Character'}[target]
@@ -137,15 +137,15 @@ function utilityText({target,heal,status,damage,draw,mill,dig,recover,arrange,dr
   if(damage)lines.push('Deal '+damage+' damage to '+who+'.')
   if(status)lines.push('Give '+(damage||heal?'that Character':who)+' '+status+'.')
   const number=n=>({1:'one',2:'two',3:'three',4:'four'})[n]??n
-  if(mill)lines.push('Discard the top '+number(mill)+' cards of your opponent’s deck.')
-  if(dig)lines.push('Discard the top '+number(dig)+' cards of your deck.')
+  if(mill)lines.push('Discard the top '+(mill===1?'card':number(mill)+' cards')+' of your opponent’s deck.')
+  if(dig)lines.push('Discard the top '+(dig===1?'card':number(dig)+' cards')+' of your deck.')
   if(recover)lines.push('If able, return one '+(recover==='Equipment'?'Equipment card':recover)+' from your discard pile to your hand.')
-  if(arrange)lines.push('Look at the top two cards of your deck and put them back in either order.')
   if(draw){
     const condition={knockout:'if this damage knocks out the target',trained:'if that Character has at least three Aces attached',
       diverse:'if your Bench has three distinct full Character names',outfits:'if at least three friendly Characters in play have Equipment'}
     lines.push((draw===1?'Draw a card':'Draw two cards')+(drawIf?' '+condition[drawIf]:'')+'.')
   }
+  if(arrange)lines.push('Look at the top two cards of your deck and put them back in either order.')
   return lines.join(' ')
 }
 function utility(key,name,suit,tags,target,effects){

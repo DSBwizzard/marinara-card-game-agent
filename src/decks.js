@@ -277,6 +277,20 @@ export function buildRival(mari,variant){
   return rival
 }
 export const strategies=Object.fromEntries(rivals.flatMap(m=>variants.map(v=>[m+v,buildRival(m,v)])))
+// The old single multi-draw payoff was stranded in Office's mill list.
+const tuning={
+  M1A:[['S8','N08',1],['S1','V11',3]], M1B:[['H2','N14',1],['ES1','NU3',1]],
+  M2A:[['H5','N14',2],['H5','N16',1],['H8','N16',2],['EH2','NU7',1],['GH1','NU7',2],['G2','GH3',1]],
+  M2B:[['G4','P2BG',1],['D3','N26',2],['E2','NU14',1],['H5','N38',2],['H5','P2B1',1],['H3','P2B1',1],['EH2','NU7',3]],
+  M3A:[['G2','VG5',1]], M3B:[['S8','N07',1]],
+  M4B:[['C7','N36',1]], M5A:[['H10','N13',1]], M5B:[['C4','N35',1]],
+  M6A:[['C4','N31',1]], M6B:[['D3','N29',1],['B6','F13',1]],
+  M7A:[['S1','V08',1]], M7B:[['H3','V12',1]]
+}
+const oldStrategies=Object.fromEntries(Object.entries(strategies).map(([id,d])=>[id,d.list]))
+for(const [id,swaps] of Object.entries(tuning)){
+  for(const swap of swaps)strategies[id].list=change(strategies[id].list,...swap)
+}
 
 // Six stand-alone First Message opponents. The lead is also the lobby portrait.
 // Saved duels replay from a seed. Preserve the exact card order from before
@@ -312,13 +326,35 @@ export const regulars={
   F26:regular('F26','Spare parts','Return gear from the Bench. Replay Offline Cache or equip your attacker.',
     {F26:3,F27:2,F12:2,F13:3,F17:1,C4:3,C1:2,D5:2,E1:3,E2:3,E6:2,FU7:1,E3:2,ED3:1,E7:2,FG3:2,GC3:3,GC2:3,'♦':9,'♣':11})
 }
+// Keep the older recipes for replay. Each visiting Agent now teaches
+// a line playable with First Message and ordinary Aces alone.
+export const priorFoundations={...oldStrategies,...Object.fromEntries(Object.entries(regulars).map(([id,d])=>[id,d.list]))}
+const agentTables={
+  F19:[['N03','N08','N11','N24','N27','S10','B3'],['NU2','NU13','NU20','ES2','NU4'],['NG1','NG3','NG4','GD1'],'♠♦'],
+  F20:[['N10','N33','N37','N30','N07','C2','N36'],['NU17','NU20','NU21','NU4','EC1'],['NG14','NG4','NG2','GC2'],'♣♠'],
+  F22:[['H8','N22','N25','N27','H10','N20','D2'],['NU20','NU11','NU13','NU14','NU8'],['NG9','NG12','NG5','GD1'],'♦♥'],
+  F24:[['N14','N17','N33','N20','N16','N34','H7'],['NU6','NU20','EC3','NU8','NU7'],['NG5','GH3','NG6','NG8'],'♥♣'],
+  F26:[['N31','C4','N29','N36','C1','N39','D5'],['NU18','NU16','NU20','E7','ED3'],['NG15','NG11','GC2','GD1'],'♣♦']
+}
+for(const [form,[partners,tools,gear,pair]] of Object.entries(agentTables)){
+  const list={[form]:3,[pair[0]]:12,[pair[1]]:10}
+  for(const [keys,counts] of [[partners,[3,3,3,2,2,2,1]],[tools,[3,3,2,2,2]],[gear,[2,2,2,1]]])
+    keys.forEach((k,i)=>list[k]=counts[i])
+  if(!validDeck(list))throw Error(form)
+  regulars[form].list=list
+}
+regulars.F20.description='Stock the discard pile, then trade two different Ace suits for a lost Character.'
+regulars.F26.description='Move tools from the Bench to the Active Character who needs them.'
+regulars.DL={form:'DL',title:'Closing Time',description:'Keep your partner supplied with Aces and rotate in fresh help.',
+  quote:'Last hand before I clock out?',list:{DL:3,F10:3,F12:2,D4:3,F13:2,F15:2,V20:2,V19:1,
+    E1:3,E2:3,E3:2,E6:2,FU6:2,VU15:1,G2:2,GC3:2,GC1:2,VG5:1,'♣':10,'♦':12}}
 export const opponents={...regulars,...strategies}
 export const knownOpponents={...opponents,...retiredRivals}
 export function deckFor(list){
   if(!validDeck(list))throw Error('Invalid deck')
   return Object.entries(list).flatMap(([key,count])=>Array(count).fill(key))
 }
-export function opponentDeck(id,previous=false,preReview=false,oldId,previousFinish=false,previousEncounter=false){
+export function opponentDeck(id,previous=false,preReview=false,oldId,previousFinish=false,previousEncounter=false,priorSets=false){
   if(oldId)id=oldId
   if(typeof id==='object')return id
   if(previous&&Object.hasOwn(previousLists,id))return previousLists[id]
@@ -326,5 +362,6 @@ export function opponentDeck(id,previous=false,preReview=false,oldId,previousFin
   if(oldId&&Object.hasOwn(previousRoster,id))return previousRoster[id].list
   if(previousFinish&&opponents[id]?.recipe)return previousRoster[id].list
   if((previousFinish||previousEncounter)&&opponents[id]?.prior)return opponents[id].prior
+  if(priorSets&&Object.hasOwn(priorFoundations,id))return priorFoundations[id]
   return id==='instructor'?instructor:opponents[id].list
 }

@@ -65,7 +65,7 @@ async function run(){
     const stage=async(g)=>{
       await p.locator(tag).evaluate((e,g)=>{e.g=g;e.flash='';e.clear()},g)
     }
-    const {artwork,prints}=await import('../src/art.js')
+    const {artwork,prints,packagedMaster}=await import('../src/art.js')
     const portraits=['pinstripe-m1','fm-m2','fm-m3','mari-golden','fm-m5','fm-m6']
     const newSizes=Object.fromEntries(Object.entries(require('../src/illustrations.json')).map(([id,v])=>[artwork[id],[v.width,v.height]]))
     const checkPortrait=async(el,label)=>{
@@ -77,7 +77,7 @@ async function run(){
         image.src=url
         await image.decode()
         return [image.naturalWidth,image.naturalHeight]
-      },url),label==='fm-rq'?[914,1280]:label==='mari-golden'?[1254,1254]:label==='pinstripe-m1'?[1042,1510]:label.startsWith('pinstripe-')?[1060,1484]:label.startsWith('art-')?newSizes[label]:[720,720])
+      },url),label==='fm-rq'?[914,1280]:label==='mari-golden'?[1254,1254]:label==='pinstripe-m1'?[1042,1510]:label.startsWith('pinstripe-')?[1060,1484]:label.startsWith('folio-')?[3500,980]:label.startsWith('art-')?newSizes[label]??(/^art-vg[1-4]$/.test(label)?[540,756]:[800,1120]):[720,720])
     }
     const painting=key=>prints[key]?'.printArt':'.printArt .art'
     for(const [i,label] of portraits.entries()){
@@ -128,7 +128,7 @@ async function run(){
     assert.equal(await p.locator('.deckTotal').innerText(),'0/60')
     await tap('cardSize')
     await search.fill('')
-    assert.equal(await p.locator('.catalogueItem').count(),250)
+    assert.equal(await p.locator('.catalogueItem').count(),375)
     for(const [i,label] of portraits.entries())await checkPortrait(by('examine M'+(i+1)).locator(painting('M'+(i+1))),label)
     const {retired}=await import('../src/cards.js')
     for(const [key,path] of Object.entries(artwork)){
@@ -136,12 +136,12 @@ async function run(){
         assert.equal(await by('examine '+key).count(),0)
         continue
       }
-      await checkPortrait(by('examine '+key).locator(painting(key)),path)
+      await checkPortrait(by('examine '+key).locator(painting(key)),packagedMaster(key))
     }
     await snap('binder')
     assert.ok((await p.locator('.catalogueItem').first().boundingBox()).height>110)
     await tap('suit ♦')
-    assert.equal(await p.locator('.catalogueItem').count(),66)
+    assert.equal(await p.locator('.catalogueItem').count(),100)
     await tap('suit all')
     const cardType=p.locator('select[aria-label="Card type"]')
     await cardType.selectOption({label:'Aces'})
@@ -367,7 +367,7 @@ async function run(){
       const key=letter+(i+1)
       const occupied=by('slot '+s+' '+i)
       assert.equal(await occupied.locator('.activeStack > .standard[data-card="'+key+'"]').count(),1,key)
-      await checkPortrait(occupied.locator('.printArt'),'art-'+key.toLowerCase())
+      await checkPortrait(occupied.locator('.printArt'),packagedMaster(key))
     }
     await snap('ten-pinstripes')
     const busy=structuredClone(g)
@@ -695,7 +695,7 @@ async function run(){
     const {cards}=await import('../src/cards.js')
     const {strategies,regulars}=await import('../src/decks.js')
     const {legal:available}=await import('../src/duel.js')
-    for(const [want,id,seed] of [['archive','F20',1],['checkout','F26',1],['closeUp','F19',19],['forward','F22',3],['P2AU','M2A',5],['arrange','M4A',23]]){
+    for(const [want,id,seed] of [['archive','F20',1],['checkout','F26',1],['closeUp','F19',5],['forward','F22',3],['P2AU','M2A',23],['arrange','M4A',23]]){
       const match=createGame('L1',(regulars[id]||strategies[id]).list,seed)
       const wanted=a=>a.type===want||a.key===want
       perform(match,{type:'deal',first:1})
@@ -733,7 +733,7 @@ async function run(){
         assert.equal((await state()).players[0].deck[0],action.pick)
       }
     }
-    for(const [want,seed,opponent] of [['findAce',41,'M2B'],['bringIn',43,'M2A']]){
+    for(const [want,seed,opponent] of [['findAce',43,'M2B'],['bringIn',1,'M2A']]){
       const match=createGame(opponent,strategies.M3B.list,seed)
       perform(match,{type:'deal',first:1})
       if(match.phase==='bonus')perform(match,{type:'bonus',count:match.bonus})

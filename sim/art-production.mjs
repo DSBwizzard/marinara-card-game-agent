@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {inventory} from './art-inventory.mjs'
 import {assets,prints,printMaster} from '../src/art.js'
-import {cards,foundation,expansion} from '../src/cards.js'
+import {cards,casino,foundation,expansion} from '../src/cards.js'
 import {starterCards as starter} from '../src/decks.js'
 import {hasFullArt,rarity} from '../src/rarity.js'
 import {sketches} from '../src/sketches.js'
@@ -39,7 +39,7 @@ export function verifyReferences(baseline=reference){
 }
 export function checkBatches(groups=batches){
   const ids=Object.values(groups).flat()
-  assert.equal(ids.length,250,'Expected 250 presentations')
+  assert.equal(ids.length,375,'Expected 375 presentations')
   assert.deepEqual(ids.sort(),Object.keys(cards).sort(),'Missing or repeated IDs in the production queue')
 }
 export const stages=['Brief','Crop','Revise','Ready','Verified']
@@ -58,7 +58,7 @@ export function production(){
   verifyReferences()
   checkBatches()
   const list=inventory()
-  for(const set of [foundation,expansion])assert.equal(list.filter(r=>r.set===set).length,125)
+  for(const set of [casino,foundation,expansion])assert.equal(list.filter(r=>r.set===set).length,125)
   for(const id of Object.keys(reviews))assert.ok(Object.hasOwn(cards,id),'Unknown review '+id)
   for(const [id,study] of Object.entries(studies)){
     assert.ok(cards[id]?.legendary&&!prints[id]&&study.source.endsWith('.webp'),'Remove or update Royal study '+id)

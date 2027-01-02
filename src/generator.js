@@ -1,7 +1,7 @@
 // Experimental, side-effect free. No registered decks, storage, imports from
 // the UI, or full matches are required to generate or inspect a list.
 import {mechanics} from './mechanics.js'
-import {foundation,suits,pays} from './cards.js'
+import {foundation,casino,suits,pays} from './cards.js'
 import {auditDeck,preservesSupport} from './activation.js'
 import {change} from './deck-swap.js'
 
@@ -145,10 +145,10 @@ export function rate(c,weights,list,book,lead){
 }
 export {change}
 export function review({form,list},options={}){
-  const {book=mechanics,weights=priorities(book[form]),baseOnly=book[form].set===foundation,keep={}}=options
+  const {book=mechanics,weights=priorities(book[form]),baseOnly=[foundation,casino].includes(book[form].set),keep={}}=options
   const pair=suits.filter(s=>list[s])
   const lead=book[form]
-  const pool=Object.values(book).filter(c=>ordinary(c)&&(!baseOnly||c.set===foundation)&&matchSuit(c,pair))
+  const pool=Object.values(book).filter(c=>ordinary(c)&&(!baseOnly||c.set===lead.set)&&matchSuit(c,pair))
   const scores=Object.fromEntries(pool.map(c=>[c.key,rate(c,weights,list,book,lead)]))
   const before=auditDeck(list,book)
   const trials=[]

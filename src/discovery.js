@@ -1,8 +1,8 @@
-import {cards,setOf,golden} from './cards.js'
+import {cards,setOf,golden,collectorKeys} from './cards.js'
 import {starterGrant} from './decks.js'
 import {hasFullArt} from './rarity.js'
 
-export const pages=Object.keys(cards)
+export const pages=collectorKeys
 export const pageKeys=set=>pages.filter(k=>setOf(k)===set)
 export const discovered=(state,k,full=false)=>(full?state.foils:state.seen).includes(k)
 export const progress=(state,set)=>pageKeys(set).filter(k=>discovered(state,k)).length

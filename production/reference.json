@@ -1,5 +1,5 @@
 {
-  "frame": "116999442851a12b0fcc405bcbffa3b780f622790f64112cc494cdf0040b2ad9",
+  "frame": "8ac71edf504271098de9799edc37cb5016b5c73e90a53af9739f479f702b81bc",
   "style": "d527a5e37c2828c6657900773e6f4b85305892442b76b7f1396ca8437b54acfd",
   "palette": "bbe058d9e7a90c8dedb23a5b255cab49b1925f27e9c76496393bb4e0adef2c1a",
   "prints": {
@@ -96,7 +96,6 @@
       "crop": 50,
       "standardCrop": 30,
       "full": false,
-      "standardOnly": true,
       "file": "fm-s7.webp",
       "sha256": "3e91a0b7856e41f7adb8f698e980a00c7766ca2f71bf86fb753963478399c712"
     },
@@ -104,7 +103,6 @@
       "crop": 50,
       "standardCrop": 14,
       "full": false,
-      "standardOnly": true,
       "file": "fm-h6.webp",
       "sha256": "5ce2ed8d4525c6d1add6d6176b7f9dde62bbe2b1392dba271cf94b82fc37c694"
     },
@@ -112,7 +110,6 @@
       "crop": 50,
       "standardCrop": 2,
       "full": false,
-      "standardOnly": true,
       "file": "fm-d8.webp",
       "sha256": "03dbc55ed07047c738e59a8a2f0e576c2ae35db8e74b6f2d9ea6bb98aba83f3f"
     },
@@ -120,7 +117,6 @@
       "crop": 50,
       "standardCrop": 30,
       "full": false,
-      "standardOnly": true,
       "file": "fm-c2.webp",
       "sha256": "2d00c37cce94a7740f3307dc75203b3f1b0e92a7b2fbe07a0d6c09129f9c7b96"
     },
@@ -128,7 +124,6 @@
       "crop": 50,
       "standardCrop": 0,
       "full": false,
-      "standardOnly": true,
       "file": "fm-b3.webp",
       "sha256": "bb281d10d8c0afa8d2b3675c8bb5629804148e2726fe30a3146cc6f2d1e7dbec"
     },
@@ -136,7 +131,6 @@
       "crop": 50,
       "standardCrop": 35,
       "full": false,
-      "standardOnly": true,
       "file": "fm-b6.webp",
       "sha256": "ae1602903405c956f5ede776117e9d65d4bfb34a09efbeb9bc5b1f7b3bd8531a"
     },

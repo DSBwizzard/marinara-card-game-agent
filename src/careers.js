@@ -1,5 +1,5 @@
 // Worker only. A job owns its cloned population until the whole round succeeds.
-import {cards,foundation,expansion,golden} from './cards.js'
+import {cards,foundation,expansion,golden,setNames} from './cards.js'
 import {opponents} from './decks.js'
 import {grant,firstReward,winDust,lossDust,dustExtras,canCraft,craft,rewardSet} from './collection.js'
 import {notice} from './discovery.js'
@@ -60,7 +60,7 @@ function settle(p,d,other,otherDeck,result,i,r){
     const score=k=>(p.observed[k]||0)+(cards[k].legendary?3:0)
     candidates.sort((a,b)=>score(b.k)-score(a.k))
     if(candidates.length&&buy(c,candidates[0]))p.bought++
-    if(c.dust>=[1700,900,300][p.experiment]&&buyPack(c,r()<.5?foundation:expansion,r))p.paidPacks++
+    if(c.dust>=[1700,900,300][p.experiment]&&buyPack(c,setNames[Math.floor(r()*setNames.length)],r))p.paidPacks++
     // NPCs have no shop UI or pack presentation to restore.
     c.shop.stock=[]
     c.shop.receipt=null

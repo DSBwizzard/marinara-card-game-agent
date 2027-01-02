@@ -1,12 +1,11 @@
-// Aces High belongs to this browser profile. Never copy a player's decks into
-// Engine chat storage or a shared package directory.
+// Browser saves and host campaigns share the same validation and replay format.
 import {lifeState} from './life.js'
 import {historyState} from './history.js'
 import {observeTable} from './discovery.js'
 import {lessonFor} from './lessons.js'
 import {fitsOpponent} from './generated-list.js'
 import { validDeck } from './cards.js'
-import { starters, opponents, knownOpponents, currentId, previousRoster, previousLists, preReviewLists, lastOriginalRules } from './decks.js'
+import { starters, opponents, knownOpponents, currentId, priorFoundations, previousRoster, previousLists, preReviewLists, lastOriginalRules } from './decks.js'
 import { earlierPrints } from './sets.js'
 import { createGame } from './duel.js'
 import {leagueState,validOffer} from './residents.js'
@@ -22,7 +21,7 @@ import {clearRivalCache} from './rival-cache.js'
 // The original playtest has different decks and legal actions. Never replay
 // or overwrite its saves with this build.
 export const progressKey = 'marinara.cards.professor-mari'
-const currentRules=14
+const currentRules=15
 
 function replay(game,rules,tape) {
   const { list, playerDeck, initialSeed, plays, practice } = game
@@ -55,15 +54,24 @@ function replay(game,rules,tape) {
     if(lesson||!Object.hasOwn(levels,game.difficulty))throw Error('Unknown difficulty')
     duel.difficulty=game.difficulty
   }
+  const priorSets=rules<15||game.priorSets===true
   if((rules===12||game.previousEncounter===true)&&opponents[list]?.prior)duel.previousEncounter=true
   if(game.generated!=null){
-    if(lesson||rules==null||rules<9||!fitsOpponent(list,game.generated,!!old||rules<13||game.previousEncounter===true||game.previousFinish===true))throw Error('Invalid generated opponent')
+    if(lesson||rules==null||rules<9||!fitsOpponent(list,game.generated,!!old||priorSets||game.previousEncounter===true||game.previousFinish===true))throw Error('Invalid generated opponent')
     duel.generated=game.generated
   }
   if(((rules??0)<=lastOriginalRules[source]||game.previousList===true)&&Object.hasOwn(previousLists,source))duel.previousList=true
   if(!duel.previousList&&((rules??0)<=6||game.preReview===true)&&Object.hasOwn(preReviewLists,source))duel.preReview=true
-  const enemy=duel.previousList?previousLists[source]:duel.preReview?preReviewLists[source]:
+  // A historical generated list is already saved. Keep its old validation
+  // boundary only if the current single-set rule would reject it.
+  if(priorSets&&!lesson&&!old&&!game.rival&&!duel.previousList&&!duel.preReview&&!duel.previousEncounter){
+    if(duel.generated?!fitsOpponent(list,duel.generated):
+      priorFoundations[list]&&priorFoundations[list]!==opponents[list]?.list&&
+      !(((rules??0)<12||game.previousFinish)&&opponents[list]?.recipe))duel.priorSets=true
+  }
+  const enemy=duel.priorSets&&!duel.generated?priorFoundations[list]:duel.previousList?previousLists[source]:duel.preReview?preReviewLists[source]:
     old&&previousRoster[source]?previousRoster[source].list:knownOpponents[list]?.list
+  if(game.priorSegment===true||((rules??0)<15&&(playerDeck.RQ||(duel.rival?.list??duel.generated??enemy)?.RQ)))duel.priorSegment=true
   if(!lesson&&((rules??0)<4||game.previousText===true)&&Object.keys(earlierPrints).some(k=>enemy[k]||playerDeck[k]))duel.previousText=true
   if(!lesson&&((rules??0)<8||game.previousTraining===true)&&(enemy?.M4C||playerDeck.M4C))duel.previousTraining=true
   if((rules??0)<5||game.previousRulings===true)duel.previousRulings=true
@@ -129,6 +137,10 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
     }
     // Pre-collection profiles played freely. Include both original Sparks
     // before deriving discoveries so they remain visible on the next load.
+    if((data.rules??0)<15){
+      for(const receipt of [savedCollection?.last,savedCollection?.shop?.receipt])
+        if(receipt&&typeof receipt==='object')receipt.twoSets=true
+    }
     const current = collection(savedCollection===undefined?{free:true,wins:{},legacySpark:true}:
       {...savedCollection,legacySpark:savedCollection?.legacySpark===undefined?true:savedCollection.legacySpark})
     const restored = restore(book)
@@ -214,6 +226,8 @@ export function openProgress(getStorage = () => globalThis.localStorage,tape) {
         ...(g.previousTraining?{previousTraining:true}:{}),
         ...(g.previousRulings?{previousRulings:true}:{}),
         ...(g.previousFieldRules?{previousFieldRules:true}:{}),
+        ...(g.priorSegment?{priorSegment:true}:{}),
+        ...(g.priorSets?{priorSets:true}:{}),
         ...(g.previousFinish?{previousFinish:true}:{}),
         ...(g.previousEncounter?{previousEncounter:true}:{}),
         ...(g.difficulty?{difficulty:g.difficulty}:{}),

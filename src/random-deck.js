@@ -87,7 +87,7 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
   const rand=randomSource(seed)
   const pick=arr=>arr[Math.floor(rand()*arr.length)]
   const capacity=c=>{
-    if(!c||baseOnly&&c.set!==foundation)return 0
+    if(!c||baseOnly&&c.type!=='Ace'&&c.set!==(book[lead]?.set??foundation))return 0
     const n=available?available[c.key]??0:c.limit
     return Number.isSafeInteger(n)&&n>0?Math.min(c.limit,n):0
   }
@@ -198,6 +198,13 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
     while(need>0&&candidates.length){
       const quick=Object.keys(list).some(k=>book[k].type==='Character'&&!book[k].offers.includes('win')&&book[k].offers.includes('quick'))
       const missing=Object.keys(plan).filter(token=>!Object.keys(list).some(k=>k!==leader.key&&book[k].offers.includes(token)))
+      // A forced swap creates an opening, but another low-damage setup
+      // card cannot finish the incoming target. Count reliable pressure
+      // across the whole draft, independently of the leader's name.
+      const attacker=c=>c.lines.some(m=>m.kind==='move'&&m.cost.length<=2&&
+        m.amount*(m.hits||1)>=40&&!m.offers.includes('discardAce'))
+      const pressure=type==='Character'&&!assembly&&Object.entries(list)
+        .reduce((n,[k,count])=>n+(attacker(book[k])?count:0),0)<Math.ceil(goal/2)
       let best=-Infinity,chosen,why
       for(const c of candidates){
         const v=rate(c,focus,list,book,leader)
@@ -205,7 +212,9 @@ export function generate({book=mechanics,seed=1,available,baseOnly=false,lead,pa
         const safety=!quick&&type==='Character'&&c.offers.includes('quick')?30:0
         const payoff=missing.some(k=>v.jobs.includes(k))?10:0
         const penalty=c.offers.includes('prizeExchange')&&!assembly?9:0
-        const value=v.score+safety+payoff-penalty+objective(c)-2.5*Math.log(-Math.log(Math.max(.000001,rand())))
+        const opening=type==='Character'&&!assembly?Math.max(0,(c.hp-85)/9)+
+          Math.max(0,...c.lines.filter(m=>m.kind==='move'&&m.cost.length===1).map(m=>(m.amount||0)*.22)):0
+        const value=v.score+opening+(pressure&&attacker(c)?4:0)+safety+payoff-penalty+objective(c)-2.5*Math.log(-Math.log(Math.max(.000001,rand())))
         if(value>best){best=value;chosen=c;why=v.jobs}
       }
       // Situational Utilities compete for a single play. Start with one

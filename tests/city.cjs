@@ -220,7 +220,7 @@ async function run(engine){
     await act('daily')
     assert.equal(await app.locator('.dispatch').count(),0)
     await act('players')
-    assert.equal(await app.locator('.playerRow').count(),12)
+    assert.equal(await app.locator('.playerRow').count(),13)
     await act('profile M7')
     assert.match(await app.locator('.profile').textContent(),/No games on record/)
     await act('starPlayer')
@@ -228,7 +228,7 @@ async function run(engine){
     await act('close')
     await act('directory')
     const all=await seats()
-    assert.equal(new Set(all.map(v=>v.split(' ')[1])).size,12)
+    assert.equal(new Set(all.map(v=>v.split(' ')[1])).size,13)
     assert.ok(!all.some(x=>x.startsWith('guest L1 ')||x==='guest M1 club'))
     await act(all.find(v=>v.startsWith('guest M4 ')))
     assert.match(await app.locator('.speech').textContent(),/don’t need to attack/)
@@ -252,7 +252,7 @@ async function run(engine){
       await act('pickup')
       const here=await seats()
       assert.deepEqual(here,all.filter(v=>v.endsWith(' '+room)))
-      assert.equal(here.length,3)
+      assert.ok([3,4].includes(here.length))
       await shot(room+'-pickup')
       await act(here[0]);await shot(room+'-guest');await act('listen')
       assert.equal(await app.locator('.plans,.winnings,.address:visible,.invitation .guestPortrait').count(),0)
@@ -452,7 +452,7 @@ async function run(engine){
     await act('shop')
     await shot('card-counter')
     const stock=(await read()).collection.shop.stock
-    assert.equal(stock.length,4)
+    assert.equal(stock.length,5)
     await act('offer 0');await act('holdOffer 0')
     assert.equal((await read()).collection.shop.held.k,stock[0].k)
     await act('exitBrowse');await act('trades')
@@ -491,7 +491,7 @@ async function run(engine){
     await checkRoom('diamond')
     await act('tournament')
     await act('pickup')
-    assert.equal(await guestRows.count(),3)
+    assert.ok([3,4].includes(await guestRows.count()))
     await act('close')
     // A late collection can ask once a day and buy exactly one option.
     const {pageKeys}=await import('../src/discovery.js')
@@ -501,7 +501,7 @@ async function run(engine){
       el.save()
     },pageKeys('First Message').slice(0,100))
     await act('visit city');await act('visit hearts');await act('shop')
-    await act('specialOrder 0')
+    await act('specialOrder 1')
     const request=(await read()).collection.shop.desk
     assert.equal(request.length,3)
     await shot('special-order')
@@ -511,14 +511,14 @@ async function run(engine){
     assert.ok(after.dust<5000)
     assert.equal(after.shop.desk.length,0)
     await load();await act('shop')
-    assert.equal(await by('specialOrder 0').count(),0)
+    assert.equal(await by('specialOrder 1').count(),0)
     assert.deepEqual((await read()).collection,after)
     // Disposable collection with a gap between two familiar Characters and a
     // single copy of a Utility that used to open in the square detail sheet.
     await act('exitBrowse')
     await app.evaluate(el=>{
       const c=el.collection
-      c.seen=['L1','S1','S2','S4','H1','H3','H4','EH5','♠','♥','♦','♣']
+      c.seen=['S8','V06','L1','S1','S2','S4','H1','H3','H4','EH5','♠','♥','♦','♣']
       c.recent=['EH5','L1','S4']
       c.pinned=[]
       c.copies={EH5:1}
@@ -528,7 +528,7 @@ async function run(engine){
       el.save()
     })
     await act('build');await act('catalogue')
-    await section.selectOption('first')
+    await section.selectOption('opening')
     if(phone)for(const [width,height] of [[320,530],[424,680],[390,626]]){
       await p.setViewportSize({width,height})
       const box=await app.locator('.binding').boundingBox()
@@ -542,9 +542,9 @@ async function run(engine){
       fire('touchstart',{touches:[{clientX:190,clientY:145}]})
       fire('touchend',{changedTouches:[{clientX:70,clientY:146}]})
     })
-    await act('examine S4')
+    await act('examine S8')
     await swipe('dialog .printReader')
-    assert.equal(await app.locator('dialog .printFace').getAttribute('data-card'),'H1')
+    assert.equal(await app.locator('dialog .printFace').getAttribute('data-card'),'V06')
     await act('close')
     await swipe('.binding')
     assert.match(await app.locator('.turns').innerText(),/2 \/ /)
@@ -599,7 +599,7 @@ async function run(engine){
     await app.locator('.journal input').fill('Ace')
     assert.equal(await app.locator('.sleeve .feltAce').count(),0)
     await act('albumSearch')
-    await section.selectOption('first')
+    await section.selectOption('opening')
     await act('albumSearch');await app.locator('.journal input').fill('Ace of')
     await act('examine ♦')
     assert.equal(await app.locator('dialog .feltAce i').count(),2)

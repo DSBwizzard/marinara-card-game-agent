@@ -9,7 +9,9 @@ import {normal,seat,rulesFor} from './encounter.js'
 
 const originalGym={...cards.M4C,...namedRules({kind:'Training Partner',
   text:'While this Character is Active and has at least three Aces attached, your partner deals 20 more attack damage.'})}
+const firstSegment={...cards.RQ,moves:cards.RQ.moves.map(m=>m.effect==='breakthrough'?{...m,amount:30}:m)}
 export function duelCard(context,key){
+  if(context?.priorSegment&&key==='RQ')return firstSegment
   if(context?.previousFinish&&cards[key]?.golden)return {...cards[key],...namedRules({kind:'The Golden One',
     text:'You win when you have Mari, the Golden One and all four different Golden limbs in hand at the same time.'})}
   if(context?.previousRoster&&preRosterPrints[key])return preRosterPrints[key]
@@ -610,6 +612,13 @@ function swap(g,from,to,side=g.side){
   }
   for(const u of actives(g.players[1-side]))if(cards[u.key].trigger==='plot')
     enqueue(g,1-side,u,u.key,'plot',{target:idFor(g,incoming)})
+  const observer=g.players[1-side]
+  if(g.turnSide===1-side&&observer.deck.length){
+    for(const u of actives(observer))if(cards[u.key].trigger==='clinical'&&u.clinical!==g.turn){
+      u.clinical=g.turn
+      enqueue(g,1-side,u,u.key,'clinical')
+    }
+  }
 }
 function preventKO(g,side,u){
   const gear=cards[u.gear]
@@ -732,8 +741,8 @@ function finishHand(g,a){
 }
 const sourceOf=(g,t)=>g.players[t.side].b.find(u=>u?.id===t.source)
 const namedTriggers={M3C:'It’s Catching!',M5C:'Trail Guide',M5B:'First Response',TN:'First Response',M2B:'Paper Shredder'}
-const triggerLabels={dealIn:'One for You',countdown:'Countdown to Midnight',quiet:'Keep It Down',closeUp:'Close-Up',endScene:'End Scene',forward:'Call Forwarding',shared:'Shared Moment',photo:'He Noticed Me!!',research:'Research Notes',file:'Paper Trail',salvage:'Trash Panda',lift:'Spotter',bet:'Call Your Shot',learn:'Live and Learn',shiny:'Finders Keepers',encore:'Encore!',fan:'HE PICKED ME!!!',leave:'Paid leave',notes:'Field notes',crowd:'The crowd goes wild',memory:'You forgot someone',plot:'Plot hole',issue:'Standard issue',relay:'Relay',recoilDraw:'Lucky break',onHeal:'Second wind',regen:'Regenerating'}
-export const triggerName=t=>namedTriggers[t.key]||triggerLabels[t.kind]||name(t.key)
+const triggerLabels={clinical:'Clinical Interest',dealIn:'One for You',countdown:'Countdown to Midnight',quiet:'Keep It Down',closeUp:'Close-Up',endScene:'End Scene',forward:'Call Forwarding',shared:'Shared Moment',photo:'He Noticed Me!!',research:'Research Notes',file:'Paper Trail',salvage:'Trash Panda',lift:'Spotter',bet:'Call Your Shot',learn:'Live and Learn',shiny:'Finders Keepers',encore:'Encore!',fan:'HE PICKED ME!!!',leave:'Paid leave',notes:'Field notes',crowd:'The crowd goes wild',memory:'You forgot someone',plot:'Plot hole',issue:'Standard issue',relay:'Relay',recoilDraw:'Lucky break',onHeal:'Second wind',regen:'Regenerating'}
+export const triggerName=t=>namedTriggers[t.key]||(cards[t.key]?.trigger===t.kind&&cards[t.key]?.rules?.[0]?.kind)||triggerLabels[t.kind]||name(t.key)
 function ask(g,side,title,actions,extra={}){
   g.side=side
   g.choice={title,actions,...extra}
@@ -901,6 +910,12 @@ function trigger(g,t){
         donor.gear=null
         effect(g,'transfer',{unit:receiver,from:p.b.indexOf(donor),side:t.side,key:t.equipment})
       }
+      break
+    }
+    case 'clinical':{
+      if(!p.deck.length)break
+      researchDiscard(g,p,p.b.indexOf(u),p.deck.splice(0,1))
+      drawCards(g,t.side,1)
       break
     }
     case 'plot':give(g,actives(g.players[1-t.side]).find(v=>v.id===t.target),'Vulnerable');break
@@ -1506,7 +1521,7 @@ export function perform(g,proposal) {
       g.seats??=script?[0,1].map(()=>seat({conditions:{prizes:2}})):[normal,seat(plan,g.difficulty)]
       deal(g,deckFor(g.playerDeck))
       const teaching=script?.decks[1]??(g.practice==='house'?starter:g.practice==='roller'?houseEdge:null)
-      deal(g,deckFor(teaching??g.rival?.list??g.generated??opponentDeck(g.list,g.previousList,g.preReview,g.previousRoster,g.previousFinish,g.previousEncounter)))
+      deal(g,deckFor(teaching??g.rival?.list??g.generated??opponentDeck(g.list,g.previousList,g.preReview,g.previousRoster,g.previousFinish,g.previousEncounter,g.priorSets)))
       const diff=g.players[1].miss-g.players[0].miss
       // The bonus is optional. Mari stops once she has a second hand’s worth.
       // Reserve the agreed Prizes even in an extreme redraw run.

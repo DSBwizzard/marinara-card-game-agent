@@ -9,8 +9,8 @@ import {generate} from '../src/random-deck.js'
 import {supportOptions,select} from '../sim/support-options.mjs'
 import {battle} from '../sim/duel.mjs'
 
-test('250 mechanical profiles cover every action, replacement, ability, Ace, Equipment and Utility',()=>{
-  assert.equal(Object.keys(book).length,250)
+test('375 mechanical profiles cover every action, replacement, ability, Ace, Equipment and Utility',()=>{
+  assert.equal(Object.keys(book).length,375)
   assert.deepEqual(Object.keys(cards),Object.keys(book))
   for(const [key,c] of Object.entries(cards)){
     const m=book[key]
@@ -66,7 +66,7 @@ test('Review of every official list is deterministic and preserves forms, legali
       assert.ok(validDeck(deck))
       assert.equal(deck[d.form],d.list[d.form])
       for(const s of suits)assert.equal(deck[s],d.list[s])
-      if(!d.variant)assert.equal(setOf(to),foundation)
+      if(!d.variant)assert.equal(setOf(to),setOf(d.form))
     }
     assert.deepEqual(review(d),proposed)
   }
@@ -81,12 +81,16 @@ test('Starter, owned, singleton, base-only, rare shortages and impossible pools'
     assert.ok(canUse(state,list))
     assert.ok(!list.M4)
     assert.ok(canUse(collection({free:false,wins:{}}),generate({available:starter,seed}).list))
-    assert.ok(Object.keys(generate({baseOnly:true,seed}).list).every(k=>setOf(k)===foundation))
+    assert.ok(Object.keys(generate({baseOnly:true,seed}).list).every(k=>suits.includes(k)||setOf(k)===foundation))
   }
   const scarce=generate({available:{S1:1}})
   assert.ok(validDeck(scarce.list)&&scarce.list.S1===1&&scarce.warnings.length)
   assert.throws(()=>generate({available:{}}))
-  assert.throws(()=>generate({lead:'M3',baseOnly:true}))
+  for(const lead of ['M3','DL','F19']){
+    const {list}=generate({lead,baseOnly:true})
+    assert.ok(validDeck(list)&&list[lead])
+    assert.ok(Object.keys(list).every(k=>suits.includes(k)||setOf(k)===setOf(lead)))
+  }
   assert.throws(()=>generate({lead:'M4',available:{M4:1,S1:1}}))
 })
 test('A one-card guest can draw from both sets using existing effects with no theme or name match',()=>{
@@ -137,7 +141,7 @@ test('The support experiment preserves limited collections, set, lead and every 
         if(cards[k].hp||cards[k].type==='Ace')assert.equal(deck[k],list[k])
         if(deck[k]){
           assert.ok(deck[k]<=available[k])
-          if(baseOnly)assert.equal(setOf(k),foundation)
+          if(baseOnly&&!suits.includes(k))assert.equal(setOf(k),setOf(d.form))
         }
       }
     }

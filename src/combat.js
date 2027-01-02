@@ -51,7 +51,7 @@ export function combatVariation({list,lead,baseOnly,available,reasons={}}){
   const usable=d=>validDeck(d)&&preservesSupport(before,auditDeck(d))
   const palette=suits.filter(k=>list[k])
   const pool=Object.values(cards).filter(c=>c.hp&&!c.legendary&&!c.golden&&c.key!==lead&&
-    (!baseOnly||setOf(c.key)===foundation)&&[...c.suit].every(s=>palette.includes(s)))
+    (!baseOnly||setOf(c.key)===setOf(lead))&&[...c.suit].every(s=>palette.includes(s)))
   const byScore=(a,b)=>score(b,cards[lead])-score(a,cards[lead])
   const choices=pool.filter(c=>!list[c.key]).sort(byScore)
   let next=list,count=0
