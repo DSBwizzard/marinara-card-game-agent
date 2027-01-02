@@ -1,12 +1,12 @@
 import {cards,setOf,retired,limit,validDeck,golden,foundation,expansion} from './cards.js'
 import {starterGrant,strategies,knownOpponents,regulars} from './decks.js'
 import {hasFullArt,price} from './rarity.js'
-import {booster,pools} from './booster.js'
+import {booster,receiptCard} from './booster.js'
 
 import {notice,discovered,journal} from './discovery.js'
 import {readShop} from './offers.js'
 
-export const rewardSet=id=>Object.hasOwn(regulars,id)?foundation:expansion
+export const rewardSet=id=>Object.hasOwn(regulars,id)?setOf(regulars[id].form):expansion
 export const winDust=150,lossDust=25
 const collectible=k=>Object.hasOwn(cards,k)&&cards[k].type!=='Ace'
 const record=x=>x&&typeof x==='object'&&!Array.isArray(x)
@@ -38,7 +38,7 @@ export function collection(data={free:false,wins:{},starter:'roller'}){
     !nonnegative(n)||!n||!wins[knownOpponents[id].mari?knownOpponents[id].mari+'A':id]))throw Error('Invalid alternate wins')
   if(last!==null&&(!record(last)||!Object.hasOwn(last.alternate?extraWins:wins,last.id)||!Array.isArray(last.packs)||last.packs.length!==2||
     !last.packs.every(pack=>Array.isArray(pack)&&pack.length===5&&new Set(pack).size===5&&
-      pack.every(k=>typeof k==='string'&&(pools[rewardSet(last.id)].includes(k)||setOf(k)===rewardSet(last.id)&&retired.has(k))))))throw Error('Invalid packs')
+      pack.every(k=>typeof k==='string'&&receiptCard(k,last.twoSets&&last.id==='L1'?foundation:rewardSet(last.id),last.twoSets===true)))))throw Error('Invalid packs')
   if(last?.fullArt!==undefined&&(!Array.isArray(last.fullArt)||last.fullArt.length!==2||
     !last.fullArt.every((k,i)=>k===null||hasFullArt(k)&&last.packs[i].includes(k))))throw Error('Invalid pack editions')
   if(last?.originalGift!==undefined&&(last.originalGift!==knownOpponents[last.id].form||!knownOpponents[last.id].mari||knownOpponents[last.id].variant==='A'||wins[last.id]!==1))throw Error('Invalid previous gift')

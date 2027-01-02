@@ -1,4 +1,4 @@
-import {cards,foundation,expansion} from './cards.js'
+import {cards,casino,foundation,expansion} from './cards.js'
 import {owned} from './collection.js'
 import {hasFullArt,rarity} from './rarity.js'
 import {pageKeys,pages,progress,discovered} from './discovery.js'
@@ -32,8 +32,8 @@ export function albumView(host,{button,print,escape,matches}){
   function render(){
     const e=host.editing,t=host.copy
     const set=e.section||'recent'
-    const sections={recent:t.recent,first:foundation,professor:expansion,pinned:t.pinned,foils:t.fullArt}
-    const selected=set==='first'?first:set==='professor'?second:null
+    const sections={recent:t.recent,opening:casino,first:foundation,professor:expansion,pinned:t.pinned,foils:t.fullArt}
+    const selected=set==='opening'?pageKeys(casino):set==='first'?first:set==='professor'?second:null
     const keys=selected||(set==='foils'?(state.free?pages.filter(hasFullArt):state.foils):
       set==='pinned'?state.pinned:state.free?pages:state.recent)
     const menu=Object.entries(sections).map(([id,label])=>'<option value="'+id+'" '+(id===set?'selected':'')+'>'+label+'</option>').join('')

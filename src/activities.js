@@ -104,9 +104,9 @@ export function activitiesUI(host,{button,label,challenge,propose}){
     person=id
     host.modal('<section class="guests activities"><h2>'+label(id)+'</h2>'+content+'</section>')
   }
-  function show(id){
+  function extras(id){
     const t=host.copy,r=bond(s.life,id),p=s.league.people[id]
-    const action=(cmd,title,css='row')=>button(cmd+' '+id,title,css)
+    const action=(cmd,title)=>button(cmd+' '+id,title,'row')
     const options=[]
     if(r.familiarity){
       if(!s.city.invite&&Object.values(visitors(s.city)).some(row=>row.includes(id)))options.push(action('promise',t.arrange))
@@ -115,8 +115,16 @@ export function activitiesUI(host,{button,label,challenge,propose}){
       options.push(action('personalStory',t.story))
       if(count(s,id))options.push(action('browseGifts',t.swap))
     }
-    panel(id,(r.competition>=4?'<p>“'+t.seriesInvite+'”</p>':'')+action('sitDown',t.duel,'gold')+
-      action('seriesMatch',t.bestThree)+options.join(''))
+    return options.join('')
+  }
+  function show(id){
+    const t=host.copy
+    panel(id,(bond(s.life,id).competition>=4?'<p>“'+t.seriesInvite+'”</p>':'')+button('sitDown '+id,t.duel,'gold')+
+      button('seriesMatch '+id,t.bestThree,'row')+extras(id))
+  }
+  function select(id){
+    person=id
+    return bond(s.life,id).familiarity>0
   }
   function browse(id){
     const t=host.copy
@@ -156,5 +164,5 @@ export function activitiesUI(host,{button,label,challenge,propose}){
       default:return false
     }
   }
-  return {click}
+  return {click,select,more:id=>panel(id,extras(id))}
 }

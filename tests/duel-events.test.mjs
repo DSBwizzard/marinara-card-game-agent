@@ -48,7 +48,7 @@ function field(){
 
 test('Recording a full game preserves every result and RNG state for both starting orders',()=>{
   const ids=Object.keys(knownOpponents).filter(k=>!k.startsWith('retired'))
-  assert.equal(ids.length,20)
+  assert.equal(ids.length,21)
   for(const id of ids)for(const first of [0,1]){
     const live=start(id,17,first),plain=structuredClone(live),tape=new TurnReplay()
     for(let n=0;!live.result&&n<500;n++){

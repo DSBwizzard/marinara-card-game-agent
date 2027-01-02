@@ -1,4 +1,4 @@
-import {cards,validDeck,golden,foundation,expansion} from './cards.js'
+import {cards,validDeck,golden,casino,foundation,expansion} from './cards.js'
 import {opponents} from './decks.js'
 import {collection,grant,canUse} from './collection.js'
 import {booster} from './booster.js'
@@ -43,6 +43,7 @@ export function resident(id,rng){
   for(const d of decks)for(const [k,n] of entries(d)){
     while((c.copies[k]||0)<n)grant(c,k)
   }
+  pack(c,casino,rng)
   pack(c,foundation,rng)
   pack(c,expansion,rng)
   initialize(p)

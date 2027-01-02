@@ -1,18 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {cards,foundation,expansion,setOf} from '../src/cards.js'
+import {cards,casino,foundation,expansion,setOf} from '../src/cards.js'
 import {rarity,price,hasFullArt} from '../src/rarity.js'
 import {booster,pools} from '../src/booster.js'
 import {collection,owned,earned,available,craft,dustOne,surplus,dustExtras,recordResult} from '../src/collection.js'
 import editions from '../src/full-art.json' with {type:'json'}
 import {starter} from '../src/decks.js'
 
-test('Both sets use four collecting tiers. All and only the crowned cards are Legendary',()=>{
-  for(const [set,counts] of [[foundation,[55,35,24,7]],[expansion,[51,35,24,15]]]){
+test('All sets use four collecting tiers. All and only the crowned cards are Legendary',()=>{
+  for(const [set,counts] of [[casino,[55,35,24,7]],[foundation,[59,35,24,7]],[expansion,[51,34,24,16]]]){
     assert.deepEqual(['Common','Uncommon','Rare','Legendary'].map(tier=>
       pools[set].filter(k=>rarity(k)===tier).length),counts)
   }
-  assert.equal(Object.keys(cards).filter(hasFullArt).length,60)
+  assert.equal(Object.keys(cards).filter(hasFullArt).length,371)
   for(const k of Object.keys(cards)){
     assert.equal(rarity(k)==='Legendary',!!cards[k].legendary)
     if(cards[k].legendary)assert.ok(hasFullArt(k),k)
@@ -22,7 +22,7 @@ test('Both sets use four collecting tiers. All and only the crowned cards are Le
 })
 
 test('Directly exercise every rarity and Full Art interval, including the exact boundaries',()=>{
-  for(const set of [foundation,expansion]){
+  for(const set of [casino,foundation,expansion]){
     let legend=0,rare=0,art=0,both=0
     for(let i=0;i<100;i++)for(let j=0;j<100;j++){
       const rolls=[i/100,j/100]
@@ -81,7 +81,7 @@ test('Crafting and dusting use the approved prices on both editions',()=>{
 
 test('An edition is collectible at a full deck limit. Bulk dusting protects Full Arts and the starter',()=>{
   const state=collection({free:false,wins:{},copies:{M4:1,L1:6,S1:2},fullArt:{L1:5},dust:3200})
-  assert.throws(()=>craft(state,'S2',true))
+  assert.throws(()=>craft(state,'♠',true))
   craft(state,'M4',true)
   assert.equal(available(state,'M4'),1)
   assert.equal(owned(state,'M4'),2)
@@ -105,10 +105,10 @@ test('Old receipts, copies and balances load intact. Inconsistent editions are r
   for(const fullArt of [['M1'],['M1','L1'],['P1AG',null]])assert.throws(()=>collection({...old,last:{...old.last,fullArt}}))
 })
 
-test('Thirty per set, all 22 Legends, with the correct tier, set and craft price',()=>{
-  for(const [set,counts] of [[foundation,[7,7,8,8]],[expansion,[15,5,5,5]]]){
+test('All 371 illustrated cards and 30 Legends, with the correct tier, set and craft price',()=>{
+  for(const [set,counts] of [[casino,[7,24,35,55]],[foundation,[7,24,35,59]],[expansion,[16,24,34,51]]]){
     const eligible=Object.values(editions[set]).flat()
-    assert.equal(new Set(eligible).size,30)
+    assert.equal(new Set(eligible).size,pools[set].length)
     assert.deepEqual(eligible.slice().sort(),pools[set].filter(hasFullArt).sort())
     for(const [i,tier] of ['Legendary','Rare','Uncommon','Common'].entries()){
       assert.equal(editions[set][tier].length,counts[i])
@@ -132,7 +132,7 @@ test('Thirty per set, all 22 Legends, with the correct tier, set and craft price
 })
 
 test('Every collectible Full Art can come from a winning pack, survive reload and be won twice',()=>{
-  for(const [set,list] of [[foundation,'F19'],[expansion,'M1A']]){
+  for(const [set,list] of [[casino,'DL'],[foundation,'F19'],[expansion,'M1A']]){
     const all=pools[set].filter(hasFullArt)
     const reached=new Set()
     for(const [roll,tiers] of [[0,['Common','Uncommon']],[.8,['Common','Uncommon','Rare']],[.95,['Legendary']]]){

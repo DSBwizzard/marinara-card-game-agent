@@ -1,8 +1,8 @@
 # Aces High
 
-This project builds a Marinara Engine Agent App for Home → Aces High. Open it on a phone or desktop, or use the expand button inside Aces High to enter Marinara’s fullscreen view. The Agent has a client entry point and UI permission only. Optional conversations use a saved Marinara chat model when you join a table, start a chat or send a response.
+Aces High runs in Marinara Engine under Home → Aces High. Play on a phone or desktop. The Agent uses UI, storage and routes for three host campaigns. Marinara supplies dialogue when you choose to talk.
 
-The two sets contain 250 distinct cards. Play a rival with either starter deck, open boosters and build a deck from your collection, or use Free play to try any list. Read the [rulebook](RULEBOOK.md) or see [development and the game data](DEVELOPMENT.md).
+Collect 375 cards across three sets. Choose one starter, challenge opponents, open boosters and build your own decks. Free play lets you try every card.
 
 ## Agent Organizer
 
@@ -16,13 +16,13 @@ The [GNU Affero General Public License version 3](LICENSE) covers this project, 
 
 [Next playtest checklist](PLAYTEST_CHECKLIST.md) · [Background balance results](output/battles/seven-maris/generated/REPORT.md) · [Art by deck](output/battles/seven-maris/generated/ART.md)
 
-**Local Professor Mari playtest** · [First Message](FIRST_MESSAGE.md) · [Professor Mari and all 14 lists](PROFESSOR_MARI_CARDS.md) · [Collecting and crafting](COLLECTION.md) · [Design and results](PROFESSOR_MARI.md) · [Illustrations](assets/ART.md)
+**Three sets** · [Collector order](src/collector.json) · [Collecting and crafting](COLLECTION.md) · [Balance results](output/battles/three-sets/README.md) · [Campaigns and builds](DEVELOPMENT.md)
 
-[Official sets](OFFICIAL_SETS.md) covers the five new Legendary roles, their counters and the simulation results. Open the [searchable 250-card review](SET_REVIEW.html) to filter the ten playable changes, five isolated tests and two proposals. Existing matches from before the ten card changes keep their earlier costs and effects.
+Earlier two-set design work — [Official sets](OFFICIAL_SETS.md) covers the five new Legendary roles, their counters and the simulation results. Open the [searchable 250-card review](SET_REVIEW.html) to filter the ten playable changes, five isolated tests and two proposals. Existing matches from before the ten card changes keep their earlier costs and effects.
 
-[Compare all 250 card wordings](WORDING_REVIEW.html) and filter by set, card type or adopted ruling. See the [before-and-after balance comparison](output/battles/rulings/COMPARISON.md). Duels started before these rulings retain their previous mechanics through reloads. The [writing guide](CARD_WORDING.md) explains how targets, costs and conditional rewards work.
+[Original two-set wording review](WORDING_REVIEW.html) and filter by set, card type or adopted ruling. See the [before-and-after balance comparison](output/battles/rulings/COMPARISON.md). Duels started before these rulings retain their previous mechanics through reloads. The [writing guide](CARD_WORDING.md) explains how targets, costs and conditional rewards work.
 
-**Separate local profile.** This build uses only `marinara.cards.professor-mari` for the collection, drafts, record, preferences and match. It leaves the original First Message playtest alone. Keep using the same browser profile and Engine origin to resume games.
+**Campaigns.** Choose one of three slots on your Engine. To bring an older browser save across, use the copy option on the device that holds it. The original stays in that browser. When another device advances a campaign, reload its latest move before continuing.
 
 The five replaced Legendary slots keep their IDs and copy counts. Their decks have changed. An earlier Professor Mari match involving one of those five opponents or a player list with a replaced card cannot resume with the new rules. The app retains that match as `archivedGame` on the next save, without awarding a result. Other matches resume normally. The archive has no playback UI.
 
@@ -40,13 +40,13 @@ Visit a building or tap **Who’s playing?** on the map. Each location has three
 
 - **Free play** starts with every card and matchup available. Try the whole expansion here, including the five-piece deck and Discarded Research. Practice and free play leave collection wins and ownership unchanged.
 - **Collection** starts with your choice of Call Your Shot or House Edge and unlimited basic Aces. Each win gives 150 Dust and two five-card boosters from the opponent’s set. A completed loss gives 25 Dust. Leaving a duel gives nothing. The first win against each Mari’s A list grants its Standard form and opens B. Golden A includes all four limbs. B wins pay normal rewards.
-- **Collection** on the city map opens your binder. Browse recent pulls, either set, your favorites or the Full Arts you’ve seen. Face-up play and shop offers reveal cards. The binder keeps your discoveries when you dust your last copy. New profiles start in Collection. Existing profiles keep their mode.
+- **Collection** on the city map opens your binder. Browse recent pulls, any set, your favorites or the Full Arts you’ve seen. Face-up play and shop offers reveal cards. The binder keeps your discoveries when you dust your last copy. New profiles start in Collection. Existing profiles keep their mode.
 - **Two of Hearts** sells single boosters for 200 Dust and individual cards at 25% off the crafting price. Hold one offer while you save. The counter changes each local day or after three Collection wins or losses. See [booster odds, daily orders and pricing](COLLECTION.md).
 - **My decks** shows drafts you can browse in the current mode. Free play lists with unknown cards stay in storage until you discover those cards or return to Free play. If your current deck lacks copies when you switch, Call Your Shot takes its place.
 
 ## Social play
 
-In Collection, open **Two of Hearts → Join them**. Choose a saved chat model on your first visit. Read the exchange, pick a response, type your own or walk away. Tap a name to arrange a game. If a request fails, **Retry** sends it again. **Pickup game** stays available independently of the conversation.
+In Collection, visit **Two of Hearts** and tap the two portraits with the speech bubble. Choose a saved chat model on your first visit. Tap the dialogue to advance, or tap **Reply** to interrupt with your own words. Tap a character to play a game or see their other activities. **×** returns to the room. The city menu lets you change the chat model. You can always go straight to **Pickup game**.
 
 **Who’s playing? → Players** opens profiles. Use **Chat** for a private conversation and **At the table** for match formats, stories and exchanges. **Invite a Character** lets you review a Marinara Character’s personality, art, starting deck and habits before they take a seat. [City playtest notes](CITY_PLAYTEST.md#social-play) cover the rules and what Aces High shares with the model.
 
@@ -60,7 +60,7 @@ After a Collection win, choose **Collect boosters**. Drag either pack, swipe acr
 
 Follow the suit shapes and colors on cards, chips and filters. Clubs are blue, Diamonds orange, Hearts red and Spades black. On dark backgrounds, Spades reverse to white and the other three suits use lighter shades.
 
-[First Message](FIRST_MESSAGE.md) and [Professor Mari](PROFESSOR_MARI_CARDS.md) each have 125 cards. Together they include 129 Characters, 65 Utilities, 52 Equipment and four shared basic Aces. Each Ace powers one matching suit symbol or one ☆. The High Roller leads Call Your Shot (♠♥). The Dealer leads House Edge (♦♣). Both starters and all six First Message opponents use only the base set. All 14 Mari decks mix the two sets.
+Each set has 125 cards. The 375 include 193 Characters, 102 Utilities, 76 Equipment and four basic Aces. Grand Opening (GRO) contains both casino starters and the four shared Aces. First Message (FMS) features Marinara Agents. Professor Mari (PRF) brings the seven Maris and Il Dottore, Meticulous and Il Dottore, Unbound. Only Meticulous starts in the duo list. Both editions share a collector number from 001 to 125 within their set.
 
 1. Choose **Pickup game** at any location. Select a rival to see their strategy. Free play also shows their deck list. Each Mari offers two strategies. The High Roller stays at The Vesper for future challenges. Her card still leads Call Your Shot.
 2. Open **My decks** from your binder or Two of Hearts. Build around a card, start empty or copy a deck. A win unlocks a copy of the rival’s list using only the names you’ve discovered.
@@ -90,7 +90,7 @@ Spark and Surge are neutral Equipment. On an Active Character, Spark deals 10 wh
 
 Professor Mari greets you and offers a guided game. Whether you play or skip the lesson, choose one starter to keep. Tap The High Roller or The Dealer to inspect the printed card before choosing **Call Your Shot** (♠♥) or **House Edge** (♦♣). In the lesson, Mari plays the other starter and guides each move until you take two Prizes. Visit **Mari’s Card Club → Classic Mari → Guided game** to replay either lesson with a loaner deck.
 
-For a new collection, open the **Aces High menu → Start fresh… → Erase my Aces High save**. This permanently resets Aces High in this browser for this Engine address. It clears earned cards, discoveries, Dust, shop history, custom decks, records, the current duel, settings and generated opponents. Mari offers a new starter choice. Existing profiles keep both decks until you reset. Reinstalling the package leaves your browser save in place.
+Starting fresh clears the selected campaign, including its cards, decks, records and current duel. Choose an empty slot to try another starter without erasing progress.
 
 ### Classic Mari practice
 
@@ -124,11 +124,11 @@ Tap the history arrow on the felt to replay the opponent’s latest turn at norm
 
 ## Pinstripe cards
 
-For the 250-card art pass, see the [production workflow](ART_PRODUCTION.md) and [local print room](ART_REVIEW.html). Run `npm run art:proof` to refresh the proofs. The review tools stay outside the Agent package.
+For illustration review, see the [production workflow](ART_PRODUCTION.md) and [local print room](ART_REVIEW.html). Run `npm run art:proof` to refresh the proofs. The review tools stay outside the Agent package.
 
-All 246 non-Ace cards have illustrations. The [production batch](production/ART_REQUESTS.md) adds 69 First Message and 90 Professor Mari illustrations. The four basic Aces keep their suit symbols. Search the editor for a rarity or **Full Art** to see matching cards.
+All 371 illustrated cards have Standard and Full Art prints. The four basic Aces retain their playing-card faces. The release loads the illustrations from bundled assets, including sheets of five independently cropped portraits.
 
-In **Free play → Build decks**, search for **Full Art** to browse all 60 alternate prints. Set filters show 30 from First Message and 30 from Professor Mari. Tap a card to compare editions. Every Legendary, including Superfan and Dr. Quill, can be pulled or crafted in Full Art. **Pinstripe** shows all 185 registered prints. Run `npm run art:gallery` to rebuild the [local comparison gallery](FULL_ART.html).
+Open the [Full Art gallery](FULL_ART.html) locally to compare every illustrated print. It reveals undiscovered cards.
 
 Both rows use Pinstripe cards with live HP. Hold a card, right-click it or press ↑ with the card in focus to read the print alone. Tap the felt to close it. Gold arrows mark available moves. Swap, Borrow and other actions sit below the print. For Professor’s Privilege, tap Borrow and choose a teacher if several qualify, then tap a move on the teacher’s card.
 
@@ -142,8 +142,8 @@ The two editions share [one master illustration](assets/ART.md) and a deck limit
 
 - The downloadable Agent owns the rules, opponents and table. The Engine host owns package validation, Home navigation, fullscreen and serving the declared artwork. A Home update can change the available controls without resetting a pending choice or a search. The main controls follow the host locale in English or Spanish. The authored cards, move descriptions and detailed rules are in English.
 - [Progress](src/progress.js) stores a deck and action log. A reload replays legal moves from the deal seed. Stale tabs and unreadable data disable writes and show a warning. A storage failure still allows in-memory play.
-- The package includes 251 card artwork files, four city files, the host sprite sheet and a separate Ace of Spades tab icon. Aces High uses the Engine’s model picker, generation, Character catalog and sprite routes. The Engine handles provider credentials. Aces High saves its own conversations and model selection in this browser. It leaves Engine chats and global preferences alone. Only the test harness imports staging’s schema and phone core.
-- This build targets Engine 2.5.4 staging at `e32cae975be3434abd780ccdb7746ea4b658db1c`. The package keeps its Engine 2.5.3 minimum and Capability API 1.837. The host implements API 1.878. Staging's official-catalog policy applies to standalone iPhone packages.
+- The package declares 253 assets and a separate Ace of Spades icon. Marinara manages provider credentials. The bundled art works offline.
+- This release requires Capability API 1.877 and an Engine restart. The integration tests use Engine 2.5.4 with API 1.878.
 
 ## Build and test
 
@@ -157,7 +157,7 @@ npm run test:browser
 npm run test:engine
 ```
 
-- The build writes `artifacts/aces-high-0.6.17.zip`. Run the build before the browser or Engine checks.
+- The build writes `artifacts/aces-high-0.6.18.zip`. Run it before the Engine checks. The browser suite creates a separate test build in `artifacts/browser/`.
 - Browser tests need Playwright with Chromium and WebKit. Set `PLAYWRIGHT_MODULE` to the Engine checkout's installed `@playwright/test` directory and optionally `CHROME` to a browser executable. The tests use disposable profiles.
 - Set `MARINARA_ENGINE_ROOT` to a prepared staging checkout with shared built. The default is `../marinara-engine-upstream`. The Engine test installs the ZIP in an in-memory phone filesystem with a synthetic catalog. It verifies every served file, restarts offline and checks again.
 - To exercise an upgrade, also set `CARDS_PREVIOUS_ZIP` to a trusted older Aces High package. The same test installs that version first, checks the update offer and verifies the rollback version after the offline restart.

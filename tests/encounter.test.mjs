@@ -122,9 +122,9 @@ test('Difficulty requests keep independent cache entries and only offer a verifi
   const id='M4A'
   cache.start(id)
   assert.equal(worker.m.difficulty,'Hard')
-  const check={games:190,wins:93,first:45,second:48}
+  const check={games:200,wins:98,first:48,second:50}
   assert.equal(verified(check,'Hard'),false)
-  assert.equal(band(93/190),'Standard')
+  assert.equal(band(98/200),'Standard')
   const result={id,list:opponents[id].list,check,requested:'Hard',difficulty:'Standard',target:.5}
   worker.onmessage({data:{done:true,result}})
   assert.equal(cache.read(id,'Hard'),result)

@@ -1,7 +1,7 @@
 // Print in reference-space units. Only the illustration is raster artwork.
 // Use the host's actual serif metrics so font fallback can change the wrap.
-import {printMaster,prints} from './art.js'
-import {cards,setOf,expansion} from './cards.js'
+import {packagedMaster as printMaster,prints,tileStyle} from './art.js'
+import {cards,setOf,collectorLine} from './cards.js'
 import {escape} from './binder.js'
 
 const felt='#063621', red='#750d12'
@@ -312,9 +312,11 @@ function effect(c,full){
 export function printFace(c,full=prints[c.key]?.full,art=''){
   const print=prints[c.key]??{standardOnly:true,crop:50}
   if(print.standardOnly)full=false
-  const code=(setOf(c.key)===expansion?'PM':'FMS')+' · '+c.key
+  const code=collectorLine(c.key)
   const {crop,square,standardCrop=crop,fullWindow}=print
   const wide=full&&fullWindow
+  const master=printMaster(c.key)
+  const y=full?(fullWindow?.y??crop)+'%':master?standardCrop+'%':`var(--study-crop-${c.key},${standardCrop}%)`
   const framing=wide?`--art-width:${wide.width??100}%;--underlay:${wide.underlay??152}%;`:''
   const [codeX,codeY]=!full?[48,1462]:c.legendary?[52,1457]:[36,1469]
   const info=c.moves?[c.hp+' HP',c.passive,...c.moves.map(m=>
@@ -322,8 +324,8 @@ export function printFace(c,full=prints[c.key]?.full,art=''){
   )].filter(Boolean).join('. '):c.text
   const label=[c.name,c.suit,c.legendary?'Legendary '+c.type:c.type,info,c.flavor,code].filter(Boolean).join(' · ')
   return `<span class="printFace ${full?'bleed':'standard'} ${c.type}" data-card="${c.key}" role="img" aria-label="${escape(label)}"
-      style="--painting:${art?'none':'var(--'+printMaster(c.key)+')'};--crop:${full?fullWindow?.y??crop:standardCrop}%;${full?framing:windowStyle}">
-    <span class="printArt${wide?' wide':square?' square':''}">${art}</span>
+      style="--painting:${art?'none':'var(--'+(master??'study-'+c.key)+')'};--crop:${y};${full?framing:windowStyle}">
+    <span class="printArt${wide?' wide':square?' square':''}"${!art&&tileStyle(c.key)?' style="'+tileStyle(c.key)+'"':''}>${art}</span>
     <svg aria-hidden="true" viewBox="0 0 1060 1484" xmlns="http://www.w3.org/2000/svg">
       ${full||c.legendary?'':frame(c.type==='Equipment')}
       ${title(c,full)}${c.moves?actions(c,full):effect(c,full)}

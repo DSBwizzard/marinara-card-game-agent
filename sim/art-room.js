@@ -1,5 +1,5 @@
 import {cards} from '../src/cards.js'
-import {assets,prints} from '../src/art.js'
+import {packageAssets as assets,prints} from '../src/art.js'
 import {cardPrint} from '../src/card-view.js'
 import {printFace,activePrint,printPaints} from '../src/pinstripe.js'
 import felt from '../src/felt.css'

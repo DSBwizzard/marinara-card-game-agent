@@ -44,6 +44,7 @@ const ability={
   salvage:['discardGear gear','recoverGear',{event:'ownGearLeavesForDiscard',target:'differentDiscardedEquipmentName'}],
   trash:['discardGear','attackBonus',{if:'ownDiscardEquipmentCount',per:10,cap:30}],
   memory:['discardCharacter','recoverCharacter',{event:'ownKO',target:'anotherDiscardedCharacter'}],
+  clinical:['forceSwap','partnerMill selfMill singleDraw',{event:'enemySwappedIn',target:'self',draw:1}],
   plot:['forceSwap','Vulnerable negative',{event:'enemySwappedIn',target:'incomingEnemy'}],
   issue:['swap gear','transferGear',{zone:'field',event:'friendlySwap',if:'incomingCanWear',from:'outgoing',target:'incoming'}],
   forward:['swap enemyBench','forceSwap',{event:'selfSwappedIn',target:'enemyActive',choice:'opponentPicksReserve'}],
@@ -51,7 +52,7 @@ const ability={
   taunt: ['','redirect',{if:'active',target:'enemySingleTargetAttacks'}],
   golden:['searchCharacter prizeExchange recoverCharacter select singleDraw multiDraw','win',{zone:'hand',allDifferent:golden,reveal:'afterCleanup',holdUntil:'nextTurnStart'}]
 }
-const onceOwn=words('review membership souvenir dealIn bet archive checkout lend closeUp research photo encore lift notes shiny salvage forward shared')
+const onceOwn=words('clinical review membership souvenir dealIn bet archive checkout lend closeUp research photo encore lift notes shiny salvage forward shared')
 function passive(c){
   const id=c.golden?'golden':c.lend?'lend':c.taunt?'taunt':c.trigger
   const [w,o,data]=checked(ability,id)

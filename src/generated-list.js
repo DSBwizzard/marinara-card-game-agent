@@ -8,7 +8,7 @@ export function fitsOpponent(id,list,legacy=false){
   if(!Object.hasOwn(legacy?knownOpponents:opponents,id)||!validDeck(list))return false
   if(!legacy&&Object.keys(list).some(k=>retired.has(k)))return false
   const d=knownOpponents[id]
-  if(!list[d.form]||(!d.variant&&!Object.keys(list).every(k=>setOf(k)===foundation)))return false
+  if(!list[d.form]||(!legacy&&!d.variant&&!Object.keys(list).every(k=>suits.includes(k)||setOf(k)===setOf(d.form))))return false
   if(golden.includes(d.form)&&!golden.every(k=>list[k]===1))return false
   if(!legacy&&!seat(d).prizes&&Object.keys(list).some(k=>mechanics[k].offers.includes('prizeExchange')))return false
   return suits.some(k=>list[k])

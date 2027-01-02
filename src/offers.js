@@ -1,8 +1,8 @@
-import {foundation,expansion,retired,setOf} from './cards.js'
-import {pools} from './booster.js'
+import {setNames,retired} from './cards.js'
+import {pools,receiptCard} from './booster.js'
 import {hasFullArt,rarity,price} from './rarity.js'
 
-export const sets=[foundation,expansion]
+export const sets=setNames
 export const stock=sets.flatMap(set=>pools[set])
 const special=[stock.filter(k=>rarity(k)==='Rare'),stock.filter(k=>rarity(k)==='Legendary'),stock.filter(hasFullArt)]
 export const quote=(item,discount=.25)=>Math.round(price(item.k,item.full).craft*(1-discount))
@@ -38,9 +38,9 @@ export function readShop(shop={}){
   const item=o=>o&&typeof o.k==='string'&&(retired.has(o.k)||Object.values(pools).some(keys=>keys.includes(o.k)))&&typeof o.full==='boolean'&&(!o.full||hasFullArt(o.k))&&(o.sold===undefined||o.sold===true)
   const valid=(items,n)=>Array.isArray(items)&&items.length<=n&&items.every(item)&&new Set(items.map(o=>o.k)).size===items.length
   if(![day,played,asked].every(n=>Number.isSafeInteger(n)&&n>=0)||asked>day||
-    !valid(stock,4)||!valid(desk,3)||desk.some(o=>o.full)||held!==null&&(!item(held)||held.sold)||
+    !valid(stock,sets.length+2)||!valid(desk,3)||desk.some(o=>o.full)||held!==null&&(!item(held)||held.sold)||
     receipt!==null&&(!sets.includes(receipt.set)||!Array.isArray(receipt.pack)||receipt.pack.length!==5||
-      new Set(receipt.pack).size!==5||!receipt.pack.every(k=>pools[receipt.set].includes(k)||retired.has(k)&&setOf(k)===receipt.set)||
+      new Set(receipt.pack).size!==5||!receipt.pack.every(k=>receiptCard(k,receipt.set,receipt.twoSets===true))||
       receipt.full!==null&&(!receipt.pack.includes(receipt.full)||!hasFullArt(receipt.full))))throw Error('Invalid counter')
   return {day,played,stock,held,desk,asked,receipt}
 }

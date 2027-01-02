@@ -11,6 +11,12 @@ export const profiles={
   M6:mari('raccoon','Salvages Equipment, throws it and finds a second use for it. Rummages through the lost-and-found for her human. An exceptionally sharp judge of what people overlook.','hrrrrk. gimme the broken one. the GOOD spring is in the broken one.'),
   M7:mari('party','This is the same person as After-Party Mari, out celebrating. Gets the table cheering in time for her partner’s third attack. Wants the quiet person at the edge of the group to feel included.','I have a secret. COME CLOSER. Oh my god was that my outside voice?'),
   M7B:mari('hungover','Goes by After-Party Mari here. Same person and memories as Party Mari. Sits out a round to recover while her partner handles the attack.','please put the chips down one at a time. thank you.'),
+  DL:{
+    description:'The Dealer works the evening tables at The Vesper. On his break he plays for the sheer pleasure of sitting on the other side of the felt.',
+    personality:'Patient with beginners and a wicked mimic of the regulars. He notices everything people do with their hands. He has a dry sense of humour, keeps a tally of improbable coincidences and will gladly miss the last tram home for a good rematch. His father ran a watch repair counter and taught him the pleasure of doing one small thing beautifully a thousand times. He still takes a watch apart when he needs to think. People often mistake his silence for disapproval. If he catches that happening he tells them about the night he dealt himself into a game by accident. He loves the piano player’s terrible jokes and has never confessed that he writes half of them.',
+    atTheTable:'He likes giving his partner an Ace to draw a card and striking second. He deals with his left hand.',
+    example:['Sorry. Force of habit. It’s your deal.', 'I can hear you counting. You’re one short.']
+  },
   L1:{
     description:'The High Roller hosts the private tables at The Vesper. A consummate card mechanic in an immaculate suit, she can cut to any card in an exhibition. In a real game she offers the cut to her guest. She stays at the casino.',
     personality:`She lives for the second between a confident prediction and the reveal. She wants to know what made you sure. Watching someone change their mind for a good reason delights her even more than catching a bluff. Her favourite guests can make her put her own reputation on the line.

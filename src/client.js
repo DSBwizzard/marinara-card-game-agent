@@ -1,5 +1,8 @@
 import {guestSprite} from './locals.js'
 import {clubDamage} from './starter-printings.js'
+import {artStudio} from './art-studio.js'
+import {expansionUI} from './expansion-ui.js'
+import studioCSS from './art-studio.css'
 import editorCSS from './deck-editor.css'
 import {cards,pays,statusText,negatives,aceStacks,golden} from './cards.js'
 import {createGame,damage,legal,perform,who,front,bench,moveFor,openingTeam,duelCard} from './duel.js'
@@ -28,13 +31,14 @@ import cityCSS from './city.css'
 import socialCSS from './social.css'
 import playersCSS from './players.css'
 import {cityUI} from './city.js'
-import {assets,prints,printMaster,paintingRevision} from './art.js'
+import {packageAssets as assets,prints,packagedMaster as printMaster,paintingRevision} from './art.js'
 import {printPaints,activePrint} from './pinstripe.js'
 import printCSS from './pinstripe.css'
 
 import {collectionUI,escape,specialRules} from './binder.js'
 import {rulesFor} from './encounter.js'
 import {openProgress} from './progress.js'
+import {campaignHost} from './campaign-ui.js'
 import {canUse,openRival,recordResult,winDust,lossDust} from './collection.js'
 import {messages} from './locale.js'
 import {symbol,face,cardPrint} from './card-view.js'
@@ -89,15 +93,15 @@ ${previousFinish?'':'<p><b>Finish.</b> Resolve end-of-turn effects. If you hold 
 <p>Tap a Character to read the print. Tap a lit move to use it. Tap a condition badge or an Equipment stripe on the table to inspect it. Tap outside a card to close it.</p>`
 
 class CardsTable extends HTMLElement {
-  constructor(){
+  constructor(campaign=null){
     super()
     this.attachShadow({mode:'open'})
-    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${playersCSS}\n${openingCSS}\n${journalCSS}\n${editorCSS}\n${scenesCSS}\n${socialCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
+    this.shadowRoot.innerHTML=`<style>${css}\n${printCSS}\n${framingCSS}\n${feltCSS}\n${motionCSS}\n${cityCSS}\n${playersCSS}\n${openingCSS}\n${journalCSS}\n${editorCSS}\n${scenesCSS}\n${socialCSS}\n${studioCSS}</style>${printPaints}<div class="table"><main></main><aside role="status" hidden></aside><dialog></dialog></div>`
     this.root=this.shadowRoot.querySelector('.table')
     this.main=this.root.querySelector('main')
     this.dialog=this.root.querySelector('dialog')
     this.replay=new TurnReplay()
-    this.dialog.addEventListener('cancel',e=>{e.preventDefault();this.close()})
+    this.dialog.addEventListener('cancel',e=>{e.preventDefault();if(!this.city.back())this.close()})
     this.root.addEventListener('error',e=>{
       if(e.target.matches?.('.localSprite img'))e.target.remove()
     },true)
@@ -128,7 +132,7 @@ class CardsTable extends HTMLElement {
         return this.dialog.open?this.close():this.motion.stop()
       }
       if(e.key==='Escape'&&(this.pick||this.dialog.open)){
-        e.stopPropagation();e.preventDefault();this.clear()
+        e.stopPropagation();e.preventDefault();if(!this.city.back())this.clear()
       }else if(e.key==='Escape'&&(this.editing?.drawer||this.editing?.costSuit)){
         e.stopPropagation();e.preventDefault();this.click('hideCards')
       }else if(e.key==='Escape'&&this.city.active&&!this.editing){
@@ -141,7 +145,14 @@ class CardsTable extends HTMLElement {
     this.toys=new TableToys(this)
     this.opening=new Opening(this,button)
     this.copy=messages()
-    this.progress=openProgress(undefined,this.replay)
+    this.studio=artStudio(this,button)
+    if(typeof __SET_PILOT__!=='undefined'&&__SET_PILOT__)this.library=expansionUI(this,__SET_PILOT__)
+    this.campaign=campaign
+    this.progress=openProgress(campaign?()=>campaign.storage:undefined,this.replay)
+    if(campaign){
+      this.progress.stats.fast=campaign.device.fast===true
+      this.toys.muted=campaign.device.muted===true
+    }
     this.bindProfile()
   }
   bindProfile(){
@@ -170,6 +181,7 @@ class CardsTable extends HTMLElement {
     this.toys.stop()
     this.toys.muted=false
     this.replay.reset(null)
+    this.studio.clear()
     this.editing=null
     this.flash=''
     this.resultDust=0
@@ -191,7 +203,7 @@ class CardsTable extends HTMLElement {
       body='<section class="firstTable">'+sprite('M1')+'<div class="dealBody"><header><h1 tabindex="-1">Professor Mari</h1><p>'+
         (invitation?t.inviteLine:this.intro==='play'?t.pickLine:t.skipLine)+'</p></header>'+choices+'</div></section>'
     }
-    return '<div class="town firstDeal"><nav>'+this.fullMarkup+'</nav>'+body+'</div>'
+    return '<div class="town firstDeal"><nav>'+(this.campaign?button('campaigns',t.campaigns,'link'):'')+this.fullMarkup+'</nav>'+body+'</div>'
   }
   starterAction(action,id,next){
     const t=this.copy
@@ -262,7 +274,7 @@ class CardsTable extends HTMLElement {
     this.draw()
     this.schedule()
   }
-  disconnectedCallback(){this.city.cancel();this.leagueWorker.stop();this.rivalCache.stop();clearTimeout(this.timer);this.motion?.stop();this.dialog.close();this.opening.stop();this.toys.stop()}
+  disconnectedCallback(){this.library?.stop();this.studio.clear();this.city.cancel();this.leagueWorker.stop();this.rivalCache.stop();clearTimeout(this.timer);this.motion?.stop();this.dialog.close();this.opening.stop();this.toys.stop()}
   get volatile(){return !!this.progress.problem}
   hostProps(){
     const {packageId,packageVersion,browserFullscreen,localization}=this.capabilityProps||{}
@@ -272,6 +284,7 @@ class CardsTable extends HTMLElement {
     if(version!==this.artVersion){
       this.artVersion=version
       for(const asset of assets){
+        if(this.library?.external.has(asset))continue
         const name='--'+asset.split('.')[0]
         if(!version){this.root.style.removeProperty(name);continue}
         const src='/api/capability-packages/cards/assets/'+asset+'?v='+encodeURIComponent(version)+(paintingRevision[asset]?'&art='+paintingRevision[asset]:'')
@@ -289,6 +302,7 @@ class CardsTable extends HTMLElement {
     const before=this.copy
     this.copy=messages(localization?.locale??this.lang)
     this.root.lang=this.copy===messages()?'en':'es'
+    this.library?.start(version)
     const previousButton=this.fullMarkup
     this.full=!!browserFullscreen?.active
     this.fullMarkup=this.fullButton()
@@ -340,6 +354,7 @@ class CardsTable extends HTMLElement {
   get reduced(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
   schedule(){
     clearTimeout(this.timer)
+    if(this.library?.waiting||this.campaign?.error)return
     if(this.g?.side===1&&!this.g.result&&!this.dialog.open&&this.isConnected&&!this.motion){
       const delay=opponentDelay(this.stats.fast,this.reduced)
       this.timer=setTimeout(()=>this.apply(lessonFor(this.g)?legal(this.g)[0]:this.g.rival?rivalMove(this.g,this.progress.league):think(this.g)),delay)
@@ -395,6 +410,7 @@ class CardsTable extends HTMLElement {
     else finish()
   }
   close(){
+    this.studio.cancel()
     this.city.cancel()
     if(this.motion){this.dialog.close();this.motion.resume();return}
     if(this.g?.choice&&!this.g.side)return this.decision()
@@ -404,6 +420,7 @@ class CardsTable extends HTMLElement {
   cardName(key){return cards[key].name}
   clear(){this.pick=null;this.close();this.draw()}
   modal(content,required=false,label=''){
+    this.studio.cancel()
     this.motion?.pause()
     clearTimeout(this.timer)
     this.dialog.innerHTML=`<article>${required?'':ib('close',this.copy.close)}${content}</article>`
@@ -421,9 +438,12 @@ class CardsTable extends HTMLElement {
       ${button('guide',t.guide,'row')+button('deck',t.yourDeck,'row')+button('history',t.history,'row',this.g?.log?.length?'':'disabled')}
       ${button('speed',t.pace+' · '+(this.stats.fast?t.fast:t.normal),'row')}
       ${button('sounds',t.tableSounds+' · '+(this.toys.muted?t.off:t.on),'row')}
+      ${this.library?button('setUpdate',t.setUpdate,'row'):''}
+      ${this.city.active&&!this.collection.free?button('changeVoice',t.chatModel,'row'):''}
       ${this.g&&!this.g.result?button('abandon',lessonFor(this.g)?t.leaveLesson:t.leave,'row danger'):''}
-      <p class="hint">${this.volatile?t[this.progress.problem]:t.storage}</p>
-      ${button('startFresh',t.startFresh,'row danger')}`)
+      ${this.campaign?button('campaigns',t.campaigns+' · '+this.campaign.slot,'row')+
+        '<p class="hint" role="status" data-sync>'+(this.campaign.dirty?t.saving:t.synced)+'</p>':
+        '<p class="hint">'+(this.volatile?t[this.progress.problem]:t.storage)+'</p>'+button('startFresh',t.startFresh,'row danger')}`)
   }
   coin(){
     const g=this.g
@@ -805,13 +825,16 @@ class CardsTable extends HTMLElement {
   }
   click(value){
     if(!value)return
+    if(value==='campaigns')return this.campaign?.leave()
     if(value.startsWith('loot '))return this.opening.act(value.slice(5))
     const [action,arg,arg2,arg3]=value.split(' '),g=this.g,s=this.stats,i=Number(arg)
     const p=g?.players[0]
     if(this.collection.starter==='pending'&&!['full','close'].includes(action))return this.starterAction(action,arg,arg2)
+    if(action==='illustrate')return this.studio.open(arg)
     if(this.city.click(action,arg,arg2)!==false||this.binder.click(action,arg,arg2)!==false)return
     switch(action){
       case 'menu':return this.menu()
+      case 'setUpdate':return this.library?.check()
       case 'startFresh':{
         const t=this.copy
         return this.modal('<h2>'+t.resetTitle+'</h2><p>'+t.resetScope+'</p><p><strong>'+t.resetWarning+'</strong></p>'+
@@ -832,7 +855,7 @@ class CardsTable extends HTMLElement {
         this.binder.refreshEdition(arg)
         return
       }
-      case 'close':return this.close()
+      case 'close':if(!this.city.back())this.close();return
       case 'cancel':return this.clear()
       case 'teach':{
         const choices=Object.entries(starters).map(([id,d])=>'<div>'+button('guided '+id,this.print(d.leader,false),'sheetCard','aria-label="'+d.title+'"')+button('guided '+id,d.title,'gold')+'</div>').join('')
@@ -888,8 +911,8 @@ class CardsTable extends HTMLElement {
         if(lessonFor(g))return this.modal('<h2>'+this.copy.leaveLesson+'?</h2><p>'+this.copy.returnLesson+'</p>'+button('leave',this.copy.leaveLesson,'row')+button('close',this.copy.keep,'gold'))
         return this.modal(`<h2>${this.copy.leave}?</h2><p>${this.copy.leaveHelp}</p>${button('leave',this.copy.confirmLeave,'row danger')+button('close',this.copy.keep,'gold')}`)
       case 'leave':settle(this.progress,this.g,true);this.city.leave();this.g=null;this.save();return this.clear()
-      case 'speed':s.fast=!s.fast;this.save();return this.menu()
-      case 'sounds':this.toys.muted=!this.toys.muted;return this.menu()
+      case 'speed':s.fast=!s.fast;this.campaign?this.campaign.preferences(this):this.save();return this.menu()
+      case 'sounds':this.toys.muted=!this.toys.muted;this.campaign?.preferences(this);return this.menu()
       case 'prizes':return this.modal('<h2>Prizes</h2><p>Each knockout lets you take one of your Prizes into your hand. Claim all of them to win.</p>'+specialRules(rulesFor(g,1)))
       case 'stock':{
         if(!i)return this.click('deck')
@@ -950,4 +973,9 @@ class CardsTable extends HTMLElement {
     }
   }
 }
-if(!customElements.get('marinara-capability-cards'))customElements.define('marinara-capability-cards',CardsTable)
+if(!customElements.get('marinara-capability-cards')){
+  if(typeof __HOST_CAMPAIGNS__!=='undefined'&&__HOST_CAMPAIGNS__){
+    customElements.define('aces-high-table',CardsTable)
+    customElements.define('marinara-capability-cards',campaignHost(CardsTable))
+  }else customElements.define('marinara-capability-cards',CardsTable)
+}

@@ -36,7 +36,7 @@ figcaption{text-align:center;padding-bottom:8px;color:#ffe3ab}
 dialog form{text-align:center;margin-top:14px}
 @media(max-width:620px){dialog div{grid-template-columns:1fr}dialog{padding:10px}dialog form{position:sticky;bottom:0}}
 </style></head><body>
-<main><header><div><h1>Full Art collection</h1><p>60 editions · 21 Legendaries · Select a card to compare both prints.</p></div><nav aria-label="Rarity"></nav></header></main>
+<main><header><div><h1>Full Art collection</h1><p>371 editions · 30 Legendaries · Select a card to compare both prints.</p></div><nav aria-label="Rarity"></nav></header></main>
 <dialog aria-label="Compare editions"><div></div><form method="dialog"><button>Close comparison</button></form></dialog>
 <script>${script.outputFiles[0].text.replaceAll('</script','<\\/script')}</script></body></html>`)
 console.log('Open FULL_ART.html next to assets/')

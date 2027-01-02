@@ -20,6 +20,7 @@ const cast={
  F22:[2,2,'The best calls come in right after the last train.','There’s a gentleman who calls just to tell me how his cat did at cards.'],
  F24:[3,1,'I’m trying to get a photo of everyone who plays here.','Every time I count us in, someone makes a face. I think I’ll keep those.'],
  F26:[1,2,'I made a deck box out of a broken clock.','It still ticks when I’m deciding what to play. Drives people up the wall.'],
+ DL:[2,1,'We found a chip in the piano last night.','I asked the pianist how it got there. He said he takes requests.'],
  L1:[1,3,'I learned to cut a deck before I learned to tie my shoes.','My first audience was the coat check. Toughest crowd I ever had.']
 }
 export const nameOf=(life,id)=>life.locals[id]?.name||(id==='M4'?'Golden Mari':cards[id]?.name.split(',')[0])||'Player'

@@ -1,4 +1,9 @@
 .bleed[data-card="M7"] .printArt{top:4%}
 .bleed[data-card="M7B"] .printArt{background-position:50% 100%}
 /* Start the portrait below the title without moving the rules gradient. */
+.bleed[data-card="V05"] .printArt{box-sizing:border-box;background-origin:content-box;padding-top:7%;background-position:center top}
 .bleed[data-card="RQ"] .printArt{box-sizing:border-box;background-origin:content-box;padding-top:14%}
+
+/* Leave the eyes clear of the Royal title strip. */
+.bleed:is([data-card="N01"],[data-card="V02"],[data-card="V03"],[data-card="V04"],[data-card="RQ2"]) .printArt{box-sizing:border-box;background-origin:content-box;padding-top:13%;background-position:center top}
+.bleed:is([data-card="V07"],[data-card="V08"],[data-card="V09"],[data-card="V17"],[data-card="V21"],[data-card="N25"],[data-card="N06"]) .printArt{box-sizing:border-box;background-origin:content-box;padding-top:9%;background-position-y:top}

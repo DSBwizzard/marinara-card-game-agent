@@ -82,8 +82,8 @@ export function cityUI(host,{button,face,ib}){
     choose(id,haunts[id][0],'pickupRequest',mode)
   }
   const players=playersUI(host,{button,portrait,label,when,challenge})
-  const cafe=cafeUI(host,{button,label,portrait,when,challenge,propose})
   const activities=activitiesUI(host,{button,label,challenge,propose})
+  const cafe=cafeUI(host,{button,label,when,challenge,propose,activities})
   const imports=importsUI(host,{button})
   function clockBar(){
     const t=host.copy,note=state.invite
@@ -119,7 +119,7 @@ export function cityUI(host,{button,face,ib}){
     const overlay=!!selection||!!speaking
     const mode=inventory.free?t.free:inventory.dust.toLocaleString(host.root.lang)+' '+t.dust
     const top=map?paper('catalogue',t.collection,'collection')+paper('modes',mode+' ▾','dust'):
-      paper('visit city',t.city,'next')+'<h1>'+icon(locations[room][1])+name(room)+'</h1>'
+      paper('visit city',t.city,'next')
     const nav='<nav>'+ib('menu',t.menu)+host.fullMarkup+'</nav>'
     const step=transition
     transition=''
@@ -345,7 +345,7 @@ export function cityUI(host,{button,face,ib}){
     }
   }
   return {
-    render,click,resultLinks,offer,deckName,refresh:players.refresh,cancel(){cafe.cancel();imports.cancel()},
+    render,click,resultLinks,offer,deckName,refresh:players.refresh,back:cafe.back,cancel(){cafe.cancel();imports.cancel()},
     assembled:()=>'<div class="hero assembled"><div>'+['RA','LA','RL','LL','M4'].map(k=>face(k)).join('')+'</div></div>',
     get terms(){return terms},
     get quick(){return quick},

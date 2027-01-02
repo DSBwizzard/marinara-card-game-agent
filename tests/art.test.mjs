@@ -23,14 +23,14 @@ test('each printed passive has its own heading and keeps the complete descriptio
   assert.match(duelCard({previousTraining:true},'M4C').rules[0].text,/at least three Aces/)
 })
 
-test('one production slot per gameplay ID and both sets covered',()=>{
+test('one production slot per gameplay ID and all three sets covered',()=>{
   const rows=production()
-  assert.equal(rows.length,250)
+  assert.equal(rows.length,375)
   assert.equal(rows.filter(r=>r.type==='Basic Ace').length,4)
   assert.equal(rows.filter(r=>r.reference).length,20)
-  assert.equal(rows.filter(r=>r.full).length,60)
+  assert.equal(rows.filter(r=>r.full).length,371)
   assert.deepEqual(rows.filter(r=>r.full&&!r.collectible).map(r=>r.id),[])
-  assert.equal(rows.filter(r=>r.tier==='Legendary').length,22)
+  assert.equal(rows.filter(r=>r.tier==='Legendary').length,30)
   const duplicate=structuredClone(batches)
   const ids=Object.values(duplicate)[0]
   ids[1]=ids[0]
@@ -39,12 +39,12 @@ test('one production slot per gameplay ID and both sets covered',()=>{
 test('reference lock covers palettes, rendering, editions, master bytes and crop settings',()=>{
   verifyReferences()
   for(const change of [r=>r.frame='',r=>r.style='',r=>r.palette='',r=>r.prints.M1.crop++,
-    r=>r.prints.L1.sha256='',r=>r.prints.M4.square=false,r=>delete r.prints.C2.standardOnly]){
+    r=>r.prints.L1.sha256='',r=>r.prints.M4.square=false,r=>r.prints.C2.standardOnly=true]){
     const copy=structuredClone(reference)
     change(copy)
     assert.throws(()=>verifyReferences(copy),/changed/)
   }
-  const extra=Object.keys(cards).find(id=>!prints[id]&&cards[id].type!=='Ace')
+  const extra=Object.keys(cards).find(id=>!prints[id]&&cards[id].type==='Ace')
   prints[extra]={crop:50,full:false}
   try{assert.throws(()=>verifyReferences(),/eligibility/)}finally{delete prints[extra]}
 })

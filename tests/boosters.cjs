@@ -10,10 +10,10 @@ const shots='.playtest/boosters'
 async function run(engine,phone){
   const {battle}=await import('../sim/duel.mjs')
   const {starter,strategies}=await import('../src/decks.js')
-  const match=battle([starter,strategies.M1A.list],1,0,undefined,true)
+  const match=battle([starter,strategies.M1A.list],15,0,undefined,true)
   assert.equal(match.winner,0)
   const last=match.actions.pop()
-  const game={list:'M1A',initialSeed:1,playerDeck:starter,practice:false,plays:match.actions}
+  const game={list:'M1A',initialSeed:15,playerDeck:starter,practice:false,plays:match.actions}
   const browser=await engine.launch()
   const errors=[]
   try{
@@ -41,7 +41,7 @@ async function run(engine,phone){
     async function load(seed){
       await p.goto('https://cards.test/')
       await p.evaluate(async({seed,tag,key,game,version})=>{
-        if(seed)localStorage.setItem(key,JSON.stringify({rules:13,game,stats:{wins:0,losses:0,draws:0,fast:true},
+        if(seed)localStorage.setItem(key,JSON.stringify({rules:15,game,stats:{wins:0,losses:0,draws:0,fast:true},
           book:{rival:'M1A',selected:-1,decks:[]},collection:{free:false,wins:{}},city:{seed:143,room:'club',match:'desk'}}))
         await import('/client.js')
         const e=document.createElement(tag)

@@ -1,6 +1,30 @@
 # Card art requests
 
-The current game bundles its illustrations and has UI permission only. An offline producer can prepare the missing artwork through the Engine’s own illustration route. The player-facing request flow remains a proposal. No change to saved provider settings, player permissions or booster odds is required.
+Aces High bundles the approved masters. Its Card art studio can ask a Marinara chat model for art direction, then send a reviewed prompt to a Marinara Image connection. The player starts each step separately. The Engine keeps the provider credentials.
+
+## Try it in the game
+
+- In Free play, open Collection and inspect a card that lacks an illustration. Choose **Card art**. For an imported Character, open their profile and choose **Card art**.
+- Select **Plan with AI** and choose a chat model. To plan several cards in one text request, check **Also plan** first. A batch can include up to four subjects. The model proposes a scene, composition, medium, palette and lighting for each one. The game checks that every slot has one proposal and rejects exact repeats of a scene, viewpoint or medium within the batch.
+- Switch between planned cards and edit the prompts. The game keeps those edits in the tab until you replace the plan or reset the session. For imported Characters, expand **Character details** before planning to review the appearance and edit or remove the personality for that request.
+- **Write my own** skips the chat request. Only this manual editor uses the old examples for **Another angle** and optional four-panel sheets. The planner never picks a medium from a Character’s name.
+- Planning four cards together leaves image generation separate. After planning four eligible Utilities or Equipment cards, you can opt into one sheet instead.
+- **Choose model** opens the Engine picker. Selecting an Image connection submits a preview check and, if it passes, one generation request. The provider may charge for it. The game does not retry a failed request. Cancelling after submission cannot guarantee a refund.
+- Review the Standard and Full Art windows and adjust the Standard crop. Swipe between editions on narrow screens. A guest gets an illustration study until a custom card exists. Download the image to keep it. Session previews use browser memory. They never change a save, replace an approved master or grant a card.
+
+[Art direction](../src/art-director.js) uses the set theme, printed mechanics, available public profiles, [scene ideas](../src/art-scenes.js), up to five examples from existing production briefs and up to five recent plans. The chat model gets an imported Character’s name, appearance, personality and usual venue. A guest’s plans stay separate from all other subjects. The game excludes chats, lore, hidden cards, private history and profile IDs.
+
+[The image planner](../src/illustrations.js) applies the common framing rules. Only the reviewed prompt and technical illustration settings go to the image route. The model’s writing may reflect character details, so review the prompt before submitting it.
+
+Characters, Legendaries and alternate art always get single portrait requests. An alternate requires a different scene. The default for everything else is also a single illustration. When the player explicitly selects a 2 × 2 sheet, the planner assigns four distinct media and omits repeated location descriptions. Check each panel for bleed, alignment and repeated silhouettes. Standard and Full Art share one image.
+
+## Test without provider charges
+
+Run `npm run build`, `node --test tests/illustrations.test.mjs tests/art-director.test.mjs` and `npm run test:studio` with the browser test environment. [The test harness](../tests/art-studio.cjs) loads the built ZIP in isolation, substitutes a local image for each request and asserts the connection choice, prompt, cancellation, crop controls, slicing and previews in Chromium and mobile WebKit.
+
+For an isolated text review, run `node tests/art-studio.cjs --review-plan`. It saves two example game requests to `.playtest/studio/plan-V05.json` and `plan-guest.json`. Put the corresponding JSON replies in `plan-V05-reply.json` and `plan-guest-reply.json` while the browser waits. This path stops before any image request.
+
+For an explicit renderer comparison, start with an empty `.playtest/studio` folder and run `node tests/art-studio.cjs --bridge` from the repository root. This writes the requests from the running game as JSON and waits for corresponding PNGs with the same basenames. Use `--sheet` to run only Equipment. `--replay` verifies the saved prompts still match before returning the files. The test harness has no provider credentials and supplies no renderer to the installed game. Keep private prompts and output outside version control.
 
 ## Official illustrations
 
@@ -8,7 +32,7 @@ The [stock illustration briefs](stock-illustrations.json) describe 69 First Mess
 
 The historical Engine request examples below describe the earlier experiment. Their three square sizes and 156 portrait sizes belong to that route. They do not define the dimensions of the packaged illustrations.
 
-## Offline production
+## Historical offline production
 
 [Scene briefs](scenes.json) cover 125 sketches, 22 sprites, six icons and six temporary shared portraits. [Request preparation](art-requests.mjs) filters out finished artwork and chooses a consistent art direction for each ID. Use a fresh local folder under the ignored `.playtest` directory. Keep job records and original provider output private.
 
@@ -20,23 +44,15 @@ The historical Engine request examples below describe the earlier experiment. Th
 
 ## Who makes the art?
 
-**First Message and Professor Mari.** Ship a complete offline set with one default illustration per card. Produce these masters once. Approve a small sample of art directions, compare contact sheets, and flag exceptions for closer review. Keep the existing reference prints and the shared Golden portrait intact.
+**Grand Opening, First Message and Professor Mari.** Ship complete sets with one default master per illustrated card. Review the illustrations at both print sizes before bundling them.
 
-**Player expansions.** An Image connection could supply missing illustrations. The generation and spending workflow is open for discussion. No spending limits, defaults, billing decisions or request policies have been agreed.
-
-A possible way to reuse artwork is to associate one stored master with each gameplay ID across copies and editions. Keep that art separate from decks and saved matches.
-
-### Integration to prove
-
-The [Aces High manifest builder](../build.mjs) declares only UI access. In the Engine revision it targets, the [shared picker](https://github.com/Pasta-Devs/Marinara-Engine/blob/e32cae975be3434abd780ccdb7746ea4b658db1c/packages/shared/CONNECTION_PICKER.md) supports an image connection ID. The [package image interface](https://github.com/Pasta-Devs/Marinara-Engine/blob/e32cae975be3434abd780ccdb7746ea4b658db1c/packages/shared/src/types/generation-integration.ts) takes provider parameters. The [host implementation](https://github.com/Pasta-Devs/Marinara-Engine/blob/e32cae975be3434abd780ccdb7746ea4b658db1c/packages/server/src/services/capability-packages/capability-integrations.service.ts) gates generation and saving separately.
-
-Before enabling this feature, verify a host operation that accepts the selected ID, resolves the connection inside Engine and returns a durable image handle on desktop and phone. The browser should never handle a provider key. Prove the path with a fake connection, including cancellation, interruption after submission, an unsupported reference image, no connection and offline reload. Keep provider spending off during these tests.
+**Player expansions.** The current studio uses text descriptions. Persistent private storage, reference uploads and unattended generation remain separate decisions.
 
 ## How to request variety
 
 Write one short scene per card. Use the mechanic to pick a visible moment. Give each art direction a distinct combination of medium, mark making, viewpoint, palette and lighting. Avoid a common style prefix that makes every card look like the same digital painting.
 
-Start with twelve directions for a 125-card set. Mix them across both sets. Each can recur, like several illustrations by a returning contributor. Keep the assigned direction with the card so a retry can fix the pose without reinventing the style.
+Mix recurring art directions across all three sets. Each can recur, like several illustrations by a returning contributor. Keep the assigned direction with the card so a retry can fix the pose without reinventing the style.
 
 | Card or subject | Art direction | Visible moment |
 | --- | --- | --- |
@@ -63,11 +79,4 @@ The renderer adds all rules, symbols and frames. Check the landscape cut, portra
 
 ## Full Art selection
 
-The [official list](../src/full-art.json) includes all 22 current Legendaries, including The Dealer, Il Dottore and the seven Mari pairs. All 60 alternate editions share their gameplay ID, master illustration and deck limit with the Standard print. Both active Golden forms keep their original portrait. Smaller player sets can select their own featured cards.
-
-| Set | Legendary | Rare | Uncommon | Common | Total |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| First Message | 6 | 8 | 8 | 8 | 30 |
-| Professor Mari | 15 | 5 | 5 | 5 | 30 |
-
-Run `npm run art:gallery` to compare both editions at [full size](../FULL_ART.html). The two sets use the same [pack rules](../COLLECTION.md). The 5% Full Art roll and 5% Legendary roll are independent. When they coincide, the fifth slot is a Full Art Legendary. Use `node sim/full-art-chase.mjs` to measure the active card lists.
+The local [three-set list](../src/full-art.json) tries both editions for all 371 illustrated cards. The four shared basic Aces keep their own print. Eligibility, prices, drops and play limits live outside the art studio. A preview never affects ownership.

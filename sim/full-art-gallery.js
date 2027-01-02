@@ -1,16 +1,16 @@
 import editions from '../src/full-art.json' with {type:'json'}
 import {cards} from '../src/cards.js'
 import {printFace,printPaints} from '../src/pinstripe.js'
-import {printMaster} from '../src/art.js'
+import {packagedMaster} from '../src/art.js'
 
 const main=document.querySelector('main'),dialog=document.querySelector('dialog')
 document.body.insertAdjacentHTML('afterbegin',printPaints)
 for(const [set,tiers] of Object.entries(editions)){
   const section=document.createElement('section')
-  section.innerHTML='<div><h2>'+set+'</h2><p>30 editions</p></div><article></article>'
+  section.innerHTML='<div><h2>'+set+'</h2><p>'+Object.values(tiers).flat().length+' editions</p></div><article></article>'
   main.append(section)
   for(const [tier,ids] of Object.entries(tiers))for(const id of ids){
-    const master=printMaster(id)
+    const master=packagedMaster(id)
     document.body.style.setProperty('--'+master,'url("assets/'+master+'.webp")')
     const tile=document.createElement('button')
     tile.dataset.rarity=tier

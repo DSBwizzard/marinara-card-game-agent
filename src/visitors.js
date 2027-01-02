@@ -7,7 +7,7 @@ export const haunts={
   M1:['hearts','diamond'],M2:['diamond','club'],M3:['hearts','club'],
   M4:['vesper','diamond'],M5:['club','diamond'],M6:['hearts','vesper'],
   M7:['diamond','vesper'],F19:['diamond','vesper'],F20:['club','hearts'],
-  F22:['vesper','hearts'],F24:['hearts','club'],F26:['vesper','diamond']
+  DL:['vesper','diamond'],F22:['vesper','hearts'],F24:['hearts','club'],F26:['vesper','diamond']
 }
 export const firstMessageGuests=Object.keys(haunts).filter(id=>id.startsWith('F'))
 export function preference(id,place,profiles=haunts){
@@ -22,7 +22,7 @@ const routines={
   morning:{M1:'hearts',F20:'club',F26:'diamond'},
   afternoon:{M3:'hearts',M5:'club',F24:'hearts'},
   evening:{M2:'hearts',M4:'diamond',F19:'diamond'},
-  night:{M6:'vesper',M7:'vesper',F22:'vesper'}
+  night:{DL:'vesper',M6:'vesper',M7:'vesper',F22:'vesper'}
 }
 // Imported seats own their lists, records and collections. Keep them out
 // of the official card pools, generator benchmarks and free-play roster.
@@ -31,6 +31,13 @@ export function registerPlan(id,base){
   const plan={...regulars[base],guest:id}
   for(const target of [opponents,knownOpponents,regulars])
     Object.defineProperty(target,id,{configurable:true,value:plan})
+}
+export function clearLocals(){
+  for(const id of Object.getOwnPropertyNames(opponents)){
+    if(/^U[a-f0-9]{16}$/.test(id)){
+      for(const target of [opponents,knownOpponents,regulars,haunts,...Object.values(routines)])delete target[id]
+    }
+  }
 }
 export function registerLocals(locals){
   for(const [id,g] of Object.entries(locals)){

@@ -1,13 +1,17 @@
 import {deckEditor,deckTypes as types} from './deck-editor.js'
 import {matchesText} from './card-search.js'
-import {cards,retired,limit,countList,validDeck,suits as suitKeys,suitNames,foundation,expansion,setOf} from './cards.js'
+import {cards,retired,limit,countList,validDeck,suits as suitKeys,suitNames,casino,foundation,expansion,setOf} from './cards.js'
 import {aceSplit,starters,rivals,opponents,knownOpponents,regulars,strategies,variants} from './decks.js'
 import {albumView,swipe,toolIcon} from './album.js'
 import {counterView} from './counter-view.js'
 import {discovered} from './discovery.js'
 import {completeDeck,exchange} from './workshop.js'
 import {prints} from './art.js'
+import {needsArt} from './illustrations.js'
 import {firstMessageGuests} from './visitors.js'
+
+const guestsBySet={[casino]:Object.keys(regulars).filter(k=>k!=='L1'&&setOf(k)===casino),[foundation]:firstMessageGuests,[expansion]:rivals}
+const nextRoster={[expansion]:foundation,[foundation]:casino,[casino]:expansion}
 import {available,canUse,missing,openRival,owned,protectedCopies,earned,canCraft,craft,dustOne,dustExtras,surplus,firstReward,rewardSet} from './collection.js'
 import {price,rarity,hasFullArt} from './rarity.js'
 import {playLevels,conditions,seat,rulesFor} from './encounter.js'
@@ -21,7 +25,7 @@ export function introduction(plan){
   return '<div class="rivalQuote">'+
     '<q>'+escape(plan.quote)+'</q></div>'
 }
-const sets={first:foundation,professor:expansion}
+const sets={opening:casino,first:foundation,professor:expansion}
 const typeLabel=t=>t==='Ace'?'Aces':t
 const catalogue=[...Object.keys(cards),...retired].sort((a,b)=>types.indexOf(cards[a].type)-types.indexOf(cards[b].type)||Number(!!cards[b].legendary)-Number(!!cards[a].legendary)||cards[a].name.localeCompare(cards[b].name,'en'))
 const counts=list=>{
@@ -83,8 +87,7 @@ function collectionUI(host,{button,face,suits,info,print}){
   function records(){
     const t=host.copy
     host.modal(`<h3>${t.victories} · ${Object.keys(opponents).filter(k=>k!=='L1'&&state.wins[k]).length}/${Object.keys(opponents).length-1}</h3>
-      <h3>First Message</h3>
-      ${firstMessageGuests.map(k=>`<div class="record"><span class="thumb">${face(k)}</span><b>${cards[k].name}</b><span>${state.wins[k]||0}</span></div>`).join('')}
+      ${[casino,foundation].map(set=>`<h3>${set}</h3>`+guestsBySet[set].map(k=>`<div class="record"><span class="thumb">${face(k)}</span><b>${cards[k].name}</b><span>${state.wins[k]||0}</span></div>`).join('')).join('')}
       <h3>Professor Mari</h3>
       ${rivals.map(m=>`<div class="record"><span class="thumb">${face(m)}</span><b>${cards[m].name}</b>${variants.map(v=>`<span>${v} · ${state.wins[m+v]||0}</span>`).join('')}</div>`).join('')}
       ${Object.entries(state.extraWins||{}).map(([k,n])=>'<p class="hint">'+cards[knownOpponents[k].mari||knownOpponents[k].form].name+' · '+t.alternate+' × '+n+'</p>').join('')}
@@ -110,9 +113,9 @@ function collectionUI(host,{button,face,suits,info,print}){
   function welcome(){
     const {g}=host,over=g?.result,m=lead(),plan=rival(),mari=!!plan.mari
     const display=m==='M7'?plan.form:m
-    const roster=mari?rivals:firstMessageGuests
     const currentSet=rewardSet(host.book.rival)
-    const switchHint=host.copy.switchSet+' '+(mari?foundation:expansion)
+    const roster=guestsBySet[currentSet]
+    const switchHint=host.copy.switchSet+' '+nextRoster[currentSet]
     const headline=over?.winner===-2?'No Contest':over?['Draw','You win!',mari?'Mari wins':'Opponent wins'][over.winner+1]:cards[display].name
     const pre=over?'Turn '+g.turn+' · '+(rulesFor(g,0).prizes-g.players[0].prizes.length)+' – '+(rulesFor(g,1).prizes-g.players[1].prizes.length)+' prizes':currentSet+'  /  '+host.copy.chooseRival
     const showcase=over?.golden
@@ -127,7 +130,7 @@ function collectionUI(host,{button,face,suits,info,print}){
       <div class="eyebrow">${pre}</div><h1>${headline}</h1>
       ${over?`<p>${over.reason}${host.resultDust?' · <b class="payout">+'+host.resultDust+' '+host.copy.dust+'</b>':''}</p>`:introduction(plan)+(plan.conditions?'<p>'+escape(plan.description)+'</p>':'')}
       ${specialRules(seat(plan))+levelsUI()}
-      ${button('chooseList',`<span><small>${over?cards[display].name:host.copy.opponent} · ${mari?host.copy.deck+' '+plan.variant:foundation}</small><b>${plan.title}</b></span><i class="onDark">${suits(cards[plan.form].suit)} ›</i>`,'selector')}
+      ${button('chooseList',`<span><small>${over?cards[display].name:host.copy.opponent} · ${mari?host.copy.deck+' '+plan.variant:setOf(plan.form)}</small><b>${plan.title}</b></span><i class="onDark">${suits(cards[plan.form].suit)} ›</i>`,'selector')}
       ${button('shelf',`<span><small>${host.copy.yourDeck} · 60 ${host.copy.cards}</small><b>${escape(deck().title)}</b></span><i>${host.copy.change} ›</i>`,'selector')}
       <div class="lobbyActions">${button('new',over?host.copy.again:host.copy.duel,'gold')+button('build',host.copy.build,'lesson')}</div>
       <div class="secondary">${button('visit city','‹ '+host.copy.city,'link')+button('guide',host.copy.guide,'link')+button('practice',host.copy.practice,'link')+button(over?'history':'deck',over?host.copy.history:host.copy.list,'link')}</div>
@@ -213,8 +216,8 @@ function collectionUI(host,{button,face,suits,info,print}){
       (unlocked(host.book.rival)?button('copyRival',host.copy.copyRival,'gold'):'')
     const generate=state.free?button('draftRival',host.copy.generated+' · '+cards[r.form].name,'row'):''
     const packs=state.free?'':'<p class="hint">'+host.copy.winPacks+' · '+rewardSet(host.book.rival)+'</p>'
-    if(!r.mari)return host.modal(`<div class="eyebrow">First Message</div><h2>${cards[r.form].name}</h2><p>${r.description}</p>${packs}`+
-      firstMessageGuests.map(k=>regulars[k]).map(p=>button('rival '+p.form,`<b>${cards[p.form].name}${r===p?' ✓':''}</b><small>${p.title}</small>`,'move')).join('')+
+    if(!r.mari)return host.modal(`<div class="eyebrow">${setOf(r.form)}</div><h2>${cards[r.form].name}</h2><p>${r.description}</p>${packs}`+
+      guestsBySet[rewardSet(host.book.rival)].map(k=>regulars[k]).map(p=>button('rival '+p.form,`<b>${cards[p.form].name}${r===p?' ✓':''}</b><small>${p.title}</small>`,'move')).join('')+
       actions+generate)
     host.modal(`<div class="eyebrow">${host.copy.chooseStrategy}</div><h2>${cards[r.mari==='M7'?r.form:r.mari].name}</h2><p>${cards[r.form].passive}</p>${packs}`+
       variants.map(v=>{
@@ -372,6 +375,7 @@ function collectionUI(host,{button,face,suits,info,print}){
     const more=trade?button('cardOptions '+k,'•••','moreCard','aria-label="'+t.trades+'"'):''
     const make=trade?tradeButton(k,true,full):''
     let controls=''
+    if(state.free&&e.browse==='catalogue'&&needsArt(k))controls=button('illustrate '+k,t.artTitle,'makeCopy')
     if(e.browse==='lead')controls=button('suggestList '+k,t.buildAround,'makeCopy',copies||state.free?'':'disabled')
     else if(!e.browse){
       const fullDeck=countList(list).total===60
@@ -448,7 +452,7 @@ function collectionUI(host,{button,face,suits,info,print}){
       case 'inspire':return inspire(k)
       case 'receipt':if(state.last)return victory(state.last.id);return
       case 'reward':return host.modal(info(k,full)+badge(k,full)+button('receipt',host.copy.lastPacks,'row'))
-      case 'roster':book.rival=rival().mari?firstMessageGuests[0]:'M1A';host.save();return host.clear()
+      case 'roster':book.rival=nextRoster[rewardSet(book.rival)]===expansion?'M1A':guestsBySet[nextRoster[rewardSet(book.rival)]][0];host.save();return host.clear()
       case 'shop':case 'trades':
         if(state.free)return host.modal('<h2>'+host.copy[action]+'</h2><p>'+host.copy.shopMode+'</p>'+
           button('switch collection '+action,host.copy.toCollection,'gold')+
@@ -491,7 +495,7 @@ function collectionUI(host,{button,face,suits,info,print}){
         if(!openRival(state,rival().mari+k))return
         book.rival=rival().mari+k;host.save();return host.clear()
       case 'rival':
-        if(!rivals.includes(k)&&!firstMessageGuests.includes(k))return
+        if(!rivals.includes(k)&&!firstMessageGuests.includes(k)&&!guestsBySet[casino].includes(k))return
         book.rival=rivals.includes(k)?k+'A':k;host.save();return host.clear()
       case 'deck':return viewList(false)
       case 'opponentList':return viewList(true)
@@ -591,7 +595,7 @@ function collectionUI(host,{button,face,suits,info,print}){
         host.dialog.close()
         break
       }
-      case 'removeDeck':return host.modal(`<h2>Delete ${escape(d.title)}?</h2><p>This removes this saved deck from this browser.</p>`+button('confirmRemove',host.copy.removeDeck,'row danger')+button('close','Keep deck','gold'))
+      case 'removeDeck':return host.modal(`<h2>Delete ${escape(d.title)}?</h2>`+button('confirmRemove',host.copy.removeDeck,'row danger')+button('close','Keep deck','gold'))
       case 'confirmRemove':
         book.decks.splice(editing.index,1)
         if(book.selected===editing.index)book.selected=home.index

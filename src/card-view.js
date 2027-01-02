@@ -1,5 +1,5 @@
 import {cards} from './cards.js'
-import {portraits,artwork,sprites,prints} from './art.js'
+import {portraits,artwork,sprites,prints,packagedMaster,tileStyle} from './art.js'
 import {sketches} from './sketches.js'
 import {ace} from './felt.js'
 import {printFace} from './pinstripe.js'
@@ -8,7 +8,7 @@ const glyph={G3:'M50 5 Q56 46 91 49 Q56 54 50 94 Q44 54 9 49 Q44 46 50 5 M77 9 V
 export const symbol=s=>`<span class="symbol" data-pip="${s}">${s}</span>`
 export const face=k=>{
   k=cards[k].role||k
-  if(artwork[k])return `<span class="art illustration" style="--painting:var(--${artwork[k]});background-position:center ${prints[k]?.crop??50}%"></span>`
+  if(artwork[k])return `<span class="art illustration" style="--painting:var(--${packagedMaster(k)});background-position:center ${prints[k]?.crop??50}%;${tileStyle(k)}"></span>`
   const portrait=cards[k].portrait||k
   if(portraits[portrait])return `<span class="art mari ${portrait} form${cards[k].form}" style="--painting:var(--${portraits[portrait]})"></span>`
   const c=cards[k],i=sprites[k]

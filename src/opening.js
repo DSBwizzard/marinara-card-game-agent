@@ -1,6 +1,6 @@
 import wrappers from '../assets/boosters.webp'
 import {formatLine} from './activities.js'
-import {cards,expansion} from './cards.js'
+import {cards,casino,expansion} from './cards.js'
 import {back} from './felt.js'
 import {rarity} from './rarity.js'
 import {rewardSet,firstReward,owned,lossDust,winDust} from './collection.js'
@@ -35,6 +35,7 @@ export class Opening{
     this.rows=pack.map(k=>({k,full:full===k,count:full===k?c.fullArt[k]:owned(c,k)-(c.fullArt[k]||0)}))
     h.main.innerHTML='<div class="feltTable finished"><section class="afterDuel"></section></div>'
     this.layer=h.main.querySelector('.afterDuel')
+    this.layer.classList.toggle('openingSet',set===casino)
     this.layer.classList.toggle('professor',set===expansion)
     this.layer.style.setProperty('--wrappers','url("'+wrappers+'")')
     this.toys.sync()
@@ -69,6 +70,7 @@ export class Opening{
       const {id,packs,fullArt,originalGift}=this.receipt
       this.set=rewardSet(id)
       this.bonus=originalGift?[originalGift]:c.wins[id]===1?firstReward(id):[]
+      layer.classList.toggle('openingSet',this.set===casino)
       layer.classList.toggle('professor',this.set===expansion)
       layer.style.setProperty('--wrappers','url("'+wrappers+'")')
       const pending={}
